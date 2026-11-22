@@ -11,6 +11,9 @@ import { isIP } from 'node:net'
 export const FETCH_TIMEOUT = 8_000 // 8s per page fetch (each route sets its own maxDuration)
 export const USER_AGENT =
   'Mozilla/5.0 (compatible; SiteCheck/1.0; +https://chrishornak.com/audit)'
+/** The same reader as a phone: some site builders send phones other code (2026-11-20, the next-step read). */
+export const PHONE_USER_AGENT =
+  'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 (compatible; SiteCheck/1.0; +https://chrishornak.com/audit)'
 
 /* ── Rate limiter (in-memory, resets on cold start) ─────────────────────── */
 
@@ -149,6 +152,7 @@ export async function safeFetch(
   url: string,
   maxBytes: number,
   timeoutMs: number = FETCH_TIMEOUT,
+  userAgent: string = USER_AGENT,
 ): Promise<FetchResult | null> {
   const controller = new AbortController()
   const timeout = setTimeout(() => controller.abort(), timeoutMs)
@@ -160,7 +164,7 @@ export async function safeFetch(
       const res = await fetch(current, {
         signal: controller.signal,
         headers: {
-          'User-Agent': USER_AGENT,
+          'User-Agent': userAgent,
           Accept: 'text/html,application/xhtml+xml,*/*',
         },
         redirect: 'manual',

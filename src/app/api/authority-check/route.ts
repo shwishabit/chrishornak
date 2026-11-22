@@ -18,7 +18,9 @@ import {
   createRateLimiter,
   fetchPageWithRetry,
   hasCheckKey,
+  PHONE_USER_AGENT,
   rivalPageError,
+  safeFetch,
   type FetchResult,
 } from '@/lib/fetch-guard'
 import { lookupOpenPageRank } from '@/lib/open-pagerank'
@@ -37,7 +39,7 @@ import {
   type SiteInput,
   type SiteResult,
 } from '@/lib/authority-check'
-import { readB2bSignals } from '@/lib/b2b-signals'
+import { addLateReads, readB2bSignals, type B2bSignals, type LateReads, type RenderedRead } from '@/lib/b2b-signals'
 import { TimeLimitError, withinTime } from '@/lib/time-limit'
 import { getSupabase } from '@/lib/supabase'
 
@@ -144,7 +146,9 @@ export async function GET(request: NextRequest) {
 
   // profile=b2b (SGM's check) adds the B2B signals beside each result; the scores don't change.
   const b2b = params.get('profile') === 'b2b'
-  const read = await readSites(sites, started + READ_BUDGET_MS, !added.length, b2b)
+  // SGM's own check (keyed + b2b) also gets the late reads of your homepage: phone page, Tag Manager, a browser.
+  const late = keyed && b2b && !added.length ? request.nextUrl.origin : null
+  const read = await readSites(sites, started + READ_BUDGET_MS, !added.length, b2b, late)
 
   if (added.length) {
     // Log row: you + the new rivals; your scores stay empty (they're in the first check's row).
@@ -229,11 +233,67 @@ function b2bOf(body: string, url: string): { b2b?: ReturnType<typeof readB2bSign
 /** A real 1–2 MB page takes ~20 ms. */
 const B2B_READ_MS = 2000
 
-async function readSites(sites: SiteInput[], deadline: number, firstIsYou: boolean, b2b = false) {
+/* ── Late reads of your homepage (2026-11-20, sdecpas.com's "Let's talk" box scored 0/20) ──
+ * Started with the homepage read, so they cost no extra wall time: the phone page (one more GET
+ * of the same address), each Tag Manager container (from Google, not the site) and the browser
+ * read (/api/page-render, the same deployment). Each has its own time limit and may fail alone. */
+const PHONE_MS = 6_000
+const GTM_MS = 4_000
+const GTM_MAX = 3_000_000
+const RENDER_MS = 16_000
+
+async function renderRead(origin: string, url: string, deadline: number): Promise<RenderedRead | null> {
+  const wait = Math.min(RENDER_MS, deadline + 4_000 - Date.now())
+  if (wait < 5_000) return null
+  try {
+    const res = await fetch(`${origin}/api/page-render?url=${encodeURIComponent(url)}`, {
+      headers: { 'x-check-key': process.env.CHECK_API_KEY ?? '' },
+      signal: AbortSignal.timeout(wait),
+      cache: 'no-store',
+    })
+    const j = (await res.json()) as Partial<RenderedRead> & { error?: string }
+    return res.ok && Array.isArray(j.clicks) && Array.isArray(j.urls) ? { clicks: j.clicks, urls: j.urls } : null
+  } catch (e) {
+    console.error('authority-check render read failed:', e instanceof Error ? e.message : e)
+    return null
+  }
+}
+
+async function gtmCode(ids: string[]): Promise<string[]> {
+  const got = await Promise.all(
+    ids.map((id) => safeFetch(`https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(id)}`, GTM_MAX, GTM_MS)),
+  )
+  return got.flatMap((r) => (r && r.status < 400 && r.body ? [r.body] : []))
+}
+
+async function withLateReads(
+  b: B2bSignals,
+  home: FetchResult,
+  phone: Promise<FetchResult | null>,
+  rendered: Promise<RenderedRead | null>,
+): Promise<B2bSignals> {
+  const [p, gtm, r] = await Promise.all([phone, b.gtm.length ? gtmCode(b.gtm) : Promise.resolve([] as string[]), rendered])
+  const late: LateReads = { gtmCode: gtm, rendered: r }
+  if (p && p.status < 400 && p.body) {
+    // The same code as the desktop read adds nothing; a different one is read on its own.
+    late.phone = p.body === home.body ? b : b2bOf(p.body, p.finalUrl).b2b ?? null
+  } else late.phone = null
+  if (!b.gtm.length) late.gtmCode = undefined
+  return addLateReads(b, late, home.finalUrl)
+}
+
+async function readSites(sites: SiteInput[], deadline: number, firstIsYou: boolean, b2b = false, lateOrigin: string | null = null) {
   const bares = sites.map((s) => s.bare)
 
   // The public records for the "good to know" rows start first and run alongside everything else.
   const records = Promise.all(bares.map((b) => Promise.all([domainRegistered(b), wikidataItem(b)])))
+  // Your homepage's late reads start now too (SGM's check only).
+  const lateYou = lateOrigin && firstIsYou
+    ? {
+        phone: safeFetch(sites[0].homepage, MAX_HTML, PHONE_MS, PHONE_USER_AGENT),
+        rendered: renderRead(lateOrigin, sites[0].homepage, deadline),
+      }
+    : null
 
   // Ahrefs + one Open PageRank call + one homepage read per site, in parallel.
   const [drs, opr, ...pages] = await Promise.all([
@@ -282,6 +342,10 @@ async function readSites(sites: SiteInput[], deadline: number, firstIsYou: boole
     }
   })
 
+  // Your homepage's B2B read with the late reads added (they ran alongside everything above).
+  const desk = b2b && reads[0] ? b2bOf(pages[0]!.body, pages[0]!.finalUrl).b2b : undefined
+  const youB2b = desk && lateYou ? await withLateReads(desk, pages[0]!, lateYou.phone, lateYou.rendered) : desk
+
   const results: SiteResult[] = sites.map((s, i) => {
     const err = errors[i]
     const read = reads[i]
@@ -300,7 +364,7 @@ async function readSites(sites: SiteInput[], deadline: number, firstIsYou: boole
       ...(read?.seen.length ? { seenCount: read.seen.length } : {}),
       ...(read ? { evidence: read.evidence } : {}),
       ...(read?.updated ? { updated: read.updated } : {}),
-      ...(b2b && read ? b2bOf(pages[i]!.body, pages[i]!.finalUrl) : {}),
+      ...(b2b && read ? (i === 0 ? (youB2b ? { b2b: youB2b } : {}) : b2bOf(pages[i]!.body, pages[i]!.finalUrl)) : {}),
       // Your own card gets the owner's wording; a rival's keeps the short one.
       ...(err ? { pageError: i === 0 && firstIsYou && pageFailed(pages[0]) ? yourPageError(pages[0], s.host) : err } : {}),
     }

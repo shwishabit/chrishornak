@@ -11,7 +11,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { test } from 'node:test'
 import { fileURLToPath } from 'node:url'
-import { broadAsk, readB2bSignals } from '../src/lib/b2b-signals'
+import { addLateReads, broadAsk, gtmIdsIn, readB2bSignals, widgetsIn } from '../src/lib/b2b-signals'
 import { extractText, findJsonLdBlocks, findPerson, findTrade } from '../src/lib/proof-signals'
 import { reviewSiteOf } from '../src/lib/review-signals'
 
@@ -306,4 +306,82 @@ test('review spread: a Judge.me store page counts, the widget scripts do not', (
   assert.equal(reviewSiteOf('https://app.judge.me/reviews/stores/vidarich.com'), 'Judge.me')
   assert.equal(reviewSiteOf('https://cdn.judge.me/widget_preloader.js'), null)
   assert.equal(reviewSiteOf('https://judge.me/privacy'), null)
+})
+
+/* sdecpas.com, 2026-11-20: Decide 0/20 "Nowhere to go next". The page had a "Location & Contact" menu link,
+ * a phone link, and a "Let's talk" box in the bottom-right corner loaded by script. A short copy of that
+ * shape (no live read of the site). */
+const SDEC = `<header><nav><a href="/">Home</a><a href="/services">Services</a><a href="/location-contact">Location &amp; Contact</a></nav></header>
+  <h1>Certified Public Accountants</h1><p>Serving the region since 1985.</p>
+  <script src="https://www.googletagmanager.com/gtm.js?id=GTM-AB12CD3"></script>`
+
+test('contact words: "Location & Contact" is a contact link, never nothing', () => {
+  const b = readB2bSignals(SDEC, 'https://www.sdecpas.example/')
+  assert.equal(b.demo, null)
+  assert.equal(b.contactKind, 'page')
+  assert.equal(b.contactWords, 'Location & Contact')
+  assert.match(b.contact ?? '', /\/location-contact$/)
+  // Contact lenses are a service, not a contact page.
+  assert.equal(readB2bSignals(`<a href="/contact-lenses">Contact Lenses</a>`, 'https://eyes.example/').contact, null)
+})
+
+test('phone and email links: a contact when there is no contact page', () => {
+  const phone = readB2bSignals(`<h1>Acme Accounting</h1><footer><a href="tel:7242600900">724-260-0900</a></footer>`, 'https://acme.example/')
+  assert.equal(phone.contactKind, 'phone')
+  assert.equal(phone.contact, 'tel:7242600900')
+  assert.equal(phone.contactWords, '724-260-0900')
+  const email = readB2bSignals(`<h1>Acme</h1><a href="mailto:hi@acme.example">Email</a>`, 'https://acme.example/')
+  assert.equal(email.contactKind, 'email')
+  // A page link still wins over a phone link.
+  assert.equal(readB2bSignals(`<a href="tel:5551234567">Call</a><a href="/contact">Contact</a>`, 'https://acme.example/').contactKind, 'page')
+  // millersace.com (Divi): the link lives in a script config, not an <a>.
+  const divi = readB2bSignals(`<h1>Miller's Ace</h1><script>var et_link_options_data=[{"class":"et_pb_blurb_3","url":"tel:7249417970"}];</script>`, 'https://millersace.example/')
+  assert.equal(divi.contact, 'tel:7249417970')
+})
+
+test('chat and booking boxes: read by their code, never by prose', () => {
+  assert.deepEqual(widgetsIn(`<script src="//code.tidio.co/abc.js"></script>`, 'page'), [{ name: 'Tidio', kind: 'chat', where: 'page' }])
+  // A Tag Manager container escapes its slashes.
+  assert.equal(widgetsIn(`"vtp_html":"\x3cscript src=\\"https:\/\/assets.calendly.com\/assets\/external\/widget.js\\"\x3e"`, 'gtm')[0]?.name, 'Calendly')
+  assert.deepEqual(widgetsIn(`<p>We compared Intercom, Drift and Calendly for our clients.</p>`, 'page'), [])
+  // Site-builder parts named "widget" are not a chat box (ajbuerkle.com, tri-spestcontrol.com).
+  assert.deepEqual(widgetsIn(`<link href="https://cdn.hibuwebsites.com/WIDGET_CSS/a.css"><img src="https://cdn.website.thryv.com/_widget_builder_files/visa.png">`, 'page'), [])
+  // A booking box is a direct ask; a chat box is a contact.
+  const booked = readB2bSignals(`<h1>Acme</h1><div class="calendly-inline-widget" data-url="x"></div>`, 'https://acme.example/')
+  assert.equal(booked.demo, 'Calendly booking')
+  assert.equal(booked.askFrom, 'widget')
+  const chat = readB2bSignals(`<h1>Acme</h1><script src="https://widgets.leadconnectorhq.com/loader.js"></script>`, 'https://acme.example/')
+  assert.equal(chat.demo, null)
+  assert.equal(chat.contactKind, 'chat')
+  assert.deepEqual(gtmIdsIn(SDEC), ['GTM-AB12CD3'])
+})
+
+test('late reads: the browser view finds a fixed "Let\'s talk" box; a found ask is never replaced', () => {
+  const url = 'https://www.sdecpas.example/'
+  const b = readB2bSignals(SDEC, url)
+  assert.deepEqual(b.checked, { phone: false, gtm: false, browser: false })
+  const seen = addLateReads(b, {
+    phone: readB2bSignals(`<a href="/contact">Contact Us</a><a href="tel:7242600900">Call</a>`, url),
+    gtmCode: ['var x = "nothing here";'],
+    rendered: {
+      clicks: [
+        { text: 'Services', href: '/services', fixed: false },
+        { text: "Let's talk", href: null, fixed: true },
+      ],
+      urls: ['https://www.sdecpas.example/app.js'],
+    },
+  }, url)
+  assert.equal(seen.demo, "Let's talk")
+  assert.equal(seen.askFrom, 'browser')
+  assert.deepEqual(seen.checked, { phone: true, gtm: true, browser: true })
+  // The page code's own ask stays.
+  const own = readB2bSignals(`<a href="/book">Book a call</a>`, url)
+  assert.equal(addLateReads(own, { rendered: { clicks: [{ text: 'Get a quote', href: '/q', fixed: true }], urls: [] } }, url).demo, 'Book a call')
+  // A chat box seen only by the browser is a contact when nothing else is.
+  const bare = readB2bSignals(`<h1>Acme</h1>`, url)
+  const chat = addLateReads(bare, { rendered: { clicks: [], urls: ['https://code.tidio.co/abc.js'] } }, url)
+  assert.equal(chat.contactKind, 'chat')
+  assert.equal(chat.widgets[0]?.where, 'browser')
+  // A browser read that failed is not "checked".
+  assert.equal(addLateReads(bare, { rendered: null }, url).checked.browser, false)
 })

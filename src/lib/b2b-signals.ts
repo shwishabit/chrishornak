@@ -26,8 +26,23 @@ export interface B2bSignals {
   pricing: string | null
   /** The demo / trial / sales link's words ("Book a demo"), or null. */
   demo: string | null
-  /** The contact page found ("Contact us" / /contact), or null. SGM scores it below a direct ask (Chris, 2026-10-07). */
+  /** The contact page found ("Contact us" / /contact), or null. SGM scores it below a direct ask (Chris, 2026-10-07).
+   *  Since 2026-11-20 also a phone or email link ("tel:…", "mailto:…") or a chat box ("chat:Intercom"): see contactKind. */
   contact: string | null
+  /** What the contact is: a page, a phone link, an email link or a chat box; null with no contact. */
+  contactKind: ContactKind | null
+  /** The contact's own words ("Location & Contact", "724-260-0900", "Tidio chat"), or null. */
+  contactWords: string | null
+  /** Where the ask (demo) was found: a link or button in the page code, a lead form, the phone
+   *  version of the page, a booking box, or the page as a browser shows it. null with no ask. */
+  askFrom: AskFrom | null
+  /** Chat and booking boxes found by their code (in the page, its Tag Manager container or the browser's requests). */
+  widgets: Widget[]
+  /** Google Tag Manager containers on the page ("GTM-ABC123"), for the route to read. */
+  gtm: string[]
+  /** The late reads that ran (2026-11-20): the phone page, the Tag Manager container, a real browser.
+   *  SGM never says "nowhere to go next" when the browser read did not run. */
+  checked: { phone: boolean; gtm: boolean; browser: boolean }
   /** B2B review sites linked or shown as a badge, by name. */
   reviewSites: string[]
   /** How many client logos the logo strip shows (0 = none found). */
@@ -59,6 +74,14 @@ export interface B2bSignals {
 }
 
 export type SiteType = 'service' | 'ecommerce' | 'saas' | 'nonprofit'
+export type ContactKind = 'page' | 'phone' | 'email' | 'chat'
+export type AskFrom = 'page' | 'form' | 'phone' | 'widget' | 'browser'
+export interface Widget {
+  name: string
+  /** A booking box is a direct ask; a chat box is a contact (it waits for the buyer to start). */
+  kind: 'chat' | 'booking'
+  where: 'page' | 'gtm' | 'browser'
+}
 
 export interface NonprofitProof {
   /** Proof check ids the nonprofit signs fill: work (impact / annual report), track (impact numbers),
@@ -99,8 +122,14 @@ export const broadAsk = (t: string): boolean =>
   t.length <= 50 && t.split(/\s+/).length <= 7 && !NOT_AN_ASK_RE.test(t) && (ASK_TALK_RE.test(t) || (ASK_VERB_RE.test(t) && ASK_OFFER_RE.test(t)))
 const DEMO_PATH_RE = /\/(?:[\w-]*-)?(?:demo|request-demo|book-demo|free-trial|trial|signup|sign-up|contact-sales|talk-to-sales)(?:[\/.?#-]|$)/i
 // "/contact", "/contact-us", "/get-in-touch"; not "/contact-sales" (that is a demo path, above).
-const CONTACT_PATH_RE = /\/(?:contact(?:-us)?|get-in-touch)(?:[\/.?#]|$)/i
+// 2026-11-20 (sdecpas.com's "Location & Contact" → /location-contact was missed): any own path with a
+// "contact" part ("/contact-info", "/location-contact"), not contact lenses.
+const CONTACT_PATH_RE = /\/(?:(?:[\w-]+-)?contact(?!-?lens)(?:-[\w-]+)?|get-in-touch|reach-us)(?:[\/.?#]|$)/i
 const CONTACT_WORDS_RE = /^(?:contact(?: us)?|get in touch|reach out)$/i
+// Short link words that lead to a contact page, wherever they sit ("Location & Contact", "Contact Us Today",
+// "Call us" as a page link). Weaker than a direct ask (8 of 20), never nothing.
+const CONTACT_LINK_RE = /\b(?:contact(?!\s*lens)|get in touch|reach (?:out|us)|request (?:more )?info(?:rmation)?|talk to us|email us|message us|send (?:us )?a message)\b/i
+const CONTACT_LINK_MAX = 40
 // A store's ask. Words: "Shop now", "Shop all", "Shop the collection", "Add to cart", "Buy now", "Order online".
 const SHOP_WORDS_RE =
   /^(?:shop|buy|order)(?: (?:now|all|online|here|today|the (?:collection|range|sale)|best ?sellers|new arrivals|sale|(?:all|our) [\w-]+))?$|\b(?:add to (?:cart|bag|basket)|buy (?:it )?now|shop now|order (?:now|online|today)|shop (?:all|online|the collection|best ?sellers|new arrivals|the sale))\b/i
@@ -109,6 +138,69 @@ const CART_PATH_RE = /\/(?:cart|checkout|basket|bag)(?:[\/.?#]|$)/i
 const LOGIN_WORDS_RE = /^(?:log ?in|sign ?in|login|member login|customer login)$/i
 const SIGNUP_WORDS_RE = /^(?:sign ?up(?: free| for free)?|create (?:an |your )?(?:free )?account|get started(?: free| for free)?|start (?:for )?free|try (?:it )?free|start (?:your |a )?free trial)$/i
 const MEETING_HOST_RE = /(?:^|\.)(?:calendly\.com|cal\.com|chilipiper\.com|savvycal\.com)$|^meetings\.hubspot\.com$/i
+
+/* ── Chat and booking boxes by their code (2026-11-20) ────────────────────
+ * Many sites load them by script, often through Google Tag Manager seconds after the page
+ * (Cloud 10's Agentz bot, 2026-10-29), so a page read never sees the box. Their code does
+ * leave a trace: a script host or a known id. Read in the page, the GTM container and the
+ * browser's request list. Hosts only, never prose: an article that names a tool doesn't match. */
+const WIDGETS: [RegExp, string, Widget['kind']][] = [
+  [/widget\.intercom\.io|js\.intercomcdn\.com/i, 'Intercom', 'chat'],
+  [/js\.driftt\.com|js\.drift\.com/i, 'Drift', 'chat'],
+  [/js\.usemessages\.com|hubspot-messages-iframe/i, 'HubSpot chat', 'chat'],
+  [/cdn\.livechatinc\.com|cdn\.livechat-files\.com/i, 'LiveChat', 'chat'],
+  [/code\.tidio\.co/i, 'Tidio', 'chat'],
+  [/embed\.tawk\.to/i, 'Tawk.to', 'chat'],
+  [/static\.zdassets\.com\/ekr\/snippet|v2\.zopim\.com/i, 'Zendesk chat', 'chat'],
+  [/client\.crisp\.chat/i, 'Crisp', 'chat'],
+  [/static\.olark\.com/i, 'Olark', 'chat'],
+  [/connect\.podium\.com|podium-website-widget/i, 'Podium', 'chat'],
+  [/birdeye\.com\/embed|birdeye-widget|widget\.birdeye\.com/i, 'Birdeye', 'chat'],
+  [/widgets\.leadconnectorhq\.com|leadconnectorhq\.com\/loader|chat-widget[^"'\s]{0,40}msgsndr/i, 'LeadConnector chat', 'chat'],
+  [/wchat\.freshchat\.com|\.freshchat\.com\/js\//i, 'Freshchat', 'chat'],
+  [/code\.jivosite\.com|code\.jivo\.ru/i, 'Jivo', 'chat'],
+  [/js\.qualified\.com/i, 'Qualified', 'chat'],
+  [/xfbml\.customerchat|class=["']fb-customerchat/i, 'Messenger chat', 'chat'],
+  [/apexchat\.(?:com|net)\/(?:scripts|pages)/i, 'ApexChat', 'chat'],
+  [/smartsuppchat\.com|smartsupp\.com\/loader/i, 'Smartsupp', 'chat'],
+  [/call\.chatra\.io/i, 'Chatra', 'chat'],
+  [/userlike-cdn-widgets/i, 'Userlike', 'chat'],
+  [/chat-assets\.frontapp\.com/i, 'Front chat', 'chat'],
+  [/agentz\.ai/i, 'Agentz', 'chat'],
+  // No Thryv or Hibu rule: their site builders name every part a "widget" (sliders, logos, CSS), so a
+  // host rule hit 4 of 4 saved sites wrongly (2026-11-20). The browser read finds their chat boxes.
+  [/assets\.calendly\.com|calendly-inline-widget|calendly-badge/i, 'Calendly', 'booking'],
+  [/embed\.acuityscheduling\.com|acuityscheduling\.com\/schedule/i, 'Acuity', 'booking'],
+  [/js\.chilipiper\.com/i, 'Chili Piper', 'booking'],
+  [/static\.hsappstatic\.net\/MeetingsEmbed|meetings-iframe-container/i, 'HubSpot meetings', 'booking'],
+  [/app\.cal\.com\/embed|cal\.com\/embed\.js/i, 'Cal.com', 'booking'],
+  [/online-booking\.housecallpro\.com/i, 'Housecall Pro', 'booking'],
+  [/static\.servicetitan\.com\/webscheduler|embed\.scheduler\.servicetitan/i, 'ServiceTitan scheduler', 'booking'],
+  [/widgets\.mindbodyonline\.com|brandedweb\.mindbodyonline\.com/i, 'Mindbody', 'booking'],
+  [/vagaro\.com\/resources\/WidgetEmbeddedLoader|vagaro\.com\/widget/i, 'Vagaro', 'booking'],
+  [/booksy\.com\/widget/i, 'Booksy', 'booking'],
+  [/my\.setmore\.com|setmore\.com\/(?:bookingpage|widget)/i, 'Setmore', 'booking'],
+  [/simplybook\.(?:me|it|asia)\/v2\/widget|widget\.simplybook/i, 'SimplyBook', 'booking'],
+  [/opentable\.com\/widget|ot-dtp-picker/i, 'OpenTable', 'booking'],
+  [/widgets\.resy\.com/i, 'Resy', 'booking'],
+  [/offsiteschedule\.zocdoc\.com|zocdoc\.com\/widget/i, 'Zocdoc', 'booking'],
+  [/youcanbook\.me/i, 'YouCanBook.me', 'booking'],
+  [/embed\.savvycal\.com|savvycal\.com\/embed/i, 'SavvyCal', 'booking'],
+  [/clienthub\.getjobber\.com/i, 'Jobber', 'booking'],
+  [/square\.site\/book|squareup\.com\/appointments/i, 'Square Appointments', 'booking'],
+]
+
+/** The chat and booking boxes whose code shows in a stretch of code or a list of URLs. */
+export function widgetsIn(code: string, where: Widget['where']): Widget[] {
+  // A Tag Manager container escapes its slashes ("https:\/\/code.tidio.co\/…").
+  const s = code.replace(/\\\//g, '/')
+  return WIDGETS.filter(([re]) => re.test(s)).map(([, name, kind]) => ({ name, kind, where }))
+}
+
+/** Tag Manager containers named on the page, at most two (a site with more is rare and the first ones matter). */
+export function gtmIdsIn(html: string): string[] {
+  return [...new Set([...html.matchAll(/\bGTM-[A-Z0-9]{4,10}\b/g)].map((m) => m[0]))].slice(0, 2)
+}
 
 const REVIEW_SITES: [RegExp, string][] = [
   [/(?:^|\.)(?:g2\.com|g2crowd\.com)$/i, 'G2'],
@@ -145,8 +237,9 @@ function pathAndHost(href: string, pageUrl: string): { host: string; path: strin
 }
 
 // Link words, without leftover character codes ("Schedule a Call &#x1f4c5;").
+// "&amp;" kept as "&" ("Location &amp; Contact" read as "Location Contact", 2026-11-20).
 const words = (inner: string) =>
-  extractText(inner).replace(/&#x?[0-9a-f]+;/gi, '').replace(/\s+/g, ' ').trim()
+  extractText(inner.replace(/&amp;|&#0?38;|&#x26;/gi, '&')).replace(/&#x?[0-9a-f]+;/gi, '').replace(/\s+/g, ' ').trim()
 
 /** Images in the stretch of page code after `from`. */
 function imagesAfter(html: string, from: number): number {
@@ -520,6 +613,15 @@ const ASK_FIRST_SCREEN = 3_000
 
 interface AskPick { ask: string | null; guess: string | null; serviceAsk: boolean }
 
+/** A clear ask by its words or where it goes: the same test for the page code and the browser read. */
+function isStrongAsk(t: string, href: string | null, pageUrl: string, pageHost: string): boolean {
+  if (href && /^\s*tel:/i.test(href)) return SERVICE_ASK_RE.test(t) || TEL_BOOK_RE.test(t.replace(/[\d()+.\s-]{7,}/g, ' '))
+  if (t && (DEMO_WORDS_RE.test(t) || SERVICE_ASK_RE.test(t) || broadAsk(t))) return true
+  const at = href ? pathAndHost(href, pageUrl) : null
+  const own = !!at && (at.host === pageHost || at.host.endsWith(`.${pageHost}`))
+  return !!at && ((own && DEMO_PATH_RE.test(at.path)) || MEETING_HOST_RE.test(at.host))
+}
+
 function bestAsk(html: string, pageUrl: string, pageHost: string): AskPick {
   const h1End = html.search(/<\/h1>/i)
   const headerEnd = html.search(/<\/header>/i)
@@ -563,13 +665,8 @@ function bestAsk(html: string, pageUrl: string, pageHost: string): AskPick {
     const tel = !!c.href && /^\s*tel:/i.test(c.href)
     const at = c.href && !tel ? pathAndHost(c.href, pageUrl) : null
     const own = !!at && (at.host === pageHost || at.host.endsWith(`.${pageHost}`))
-    let strong = false
-    if (tel) strong = SERVICE_ASK_RE.test(t) || TEL_BOOK_RE.test(t.replace(/[\d()+.\s-]{7,}/g, ' '))
-    else {
-      if (t && (DEMO_WORDS_RE.test(t) || SERVICE_ASK_RE.test(t) || broadAsk(t))) strong = true
-      if (at && ((own && DEMO_PATH_RE.test(at.path)) || MEETING_HOST_RE.test(at.host))) strong = true
-    }
-    if (!strong && (!t || NOT_AN_ASK_RE.test(t) || NOT_A_BUTTON_RE.test(t) || LOGIN_WORDS_RE.test(t) || SHOP_WORDS_RE.test(t) || CONTACT_WORDS_RE.test(t) || tel)) continue
+    const strong = isStrongAsk(t, c.href, pageUrl, pageHost)
+    if (!strong && (!t || NOT_AN_ASK_RE.test(t) || NOT_A_BUTTON_RE.test(t) || LOGIN_WORDS_RE.test(t) || SHOP_WORDS_RE.test(t) || CONTACT_WORDS_RE.test(t) || CONTACT_LINK_RE.test(t) || tel)) continue
     const action = !!t && ASK_VERB_RE.test(t) && t.split(/\s+/).length <= 5
     // A guess needs an action word: button looks, place and repeats alone are any link ("Class Schedule").
     if (!strong && !action) continue
@@ -593,6 +690,7 @@ export function readB2bSignals(html: string, pageUrl: string): B2bSignals {
   let pricing: string | null = null
   let demo: string | null
   let contact: string | null = null
+  let contactWords: string | null = null
   let caseStudies: string | null = null
   let shop: string | null = null
   const seen = { cart: false, addToCart: false, login: false, signup: false, appLink: false }
@@ -610,7 +708,10 @@ export function readB2bSignals(html: string, pageUrl: string): B2bSignals {
 
     if (!pricing && own && goesSomewhere && (PRICING_PATH_RE.test(at.path) || PRICING_WORDS_RE.test(text))) pricing = at.url
     if (!caseStudies && own && goesSomewhere && (CASE_PATH_RE.test(at.path) || CASE_WORDS_RE.test(text))) caseStudies = at.url
-    if (!contact && own && goesSomewhere && (CONTACT_PATH_RE.test(at.path) || CONTACT_WORDS_RE.test(text))) contact = at.url
+    if (!contact && own && goesSomewhere && (CONTACT_PATH_RE.test(at.path) || CONTACT_WORDS_RE.test(text) || (text.length <= CONTACT_LINK_MAX && CONTACT_LINK_RE.test(text)))) {
+      contact = at.url
+      contactWords = text || null
+    }
     if (!shop && text && text.length <= 40 && (SHOP_WORDS_RE.test(text) || (own && goesSomewhere && SHOP_PATH_RE.test(at.path)))) shop = text
     if (own && CART_PATH_RE.test(at.path)) seen.cart = true
     if (/^add to (?:cart|bag|basket)$/i.test(text)) seen.addToCart = true
@@ -628,14 +729,147 @@ export function readB2bSignals(html: string, pageUrl: string): B2bSignals {
 
   const pick = bestAsk(html, pageUrl, pageHost)
   demo = pick.ask
+  let askFrom: AskFrom | null = demo ? 'page' : null
   // A lead form is a next step too (2026-10-19: sbmarketinginc.com's "Contact us today for a free marketing
   // review!" sat above its form, not in a link). Only a form with ask words counts.
-  if (!demo) demo = readLeadFormAsk(html)
+  if (!demo) {
+    demo = readLeadFormAsk(html)
+    if (demo) askFrom = 'form'
+  }
+  const widgets = widgetsIn(html, 'page')
+  // A booking box on the page is a direct ask, even when no link names it (2026-11-20).
+  const booking = widgets.find((w) => w.kind === 'booking')
+  if (!demo && booking) {
+    demo = `${booking.name} booking`
+    askFrom = 'widget'
+  }
   const askGuess = demo ? null : pick.guess
+  // No contact page: a phone or email link, then a chat box, still gives the buyer somewhere to go (2026-11-20).
+  let contactKind: ContactKind | null = contact ? 'page' : null
+  if (!contact) {
+    const reach = phoneOrEmail(html)
+    const chat = widgets.find((w) => w.kind === 'chat')
+    if (reach) ({ contact, contactWords, contactKind } = reach)
+    else if (chat) ({ contact, contactWords, contactKind } = chatContact(chat))
+  }
 
   const np = readNonprofit(html, extractText(html).replace(/\s+/g, ' '), pageUrl, pageHost)
   const type = siteTypeOf(html, { ...seen, pricing: !!pricing, shop: !!shop, serviceAsk: pick.serviceAsk || (!!demo && !NOT_SERVICE_ASK_RE.test(demo)), nonprofit: { signals: np.signals, onPage: np.onPage } })
   // A nonprofit's ask is its own: with one, the guess at a business ask doesn't make it unclear.
   const unclear: B2bSignals['unclear'] = [...(askGuess && !(type.siteType === 'nonprofit' && np.give) ? (['ask'] as const) : []), ...(type.typeGuess ? (['siteType'] as const) : [])]
-  return { pricing, demo, contact, reviewSites: [...reviewSites], clientLogos: countClientLogos(html), caseStudies, firstScreen: readFirstScreen(html), shop, ...type, unclear, askGuess, give: np.give, nonprofit: np.proof }
+  return {
+    pricing, demo, contact, contactKind, contactWords, askFrom, widgets, gtm: gtmIdsIn(html),
+    checked: { phone: false, gtm: false, browser: false },
+    reviewSites: [...reviewSites], clientLogos: countClientLogos(html), caseStudies, firstScreen: readFirstScreen(html), shop, ...type, unclear, askGuess, give: np.give, nonprofit: np.proof,
+  }
+}
+
+/** The first phone link, else the first email link, as a contact. */
+function phoneOrEmail(html: string): { contact: string; contactWords: string; contactKind: ContactKind } | null {
+  let email: { contact: string; contactWords: string; contactKind: ContactKind } | null = null
+  for (const a of anchors(html)) {
+    const href = a.href.trim()
+    const kind = /^tel:/i.test(href) ? 'phone' : /^mailto:/i.test(href) ? 'email' : null
+    if (!kind) continue
+    const value = href.replace(/^(?:tel|mailto):/i, '').split('?')[0]
+    if (!/[\d@]/.test(value)) continue
+    const said = words(a.inner)
+    const hit = { contact: href, contactWords: said && said.length <= 60 ? said : decodeURIComponent(value), contactKind: kind as ContactKind }
+    if (kind === 'phone') return hit
+    email ??= hit
+  }
+  if (email) return email
+  // Builders that wire their buttons by script keep the link in a config string, not an <a>
+  // (millersace.com's Divi header: {"url":"tel:7249417970"}, 2026-11-20). A tel: value in quotes still counts.
+  const tel = html.replace(/\\\//g, '/').match(/["'](tel:\+?[\d().\s-]{7,20})["']/i)?.[1]
+  return tel ? { contact: tel, contactWords: tel.slice(4).trim(), contactKind: 'phone' } : null
+}
+
+const chatContact = (w: Widget): { contact: string; contactWords: string; contactKind: ContactKind } => ({
+  contact: `chat:${w.name}`,
+  contactWords: /chat$/i.test(w.name) ? w.name : `${w.name} chat`,
+  contactKind: 'chat',
+})
+
+/* ── Late reads (2026-11-20, sdecpas.com scored "Nowhere to go next" with a "Let's talk" box) ──
+ * The page code is only the start. The route adds, when it can: the phone version of the page
+ * (some builders send phones different code), the Tag Manager container (boxes loaded by GTM),
+ * and a real browser's view (what is on screen after the scripts ran, fixed boxes included).
+ * Each fills only what the page code left empty: a found ask is never replaced. */
+export interface RenderedRead {
+  /** Visible links and buttons once the page settled, with their words and link; fixed = stays on screen when scrolling. */
+  clicks: { text: string; href: string | null; fixed: boolean }[]
+  /** Scripts, frames and requests the browser loaded (for chat and booking boxes). */
+  urls: string[]
+}
+
+export interface LateReads {
+  /** The page read as a phone; null = tried and failed, undefined = not tried. */
+  phone?: B2bSignals | null
+  /** The Tag Manager containers' code; undefined = not read. */
+  gtmCode?: string[]
+  /** The browser's view; null = tried and failed, undefined = not tried. */
+  rendered?: RenderedRead | null
+}
+
+export function addLateReads(b: B2bSignals, late: LateReads, pageUrl: string): B2bSignals {
+  const pageHost = pathAndHost(pageUrl, pageUrl)?.host ?? ''
+  const out: B2bSignals = { ...b, widgets: [...b.widgets], checked: { ...b.checked } }
+  const addWidgets = (ws: Widget[]) => {
+    for (const w of ws) if (!out.widgets.some((x) => x.name === w.name)) out.widgets.push(w)
+  }
+  const setAsk = (words: string, from: AskFrom) => {
+    if (out.demo) return
+    out.demo = words
+    out.askFrom = from
+  }
+  const setContact = (c: { contact: string; contactWords: string | null; contactKind: ContactKind }) => {
+    // A page beats a phone link, a phone link an email, an email a chat box.
+    const rank = (k: ContactKind | null) => (k ? ['page', 'phone', 'email', 'chat'].indexOf(k) : 9)
+    if (rank(c.contactKind) >= rank(out.contactKind)) return
+    out.contact = c.contact
+    out.contactWords = c.contactWords
+    out.contactKind = c.contactKind
+  }
+
+  if (late.phone !== undefined) out.checked.phone = !!late.phone
+  if (late.phone) {
+    if (late.phone.demo) setAsk(late.phone.demo, 'phone')
+    if (late.phone.contact && late.phone.contactKind) setContact({ contact: late.phone.contact, contactWords: late.phone.contactWords, contactKind: late.phone.contactKind })
+    addWidgets(late.phone.widgets)
+  }
+  if (late.gtmCode !== undefined) {
+    out.checked.gtm = late.gtmCode.length > 0
+    for (const code of late.gtmCode) addWidgets(widgetsIn(code, 'gtm'))
+  }
+  if (late.rendered !== undefined) out.checked.browser = !!late.rendered
+  if (late.rendered) {
+    addWidgets(widgetsIn(late.rendered.urls.join('\n'), 'browser'))
+    // Fixed boxes first ("Let's talk" in the corner), then the rest in page order.
+    const clicks = [...late.rendered.clicks].sort((x, y) => Number(y.fixed) - Number(x.fixed))
+    for (const c of clicks) {
+      const t = c.text.replace(/\s+/g, ' ').trim()
+      if (t.length > 60) continue
+      if (isStrongAsk(t, c.href, pageUrl, pageHost) && !NOT_AN_ASK_RE.test(t)) { setAsk(t || 'Demo link', 'browser'); break }
+    }
+    for (const c of clicks) {
+      const t = c.text.replace(/\s+/g, ' ').trim()
+      const href = c.href?.trim() ?? ''
+      if (/^tel:/i.test(href) && /\d/.test(href)) setContact({ contact: href, contactWords: t || href.slice(4), contactKind: 'phone' })
+      else if (/^mailto:/i.test(href) && href.includes('@')) setContact({ contact: href, contactWords: t || href.slice(7), contactKind: 'email' })
+      else if (t && t.length <= CONTACT_LINK_MAX && (CONTACT_WORDS_RE.test(t) || CONTACT_LINK_RE.test(t))) {
+        const at = href ? pathAndHost(href, pageUrl) : null
+        if (at && (at.host === pageHost || at.host.endsWith(`.${pageHost}`))) setContact({ contact: at.url, contactWords: t, contactKind: 'page' })
+      }
+    }
+  }
+  const booking = out.widgets.find((w) => w.kind === 'booking')
+  if (booking) setAsk(`${booking.name} booking`, 'widget')
+  const chat = out.widgets.find((w) => w.kind === 'chat')
+  if (chat) setContact(chatContact(chat))
+  if (out.demo) {
+    out.askGuess = null
+    out.unclear = out.unclear.filter((u) => u !== 'ask')
+  }
+  return out
 }

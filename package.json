@@ -15,10 +15,12 @@
     "eval:engine": "npx tsx scripts/ac-fixtures.mts score --gate"
   },
   "dependencies": {
+    "@sparticuz/chromium": "153.0.0",
     "@supabase/supabase-js": "^2.107.0",
     "framer-motion": "^12.6.3",
     "lucide-react": "^0.487.0",
     "next": "^15.5.28",
+    "puppeteer-core": "25.12.0",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
     "resend": "^6.10.0"

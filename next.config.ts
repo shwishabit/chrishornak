@@ -1,6 +1,9 @@
 import type { NextConfig } from 'next'
 
 const nextConfig: NextConfig = {
+  // /api/page-render's headless Chrome (2026-11-20): kept out of the bundle, its binary files shipped with that route only.
+  serverExternalPackages: ['@sparticuz/chromium', 'puppeteer-core'],
+  outputFileTracingIncludes: { '/api/page-render': ['./node_modules/@sparticuz/chromium/bin/**'] },
   // PPR (Partial Prerendering) requires Next.js canary.
   // Uncomment the line below after switching to canary:
   //   npm install next@canary
