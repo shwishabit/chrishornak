@@ -71,6 +71,21 @@ export interface B2bSignals {
    *  "Nonprofit or public group" pick without a new read. proof = check ids they fill; scores = the
    *  E-E-A-T with them added (set by the API route, which has the authority read). */
   nonprofit: NonprofitProof
+  /** Ad pixels found by their code (Meta, Google Ads, LinkedIn…), in the page, its Tag Manager container
+   *  or the browser's requests (2026-11-22, for SGM's "To grow from here" pick). Never scored. */
+  adPixels: Found[]
+  /** An email sign-up: a sign-up tool's code (Mailchimp, Klaviyo…), a newsletter form or a newsletter link. Never scored. */
+  emailSignup: Found | null
+  /** Tag loaders other than Tag Manager on the page (Segment, Tealium, the Google tag…): they can add pixels a page read can't see. */
+  tagLoaders: string[]
+  /** true when "no ad pixel" and "no email sign-up" can be trusted: every Tag Manager container was
+   *  read and, with another tag loader on the page, the browser read ran. false = unknown, never "none". */
+  tagsRead: boolean
+}
+
+export interface Found {
+  name: string
+  where: Widget['where']
 }
 
 export type SiteType = 'service' | 'ecommerce' | 'saas' | 'nonprofit'
@@ -195,6 +210,118 @@ export function widgetsIn(code: string, where: Widget['where']): Widget[] {
   // A Tag Manager container escapes its slashes ("https:\/\/code.tidio.co\/…").
   const s = code.replace(/\\\//g, '/')
   return WIDGETS.filter(([re]) => re.test(s)).map(([, name, kind]) => ({ name, kind, where }))
+}
+
+/* ── Ad pixels and email sign-ups by their code (2026-11-22) ─────────────
+ * For SGM's service picks ("To grow from here": Paid Media when no ad pixel, Email Marketing when
+ * no sign-up). Never scored. Like the chat boxes: script hosts, pixel calls and known ids, read in
+ * the page, the GTM container and the browser's requests. Never prose: a plugin's settings that
+ * list "mailchimp" among its options matched a bare-word rule on a saved site, so hosts only. */
+const AD_PIXELS: [RegExp, string][] = [
+  [/connect\.facebook\.net\/[\w-]+\/fbevents\.js|\bfbq\(\s*['"]init['"]|facebook\.com\/tr\/?\?id=|pixel_type\W{1,6}facebook_pixel/i, 'Meta Pixel'],
+  [/\bAW-\d{9,11}\b|googleadservices\.com\/pagead\/conversion|googleads\.g\.doubleclick\.net\/pagead\/(?:viewthrough)?conversion|"function":"__(?:awct|sp)"/i, 'Google Ads'],
+  [/fls\.doubleclick\.net|"function":"__fl[sc]"/i, 'Google Floodlight'],
+  [/snap\.licdn\.com\/li\.lms-analytics|_linkedin_partner_id|px\.ads\.linkedin\.com/i, 'LinkedIn Insight'],
+  [/analytics\.tiktok\.com\/i18n\/pixel|\bttq\.load\(/i, 'TikTok Pixel'],
+  [/bat\.bing\.com\/(?:bat\.js|action)|"function":"__baut"/i, 'Microsoft Ads'],
+  [/s\.pinimg\.com\/ct\/core\.js|ct\.pinterest\.com\/v3|\bpintrk\(\s*['"]load/i, 'Pinterest Tag'],
+  [/static\.ads-twitter\.com\/uwt\.js|analytics\.twitter\.com\/i\/adsct|\btwq\(\s*['"]config/i, 'X Pixel'],
+  [/redditstatic\.com\/ads\/pixel\.js|alb\.reddit\.com\/rp\.gif|\brdt\(\s*['"]init/i, 'Reddit Pixel'],
+  [/sc-static\.net\/scevent\.min\.js|tr\.snapchat\.com\/p/i, 'Snap Pixel'],
+]
+const EMAIL_TOOLS: [RegExp, string][] = [
+  [/list-manage\.com\/subscribe|\bmc-embedded-subscribe|chimpstatic\.com\/mcjs-connected/i, 'Mailchimp'],
+  [/static\.klaviyo\.com\/onsite|klaviyo-form-/i, 'Klaviyo'],
+  [/\.ck\.page\/|f\.convertkit\.com|convertkit\.com\/forms|\bdata-sv-form\b|kit\.com\/forms/i, 'Kit'],
+  [/static\.ctctcdn\.com\/js\/signup-form|ctct-inline-form|constantcontactpages\.com\/s[ul]/i, 'Constant Contact'],
+  [/assets\.mailerlite\.com\/js\/universal|\bml-embedded\b|ml-form-embed|groot\.mailerlite\.com/i, 'MailerLite'],
+  [/sibforms\.com\/serve/i, 'Brevo'],
+  [/\.activehosted\.com\/f\//i, 'ActiveCampaign'],
+  [/omnisnippet1\.com|omnisrc\.com\/inShop/i, 'Omnisend'],
+  [/widget\.privy\.com/i, 'Privy'],
+  [/a\.omappapi\.com/i, 'OptinMonster'],
+  [/cdn\.justuno\.com/i, 'Justuno'],
+  [/assets\.flodesk\.com/i, 'Flodesk'],
+  [/forms\.aweber\.com/i, 'AWeber'],
+  [/embeds\.beehiiv\.com|subscribe-forms\.beehiiv\.com/i, 'beehiiv'],
+  [/substack\.com\/embed/i, 'Substack'],
+  [/tag\.getdrip\.com/i, 'Drip'],
+  [/load\.sumo\.com/i, 'Sumo'],
+  [/\bsqs-block-newsletter\b/i, 'Squarespace newsletter'],
+]
+// Loaders that can add pixels the page code doesn't show. Tag Manager is read apart (its container).
+const TAG_LOADERS: [RegExp, string][] = [
+  [/cdn\.segment\.com\/analytics\.js|cdn\.segment\.com\/v1\/projects/i, 'Segment'],
+  [/tags\.tiqcdn\.com/i, 'Tealium'],
+  [/assets\.adobedtm\.com/i, 'Adobe Launch'],
+  [/\/cdn-cgi\/zaraz\//i, 'Cloudflare Zaraz'],
+  // A Google tag (G-…) can send to Google Ads from its own settings, unseen in the page.
+  [/googletagmanager\.com\/gtag\/js/i, 'Google tag'],
+]
+const SIGNUP_WORDS_ON_PAGE_RE =
+  /\b(?:subscribe|newsletter|e-?news|mailing list|sign up for (?:our |the )?(?:emails?|newsletter|list|updates|offers)|join (?:our |the )?(?:mailing |email )?(?:list|newsletter|community|club)|(?:get|receive) (?:our |the )?(?:latest )?(?:emails?|updates|news|offers)|email (?:updates|list|offers)|stay (?:in the loop|up to date|updated|connected|informed)|in your inbox|first to (?:know|hear))\b/i
+const NEWSLETTER_LINK_RE = /^(?:subscribe|newsletter|(?:join|sign up for) (?:our |the )?(?:newsletter|email list|mailing list|emails?))$/i
+const NEWSLETTER_PATH_RE = /\/(?:newsletter|subscribe)(?:[\/.?#-]|$)/i
+/** How far before a form its heading ("Join our list") is read. */
+const SIGNUP_LEAD_IN = 400
+/** A longer "form" is a page builder's wrapper, not a sign-up box. */
+const SIGNUP_FORM_MAX = 20_000
+// [^<>] stops at the next tag: an unclosed "<input " repeated can't make these scan to the page's end.
+const EMAIL_INPUT_RE = /<input\b[^<>]*?\b(?:type\s*=\s*["']?email\b|name\s*=\s*["'][^"'<>]*e-?mail)[^<>]*>/i
+const CONTACT_FIELD_RE = /<textarea\b|<input\b[^<>]*?\btype\s*=\s*["']?tel\b|<(?:input|select)\b[^<>]*?\bname\s*=\s*["'][^"'<>]*\b(?:phone|tel|message|comments?|question|inquiry|enquiry)\b/i
+
+/** The tools in a stretch of code or a list of URLs (a Tag Manager container escapes its slashes). */
+function toolsIn(list: [RegExp, string][], code: string, where: Found['where']): Found[] {
+  const s = code.replace(/\\\//g, '/')
+  return list.filter(([re]) => re.test(s)).map(([, name]) => ({ name, where }))
+}
+export const adPixelsIn = (code: string, where: Found['where']) => toolsIn(AD_PIXELS, code, where)
+export const emailToolsIn = (code: string, where: Found['where']) => toolsIn(EMAIL_TOOLS, code, where)
+
+/** Each <form>…</form> in source order, as /<form\b([^>]*)>([\s\S]*?)<\/form>/g reads them, in one forward
+ *  pass: [^<>]* stops at the next tag and the close is found with indexOf. That regex took 2–4 s on a
+ *  broken page of 20,000 unclosed forms (2026-11-22); this stays linear. */
+function formsIn(html: string): { attrs: string; inner: string; at: number }[] {
+  const lower = html.toLowerCase()
+  const out: { attrs: string; inner: string; at: number }[] = []
+  const open = /<form\b([^<>]*)>/gi
+  for (let m = open.exec(html); m; m = open.exec(html)) {
+    const start = m.index + m[0].length
+    const close = lower.indexOf('</form>', start)
+    if (close < 0) break
+    out.push({ attrs: m[1], inner: html.slice(start, close), at: m.index })
+    open.lastIndex = close + 7
+  }
+  return out
+}
+
+/** A newsletter form, a store's newsletter form or a newsletter link, in the page code; null without one. */
+function newsletterOnPage(html: string, pageUrl: string, pageHost: string): string | null {
+  for (const { attrs, inner, at } of formsIn(html)) {
+    if (inner.length > SIGNUP_FORM_MAX) continue
+    const m = { index: at }
+    // Shopify's newsletter form: a customer form tagged "newsletter".
+    if (/name=["']?contact\[tags\]["']?[^<>]*value=["']?[^"'<>]*newsletter|value=["']?[^"'<>]*newsletter[^<>]*name=["']?contact\[tags\]/i.test(inner)) return 'Newsletter form'
+    if (/\brole\s*=\s*["']?search|\btype\s*=\s*["']?(?:search|password)\b/i.test(attrs + inner)) continue
+    // A contact form (a message, comments or phone field) is a lead form, even with a "subscribe me" box.
+    if (!EMAIL_INPUT_RE.test(inner) || CONTACT_FIELD_RE.test(inner)) continue
+    const near = words(html.slice(Math.max(0, m.index! - SIGNUP_LEAD_IN), m.index!)) + ' ' + words(inner) + ' ' + attrs
+    if (SIGNUP_WORDS_ON_PAGE_RE.test(near)) return 'Newsletter form'
+  }
+  // An email box and a "Subscribe" button with no <form> around them (swiftgrowth.marketing's footer, 2026-11-22).
+  for (const m of html.matchAll(new RegExp(EMAIL_INPUT_RE.source, 'gi'))) {
+    const after = html.slice(m.index!, m.index! + SIGNUP_LEAD_IN)
+    if (CONTACT_FIELD_RE.test(html.slice(m.index!, m.index! + 1_500))) continue
+    if (SIGNUP_WORDS_ON_PAGE_RE.test(words(html.slice(Math.max(0, m.index! - SIGNUP_LEAD_IN), m.index!)) + ' ' + words(after))) return 'Newsletter form'
+  }
+  for (const a of anchors(html)) {
+    const at = pathAndHost(a.href, pageUrl)
+    if (!at) continue
+    const own = at.host === pageHost || at.host.endsWith(`.${pageHost}`)
+    const text = words(a.inner)
+    if (NEWSLETTER_LINK_RE.test(text) || (own && NEWSLETTER_PATH_RE.test(at.path))) return 'Newsletter link'
+  }
+  return null
 }
 
 /** Tag Manager containers named on the page, at most two (a site with more is rare and the first ones matter). */
@@ -563,8 +690,8 @@ const FORM_ASK_MAX_CHARS = 120
  *  A lead form asks for more than an email: a phone, a message or a name. Search, log-in and
  *  email-only newsletter forms don't count. */
 function readLeadFormAsk(html: string): string | null {
-  for (const m of html.matchAll(/<form\b([^>]*)>([\s\S]*?)<\/form>/gi)) {
-    const [, attrs, inner] = m
+  for (const { attrs, inner, at } of formsIn(html)) {
+    const m = { index: at }
     if (/\brole\s*=\s*["']?search|\btype\s*=\s*["']?(?:search|password)\b/i.test(attrs + inner)) continue
     const lead =
       /<textarea\b|\btype\s*=\s*["']?tel\b/i.test(inner) ||
@@ -757,12 +884,23 @@ export function readB2bSignals(html: string, pageUrl: string): B2bSignals {
   const type = siteTypeOf(html, { ...seen, pricing: !!pricing, shop: !!shop, serviceAsk: pick.serviceAsk || (!!demo && !NOT_SERVICE_ASK_RE.test(demo)), nonprofit: { signals: np.signals, onPage: np.onPage } })
   // A nonprofit's ask is its own: with one, the guess at a business ask doesn't make it unclear.
   const unclear: B2bSignals['unclear'] = [...(askGuess && !(type.siteType === 'nonprofit' && np.give) ? (['ask'] as const) : []), ...(type.typeGuess ? (['siteType'] as const) : [])]
+  const gtm = gtmIdsIn(html)
+  const tagLoaders = toolsIn(TAG_LOADERS, html, 'page').map((t) => t.name)
+  const newsletter = newsletterOnPage(html, pageUrl, pageHost)
   return {
-    pricing, demo, contact, contactKind, contactWords, askFrom, widgets, gtm: gtmIdsIn(html),
+    pricing, demo, contact, contactKind, contactWords, askFrom, widgets, gtm,
     checked: { phone: false, gtm: false, browser: false },
     reviewSites: [...reviewSites], clientLogos: countClientLogos(html), caseStudies, firstScreen: readFirstScreen(html), shop, ...type, unclear, askGuess, give: np.give, nonprofit: np.proof,
+    adPixels: adPixelsIn(html, 'page'),
+    emailSignup: emailToolsIn(html, 'page')[0] ?? (newsletter ? { name: newsletter, where: 'page' } : null),
+    tagLoaders,
+    tagsRead: tagsReadOf(gtm, tagLoaders, { gtm: false, browser: false }),
   }
 }
+
+/** "None found" holds only when every Tag Manager container was read and, with another loader, a browser ran. */
+const tagsReadOf = (gtm: string[], loaders: string[], checked: { gtm: boolean; browser: boolean }) =>
+  (gtm.length === 0 || checked.gtm) && (loaders.length === 0 || checked.browser)
 
 /** The first phone link, else the first email link, as a contact. */
 function phoneOrEmail(html: string): { contact: string; contactWords: string; contactKind: ContactKind } | null {
@@ -814,9 +952,13 @@ export interface LateReads {
 
 export function addLateReads(b: B2bSignals, late: LateReads, pageUrl: string): B2bSignals {
   const pageHost = pathAndHost(pageUrl, pageUrl)?.host ?? ''
-  const out: B2bSignals = { ...b, widgets: [...b.widgets], checked: { ...b.checked } }
+  const out: B2bSignals = { ...b, widgets: [...b.widgets], checked: { ...b.checked }, adPixels: [...b.adPixels], tagLoaders: [...b.tagLoaders] }
   const addWidgets = (ws: Widget[]) => {
     for (const w of ws) if (!out.widgets.some((x) => x.name === w.name)) out.widgets.push(w)
+  }
+  const addTools = (code: string, where: Found['where']) => {
+    for (const p of adPixelsIn(code, where)) if (!out.adPixels.some((x) => x.name === p.name)) out.adPixels.push(p)
+    out.emailSignup ??= emailToolsIn(code, where)[0] ?? null
   }
   const setAsk = (words: string, from: AskFrom) => {
     if (out.demo) return
@@ -837,14 +979,20 @@ export function addLateReads(b: B2bSignals, late: LateReads, pageUrl: string): B
     if (late.phone.demo) setAsk(late.phone.demo, 'phone')
     if (late.phone.contact && late.phone.contactKind) setContact({ contact: late.phone.contact, contactWords: late.phone.contactWords, contactKind: late.phone.contactKind })
     addWidgets(late.phone.widgets)
+    for (const p of late.phone.adPixels ?? []) if (!out.adPixels.some((x) => x.name === p.name)) out.adPixels.push({ ...p })
+    out.emailSignup ??= late.phone.emailSignup ?? null
   }
   if (late.gtmCode !== undefined) {
     out.checked.gtm = late.gtmCode.length > 0
-    for (const code of late.gtmCode) addWidgets(widgetsIn(code, 'gtm'))
+    for (const code of late.gtmCode) {
+      addWidgets(widgetsIn(code, 'gtm'))
+      addTools(code, 'gtm')
+    }
   }
   if (late.rendered !== undefined) out.checked.browser = !!late.rendered
   if (late.rendered) {
     addWidgets(widgetsIn(late.rendered.urls.join('\n'), 'browser'))
+    addTools(late.rendered.urls.join('\n'), 'browser')
     // Fixed boxes first ("Let's talk" in the corner), then the rest in page order.
     const clicks = [...late.rendered.clicks].sort((x, y) => Number(y.fixed) - Number(x.fixed))
     for (const c of clicks) {
@@ -871,5 +1019,6 @@ export function addLateReads(b: B2bSignals, late: LateReads, pageUrl: string): B
     out.askGuess = null
     out.unclear = out.unclear.filter((u) => u !== 'ask')
   }
+  out.tagsRead = tagsReadOf(out.gtm, out.tagLoaders, out.checked)
   return out
 }

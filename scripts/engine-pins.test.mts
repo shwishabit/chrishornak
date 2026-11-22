@@ -385,3 +385,53 @@ test('late reads: the browser view finds a fixed "Let\'s talk" box; a found ask 
   // A browser read that failed is not "checked".
   assert.equal(addLateReads(bare, { rendered: null }, url).checked.browser, false)
 })
+
+/* Service picks draft 4, 2026-11-22: ad pixels and email sign-ups by their code, for SGM's
+ * "To grow from here" pick. Hosts and pixel calls only; "none" only when the tags were read. */
+test('ad pixels: found in the page, the Tag Manager container and the browser; never by prose', () => {
+  const url = 'https://acme.example/'
+  const page = readB2bSignals(`<script>!function(f,b,e,v){}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','123');</script>`, url)
+  assert.deepEqual(page.adPixels, [{ name: 'Meta Pixel', where: 'page' }])
+  assert.equal(page.tagsRead, true)
+  // Prose that names a tool is not a pixel.
+  assert.deepEqual(readB2bSignals(`<p>We run Meta Pixel, Google Ads and LinkedIn Insight campaigns.</p>`, url).adPixels, [])
+  // A Tag Manager container hides its tags until it is read.
+  const gtm = readB2bSignals(`<script src="https://www.googletagmanager.com/gtm.js?id=GTM-ABC123"></script>`, url)
+  assert.equal(gtm.tagsRead, false)
+  const read = addLateReads(gtm, { gtmCode: ['{"function":"__awct","vtp_conversionId":"123456789"}'] }, url)
+  assert.deepEqual(read.adPixels, [{ name: 'Google Ads', where: 'gtm' }])
+  assert.equal(read.tagsRead, true)
+  // A Google tag (gtag.js) can send to Google Ads from its own settings: only a browser read settles it.
+  const gtag = readB2bSignals(`<script async src="https://www.googletagmanager.com/gtag/js?id=G-ABC"></script>`, url)
+  assert.deepEqual(gtag.tagLoaders, ['Google tag'])
+  assert.equal(gtag.tagsRead, false)
+  const seen = addLateReads(gtag, { rendered: { clicks: [], urls: ['https://snap.licdn.com/li.lms-analytics/insight.min.js'] } }, url)
+  assert.deepEqual(seen.adPixels, [{ name: 'LinkedIn Insight', where: 'browser' }])
+  assert.equal(seen.tagsRead, true)
+  assert.equal(addLateReads(gtag, { rendered: null }, url).tagsRead, false)
+})
+
+test('email sign-up: a tool, a newsletter form or link; never a contact form or a bare word', () => {
+  const url = 'https://acme.example/'
+  // swiftgrowth.marketing's footer: an email box and a Subscribe button, no <form>.
+  const sgm = readB2bSignals(`<h3>Stay in the loop</h3><p>Brand authority, strategy, and growth.</p><input type="email" name="email" placeholder="your@email.com"/><button type="button">Subscribe</button>`, url)
+  assert.deepEqual(sgm.emailSignup, { name: 'Newsletter form', where: 'page' })
+  // egconley.com: a contact form (Name, Email, Comments) is not a sign-up, even near "Subscribe".
+  const contact = `<a href="#x">Subscribe</a><form><input type="email" name="Email"><input type="text" name="Comments"><button>Schedule A Consultation</button></form>`
+  assert.equal(readB2bSignals(contact.replace('<a href="#x">Subscribe</a>', ''), url).emailSignup, null)
+  // A plugin's settings that list "mailchimp" are not a sign-up (threeriversdent.com, 2026-11-22).
+  assert.equal(readB2bSignals(`<script>var cfg={"apis":["activecampaign","mailchimp","convertkit"]}</script>`, url).emailSignup, null)
+  // Tool code counts wherever it is found.
+  assert.deepEqual(readB2bSignals(`<script src="https://chimpstatic.com/mcjs-connected/js/users/a/b.js"></script>`, url).emailSignup, { name: 'Mailchimp', where: 'page' })
+  // Shopify's footer form: a customer form tagged "newsletter".
+  assert.equal(readB2bSignals(`<form><input type="hidden" name="contact[tags]" value="newsletter"><input type="email" name="contact[email]"></form>`, url).emailSignup?.name, 'Newsletter form')
+  // A Klaviyo pop-up loaded by the browser only.
+  const bare = readB2bSignals(`<h1>Acme</h1>`, url)
+  assert.deepEqual(addLateReads(bare, { rendered: { clicks: [], urls: ['https://static.klaviyo.com/onsite/js/klaviyo.js?company_id=X'] } }, url).emailSignup, { name: 'Klaviyo', where: 'browser' })
+})
+
+test('email sign-up read stays fast on unclosed forms and inputs', () => {
+  const start = performance.now()
+  for (const bad of ['<form ', '<form>', '<input type=email ', '<input type="email">subscribe ', '<form><input type=email>']) readB2bSignals(bad.repeat(20000), 'https://example.com/')
+  assert.ok(performance.now() - start < 2000, `took ${Math.round(performance.now() - start)} ms`)
+})
