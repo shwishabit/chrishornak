@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next'
-import { Sora, Inter } from 'next/font/google'
+import localFont from 'next/font/local'
 import Script from 'next/script'
 import '@/styles/globals.css'
 import { siteConfig } from '@/lib/data'
@@ -7,18 +7,20 @@ import { JsonLd } from '@/components/ui/JsonLd'
 import { CustomCursor } from '@/components/ui/CustomCursor'
 import { THEME_SCRIPT } from '@/lib/theme'
 
-const sora = Sora({
-  subsets: ['latin'],
+/* Fonts are self-hosted (src/fonts, latin, from Fontsource) since 2026-11-23: next/font/google in
+ * Next 15 crashes the build when Google sends a font address with no file ending (next.js #99114). */
+const sora = localFont({
+  src: '../fonts/sora-latin-wght-normal.woff2',
+  weight: '100 800',
   display: 'swap',
   variable: '--font-heading',
-  weight: ['400', '700'],
 })
 
-const inter = Inter({
-  subsets: ['latin'],
+const inter = localFont({
+  src: '../fonts/inter-latin-wght-normal.woff2',
+  weight: '100 900',
   display: 'swap',
   variable: '--font-sans',
-  weight: ['400', '500'],
 })
 
 export const viewport: Viewport = {

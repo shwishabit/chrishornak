@@ -1,13 +1,14 @@
 import type { Metadata } from 'next'
-import { Manrope } from 'next/font/google'
+import localFont from 'next/font/local'
 
-const manrope = Manrope({
-  subsets: ['latin'],
+// Self-hosted (src/fonts), see the note in src/app/layout.tsx.
+const manrope = localFont({
+  src: '../../fonts/manrope-latin-wght-normal.woff2',
+  weight: '200 800',
   // 'block' holds text invisible briefly until Manrope is loaded,
   // preventing the flash from fallback font → Manrope on the lockup.
   display: 'block',
   variable: '--font-paige',
-  weight: ['500', '600', '700'],
   preload: true,
 })
 
