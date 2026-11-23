@@ -76,9 +76,13 @@ export interface B2bSignals {
   adPixels: Found[]
   /** An email sign-up: a sign-up tool's code (Mailchimp, Klaviyo…), a newsletter form or a newsletter link. Never scored. */
   emailSignup: Found | null
-  /** Tag loaders other than Tag Manager on the page (Segment, Tealium, the Google tag…): they can add pixels a page read can't see. */
+  /** Analytics found by their code (Google Analytics, Clarity…; a Shopify, Wix or Squarespace site has it built in). Never scored. */
+  analytics: Found[]
+  /** The blog or news section linked from the homepage, or null. Its newest post date is the Authority Check's `updated`. */
+  blog: string | null
+  /** Tag loaders other than Tag Manager on the page (Segment, Tealium, the Google tag, Shopify, Wix, Squarespace): they can add pixels a page read can't see. */
   tagLoaders: string[]
-  /** true when "no ad pixel" and "no email sign-up" can be trusted: every Tag Manager container was
+  /** true when "no ad pixel", "no email sign-up" and "no analytics" can be trusted: every Tag Manager container was
    *  read and, with another tag loader on the page, the browser read ran. false = unknown, never "none". */
   tagsRead: boolean
 }
@@ -249,14 +253,49 @@ const EMAIL_TOOLS: [RegExp, string][] = [
   [/load\.sumo\.com/i, 'Sumo'],
   [/\bsqs-block-newsletter\b/i, 'Squarespace newsletter'],
 ]
+// Analytics by their code (2026-11-22). Site builders count: Shopify, Wix and Squarespace have analytics built in.
+const ANALYTICS: [RegExp, string][] = [
+  [/googletagmanager\.com\/gtag\/js\?id=G-|\bgtag\(\s*['"]config['"]\s*,\s*['"]G-|"function":"__(?:googtag|gaawc|gaawe)"|google-analytics\.com\/(?:g\/collect|analytics\.js|ga\.js)|\bUA-\d{4,10}-\d{1,4}\b/i, 'Google Analytics'],
+  [/clarity\.ms\/tag\//i, 'Microsoft Clarity'],
+  [/static\.hotjar\.com|script\.hotjar\.com/i, 'Hotjar'],
+  [/\/(?:matomo|piwik)\.(?:js|php)\b|cdn\.matomo\.cloud/i, 'Matomo'],
+  [/plausible\.io\/js\//i, 'Plausible'],
+  [/cdn\.usefathom\.com/i, 'Fathom'],
+  [/scripts\.simpleanalyticscdn\.com/i, 'Simple Analytics'],
+  [/static\.cloudflareinsights\.com\/beacon/i, 'Cloudflare Web Analytics'],
+  [/\/_vercel\/insights\/script\.js/i, 'Vercel Analytics'],
+  [/js\.hs-scripts\.com|js\.hs-analytics\.net/i, 'HubSpot'],
+  [/cdn\.heapanalytics\.com/i, 'Heap'],
+  [/cdn\.mxpnl\.com|cdn4\.mxpnl\.com/i, 'Mixpanel'],
+  [/cdn\.amplitude\.com|api2\.amplitude\.com/i, 'Amplitude'],
+  [/us\.i\.posthog\.com|eu\.i\.posthog\.com|app\.posthog\.com|posthog-js/i, 'PostHog'],
+  [/assets\.adobedtm\.com|\.omtrdc\.net|AppMeasurement/i, 'Adobe Analytics'],
+  [/cdn\.segment\.com\/analytics\.js/i, 'Segment'],
+  [/cdn\.shopify\.com\/s\/|\bShopify\.theme\b/i, 'Shopify (built in)'],
+  [/static\.wixstatic\.com|static\.parastorage\.com/i, 'Wix (built in)'],
+  [/static1\.squarespace\.com|Static\.SQUARESPACE_CONTEXT/i, 'Squarespace (built in)'],
+]
+export const analyticsIn = (code: string, where: Found['where']) => toolsIn(ANALYTICS, code, where)
+
+// A blog or news section linked from the homepage (2026-11-22): its post dates are read apart (freshness.ts).
+const BLOG_PATH_RE = /\/(?:blog|news|insights|articles|journal|stories|posts|resources|learn|updates)(?:[\/.?#-]|$)/i
+const BLOG_WORDS_RE = /^(?:(?:our |the |read (?:our |the )?|latest |visit (?:our |the )?)?(?:blog|news|insights|articles|journal|stories|resources|news (?:&|and) (?:events|updates)))$/i
+
 // Loaders that can add pixels the page code doesn't show. Tag Manager is read apart (its container).
+// Shopify, Wix and Squarespace add pixels from their own settings (marketing apps, the store's
+// pixel fields), so a page read alone can't say "none" there either (2026-11-22).
 const TAG_LOADERS: [RegExp, string][] = [
+  [/cdn\.shopify\.com\/s\/|\bShopify\.theme\b/i, 'Shopify'],
+  [/static\.wixstatic\.com|static\.parastorage\.com/i, 'Wix'],
+  [/static1\.squarespace\.com|Static\.SQUARESPACE_CONTEXT/i, 'Squarespace'],
   [/cdn\.segment\.com\/analytics\.js|cdn\.segment\.com\/v1\/projects/i, 'Segment'],
   [/tags\.tiqcdn\.com/i, 'Tealium'],
   [/assets\.adobedtm\.com/i, 'Adobe Launch'],
   [/\/cdn-cgi\/zaraz\//i, 'Cloudflare Zaraz'],
   // A Google tag (G-…) can send to Google Ads from its own settings, unseen in the page.
   [/googletagmanager\.com\/gtag\/js/i, 'Google tag'],
+  // Google's tag set up by hand (a consent default, a dataLayer) is loaded later by something else (monexglobal.com, 2026-11-22).
+  [/\bgtag\(\s*['"](?:consent|js)['"]|window\.dataLayer\s*=/i, 'Google tag set-up'],
 ]
 const SIGNUP_WORDS_ON_PAGE_RE =
   /\b(?:subscribe|newsletter|e-?news|mailing list|sign up for (?:our |the )?(?:emails?|newsletter|list|updates|offers)|join (?:our |the )?(?:mailing |email )?(?:list|newsletter|community|club)|(?:get|receive) (?:our |the )?(?:latest )?(?:emails?|updates|news|offers)|email (?:updates|list|offers)|stay (?:in the loop|up to date|updated|connected|informed)|in your inbox|first to (?:know|hear))\b/i
@@ -819,6 +858,7 @@ export function readB2bSignals(html: string, pageUrl: string): B2bSignals {
   let contact: string | null = null
   let contactWords: string | null = null
   let caseStudies: string | null = null
+  let blog: string | null = null
   let shop: string | null = null
   const seen = { cart: false, addToCart: false, login: false, signup: false, appLink: false }
   const reviewSites = new Set<string>()
@@ -835,6 +875,8 @@ export function readB2bSignals(html: string, pageUrl: string): B2bSignals {
 
     if (!pricing && own && goesSomewhere && (PRICING_PATH_RE.test(at.path) || PRICING_WORDS_RE.test(text))) pricing = at.url
     if (!caseStudies && own && goesSomewhere && (CASE_PATH_RE.test(at.path) || CASE_WORDS_RE.test(text))) caseStudies = at.url
+    // A blog on its own subdomain (blog.acme.com) counts; a news site's article link does not (own site only).
+    if (!blog && own && (goesSomewhere || /^blog\./.test(at.host)) && (BLOG_PATH_RE.test(at.path) || BLOG_WORDS_RE.test(text) || /^(?:blog|news)\./.test(at.host))) blog = at.url
     if (!contact && own && goesSomewhere && (CONTACT_PATH_RE.test(at.path) || CONTACT_WORDS_RE.test(text) || (text.length <= CONTACT_LINK_MAX && CONTACT_LINK_RE.test(text)))) {
       contact = at.url
       contactWords = text || null
@@ -893,6 +935,8 @@ export function readB2bSignals(html: string, pageUrl: string): B2bSignals {
     reviewSites: [...reviewSites], clientLogos: countClientLogos(html), caseStudies, firstScreen: readFirstScreen(html), shop, ...type, unclear, askGuess, give: np.give, nonprofit: np.proof,
     adPixels: adPixelsIn(html, 'page'),
     emailSignup: emailToolsIn(html, 'page')[0] ?? (newsletter ? { name: newsletter, where: 'page' } : null),
+    analytics: analyticsIn(html, 'page'),
+    blog,
     tagLoaders,
     tagsRead: tagsReadOf(gtm, tagLoaders, { gtm: false, browser: false }),
   }
@@ -952,12 +996,13 @@ export interface LateReads {
 
 export function addLateReads(b: B2bSignals, late: LateReads, pageUrl: string): B2bSignals {
   const pageHost = pathAndHost(pageUrl, pageUrl)?.host ?? ''
-  const out: B2bSignals = { ...b, widgets: [...b.widgets], checked: { ...b.checked }, adPixels: [...b.adPixels], tagLoaders: [...b.tagLoaders] }
+  const out: B2bSignals = { ...b, widgets: [...b.widgets], checked: { ...b.checked }, adPixels: [...b.adPixels], analytics: [...b.analytics], tagLoaders: [...b.tagLoaders] }
   const addWidgets = (ws: Widget[]) => {
     for (const w of ws) if (!out.widgets.some((x) => x.name === w.name)) out.widgets.push(w)
   }
   const addTools = (code: string, where: Found['where']) => {
     for (const p of adPixelsIn(code, where)) if (!out.adPixels.some((x) => x.name === p.name)) out.adPixels.push(p)
+    for (const a of analyticsIn(code, where)) if (!out.analytics.some((x) => x.name === a.name)) out.analytics.push(a)
     out.emailSignup ??= emailToolsIn(code, where)[0] ?? null
   }
   const setAsk = (words: string, from: AskFrom) => {
@@ -980,7 +1025,9 @@ export function addLateReads(b: B2bSignals, late: LateReads, pageUrl: string): B
     if (late.phone.contact && late.phone.contactKind) setContact({ contact: late.phone.contact, contactWords: late.phone.contactWords, contactKind: late.phone.contactKind })
     addWidgets(late.phone.widgets)
     for (const p of late.phone.adPixels ?? []) if (!out.adPixels.some((x) => x.name === p.name)) out.adPixels.push({ ...p })
+    for (const a of late.phone.analytics ?? []) if (!out.analytics.some((x) => x.name === a.name)) out.analytics.push({ ...a })
     out.emailSignup ??= late.phone.emailSignup ?? null
+    out.blog ??= late.phone.blog ?? null
   }
   if (late.gtmCode !== undefined) {
     out.checked.gtm = late.gtmCode.length > 0

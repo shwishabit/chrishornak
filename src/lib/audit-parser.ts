@@ -1590,12 +1590,14 @@ function parseSocial(page: FetchedPage): AuditItem[] {
   }
 
   // 6. Social profiles
+  // The host must start the name (2026-11-22, 11 of 93 saved homepages matched wrongly): "chiromatrix.com/"
+  // and "wix.com/" read as X, the Meta pixel (facebook.com/tr?…) and the old fbml tag as Facebook.
   const socialPatterns = [
-    { name: 'Facebook', re: /facebook\.com\/(?!sharer)/i },
-    { name: 'LinkedIn', re: /linkedin\.com\/(in|company)\//i },
-    { name: 'X (Twitter)', re: /(twitter\.com|x\.com)\/(?!intent|share)/i },
-    { name: 'Instagram', re: /instagram\.com\//i },
-    { name: 'YouTube', re: /youtube\.com\/(c\/|channel\/|@)/i },
+    { name: 'Facebook', re: /(?<![\w.-])(?:www\.|m\.|web\.)?facebook\.com\/(?!sharer|share|tr\b|plugins|dialog|v\d|\d{4}\/fbml)[\w.-]/i },
+    { name: 'LinkedIn', re: /(?<![\w.-])(?:[a-z]{2,3}\.)?linkedin\.com\/(in|company)\//i },
+    { name: 'X (Twitter)', re: /(?<![\w.-])(?:www\.|mobile\.)?(twitter\.com|x\.com)\/(?!intent|share|home\b|i\/)\w/i },
+    { name: 'Instagram', re: /(?<![\w.-])(?:www\.)?instagram\.com\/(?!embed|static)[\w.]/i },
+    { name: 'YouTube', re: /(?<![\w.-])(?:www\.|m\.)?youtube\.com\/(c\/|channel\/|@)/i },
   ]
   const foundProfiles = socialPatterns.filter((p) => p.re.test(html))
   // SMB calibration: most small businesses have 1-3 social presences, not all 5.

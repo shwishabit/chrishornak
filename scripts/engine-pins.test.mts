@@ -435,3 +435,33 @@ test('email sign-up read stays fast on unclosed forms and inputs', () => {
   for (const bad of ['<form ', '<form>', '<input type=email ', '<input type="email">subscribe ', '<form><input type=email>']) readB2bSignals(bad.repeat(20000), 'https://example.com/')
   assert.ok(performance.now() - start < 2000, `took ${Math.round(performance.now() - start)} ms`)
 })
+
+test('analytics, a blog link and site builders: read by their code (2026-11-22)', () => {
+  const url = 'https://acme.example/'
+  const ga = readB2bSignals(`<script async src="https://www.googletagmanager.com/gtag/js?id=G-ABC123"></script>`, url)
+  assert.deepEqual(ga.analytics, [{ name: 'Google Analytics', where: 'page' }])
+  // GA4 set up inside Tag Manager shows only in the container.
+  const gtm = readB2bSignals(`<script src="https://www.googletagmanager.com/gtm.js?id=GTM-ABC123"></script>`, url)
+  assert.deepEqual(gtm.analytics, [])
+  assert.deepEqual(addLateReads(gtm, { gtmCode: ['{"function":"__googtag","vtp_tagId":"G-XYZ"}'] }, url).analytics, [{ name: 'Google Analytics', where: 'gtm' }])
+  // A plain page with nothing: trusted "no analytics".
+  const bare = readB2bSignals(`<h1>Acme</h1><a href="/about">About</a>`, url)
+  assert.deepEqual(bare.analytics, [])
+  assert.equal(bare.tagsRead, true)
+  // Shopify has analytics built in, and can add pixels from its settings: "none" waits on the browser.
+  const shop = readB2bSignals(`<script src="https://cdn.shopify.com/s/files/1/theme.js"></script>`, url)
+  assert.deepEqual(shop.analytics.map((a) => a.name), ['Shopify (built in)'])
+  assert.equal(shop.tagsRead, false)
+  // Blog links: by path, by words, or a blog subdomain; not another site's article.
+  assert.equal(readB2bSignals(`<a href="/insights/">Insights</a>`, url).blog, 'https://acme.example/insights/')
+  assert.equal(readB2bSignals(`<a href="/latest">Our Blog</a>`, url).blog, 'https://acme.example/latest')
+  assert.equal(readB2bSignals(`<a href="https://blog.acme.example/">Read</a>`, url).blog, 'https://blog.acme.example/')
+  assert.equal(readB2bSignals(`<a href="https://news.othersite.com/blog/acme">As seen in</a>`, url).blog, null)
+})
+
+test('social profiles: a host inside another name, the Meta pixel and the fbml tag are not profiles (2026-11-22)', () => {
+  const none = auditItem(`<html xmlns:fb="http://www.facebook.com/2008/fbml"><img src="https://www.facebook.com/tr?id=1&ev=PageView"><video poster="http://chiromatrix.com/x.png"></video><script src="//frog.wix.com/bolt"></script></html>`, 'Social profiles')
+  assert.equal(none?.value, 'No social profile links found')
+  const two = auditItem(`<a href="https://www.facebook.com/acme">f</a><a href="https://x.com/acme">x</a>`, 'Social profiles')
+  assert.equal(two?.status, 'pass')
+})
