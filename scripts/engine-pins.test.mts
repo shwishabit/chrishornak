@@ -416,9 +416,16 @@ test('email sign-up: a tool, a newsletter form or link; never a contact form or 
   // swiftgrowth.marketing's footer: an email box and a Subscribe button, no <form>.
   const sgm = readB2bSignals(`<h3>Stay in the loop</h3><p>Brand authority, strategy, and growth.</p><input type="email" name="email" placeholder="your@email.com"/><button type="button">Subscribe</button>`, url)
   assert.deepEqual(sgm.emailSignup, { name: 'Newsletter form', where: 'page' })
-  // egconley.com: a contact form (Name, Email, Comments) is not a sign-up, even near "Subscribe".
-  const contact = `<a href="#x">Subscribe</a><form><input type="email" name="Email"><input type="text" name="Comments"><button>Schedule A Consultation</button></form>`
-  assert.equal(readB2bSignals(contact.replace('<a href="#x">Subscribe</a>', ''), url).emailSignup, null)
+  // A contact form collects emails too (Chris 2026-11-22: "a lot of people … use their standard contact form").
+  const contact = `<form><input type="email" name="Email"><input type="text" name="Comments"><button>Schedule A Consultation</button></form>`
+  assert.equal(readB2bSignals(contact, url).emailSignup?.name, 'Contact form')
+  // So does an offer ("15% off", "free guide"), wherever it is on the page.
+  assert.equal(readB2bSignals(`<section><h2>Spring special</h2><p>Get 15% off your first cleaning.</p></section>`, url).emailSignup?.name, 'Offer: “15% off”')
+  assert.equal(readB2bSignals(`<a href="/guide">Download the free guide</a>`, url).emailSignup?.name, 'Offer: “Download the free guide”')
+  // A log-in box is not a way to leave an email.
+  assert.equal(readB2bSignals(`<form><input type="email" name="email"><input type="password" name="pw"></form>`, url).emailSignup, null)
+  // Nothing at all: none.
+  assert.equal(readB2bSignals(`<h1>Acme Plumbing</h1><a href="/contact">Contact</a>`, url).emailSignup, null)
   // A plugin's settings that list "mailchimp" are not a sign-up (threeriversdent.com, 2026-11-22).
   assert.equal(readB2bSignals(`<script>var cfg={"apis":["activecampaign","mailchimp","convertkit"]}</script>`, url).emailSignup, null)
   // Tool code counts wherever it is found.

@@ -74,7 +74,8 @@ export interface B2bSignals {
   /** Ad pixels found by their code (Meta, Google Ads, LinkedIn…), in the page, its Tag Manager container
    *  or the browser's requests (2026-11-22, for SGM's "To grow from here" pick). Never scored. */
   adPixels: Found[]
-  /** An email sign-up: a sign-up tool's code (Mailchimp, Klaviyo…), a newsletter form or a newsletter link. Never scored. */
+  /** A way to leave an email: a sign-up tool's code (Mailchimp, Klaviyo…), a newsletter form or link, an offer
+   *  ("15% off", "free guide"), or any form with an email field, a contact form too (Chris 2026-11-22). Never scored. */
   emailSignup: Found | null
   /** Analytics found by their code (Google Analytics, Clarity…; a Shopify, Wix or Squarespace site has it built in). Never scored. */
   analytics: Found[]
@@ -334,8 +335,9 @@ function formsIn(html: string): { attrs: string; inner: string; at: number }[] {
   return out
 }
 
-/** A newsletter form, a store's newsletter form or a newsletter link, in the page code; null without one. */
-function newsletterOnPage(html: string, pageUrl: string, pageHost: string): string | null {
+/** A way to leave an email on the homepage: a newsletter form or link, an offer, or any form with an email
+ *  field (a contact form too); null without one. `pageText` = the page's words, for offers. */
+function newsletterOnPage(html: string, pageText: string, pageUrl: string, pageHost: string): string | null {
   for (const { attrs, inner, at } of formsIn(html)) {
     if (inner.length > SIGNUP_FORM_MAX) continue
     const m = { index: at }
@@ -360,8 +362,23 @@ function newsletterOnPage(html: string, pageUrl: string, pageHost: string): stri
     const text = words(a.inner)
     if (NEWSLETTER_LINK_RE.test(text) || (own && NEWSLETTER_PATH_RE.test(at.path))) return 'Newsletter link'
   }
+  // Any other way to leave an email (Chris, 2026-11-22: "a lot of people provide offers or use their
+  // standard contact form"). 26 of 74 saved homepages read as "no sign-up" had one of these.
+  const offer = pageText.match(OFFER_RE)
+  if (offer) return `Offer: “${offer[0].trim()}”`
+  for (const { attrs, inner } of formsIn(html)) {
+    if (inner.length > SIGNUP_FORM_MAX || /\brole\s*=\s*["']?search|\btype\s*=\s*["']?(?:search|password)\b/i.test(attrs + inner)) continue
+    if (EMAIL_INPUT_RE.test(inner)) return CONTACT_FIELD_RE.test(inner) ? 'Contact form' : 'Email form'
+  }
+  for (const m of html.matchAll(new RegExp(EMAIL_INPUT_RE.source, 'gi'))) {
+    if (!/\btype\s*=\s*["']?password\b/i.test(html.slice(m.index!, m.index! + 1_500))) return 'Email form'
+  }
   return null
 }
+
+/** An offer that trades for an email: a discount, a coupon, a free guide or class. Read in the page's words. */
+const OFFER_RE =
+  /\b(?:\d{1,2}\s?% off|coupons?|promo code|discount code|special offers?|free (?:guide|e-?book|checklist|report|download|template|toolkit|webinar|class|trial|sample|gift)|download (?:the |our |your |a )?(?:free )?(?:guide|e-?book|checklist|report|whitepaper|template|toolkit|brochure)|get (?:the |our |your )?(?:free )?(?:guide|e-?book|checklist|report|whitepaper)|claim (?:your |my |the )?(?:offer|discount|coupon|deal|gift))\b/i
 
 /** Tag Manager containers named on the page, at most two (a site with more is rare and the first ones matter). */
 export function gtmIdsIn(html: string): string[] {
@@ -922,13 +939,14 @@ export function readB2bSignals(html: string, pageUrl: string): B2bSignals {
     else if (chat) ({ contact, contactWords, contactKind } = chatContact(chat))
   }
 
-  const np = readNonprofit(html, extractText(html).replace(/\s+/g, ' '), pageUrl, pageHost)
+  const pageText = extractText(html).replace(/\s+/g, ' ')
+  const np = readNonprofit(html, pageText, pageUrl, pageHost)
   const type = siteTypeOf(html, { ...seen, pricing: !!pricing, shop: !!shop, serviceAsk: pick.serviceAsk || (!!demo && !NOT_SERVICE_ASK_RE.test(demo)), nonprofit: { signals: np.signals, onPage: np.onPage } })
   // A nonprofit's ask is its own: with one, the guess at a business ask doesn't make it unclear.
   const unclear: B2bSignals['unclear'] = [...(askGuess && !(type.siteType === 'nonprofit' && np.give) ? (['ask'] as const) : []), ...(type.typeGuess ? (['siteType'] as const) : [])]
   const gtm = gtmIdsIn(html)
   const tagLoaders = toolsIn(TAG_LOADERS, html, 'page').map((t) => t.name)
-  const newsletter = newsletterOnPage(html, pageUrl, pageHost)
+  const newsletter = newsletterOnPage(html, pageText, pageUrl, pageHost)
   return {
     pricing, demo, contact, contactKind, contactWords, askFrom, widgets, gtm,
     checked: { phone: false, gtm: false, browser: false },
