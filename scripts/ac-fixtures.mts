@@ -408,6 +408,8 @@ async function score(out?: string, group?: string, noAbout = false, opts: { save
     regressed = true
   }
 
+  ctaReport(labels, sites, opts.showHeld)
+
   if (notes.length) console.log(`\nNotes:\n${notes.join('\n')}`)
   if (out) writeFileSync(out, JSON.stringify(runs, null, 1))
   if (opts.save) {
@@ -417,6 +419,64 @@ async function score(out?: string, group?: string, noAbout = false, opts: { save
     console.log(`\nBaseline saved to ${BASELINE_FILE}`)
   }
   if (opts.gate && regressed) process.exitCode = 1
+}
+
+/* ── Main CTA (2026-11-30, button-first CTA) ───────────────────────────────
+ * Chris-checked `cta` labels against the engine's pick (today: the ask words
+ * b2b-signals finds; later: the button-first pick). Report only, not gated
+ * and not in the baseline yet. Labels whose why.cta says "NOT in the saved
+ * code" are counted apart: only the browser read can find them.
+ *   found  = the engine has a pick when the label has a button, none when not
+ *   same   = the pick is the labelled button (words match, either contains the other)
+ * ─────────────────────────────────────────────────────────────────────── */
+
+const ctaWords = (s: string) => s.toLowerCase().replace(/&#0?39;|&rsquo;|[’']/g, "'").replace(/[^a-z0-9']+/g, ' ').trim()
+
+function ctaReport(labels: Record<string, Label>, sites: Baseline['sites'], showHeld = false) {
+  const t = { Dev: { found: 0, missed: 0, extra: 0, none: 0, same: 0, other: 0 }, 'Held-out': { found: 0, missed: 0, extra: 0, none: 0, same: 0, other: 0 } }
+  const lines: string[] = []
+  let browserOnly = 0
+  let heldHidden = 0
+  for (const [d, l] of Object.entries(labels)) {
+    if (!('cta' in l.expect) || !sites[d]) continue
+    if (/NOT in the saved code/.test(l.why?.cta ?? '')) {
+      browserOnly++
+      continue
+    }
+    const split = splitOf(d) === 'dev' ? 'Dev' : 'Held-out'
+    const c = t[split]
+    const want = l.expect.cta ?? null
+    const got = sites[d].ask ?? null
+    let line = ''
+    if (!want && !got) c.none++
+    else if (!want) {
+      c.extra++
+      line = `! cta  ${d.padEnd(28)} engine “${got}”, label: no button`
+    } else if (!got) {
+      c.missed++
+      line = `✕ cta  ${d.padEnd(28)} engine none, label “${want}” (${l.expect.ctaGoes})`
+    } else {
+      c.found++
+      const [a, b] = [ctaWords(got), ctaWords(want)]
+      if (a && b && (a.includes(b) || b.includes(a))) c.same++
+      else {
+        c.other++
+        line = `≠ cta  ${d.padEnd(28)} engine “${got}”, label “${want}” (${l.expect.ctaGoes})`
+      }
+    }
+    if (!line) continue
+    if (split === 'Held-out' && !showHeld) heldHidden++
+    else lines.push(line)
+  }
+  console.log('\nMain CTA (label = Chris-checked main button; engine = today’s ask pick)')
+  console.log('             has button: found  missed   no button: right  extra   same button   other button')
+  for (const [name, c] of Object.entries(t)) {
+    const withBtn = c.found + c.missed
+    console.log(`${name.padEnd(12)} ${String(withBtn).padStart(10)}: ${String(c.found).padStart(5)}  ${String(c.missed).padStart(6)}  ${String(c.none + c.extra).padStart(10)}: ${String(c.none).padStart(5)}  ${String(c.extra).padStart(5)}   ${String(c.same).padStart(4)} ${pct(c.same, withBtn)}    ${String(c.other).padStart(4)}`)
+  }
+  console.log(`(+ ${browserOnly} label(s) only the browser can see: button not in the saved code)`)
+  console.log(`\nMain CTA misses, dev${showHeld ? ' + held-out' : ''} (✕ = no pick, ≠ = another button, ! = pick on a page with no button):\n${lines.join('\n') || '(none)'}`)
+  if (heldHidden) console.log(`(+ ${heldHidden} held-out miss(es), hidden)`)
 }
 
 /* ── digest ─────────────────────────────────────────────────────────────── */
