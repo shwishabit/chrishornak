@@ -20,6 +20,7 @@
  * ─────────────────────────────────────────────────────────────────────── */
 
 import { anchors, extractText, findJsonLdBlocks, topNodes, typesOf } from './proof-signals'
+import { attrOf, readPageButtons, type PageItem } from './page-buttons'
 
 export interface B2bSignals {
   /** The pricing page found, or null. */
@@ -86,6 +87,17 @@ export interface B2bSignals {
   /** true when "no ad pixel", "no email sign-up" and "no analytics" can be trusted: every Tag Manager container was
    *  read and, with another tag loader on the page, the browser read ran. false = unknown, never "none". */
   tagsRead: boolean
+  /** The homepage's main call to action, picked by look and place, not words (2026-11-30, button-first CTA,
+   *  RUBRIC.md "Main CTA"); clear = its words say what happens next. null = nothing works as a next step. */
+  mainCta: MainCta | null
+}
+
+export type CtaGoes = 'form' | 'booking' | 'checkout' | 'shop' | 'signup' | 'locations' | 'call' | 'contact' | 'info' | 'other'
+export interface MainCta {
+  text: string
+  goes: CtaGoes
+  clear: boolean
+  href: string | null
 }
 
 export interface Found {
@@ -920,6 +932,234 @@ function bestAsk(html: string, pageUrl: string, pageHost: string): AskPick {
   return { ask: best?.text ?? null, guess: best ? null : guess?.text ?? null, serviceAsk }
 }
 
+/* ── The main CTA, button first (2026-11-30, RUBRIC.md "Main CTA") ─────────
+ * The one button a first-time visitor reads as the next step, picked by how
+ * it looks and where it sits; words only say whether it is clear.
+ *   1. Chrome out: footer, plain menu links, log in, cart, social, legal,
+ *      cookie, skip, carousel and accordion controls.
+ *   2. Buttons first (button tag, submit, role=button, btn / button / cta
+ *      class, data-*cta*, a painted fill). A plain link only with no button.
+ *   3. Points: hero 4 (header button 2: hero beats header) · goes toward
+ *      buying 2 (call / contact 1) · repeats 1–2 · a size hint 1. First wins a tie.
+ *   4. A location picker (4+ own city / store links in the first screen) is the CTA.
+ * ─────────────────────────────────────────────────────────────────────── */
+const CTA_HERO = 4
+const CTA_HEADER = 2
+const CTA_NEAR = 1
+const CTA_GOES_FAR = 2
+const CTA_GOES_NEAR = 1
+const CTA_SIZE = 1
+const CTA_CLEAR = 1
+/** A header or menu class list shared by this many items is the menu itself. */
+const CTA_MENU_LOOKALIKES = 5
+/** A place name: one to three capitalised words ("Boston", "Cleveland/Akron", "St. Louis"). */
+const CTA_PLACE_RE = /^[A-Z][a-z.]+(?:[ /-][A-Z][a-z.]+){0,2}$/
+const CTA_NOT_PLACE_RE = /^(?:home|about|services?|contact|blog|news|shop|store|team|careers|faq|gallery|reviews|menu|pricing|work|portfolio|events|resources|login|cart|locations?)$/i
+
+/** Visible characters past the headline that still count as the hero; with no <h1>, from the top. */
+const CTA_HERO_CHARS = 500
+const CTA_NO_H1_HERO = 700
+const CTA_NEAR_CHARS = 1_500
+const CTA_CHROME_RE =
+  /^(?:(?:skip|jump) to\b|(?:accept|reject|decline|allow|deny)(?: all)?(?: cookies)?$|cookie|got it$|dismiss$|close$|menu$|toggle|search$|(?:open|close) (?:menu|search|navigation)|previous|next$|prev$|play$|pause$|go to slide|slide \d|\d+$|my account$|account$|cart$|view cart|bag$|privacy|terms|accessibility|sitemap|back to top)/i
+const CTA_CONTROL_CLASS_RE = /(?:^|[\s_-])(?:accordion|toggle|toggler|tab|tabs|slick|swiper|carousel|slider|arrow|close|dropdown|hamburger|search|burger|dot|dots|pagination|modal-close|lightbox|play|video)(?:[\s_-]|$)/i
+const SOCIAL_HOST_RE = /(?:^|\.)(?:facebook|instagram|twitter|x|linkedin|youtube|tiktok|pinterest|yelp|threads|snapchat|vimeo|wa\.me|whatsapp)\.(?:com|me|net)$/i
+const CTA_SIZE_RE = /(?:^|[\s_-])(?:lg|large|xl|big|hero|primary|main|jumbo)(?:[\s_-]|$)|--(?:lg|large|xl|primary)\b/i
+const BOOKING_HOST_RE =
+  /(?:^|\.)(?:calendly\.com|cal\.com|chilipiper\.com|savvycal\.com|acuityscheduling\.com|as\.me|vagaro\.com|mindbodyonline\.com|mindbody\.io|booksy\.com|schedulicity\.com|setmore\.com|zocdoc\.com|opentable\.com|resy\.com|square\.site|squareup\.com|glossgenius\.com|fresha\.com|janeapp\.com|clients\.mindbody|zenoti\.com|boulevard\.io|joinblvd\.com|tockhq\.com|exploretock\.com|housecallpro\.com|servicetitan\.com|jobber\.com|getjobber\.com)$|^meetings\.hubspot\.com$/i
+const ORDER_HOST_RE = /(?:^|\.)(?:toasttab\.com|doordash\.com|grubhub\.com|ubereats\.com|chownow\.com|order\.online|slicelife\.com|clover\.com|shopify\.com|etsy\.com|amazon\.com)$/i
+const LOCATION_PATH_RE = /\/(?:locations?|stores?|find-a-store|store-locator|offices?)\/[\w-]+/i
+const LOCATION_WORDS_RE = /\b(?:select|choose|pick|find) (?:your |a |the )?(?:nearest |closest |local )?(?:location|store|studio|office|clinic|branch)\b/i
+const CALL_WORDS_RE = /\bcall\b/i
+
+/** Where a CTA leads, from its link (and, for "#form", the form on the page it points at). */
+function ctaGoesOf(href: string | null, pageUrl: string, pageHost: string, b: ReturnType<typeof readPageButtons>, it: PageItem): CtaGoes {
+  if (!href) return it.inForm ? 'form' : 'other'
+  const h = href.replace(/&colon;/gi, ':').replace(/&amp;/gi, '&').trim()
+  if (/^tel:/i.test(h)) return 'call'
+  if (/^mailto:/i.test(h)) return 'contact'
+  if (/^(?:javascript:|#$)/i.test(h)) return 'other'
+  if (h.startsWith('#')) {
+    const id = decodeURIComponent(h.slice(1))
+    const at = b.ids.get(id)
+    if (/form|quote|estimate|contact|book|schedul|appoint/i.test(id)) return /book|schedul|appoint/i.test(id) ? 'booking' : 'form'
+    if (at !== undefined && b.items.some((x) => x.kind === 'form' && x.at >= at && x.at <= at + 1_200 && x.fields.length >= 2)) return 'form'
+    return 'other'
+  }
+  const at = pathAndHost(h, pageUrl)
+  if (!at) return 'other'
+  const own = at.host === pageHost || at.host.endsWith(`.${pageHost}`)
+  if (BOOKING_HOST_RE.test(at.host) || MEETING_HOST_RE.test(at.host)) return 'booking'
+  if (!own) return ORDER_HOST_RE.test(at.host) ? 'shop' : 'other'
+  const p = at.path
+  // An order link ("/locations/?ordering=1", aladdinseatery.com) starts buying.
+  if (/[?&/](?:order(?:ing)?|order-online)\b/i.test(h.replace(/^https?:\/\/[^/]+/i, ''))) return 'shop'
+  if (CART_PATH_RE.test(p) || /\/(?:give|gift|buy|order)(?:[\/.?#-]|$)/i.test(p)) return 'checkout'
+  if (/\/(?:[\w-]*-)?(?:book(?:ing)?|schedule|appointments?|reserv(?:e|ations?))(?:[\/.?#-]|$)/i.test(p)) return 'booking'
+  if (DEMO_PATH_RE.test(p) || /\/(?:register|join|enrol{1,2}|membership|apply|get-started|start)(?:[\/.?#-]|$)/i.test(p)) return 'signup'
+  if (/\/(?:[\w-]*-)?(?:quote|estimate|consult(?:ation)?|request(?:-[\w-]+)?|start-a-project|free-[\w-]+|inquir[\w-]*|enquir[\w-]*)(?:[\/.?#-]|$)/i.test(p)) return 'form'
+  if (SHOP_PATH_RE.test(p) || /\/(?:menu|order-online)(?:[\/.?#-]|$)/i.test(p)) return 'shop'
+  if (LOCATION_PATH_RE.test(p) || /\/locations?\/?$/i.test(p)) return 'locations'
+  if (CONTACT_PATH_RE.test(p)) return 'contact'
+  return 'info'
+}
+
+// Vague words (Chris's labels, 2026-11-30): "Get Started", "Let's Talk", "Work with us" do not say what happens next.
+const CTA_VAGUE_RE =
+  /^(?:let(?:'|’)?s (?:talk|chat|connect|go|do (?:this|it)|get started|work together|begin)|lets (?:talk|chat|connect)|get started(?: now| today| here)?|start (?:here|now|today)|work with (?:us|me|[a-z]+)|partner with us|explore\b|discover\b|click here|view\b|see\b|our services|services|learn\b|find out|read\b|more\b|go\b|enter\b|begin\b)/i
+// The action comes first ("Request A Meeting", "Join Now", "Free Inspection"); a noun phrase is not a step
+// ("Class Schedule", engine pin). "Apply now" stays a guess (engine pin: a guess is never a pass).
+const CTA_CLEAR_RE =
+  /^(?:please |let(?:'|’)?s )?(?:contact|get in touch|reach out|call|email|message|text|book|schedule|request|reserve|order|shop|buy|join|sign ?up|register|enrol{1,2}|subscribe|free)\b/i
+
+/** Clear = the words say what happens next for a buyer. Only words decide this. */
+function ctaClearOf(t: string, goes: CtaGoes): boolean {
+  if (goes === 'locations') return true
+  if (!t || CTA_VAGUE_RE.test(t) || NOT_A_BUTTON_RE.test(t)) return false
+  if (/^[\d\s()+.-]{7,}$/.test(t)) return goes === 'call'
+  return CTA_CLEAR_RE.test(t) || DEMO_WORDS_RE.test(t) || SERVICE_ASK_RE.test(t) || broadAsk(t) || SHOP_WORDS_RE.test(t) || SIGNUP_WORDS_RE.test(t)
+}
+
+const PHONE_OR_EMAIL_TEXT_RE = /^(?:[+\d\s().-]{7,}|[^\s@]+@[^\s@]+\.[a-z]{2,})$/i
+const CTA_FAR_GOES: CtaGoes[] = ['form', 'booking', 'checkout', 'signup', 'shop', 'locations']
+
+export interface CtaCandidate extends MainCta { score: number; why: string[] }
+
+/** Every main-CTA candidate with its points, best first (the debug view: ac-fixtures.mts cta <domain>). */
+export function rankMainCta(html: string, pageUrl: string): CtaCandidate[] {
+  const pageHost = pathAndHost(pageUrl, pageUrl)?.host ?? ''
+  const b = readPageButtons(html)
+  const heroEnd = b.h1 ? Math.max(b.h1.end + CTA_HERO_CHARS, CTA_NO_H1_HERO) : CTA_NO_H1_HERO
+  const clickables = b.items.filter((it) => it.kind !== 'form')
+  const own = (host: string) => host === pageHost || host.endsWith(`.${pageHost}`)
+  const isChrome = (it: PageItem, t: string) => {
+    if (it.zone === 'footer') return true
+    if (!t || t.length > 60 || /^\[img/.test(t)) return true
+    // A bare phone number or email is a contact detail, not a button's ask (RUBRIC "ask": a bare phone number).
+    if (PHONE_OR_EMAIL_TEXT_RE.test(t)) return true
+    if (CTA_CHROME_RE.test(t) || LOGIN_WORDS_RE.test(t) || /\?$/.test(t)) return true
+    // Lead magnets and side links are never the main step: downloads, guides, gift cards, support, bills.
+    if (/\b(?:download|e-?book|guide|webinar|gift ?cards?|support|pay (?:your |my )?bill|pay invoice|make a payment|pay online|patient portal|client portal|careers?)\b/i.test(t)) return true
+    // Cart drawers, expanders and template code left in the page.
+    if (/^(?:expand|collapse|check ?out|continue shopping|view all|show (?:more|all)|load more|more options|button$)\b|\{\{|\}\}|^\(\d+\)|\bcart\b/i.test(t)) return true
+    // Menu, tab and slider controls; a button that opens a pop-up form (data-bs-toggle="modal") stays.
+    if (/\baria-expanded\s*=|\bdata-(?:bs-)?toggle\s*=\s*["']?(?:collapse|dropdown|tab|pill|offcanvas|button)\b|\bdata-slide(?:-to)?\s*=/i.test(it.open)) return true
+    if (CTA_CONTROL_CLASS_RE.test(it.cls)) return true
+    const href = it.href.trim()
+    if (href) {
+      const at = pathAndHost(href, pageUrl)
+      if (at && SOCIAL_HOST_RE.test(at.host)) return true
+      // Account pages are chrome, but "create an account" is a sign-up (the flower shops' "Join Now", 2026-11-30).
+      if (at && own(at.host) && !/\/(?:create|register|sign-?up|join)\b/i.test(at.path) && /\/(?:cart|account|login|log-in|signin|sign-in|my-account|privacy|terms|policies|wishlist)(?:[\/.?#-]|$)/i.test(at.path)) return true
+      // A link back to the homepage is the logo or "Home", not a step.
+      if (at && own(at.host) && at.path.replace(/\/+$/, '') === '' && !/[?#]/.test(href)) return true
+    }
+    // A <button> outside a form with no link is a script control (slider, accordion, menu), unless styled as a CTA.
+    // An id or class that says submit / cta / book (thriveagency.com's hero "email-submit") keeps it.
+    if (
+      it.open.startsWith('<button') && !it.inForm &&
+      !it.marks.some((m) => m === 'btn-class' || m === 'data-cta' || m === 'css-fill' || m === 'utility-fill') &&
+      !/submit|cta|book|quote|schedul|consult/i.test(`${it.cls} ${attrOf(it.open, 'id')}`)
+    )
+      return true
+    return false
+  }
+  const textOf = (it: PageItem) => (it.open.startsWith('<input') ? it.text : mainLine(it.inner) || it.text).replace(/\s+/g, ' ').trim()
+  // A theme's "header" box often holds the hero too (thriveagency.com): past the headline's start, it is the hero.
+  const zoneOf = (it: PageItem) => (it.zone === 'header' && b.h1 && it.at >= b.h1.start ? 'body' : it.zone)
+  // A body button above a first-screen headline is a top bar (confluencefp.com's "Get Started Now"), not the hero.
+  const topBar = (it: PageItem) => zoneOf(it) === 'body' && !!b.h1 && b.h1.start <= CTA_NO_H1_HERO && it.at < b.h1.start
+  // A menu item that looks like many other menu items is the menu, not a pill (a mega menu's
+  // btn-classed links: victoriousseo.com). Keyed by the class list; the same button copied for
+  // desktop, phone and sticky header (allandalevetclinic.com) is one button, so count different words.
+  const topClass = new Map<string, Set<string>>()
+  for (const it of clickables)
+    if ((zoneOf(it) === 'nav' || zoneOf(it) === 'header') && it.cls) topClass.set(it.cls, (topClass.get(it.cls) ?? new Set()).add(textOf(it).toLowerCase()))
+  const standsOut = (it: PageItem) => !(zoneOf(it) === 'nav' || zoneOf(it) === 'header') || !it.cls || (topClass.get(it.cls)?.size ?? 0) < CTA_MENU_LOOKALIKES
+
+  // A location picker: 4+ own links to location pages in the first screen, or picker words.
+  const firstScreen = clickables.filter((it) => it.zone !== 'footer' && it.at <= Math.max(heroEnd, CTA_NEAR_CHARS))
+  const locLinks = firstScreen.filter((it) => {
+    const at = it.href ? pathAndHost(it.href, pageUrl) : null
+    return !!at && it.zone !== 'nav' && LOCATION_PATH_RE.test(at.path)
+  })
+  const pickerWords = firstScreen.find((it) => LOCATION_WORDS_RE.test(it.text) && it.zone !== 'nav')
+  // Or, with no button on the page, a run of 4+ place names as links to their own pages (binbath.com: Boston, Detroit, Omaha…).
+  const anyButton = clickables.some((it) => it.zone !== 'footer' && it.marks.some((m) => m !== 'button-tag'))
+  let placeRun = 0
+  for (const it of firstScreen) {
+    if (it.zone !== 'body') continue
+    const at = it.href ? pathAndHost(it.href, pageUrl) : null
+    const place = !!at && own(at.host) && /^\/[\w-]+\/?$/.test(at.path) && CTA_PLACE_RE.test(it.text) && !CTA_NOT_PLACE_RE.test(it.text)
+    placeRun = place ? placeRun + 1 : 0
+    if (placeRun >= 4) break
+  }
+  if (!anyButton && placeRun >= 4) return [{ text: 'Pick a location', goes: 'locations', clear: true, href: null, score: 99, why: ['place-name links'] }]
+  if (locLinks.length >= 4 || pickerWords) {
+    const words = pickerWords ? textOf(pickerWords) : 'Pick a location'
+    return [{ text: words, goes: 'locations', clear: true, href: pickerWords?.href || locLinks[0]?.href || null, score: 99, why: [`location picker (${locLinks.length} links)`] }]
+  }
+
+  const key = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()
+  const wordCount = new Map<string, number>()
+  const hrefCount = new Map<string, number>()
+  const cands: { it: PageItem; t: string }[] = []
+  for (const it of clickables) {
+    const t = textOf(it)
+    if (isChrome(it, t)) continue
+    cands.push({ it, t })
+    wordCount.set(key(t), (wordCount.get(key(t)) ?? 0) + 1)
+    const h = it.href.trim()
+    if (h && !h.startsWith('#')) hrefCount.set(h, (hrefCount.get(h) ?? 0) + 1)
+  }
+  // A menu item counts only with a real button mark (a "Book now" pill), not a bare <button> toggle.
+  const buttons = cands.filter((c) => c.it.marks.length > 0 && standsOut(c.it) && (c.it.zone !== 'nav' || c.it.marks.some((m) => m !== 'button-tag')))
+  // No button: a plain link in the body's first screen (never the menu or a header text link).
+  // The link must work as a next step (RUBRIC "Main CTA": null when no text link does): it goes somewhere
+  // that starts buying or reaches the business, or its words say what happens ("Yoga Schedule" does neither).
+  const worksAsStep = (c: (typeof cands)[number]) => {
+    const goes = ctaGoesOf(c.it.href.trim() || null, pageUrl, pageHost, b, c.it)
+    return CTA_FAR_GOES.includes(goes) || goes === 'call' || goes === 'contact' || ctaClearOf(c.t, goes)
+  }
+  const pool = buttons.length ? buttons : cands.filter((c) => c.it.zone === 'body' && c.it.at <= heroEnd + CTA_NEAR_CHARS && worksAsStep(c))
+  const out: CtaCandidate[] = []
+  for (const c of pool) {
+    const href = c.it.href.trim() || null
+    const goes = ctaGoesOf(href, pageUrl, pageHost, b, c.it)
+    const clear = ctaClearOf(c.t, goes)
+    const why: string[] = []
+    let score = 0
+    const add = (n: number, w: string) => {
+      score += n
+      why.push(`${w} +${n}`)
+    }
+    if (zoneOf(c.it) === 'header' || zoneOf(c.it) === 'nav' || topBar(c.it)) add(CTA_HEADER, topBar(c.it) ? 'top bar' : 'header')
+    else if (c.it.at <= heroEnd) add(CTA_HERO, 'hero')
+    else if (c.it.at <= heroEnd + CTA_NEAR_CHARS) add(CTA_NEAR, 'near top')
+    if (CTA_FAR_GOES.includes(goes)) add(CTA_GOES_FAR, goes)
+    else if (goes === 'call' || goes === 'contact') add(CTA_GOES_NEAR, goes)
+    const reps = Math.max(wordCount.get(key(c.t)) ?? 0, href && !href.startsWith('#') ? hrefCount.get(href) ?? 0 : 0)
+    if (reps >= 2) add(Math.min(2, reps - 1), `repeats x${reps}`)
+    if (CTA_SIZE_RE.test(c.it.cls)) add(CTA_SIZE, 'size class')
+    // Biggest and clearest wins (Chris, 2026-11-30): on equal points a clear step beats a vague one.
+    if (clear) add(CTA_CLEAR, 'clear words')
+    out.push({ text: c.t, goes, clear, href, score, why: [`@${c.it.at}c ${zoneOf(c.it)} [${c.it.marks.join(',') || 'link'}]`, ...why] })
+  }
+  // Best first; the first on the page wins a tie (the array is in page order and sort is stable).
+  // On equal points a clear step beats a vague one, then the first on the page (sort is stable).
+  return out.sort((x, y) => y.score - x.score || Number(y.clear) - Number(x.clear))
+}
+
+/** Where a clear main CTA counts as a direct ask (RUBRIC "ask"): it starts buying, or calls with call words. */
+const CTA_ASK_GOES: CtaGoes[] = ['form', 'booking', 'checkout', 'signup', 'shop', 'call']
+/** "Contact us", "Get in touch", a contact page: the softer next step, scored apart from the ask. */
+const isContactStep = (c: MainCta) => c.goes === 'contact' || CONTACT_WORDS_RE.test(c.text) || (c.text.length <= CONTACT_LINK_MAX && CONTACT_LINK_RE.test(c.text))
+
+function pickMainCta(html: string, pageUrl: string): MainCta | null {
+  const top = rankMainCta(html, pageUrl)[0]
+  return top ? { text: top.text, goes: top.goes, clear: top.clear, href: top.href } : null
+}
+
 export function readB2bSignals(html: string, pageUrl: string): B2bSignals {
   const pageHost = pathAndHost(pageUrl, pageUrl)?.host ?? ''
   let pricing: string | null = null
@@ -982,7 +1222,7 @@ export function readB2bSignals(html: string, pageUrl: string): B2bSignals {
     demo = `${booking.name} booking`
     askFrom = 'widget'
   }
-  const askGuess = demo ? null : pick.guess
+  let askGuess = demo ? null : pick.guess
   // No contact page: a phone or email link, then a chat box, still gives the buyer somewhere to go (2026-11-20).
   let contactKind: ContactKind | null = contact ? 'page' : null
   if (!contact) {
@@ -995,6 +1235,18 @@ export function readB2bSignals(html: string, pageUrl: string): B2bSignals {
   const pageText = extractText(html).replace(/\s+/g, ' ')
   const np = readNonprofit(html, pageText, pageUrl, pageHost)
   const type = siteTypeOf(html, { ...seen, pricing: !!pricing, shop: !!shop, serviceAsk: pick.serviceAsk || (!!demo && askFrom !== 'page' && !NOT_SERVICE_ASK_RE.test(demo)), buyAsk: !!demo && BUY_ASK_RE.test(demo), nonprofit: { signals: np.signals, onPage: np.onPage } })
+  // The main CTA, button first (2026-11-30, Chris picked "wire it in now"). Read after the site type, so the
+  // type keeps its own evidence. With no ask from the words: a clear main button that starts buying is the
+  // ask; one with an action word that is not clear ("Apply now") is half points (unclear), as the engine pins
+  // ask. A plain contact step stays the contact; a location picker is a step, not an ask.
+  const mainCta = pickMainCta(html, pageUrl)
+  if (!demo && mainCta && !isContactStep(mainCta)) {
+    if (mainCta.clear && CTA_ASK_GOES.includes(mainCta.goes)) {
+      demo = mainCta.text
+      askFrom = 'page'
+      askGuess = null
+    } else if (mainCta.goes !== 'locations' && ASK_VERB_RE.test(mainCta.text) && mainCta.text.split(/\s+/).length <= 5) askGuess ??= mainCta.text
+  }
   // A nonprofit's ask is its own: with one, the guess at a business ask doesn't make it unclear.
   const unclear: B2bSignals['unclear'] = [...(askGuess && !(type.siteType === 'nonprofit' && np.give) ? (['ask'] as const) : []), ...(type.typeGuess ? (['siteType'] as const) : [])]
   const gtm = gtmIdsIn(html)
@@ -1010,6 +1262,7 @@ export function readB2bSignals(html: string, pageUrl: string): B2bSignals {
     blog,
     tagLoaders,
     tagsRead: tagsReadOf(gtm, tagLoaders, { gtm: false, browser: false }),
+    mainCta,
   }
 }
 
