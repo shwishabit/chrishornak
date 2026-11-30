@@ -203,6 +203,29 @@ test('site type: shop code or a cart icon is a theme, not a store', () => {
   assert.equal(mixed.typeGuess, 'ecommerce')
 })
 
+/* telltalestories.com, 2026-11-30: "nothing to click" and "service" on a gift-book store (custom Next.js build). */
+test('gift store: a two-line gift button is the ask, sale prices make it a store', () => {
+  const give = (tone: string, kind: string, line: string) =>
+    `<a class="holiday_giftButton__WNSrC" data-tone="${tone}" data-visit-cta="give-gift" href="/give?kind=${kind}"><svg viewBox="0 0 64 64"><rect x="14"></rect></svg><span class="holiday_twoLines__UP9kv"><span>${line}</span><span>For a mom or dad</span></span></a>`
+  const page = `<a href="/login">Sign in</a><h1 class="holiday_title__K9At5">A gift they'll open again and again.</h1>
+    ${give('evergreen', 'memoir', 'Give a Life Story book')}<a href="/books/new?kind=memoir">Start your story</a>
+    <p>$99 $80 , was $99 includes their printed book.</p>${give('gold', 'memoir', 'Give a Life Story book')}
+    <p>$99 $80 , was $99 includes her printed book.</p>${give('gold', 'memoir', 'Give a Life Story book')}
+    <footer><a href="/terms-of-sale">Terms of sale</a><a href="/refunds-and-reprints">Refunds</a></footer>`
+  const b = readB2bSignals(page, 'https://www.telltalestories.com/')
+  assert.equal(b.demo, 'Give a Life Story book')
+  assert.equal(b.siteType, 'ecommerce')
+  // A camelCase button class counts as a button; "selectable" does not.
+  assert.ok(broadAsk('Give a Life Story book') && broadAsk('Start your story'))
+  // A gift card is a side shop, never the ask.
+  assert.equal(readB2bSignals(`<h1>Bistro</h1><a class="btn" href="/gift">Give a gift card</a>`, 'https://example.com/').demo, null)
+  // A site-marked CTA, repeated to the same page and up front, is the ask whatever its verb.
+  const marked = readB2bSignals(`<h1>Studio</h1><a class="hero-cta" href="/sessions">Pick your date</a><p>x</p><a class="hero-cta" href="/sessions">Pick your date</a>`, 'https://example.com/')
+  assert.equal(marked.demo, 'Pick your date')
+  // Once only, it is not.
+  assert.equal(readB2bSignals(`<h1>Studio</h1><a class="hero-cta" href="/sessions">Pick your date</a>`, 'https://example.com/').demo, null)
+})
+
 test('ask + site type stay fast on unclosed tags', () => {
   const start = performance.now()
   for (const bad of ['<button ', '<button>', '<div role=button ', '<div role=button>', '<input type=submit ']) readB2bSignals(bad.repeat(20000), 'https://example.com/')

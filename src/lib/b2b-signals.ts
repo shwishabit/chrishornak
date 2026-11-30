@@ -134,10 +134,13 @@ const SERVICE_ASK_RE =
 // Broad ask words (2026-11-18, Chris: "look for certain words broadly rather than exact phrasing"): a short
 // button that starts with an action and names something on offer counts, however it's worded ("Claim my
 // free post", "Book your strategy session", "Plan your project"). Lead magnets and shop perks stay out.
-const ASK_VERB_RE = /^(?:let(?:'|’)?s |please )?(?:book|schedule|request|get|claim|grab|start|try|apply|reserve|enrol{1,2}|hire|plan|arrange|unlock)\b/i
-const ASK_OFFER_RE = /\b(?:free|calls?|demos?|quotes?|consult(?:ation)?s?|proposals?|estimates?|trials?|samples?|audits?|assessments?|reviews?|appointments?|meetings?|sessions?|projects?|posts?|tours?|walkthroughs?|strateg(?:y|ies)|started|pricing|spots?|seats?)\b/i
+// 2026-11-30 (telltalestories.com's "Give a Life Story book" and "Start your story" were missed): buying and
+// gift words. Verbs give / gift / send / order / create / build; offers book, story, gift, kit, box, bundle,
+// subscription, membership. Gift cards stay out (a side shop, RUBRIC.md siteType).
+const ASK_VERB_RE = /^(?:let(?:'|’)?s |please )?(?:book|schedule|request|get|claim|grab|start|try|apply|reserve|enrol{1,2}|hire|plan|arrange|unlock|give|gift|send|order|create|build)\b/i
+const ASK_OFFER_RE = /\b(?:free|calls?|demos?|quotes?|consult(?:ation)?s?|proposals?|estimates?|trials?|samples?|audits?|assessments?|reviews?|appointments?|meetings?|sessions?|projects?|posts?|tours?|walkthroughs?|strateg(?:y|ies)|started|pricing|spots?|seats?|books?|stor(?:y|ies)|gifts?|kits?|box(?:es)?|bundles?|subscriptions?|memberships?)\b/i
 const ASK_TALK_RE = /^(?:let(?:'|’)?s (?:talk|chat|connect)|(?:talk|speak|chat) (?:to|with) )/i
-const NOT_AN_ASK_RE = /\b(?:shipping|returns|delivery|guides?|e-?books?|checklists?|templates?|tools?|newsletters?|webinars?|courses?|resources?|apps?|downloads?|directions|updates)\b/i
+const NOT_AN_ASK_RE = /\b(?:shipping|returns|delivery|guides?|e-?books?|checklists?|templates?|tools?|newsletters?|webinars?|courses?|resources?|apps?|downloads?|directions|updates|gift ?cards?|gift certificates?)\b/i
 export const broadAsk = (t: string): boolean =>
   t.length <= 50 && t.split(/\s+/).length <= 7 && !NOT_AN_ASK_RE.test(t) && (ASK_TALK_RE.test(t) || (ASK_VERB_RE.test(t) && ASK_OFFER_RE.test(t)))
 const DEMO_PATH_RE = /\/(?:[\w-]*-)?(?:demo|request-demo|book-demo|free-trial|trial|signup|sign-up|contact-sales|talk-to-sales)(?:[\/.?#-]|$)/i
@@ -155,6 +158,8 @@ const SHOP_WORDS_RE =
   /^(?:shop|buy|order)(?: (?:now|all|online|here|today|the (?:collection|range|sale)|best ?sellers|new arrivals|sale|(?:all|our) [\w-]+))?$|\b(?:add to (?:cart|bag|basket)|buy (?:it )?now|shop now|order (?:now|online|today)|shop (?:all|online|the collection|best ?sellers|new arrivals|the sale))\b/i
 const SHOP_PATH_RE = /\/(?:shop|store|collections?|products?)(?:[\/.?#-]|$)/i
 const CART_PATH_RE = /\/(?:cart|checkout|basket|bag)(?:[\/.?#]|$)/i
+// A store's legal pages (2026-11-30): "/terms-of-sale", "/refunds-and-reprints", "/returns", "/shipping-policy".
+const SALE_TERMS_PATH_RE = /\/(?:[\w-]*-)?(?:terms-of-sale|conditions-of-sale|sales-terms|refunds?|returns?|return-policy|refund-policy|shipping-(?:policy|and-returns|returns))(?:-[\w-]+)?(?:[\/.?#]|$)/i
 const LOGIN_WORDS_RE = /^(?:log ?in|sign ?in|login|member login|customer login)$/i
 const SIGNUP_WORDS_RE = /^(?:sign ?up(?: free| for free)?|create (?:an |your )?(?:free )?account|get started(?: free| for free)?|start (?:for )?free|try (?:it )?free|start (?:your |a )?free trial)$/i
 const MEETING_HOST_RE = /(?:^|\.)(?:calendly\.com|cal\.com|chilipiper\.com|savvycal\.com)$|^meetings\.hubspot\.com$/i
@@ -555,11 +560,14 @@ const STORE_STRONG = 3
 const STORE_WIN = 4
 const SERVICE_ASK_WEIGHT = 2
 // The asks a store or an app makes too; any other direct ask is a service business's.
-const NOT_SERVICE_ASK_RE = /\b(?:demo|trial|sign ?up|free plan|start (?:for )?free|try (?:it |us )?(?:for )?free|get started|shop|buy|order|cart)\b/i
+// Gift and story words (2026-11-30): "Give a Life Story book", "Start your story" sell a product, not a service.
+const NOT_SERVICE_ASK_RE = /\b(?:demo|trial|sign ?up|free plan|start (?:for )?free|try (?:it |us )?(?:for )?free|get started|shop|buy|order|cart|give|gift|send|stor(?:y|ies))\b/i
+// An ask that buys a thing (a store signal, weak): "Give a Life Story book", "Send a gift box", "Buy the kit".
+const BUY_ASK_RE = /^(?:give|gift|send|buy|order)\b/i
 
 function siteTypeOf(
   html: string,
-  f: { cart: boolean; addToCart: boolean; login: boolean; signup: boolean; appLink: boolean; pricing: boolean; shop: boolean; serviceAsk: boolean; nonprofit: { signals: [string, number][]; onPage: boolean } },
+  f: { cart: boolean; addToCart: boolean; login: boolean; signup: boolean; appLink: boolean; pricing: boolean; shop: boolean; serviceAsk: boolean; buyAsk: boolean; saleTerms: boolean; nonprofit: { signals: [string, number][]; onPage: boolean } },
 ): { siteType: SiteType; typeSignals: string[]; typeGuess: Exclude<SiteType, 'service'> | null } {
   const store: [string, number][] = []
   const soft: string[] = []
@@ -585,6 +593,12 @@ function siteTypeOf(
   else if (/\badd[-_ ]to[-_ ](?:cart|bag|basket)\b/i.test(html)) store.push(['Add-to-cart code', 1])
   const text = extractText(html)
   if ((text.match(/(?:[$£€]\s?\d{1,5}[.,]\d{2}|\d{1,5}[.,]\d{2}\s?(?:USD|EUR|GBP|€))(?!\d)/g) ?? []).length >= 3) store.push(['Prices on the page', STORE_STRONG])
+  // 2026-11-30 (telltalestories.com: "$80, was $99", no cents, on a custom build): a sale price is selling.
+  else if (/\b(?:was|reg(?:ular(?:ly)?)?\.?|originally|compare at)\s*[$£€]\s?\d/i.test(text) || /<(?:s|del|strike)\b[^<>]*>\s*(?:<[^<>]+>\s*){0,2}[$£€]\s?\d/i.test(html))
+    store.push(['Sale prices on the page', STORE_STRONG])
+  else if ((text.match(/[$£€]\s?\d{1,4}(?![\d.,]*\d)/g) ?? []).length >= 3) store.push(['Prices on the page (whole dollars)', 1])
+  if (f.saleTerms) store.push(['A terms-of-sale, refunds or returns page', 1])
+  if (f.buyAsk) store.push(['A buy or gift button', 1])
   if (f.shop) store.push(['A shop link', 1])
   if (/"@type"\s*:\s*"(?:SoftwareApplication|WebApplication|MobileApplication)"/.test(html)) soft.push('App details in the code (schema.org SoftwareApplication)')
   if (f.login && f.signup) soft.push('Log in and sign-up links')
@@ -787,14 +801,28 @@ function readLeadFormAsk(html: string): string | null {
  * (askGuess): a guess is never a pass. Contact words stay the contact link. The lead form's ask stays the fallback. */
 const ASK_STRONG = 3
 const ASK_UNCLEAR = 3
-const ASK_PATH_RE = /\/(?:[\w-]*-)?(?:book(?:ing)?|schedule|appointments?|quote|estimate|consult(?:ation)?|get-started|start-a-project|request(?:-[\w-]+)?)(?:[\/.?#-]|$)/i
-const BUTTONISH_RE = /\b(?:class|id)\s*=\s*["']?[^"'>]*\b(?:btn|button|cta|primary)\b/i
+const ASK_PATH_RE = /\/(?:[\w-]*-)?(?:book(?:ing)?|schedule|appointments?|quote|estimate|consult(?:ation)?|get-started|start-a-project|request(?:-[\w-]+)?|give|gift|order|checkout)(?:[\/.?#-]|$)/i
+// A class or id with btn / button / cta as its own word or a camelCase part: "btn-primary", "hero_cta",
+// "holiday_giftButton__WNSrC" (CSS modules), "ctaPrimary". Not "selectable" or "spectacular".
+const BUTTONISH_RE = /\b(?:class|id)\s*=\s*["']?[^"'>]*(?:(?<![a-z])(?:[bB]tn|[bB]utton|[cC]ta|CTA)|(?<=[a-z])(?:Btn|Button|Cta|CTA)|\bprimary\b)/
+// The site's own mark for its call to action: data-cta, data-visit-cta="give-gift", or cta in the class or id.
+const SITE_CTA_RE = /\bdata-(?:[\w-]*-)?cta(?:-[\w-]*)?\s*=|\b(?:class|id)\s*=\s*["']?[^"'>]*(?:(?<![a-z])(?:[cC]ta|CTA)|(?<=[a-z])(?:Cta|CTA))/
 const TEL_BOOK_RE = /\b(?:schedule|book|appointment|estimate|quote|consult(?:ation)?)\b/i
 const NOT_A_BUTTON_RE = /^(?:(?:learn|read|see|view|find out|discover|explore) more|more|menu|close|open|submit|send|search|next|previous|back)\b/i
 /** How far past the headline the first screen reaches, for placing a candidate. */
 const ASK_FIRST_SCREEN = 3_000
 
 interface AskPick { ask: string | null; guess: string | null; serviceAsk: boolean }
+
+/** A button's words. A two-line button ("Give a Life Story book" over "For a mom or dad", 2026-11-30
+ *  telltalestories.com) is read by its first line when the whole is too long to be one ask. */
+function mainLine(inner: string): string {
+  const all = words(inner)
+  if (all.split(/\s+/).length <= 7) return all
+  const first = inner.match(/>\s*([^<>]*?\S[^<>]*?)\s*</)?.[1] ?? inner.match(/^\s*([^<>]*?\S[^<>]*?)\s*</)?.[1]
+  const line = first ? words(first) : ''
+  return line && line.split(/\s+/).length <= 7 ? line : all
+}
 
 /** A clear ask by its words or where it goes: the same test for the page code and the browser read. */
 function isStrongAsk(t: string, href: string | null, pageUrl: string, pageHost: string): boolean {
@@ -827,17 +855,35 @@ function bestAsk(html: string, pageUrl: string, pageHost: string): AskPick {
     if (name === 'a') {
       const href = attrs.match(/\bhref\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+))/i)
       const inner = href ? until('</a>', 4_000) : null
-      if (href && inner !== null) found.push({ text: words(inner), at: m.index!, tag: m[0], href: (href[1] ?? href[2] ?? href[3]).replace(/&amp;/g, '&').trim() })
+      if (href && inner !== null) found.push({ text: mainLine(inner), at: m.index!, tag: m[0], href: (href[1] ?? href[2] ?? href[3]).replace(/&amp;/g, '&').trim() })
     } else if (name === 'input') {
       const v = /\btype\s*=\s*["']?submit\b/i.test(attrs) && attrs.match(/\bvalue\s*=\s*(?:"([^"]*)"|'([^']*)')/i)
       if (v) found.push({ text: words(v[1] ?? v[2]), at: m.index!, tag: m[0], href: null })
     } else if (name === 'button' || /\brole\s*=\s*["']?button\b/i.test(attrs)) {
       const inner = until(name === 'button' ? '</button>' : `</${name}>`, 400)
-      if (inner !== null) found.push({ text: words(inner), at: m.index!, tag: m[0], href: null })
+      if (inner !== null) found.push({ text: mainLine(inner), at: m.index!, tag: m[0], href: null })
     }
   }
   const count = new Map<string, number>()
   for (const c of found) if (c.text) count.set(c.text.toLowerCase(), (count.get(c.text.toLowerCase()) ?? 0) + 1)
+  // The site's own marked CTA (2026-11-30, Chris: "trust repeats"): a link the page marks as its call to
+  // action (SITE_CTA_RE), to the same own page 2+ times, once in the first screen, is the ask whatever its
+  // verb. Keyed by the own page's path and query; the homepage and bare anchors never count.
+  const ctaKey = (c: (typeof found)[number]) => {
+    if (!c.href || !SITE_CTA_RE.test(c.tag)) return null
+    const at = pathAndHost(c.href, pageUrl)
+    if (!at || !(at.host === pageHost || at.host.endsWith(`.${pageHost}`))) return null
+    const u = new URL(at.url)
+    const key = u.pathname.replace(/\/+$/, '') + u.search
+    return key ? key.toLowerCase() : null
+  }
+  const ctaRuns = new Map<string, { n: number; top: boolean }>()
+  for (const c of found) {
+    const k = ctaKey(c)
+    if (!k) continue
+    const r = ctaRuns.get(k) ?? { n: 0, top: false }
+    ctaRuns.set(k, { n: r.n + 1, top: r.top || c.at <= topEnd })
+  }
 
   let best: { text: string; score: number; at: number } | null = null
   let guess: { text: string; score: number; at: number } | null = null
@@ -848,12 +894,18 @@ function bestAsk(html: string, pageUrl: string, pageHost: string): AskPick {
     const tel = !!c.href && /^\s*tel:/i.test(c.href)
     const at = c.href && !tel ? pathAndHost(c.href, pageUrl) : null
     const own = !!at && (at.host === pageHost || at.host.endsWith(`.${pageHost}`))
-    const strong = isStrongAsk(t, c.href, pageUrl, pageHost)
+    const run = ctaRuns.get(ctaKey(c) ?? '')
+    const marked =
+      !!run && run.n >= 2 && run.top && !!t && t.split(/\s+/).length <= 7 &&
+      !(NOT_AN_ASK_RE.test(t) || NOT_A_BUTTON_RE.test(t) || LOGIN_WORDS_RE.test(t) || CONTACT_WORDS_RE.test(t) || CONTACT_LINK_RE.test(t))
+    const byWords = isStrongAsk(t, c.href, pageUrl, pageHost)
+    const strong = byWords || marked
     if (!strong && (!t || NOT_AN_ASK_RE.test(t) || NOT_A_BUTTON_RE.test(t) || LOGIN_WORDS_RE.test(t) || SHOP_WORDS_RE.test(t) || CONTACT_WORDS_RE.test(t) || CONTACT_LINK_RE.test(t) || tel)) continue
     const action = !!t && ASK_VERB_RE.test(t) && t.split(/\s+/).length <= 5
     // A guess needs an action word: button looks, place and repeats alone are any link ("Class Schedule").
     if (!strong && !action) continue
-    if (strong && t && !NOT_SERVICE_ASK_RE.test(t)) serviceAsk = true
+    // Only ask words say "service business"; a marked button with other words says nothing about the type.
+    if (byWords && t && !NOT_SERVICE_ASK_RE.test(t)) serviceAsk = true
     let score = strong ? ASK_STRONG : 0
     if (action) score++
     if (own && at && ASK_PATH_RE.test(at.path)) score++
@@ -877,7 +929,7 @@ export function readB2bSignals(html: string, pageUrl: string): B2bSignals {
   let caseStudies: string | null = null
   let blog: string | null = null
   let shop: string | null = null
-  const seen = { cart: false, addToCart: false, login: false, signup: false, appLink: false }
+  const seen = { cart: false, addToCart: false, login: false, signup: false, appLink: false, saleTerms: false }
   const reviewSites = new Set<string>()
 
   for (const a of anchors(html)) {
@@ -900,6 +952,7 @@ export function readB2bSignals(html: string, pageUrl: string): B2bSignals {
     }
     if (!shop && text && text.length <= 40 && (SHOP_WORDS_RE.test(text) || (own && goesSomewhere && SHOP_PATH_RE.test(at.path)))) shop = text
     if (own && CART_PATH_RE.test(at.path)) seen.cart = true
+    if (own && SALE_TERMS_PATH_RE.test(at.path)) seen.saleTerms = true
     if (/^add to (?:cart|bag|basket)$/i.test(text)) seen.addToCart = true
     if (LOGIN_WORDS_RE.test(text)) seen.login = true
     if (SIGNUP_WORDS_RE.test(text) || (own && /\/(?:signup|sign-up|register)(?:[\/.?#]|$)/i.test(at.path))) seen.signup = true
@@ -941,7 +994,7 @@ export function readB2bSignals(html: string, pageUrl: string): B2bSignals {
 
   const pageText = extractText(html).replace(/\s+/g, ' ')
   const np = readNonprofit(html, pageText, pageUrl, pageHost)
-  const type = siteTypeOf(html, { ...seen, pricing: !!pricing, shop: !!shop, serviceAsk: pick.serviceAsk || (!!demo && !NOT_SERVICE_ASK_RE.test(demo)), nonprofit: { signals: np.signals, onPage: np.onPage } })
+  const type = siteTypeOf(html, { ...seen, pricing: !!pricing, shop: !!shop, serviceAsk: pick.serviceAsk || (!!demo && askFrom !== 'page' && !NOT_SERVICE_ASK_RE.test(demo)), buyAsk: !!demo && BUY_ASK_RE.test(demo), nonprofit: { signals: np.signals, onPage: np.onPage } })
   // A nonprofit's ask is its own: with one, the guess at a business ask doesn't make it unclear.
   const unclear: B2bSignals['unclear'] = [...(askGuess && !(type.siteType === 'nonprofit' && np.give) ? (['ask'] as const) : []), ...(type.typeGuess ? (['siteType'] as const) : [])]
   const gtm = gtmIdsIn(html)
