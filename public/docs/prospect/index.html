@@ -1,14 +1,13 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>PROSPECT on Social</title>
-<meta name="claude:viewport-fit-sides" content="cover">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PROSPECT Social Plan</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="A sample social media strategy for PROSPECT Concrete Forming, built from its own site, by Chris Hornak.">
-<meta property="og:title" content="PROSPECT on social: a first month">
-<meta property="og:description" content="Content pillars, sample posts, a tone guide and a 4-hour weekly workflow. By Chris Hornak.">
+<meta name="description" content="A one-page social media plan for PROSPECT Concrete Forming in three phases: strategy, ideation, example posts. Prepared by Chris Hornak.">
+<meta property="og:title" content="PROSPECT on social: a one-page plan">
+<meta property="og:description" content="Strategy, post ideas and two example posts, built from PROSPECT's own site and photos. By Chris Hornak.">
 <meta property="og:image" content="https://chrishornak.com/docs/prospect/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -16,283 +15,298 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&family=Barlow+Semi+Condensed:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700;800&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap">
 <style>
-/* Layout: PROSPECT's own site language (white field, charcoal type, oxide-red chevrons, sage footer), laid out as a working plan: pillars, sample posts, tone, workflow. */
+/* Layout: one US-letter page. Three phases read top to bottom, each with a big number in the left rail. PROSPECT oxide, sage, charcoal, sand. Same shell as the VidaRich one-pager: control bar, Share, Print / Save PDF. */
 :root{
   color-scheme: light only;
-  --white:#ffffff; --field:#f4f4f2; --charcoal:#373737; --ink-2:#5c5c5a; --rule:#dedcd8;
-  --oxide:#8b3b39; --oxide-2:#a24a47; --sage:#60736c; --sage-ink:#ffffff;
-  --display:"Barlow", Arial, Helvetica, sans-serif;
+  --oxide:#8b3b39; --oxide-lt:#b4584f; --sage:#60736c; --sand:#cdbfa8; --charcoal:#2f2f2f;
+  --ink:#2f2f2f; --ink-2:#5f5c57; --faint:#8f8a83; --line:#e4e0d9; --wash:#f6f4f0;
+  --body:"Barlow", Arial, Helvetica, sans-serif;
   --cond:"Barlow Semi Condensed", "Arial Narrow", Arial, sans-serif;
 }
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--white);color:var(--charcoal);font:500 18px/1.55 var(--display)}
-img{max-width:100%;height:auto;display:block}
-a{color:var(--oxide)}
-:focus-visible{outline:3px solid var(--oxide);outline-offset:3px}
-.gut{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-.wrap{max-width:1160px;margin:0 auto}
-.label{font:600 .78rem/1.2 var(--cond);letter-spacing:.14em;text-transform:uppercase}
-.chev{display:inline-block;background:var(--oxide);color:#fff;font:600 .8rem/1 var(--cond);letter-spacing:.12em;text-transform:uppercase;padding:9px 26px 9px 14px;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,0 100%)}
-h2{font:700 clamp(1.6rem,3vw,2.2rem)/1.15 var(--display);color:var(--oxide);margin:0 0 10px;text-wrap:balance}
-.sub{color:var(--ink-2);max-width:60ch;margin:0}
-section{padding-block:56px}
-section.alt{background:var(--field)}
+body{font-family:var(--body);font-weight:500;line-height:1.45;color:var(--ink);margin:0;background:#ebe8e3}
+p,ul,ol,h1,h2,h3,figure{margin:0}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+@page{size:letter;margin:0}
 
-/* hero */
-.hero{position:relative;color:var(--charcoal);background:var(--field);overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr);gap:40px;align-items:center;padding-block:48px}
-.meta{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--ink-2);margin-bottom:18px}
-.hero h1{font:500 clamp(2rem,4.4vw,3.2rem)/1.12 var(--display);margin:0 0 18px;text-wrap:balance}
-.hero h1 b{font-weight:700}
-.hero p{margin:0 0 14px;max-width:54ch}
-.find{border-left:4px solid var(--oxide);background:var(--white);padding:12px 16px;font-size:1rem}
-.hero-img{aspect-ratio:4/5;object-fit:cover;width:100%;clip-path:polygon(14% 0,100% 0,100% 100%,0 100%)}
+/* ---------- control bar (screen only) ---------- */
+.bar{width:calc(8.5in * 1.5);max-width:100%;margin:0 auto;padding:24px 16px}
+.bar > div{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff;padding:16px 20px;border-radius:14px;border:1px solid #e2ded7}
+.bar .lab{font:600 12px var(--cond);color:var(--faint);letter-spacing:.08em;text-transform:uppercase}
+.bar .btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{font:600 14px var(--body);padding:10px 18px;border-radius:10px;border:1px solid #d3cec6;background:#fff;color:#4a4742;cursor:pointer;text-decoration:none}
+.btn:hover{border-color:#7a756d;color:var(--ink)}
+.btn.primary{background:var(--oxide);border-color:var(--oxide);color:#fff}
+.btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 
-/* pillars */
-.pillars{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:28px}
-.pillar{background:var(--white);border:1px solid var(--rule);display:flex;flex-direction:column}
-.pillar img{aspect-ratio:1;object-fit:cover;width:100%}
-.pillar .ph{aspect-ratio:1;background:var(--sage);color:#fff;display:grid;place-items:center;text-align:center;padding:16px;font:500 1rem/1.35 var(--cond)}
-.pillar-body{padding:14px 14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
-.pillar h3{font:700 1.2rem/1.2 var(--display);margin:0}
-.pillar p{margin:0;font-size:.95rem;color:var(--ink-2)}
-.src{font:400 .8rem/1.35 var(--cond);color:var(--ink-2);margin-top:auto}
-.who{display:flex;flex-wrap:wrap;gap:6px}
-.who span{font:600 .7rem/1 var(--cond);letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--charcoal);padding:4px 6px}
+/* ---------- the letter page ---------- */
+.wrap{display:flex;justify-content:center;padding-bottom:50px;overflow-x:auto}
+.page{background:#fff;width:8.5in;height:11in;display:flex;flex-direction:column;overflow:hidden;position:relative}
 
-/* sample posts */
-.posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
-.post{background:var(--white);border:1px solid var(--rule);display:flex;flex-direction:column}
-.post-top{display:flex;align-items:center;gap:10px;padding:12px 14px}
-.avatar{width:34px;height:34px;background:var(--oxide);color:#fff;display:grid;place-items:center;font:700 .9rem/1 var(--display)}
-.post-top b{display:block;font-size:.95rem;line-height:1.2}
-.post-top small{font:400 .8rem/1.2 var(--cond);color:var(--ink-2)}
-.post img{aspect-ratio:4/5;object-fit:cover;width:100%}
-.caption{padding:14px;font-size:.98rem;line-height:1.5;display:flex;flex-direction:column;gap:8px}
-.caption p{margin:0}
-.caption .tags{color:var(--oxide);font:500 .9rem/1.4 var(--cond)}
-.post-foot{border-top:1px solid var(--rule);padding:10px 14px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;font:500 .82rem/1.3 var(--cond);color:var(--ink-2)}
-.post-foot b{color:var(--charcoal)}
-.note{font:400 .9rem/1.45 var(--cond);color:var(--ink-2);margin:14px 0 0}
+.band{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px .6in;background:var(--oxide);color:#fff;flex-shrink:0}
+.band .mark{font:800 13px var(--body);letter-spacing:.06em}
+.band .r{text-align:right}
+.band .eye{font:700 7.5px var(--cond);letter-spacing:.22em;text-transform:uppercase;opacity:.9}
+.band .for{font:500 8px var(--cond);opacity:.8;margin-top:2px}
 
-/* tone */
-.tone{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 28px;margin-top:26px}
-.rule{border-top:3px solid var(--charcoal);padding-top:12px}
-.rule h3{font:700 1.1rem/1.25 var(--display);margin:0 0 8px}
-.rule .do,.rule .dont{font-size:.95rem;margin:0 0 4px;padding-left:22px;position:relative}
-.rule .do::before{content:"✓";position:absolute;left:0;color:var(--sage);font-weight:700}
-.rule .dont::before{content:"✕";position:absolute;left:0;color:var(--oxide);font-weight:700}
-.rule .dont{color:var(--ink-2)}
+.hero{padding:20px .6in 6px;flex-shrink:0}
+h1{font:800 24px/1.08 var(--body);letter-spacing:-.02em;text-wrap:balance}
+h1 em{font-style:normal;color:var(--oxide)}
+.intro{margin-top:8px;font-size:10.5px;line-height:1.55;color:var(--ink-2);max-width:5.9in}
 
-/* workflow */
-.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:28px}
-.step{padding:18px 18px 18px 0;border-top:3px solid var(--oxide);position:relative}
-.step + .step{padding-left:18px;border-left:1px solid var(--rule)}
-.step .day{font:600 .78rem/1 var(--cond);letter-spacing:.14em;text-transform:uppercase;color:var(--oxide);margin-bottom:8px;display:block}
-.step h3{font:700 1.05rem/1.25 var(--display);margin:0 0 6px}
-.step p{margin:0;font-size:.95rem;color:var(--ink-2)}
-.step .hrs{display:block;margin-top:10px;font:600 .85rem/1 var(--cond);color:var(--charcoal);font-variant-numeric:tabular-nums}
-.where{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
-.where div{background:var(--white);border:1px solid var(--rule);padding:14px 16px;font-size:.96rem}
-.where b{display:block}
+/* phases */
+.phases{flex:1;display:flex;flex-direction:column;padding:0 .6in;min-height:0}
+.phase{display:grid;grid-template-columns:.62in minmax(0,1fr);column-gap:.18in;padding:16px 0;border-top:1px solid var(--line)}
+.phase:first-child{border-top:0}
+.phase.grow{flex:1}
+.rail .n{font:800 34px/.85 var(--body);color:var(--oxide);letter-spacing:-.04em}
+.rail .t{font:700 7.5px/1.3 var(--cond);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2);margin-top:7px}
+.ph-h{font:800 13.5px/1.2 var(--body);margin-bottom:3px}
+.ph-s{font-size:9.5px;color:var(--ink-2);margin-bottom:11px}
+.lbl{font:700 7px/1.2 var(--cond);letter-spacing:.18em;text-transform:uppercase;color:var(--faint);margin-bottom:5px}
 
-/* offer + footer */
-.offer{background:var(--sage);color:var(--sage-ink)}
-.offer .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:center}
-.offer h2{color:#fff}
-.offer p{margin:0;max-width:60ch}
-.offer ol{margin:12px 0 0;padding-left:1.2rem}
-.offer li{margin-bottom:4px}
-.rate{font:700 2.6rem/1 var(--display);text-align:right}
-.rate small{display:block;font:500 .9rem/1.3 var(--cond);margin-top:6px;opacity:.9}
-.sign{padding-block:22px 40px;color:var(--ink-2);font-size:.95rem}
-.sign .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px}
-.sign a{font-weight:600}
+/* phase 1 */
+.p1{display:grid;grid-template-columns:1.05fr 1.15fr .8fr;gap:.22in}
+.goal{font:700 10.5px/1.45 var(--body)}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:9px}
+.chips span{font:600 7.5px/1 var(--cond);letter-spacing:.08em;text-transform:uppercase;border:1px solid #cfc9c0;padding:4px 6px}
+.pill-list{list-style:none;padding:0;display:grid;gap:4px}
+.pill-list li{display:grid;grid-template-columns:8px minmax(0,1fr);gap:7px;align-items:baseline;font-size:9.5px;line-height:1.35}
+.pill-list li::before{content:"";width:8px;height:8px;background:var(--c);transform:translateY(1px)}
+.pill-list b{font-weight:700}
+.pill-list span{color:var(--ink-2)}
+.chan{display:grid;gap:6px;font-size:9.5px;line-height:1.35}
+.chan b{display:block;font-weight:700}
+.chan span{color:var(--ink-2)}
 
-@media (max-width:1000px){
-  .pillars{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .posts{grid-template-columns:1fr;max-width:520px}
-  .flow{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .step:nth-child(3){padding-left:0;border-left:0}
+/* phase 2 */
+.ideas{display:grid;grid-template-columns:1fr 1fr;gap:6px .16in}
+.idea{display:flex;justify-content:space-between;align-items:baseline;gap:8px;background:var(--wash);border-left:4px solid var(--c);padding:6px 9px}
+.idea b{font:700 9.5px/1.3 var(--body)}
+.idea span{font:700 6.5px/1 var(--cond);letter-spacing:.12em;text-transform:uppercase;color:var(--faint);white-space:nowrap}
+.note{margin-top:9px;font-size:8.5px;color:var(--ink-2)}
+
+/* phase 3 */
+.posts{display:grid;grid-template-columns:1fr 1fr;gap:.2in}
+.post{display:flex;flex-direction:column;border:1px solid var(--line)}
+.post .who{padding:8px 10px;border-bottom:1px solid var(--line)}
+.media{position:relative;aspect-ratio:var(--ar,3/2);overflow:hidden}
+.media img{width:100%;height:100%;object-fit:cover}
+.flag{position:absolute;left:0;bottom:8px;background:var(--oxide);color:#fff;font:700 6px/1 var(--cond);letter-spacing:.14em;text-transform:uppercase;padding:4px 10px 4px 6px;clip-path:polygon(0 0,calc(100% - 6px) 0,100% 50%,calc(100% - 6px) 100%,0 100%)}
+.cover{background:var(--sand);display:flex;flex-direction:column;justify-content:space-between;padding:16px}
+.cover .s{font:700 6.5px var(--cond);letter-spacing:.16em;text-transform:uppercase;color:var(--oxide)}
+.cover .big{font:800 30px/1 var(--body);letter-spacing:-.02em}
+.cover .sm{font:600 9.5px/1.35 var(--cond)}
+.cover .count{position:absolute;right:7px;top:7px;background:rgba(47,47,47,.75);color:#fff;font:600 6.5px/1 var(--cond);padding:3px 5px;border-radius:99px}
+.pbody{padding:9px 10px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.who{display:flex;align-items:center;gap:6px}
+.av{width:18px;height:18px;border-radius:50%;background:var(--oxide);display:grid;place-items:center;flex:none}
+.av i{width:7px;height:7px;background:#fff;clip-path:polygon(0 0,100% 0,100% 100%,40% 100%,0 60%)}
+.who b{font:700 8.5px/1.1 var(--body)}
+.who small{display:block;font:600 6.5px/1.2 var(--cond);color:var(--faint);letter-spacing:.04em}
+.cap{font-size:9px;line-height:1.5}
+.tags{font:600 8px/1.4 var(--cond);color:var(--oxide)}
+.fine{margin-top:auto;font-size:7.5px;color:var(--faint)}
+
+/* bottom */
+.terms{margin:0 .6in;display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--charcoal);color:#fff;padding:12px 16px;flex-shrink:0}
+.terms p{font-size:9.5px;line-height:1.45}
+.terms p b{font-weight:700}
+.rate{font:800 20px/1 var(--body);white-space:nowrap;text-align:right}
+.rate small{display:block;font:600 7.5px/1.3 var(--cond);opacity:.8;margin-top:3px}
+.foot{margin-top:12px;padding:9px .6in;display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);flex-shrink:0}
+.foot p{font-size:7.5px;color:var(--faint);letter-spacing:.02em}
+.foot a{font-weight:700;color:var(--ink);text-decoration:none}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--charcoal);color:#fff;font-size:13px;padding:8px 14px;border-radius:8px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+
+/* DESKTOP SCREEN */
+@media screen and (min-width:769px){
+  .page{zoom:1.5;-moz-transform:scale(1.5);-moz-transform-origin:top center;box-shadow:0 1px 3px rgba(0,0,0,.08),0 20px 60px rgba(0,0,0,.07);flex-shrink:0}
+  @supports (-moz-appearance:none){.page{margin-bottom:50% !important}}
 }
-@media (max-width:760px){
-  .hero .wrap{grid-template-columns:1fr}
-  .hero-img{aspect-ratio:16/10;clip-path:none}
-  .tone,.where{grid-template-columns:1fr}
-  .offer .wrap{grid-template-columns:1fr}
-  .rate{text-align:left}
+/* PRINT */
+@media print{
+  body{background:#fff !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .no-print{display:none !important}
+  .wrap{display:block;padding:0}
+  .page{zoom:1 !important;box-shadow:none !important;width:8.5in !important;height:11in !important;page-break-inside:avoid}
 }
-@media (max-width:480px){
-  .pillars,.flow{grid-template-columns:1fr}
-  .step,.step + .step{padding-left:0;border-left:0}
+/* MOBILE SCREEN */
+@media screen and (max-width:768px){
+  html,body{max-width:100%;overflow-x:hidden;background:#fff}
+  .bar{padding:1rem}
+  .bar > div{flex-direction:column;align-items:stretch}
+  .bar .btn{flex:1 1 45%;text-align:center;font-size:13px}
+  .wrap{padding:0}
+  .page{width:100%;height:auto;overflow:visible}
+  .band{padding:14px 1.25rem;flex-wrap:wrap}
+  .band .eye{font-size:10px} .band .for{font-size:11px} .band .mark{font-size:15px}
+  .hero{padding:20px 1.25rem 8px}
+  h1{font-size:clamp(25px,7.5vw,32px)}
+  .intro{font-size:16px}
+  .phases{padding:0 1.25rem}
+  .phase{grid-template-columns:1fr;row-gap:10px;padding:20px 0}
+  .rail{display:flex;align-items:baseline;gap:10px}
+  .rail .t{margin-top:0;font-size:10px}
+  .ph-h{font-size:18px} .ph-s{font-size:14px}
+  .lbl{font-size:10px}
+  .p1,.ideas,.posts{grid-template-columns:1fr}
+  .p1{gap:16px}
+  .goal{font-size:15px}
+  .chips span{font-size:11px}
+  .pill-list li,.chan{font-size:14px}
+  .idea b{font-size:14px} .idea span{font-size:9.5px}
+  .note{font-size:13px}
+  .who b{font-size:13px} .who small{font-size:10px}
+  .cap{font-size:14px} .tags{font-size:12px} .fine{font-size:11px}
+  .cover .big{font-size:24px} .cover .sm{font-size:11px} .cover .s{font-size:9px}
+  .terms{margin:8px 1.25rem 0;flex-direction:column;align-items:flex-start}
+  .terms p{font-size:14px}
+  .rate{text-align:left;font-size:26px} .rate small{font-size:11px}
+  .foot{padding:14px 1.25rem;flex-direction:column;gap:4px}
+  .foot p{font-size:11px}
 }
+@media (prefers-reduced-motion:reduce){*{transition:none !important}}
 </style>
 </head>
 <body>
 
-<header class="hero gut">
-  <div class="wrap">
-    <div>
-      <div class="meta"><span class="label">For PROSPECT Concrete Forming</span><span class="label">From Chris Hornak</span><span class="label">Nov 30, 2026</span></div>
-      <h1>Your site already has the <b>content plan.</b></h1>
-      <p>Your Selected Work section names three things: Geometry, Coordination and Sequencing. Clients, engineers and lenders all care about those three. Social can run on the same words and the same kind of photos.</p>
-      <p class="find">prospectcf.ca has no social links yet, so this plan starts from zero: which accounts, what to post, how it sounds, and how it fits in 4 hours a week.</p>
+<nav aria-label="Document controls" class="bar no-print">
+  <div>
+    <span class="lab">Social media plan &middot; PROSPECT Concrete Forming</span>
+    <div class="btns">
+      <a class="btn" href="https://chrishornak.com/work" target="_blank" rel="noopener">See my work</a>
+      <button type="button" class="btn" id="shareBtn">Share</button>
+      <button type="button" class="btn primary" onclick="window.print()">Print / Save PDF</button>
     </div>
-    <img class="hero-img" src="/docs/prospect/img/geometry.jpg" alt="A round opening cast in a concrete wall, with a red ladder seen through it" width="1100" height="1012">
   </div>
-</header>
+</nav>
 
-<section class="gut" aria-labelledby="p-title">
-  <div class="wrap">
-    <span class="chev">01 · Content pillars</span>
-    <h2 id="p-title" style="margin-top:16px">Five things to post about, and who each one is for</h2>
-    <p class="sub">The first three come straight from your homepage. The last two cover what your site says about layout, and the skilled crew you want to hire.</p>
-    <div class="pillars">
-      <article class="pillar">
-        <img src="/docs/prospect/img/geometry.jpg" alt="" width="1100" height="1012" loading="lazy">
-        <div class="pillar-body">
-          <h3>Geometry</h3>
-          <p>Non-standard shapes, openings and curves, and how the layout was controlled.</p>
-          <div class="who"><span>Clients</span><span>Engineers</span></div>
-          <span class="src">Your site: "Controlled layout within non-standard structural geometry."</span>
-        </div>
-      </article>
-      <article class="pillar">
-        <img src="/docs/prospect/img/coordination.jpg" alt="" width="1100" height="1012" loading="lazy">
-        <div class="pillar-body">
-          <h3>Coordination</h3>
-          <p>Tight sites and restricted excavations, and how the scope fit the schedule.</p>
-          <div class="who"><span>Clients</span><span>Lenders</span></div>
-          <span class="src">Your site: "Coordinated sequencing within restricted excavation conditions."</span>
-        </div>
-      </article>
-      <article class="pillar">
-        <img src="/docs/prospect/img/sequencing.jpg" alt="" width="1100" height="1511" loading="lazy">
-        <div class="pillar-body">
-          <h3>Sequencing</h3>
-          <p>What happens before the pour: staging, embeds and checks.</p>
-          <div class="who"><span>Engineers</span><span>Lenders</span></div>
-          <span class="src">Your site: "Staged preparation for reliable concrete infill."</span>
-        </div>
-      </article>
-      <article class="pillar">
-        <img src="/docs/prospect/img/scope.jpg" alt="" width="1100" height="645" loading="lazy">
-        <div class="pillar-body">
-          <h3>Layout</h3>
-          <p>In-house construction layout and engineered formwork, shown from drawing to field.</p>
-          <div class="who"><span>Engineers</span><span>Clients</span></div>
-          <span class="src">Your site: "In-house construction layout and engineered formwork solutions."</span>
-        </div>
-      </article>
-      <article class="pillar">
-        <div class="ph">Crew photos come from your team, with each person's OK.</div>
-        <div class="pillar-body">
-          <h3>The crew</h3>
-          <p>Roles, skills and how the field crew and office work together. This is the hiring pillar.</p>
-          <div class="who"><span>Trades</span></div>
-          <span class="src">Your site: "an experienced field crew and office team working together."</span>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
+<main class="wrap">
+  <article class="page">
 
-<section class="alt gut" aria-labelledby="s-title">
-  <div class="wrap">
-    <span class="chev">02 · Sample posts</span>
-    <h2 id="s-title" style="margin-top:16px">Three first posts, from the photos on your site</h2>
-    <p class="sub">Short, factual, and close to the way your homepage already talks.</p>
-    <div class="posts">
-      <article class="post">
-        <div class="post-top"><span class="avatar" aria-hidden="true">P</span><div><b>PROSPECT Concrete Forming</b><small>Geometry</small></div></div>
-        <img src="/docs/prospect/img/geometry.jpg" alt="A round opening cast in a concrete wall" width="1100" height="1012" loading="lazy">
-        <div class="caption">
-          <p>Round opening, cast in place.</p>
-          <p>Non-standard geometry starts with layout. The form, the reinforcement and the pour all have to land where the drawings put the opening.</p>
-          <p class="tags">#concreteforming #formwork #Toronto</p>
+    <header class="band">
+      <span class="mark">PROSPECT</span>
+      <div class="r"><p class="eye">Social media plan &middot; Draft 1</p><p class="for">Prepared by Chris Hornak &middot; Nov 30, 2026</p></div>
+    </header>
+
+    <div class="hero">
+      <h1>Show the work behind <em>Geometry, Coordination and Sequencing.</em></h1>
+      <p class="intro">Your Selected Work section already names what clients, engineers and lenders care about. This plan turns those words and your crew's site photos into posts, in three phases. prospectcf.ca has no social accounts linked yet, so we start from zero.</p>
+    </div>
+
+    <div class="phases">
+
+      <section class="phase" aria-labelledby="p1">
+        <div class="rail"><p class="n">1</p><p class="t">Plan the strategy</p></div>
+        <div>
+          <h2 class="ph-h" id="p1">Who we talk to, what we talk about, and where</h2>
+          <p class="ph-s">Agreed with you and your designer in week one.</p>
+          <div class="p1">
+            <div>
+              <p class="lbl">Goal</p>
+              <p class="goal">Clients, engineers and lenders trust the work. Skilled trades want to join the crew.</p>
+              <div class="chips"><span>Clients</span><span>Engineers</span><span>Lenders</span><span>Trades</span></div>
+            </div>
+            <div>
+              <p class="lbl">Five content pillars</p>
+              <ul class="pill-list">
+                <li style="--c:var(--oxide)"><span><b>Geometry</b> &middot; hard shapes, exact layout</span></li>
+                <li style="--c:var(--sage)"><span><b>Coordination</b> &middot; tight sites, the schedule</span></li>
+                <li style="--c:var(--charcoal)"><span><b>Sequencing</b> &middot; before the pour</span></li>
+                <li style="--c:var(--oxide-lt)"><span><b>Layout</b> &middot; drawing to field</span></li>
+                <li style="--c:var(--sand)"><span><b>The crew</b> &middot; roles, for hiring</span></li>
+              </ul>
+            </div>
+            <div>
+              <p class="lbl">Channels</p>
+              <div class="chan"><p><b>LinkedIn</b><span>Clients, engineers, lenders</span></p><p><b>Instagram</b><span>The crew and hiring</span></p></div>
+            </div>
+          </div>
         </div>
-        <div class="post-foot"><span><b>Pillar:</b> Geometry</span><span><b>For:</b> clients, engineers</span></div>
-      </article>
-      <article class="post">
-        <div class="post-top"><span class="avatar" aria-hidden="true">P</span><div><b>PROSPECT Concrete Forming</b><small>Coordination</small></div></div>
-        <img src="/docs/prospect/img/coordination.jpg" alt="Reinforcement inside a deep, narrow excavation" width="1100" height="1012" loading="lazy">
-        <div class="caption">
-          <p>Restricted excavation. Full reinforcement.</p>
-          <p>On a tight site the order of work is the plan. We sequence forming, rebar and placement around the excavation and the other trades.</p>
-          <p class="tags">#ICI #civilinfrastructure #rebar</p>
+      </section>
+
+      <section class="phase" aria-labelledby="p2">
+        <div class="rail"><p class="n">2</p><p class="t">Ideation</p></div>
+        <div>
+          <h2 class="ph-h" id="p2">Post ideas from each pillar</h2>
+          <p class="ph-s">Each idea has a format and a photo your crew can take on a normal site day.</p>
+          <div class="ideas">
+            <div class="idea" style="--c:var(--oxide)"><b>Round opening, cast in place</b><span>Photo</span></div>
+            <div class="idea" style="--c:var(--sage)"><b>Restricted excavation, full rebar</b><span>Photo</span></div>
+            <div class="idea" style="--c:var(--charcoal)"><b>Before the pour: staging and checks</b><span>Carousel</span></div>
+            <div class="idea" style="--c:var(--oxide-lt)"><b>From the drawing to the field</b><span>Before / after</span></div>
+            <div class="idea" style="--c:var(--sand)"><b>Crew series: one role, one site</b><span>Photo + quote</span></div>
+            <div class="idea" style="--c:var(--sage)"><b>The full scope in one post</b><span>Carousel</span></div>
+            <div class="idea" style="--c:var(--oxide)"><b>Columns, foundations, slabs, towers, walls</b><span>Text tile</span></div>
+            <div class="idea" style="--c:var(--charcoal)"><b>A pour day, start to finish</b><span>Short video</span></div>
+          </div>
+          <p class="note">Each week the site lead sends photos. I match them to an idea, write the post, and your team checks the facts.</p>
         </div>
-        <div class="post-foot"><span><b>Pillar:</b> Coordination</span><span><b>For:</b> clients, lenders</span></div>
-      </article>
-      <article class="post">
-        <div class="post-top"><span class="avatar" aria-hidden="true">P</span><div><b>PROSPECT Concrete Forming</b><small>Sequencing</small></div></div>
-        <img src="/docs/prospect/img/sequencing.jpg" alt="Reinforcing bars set inside an embedded pipe before concrete infill" width="1100" height="1511" loading="lazy">
-        <div class="caption">
-          <p>Before the infill.</p>
-          <p>Staged preparation inside the embedded pipe, so the concrete fills reliably and the reinforcement stays where it was specified.</p>
-          <p class="tags">#concreteconstruction #Ontario</p>
+      </section>
+
+      <section class="phase grow" aria-labelledby="p3">
+        <div class="rail"><p class="n">3</p><p class="t">Example posts</p></div>
+        <div style="display:flex;flex-direction:column">
+          <h2 class="ph-h" id="p3">The first two ideas, made with your own photos</h2>
+          <p class="ph-s">Week two: a photo post on Tuesday, a carousel on Friday.</p>
+          <div class="posts">
+            <article class="post">
+              <div class="who"><span class="av" aria-hidden="true"><i></i></span><div><b>prospectcf</b><small>Photo post &middot; Tue</small></div></div>
+              <div class="media"><img src="/docs/prospect/img/geometry.jpg" alt="A round opening cast in a concrete wall, with a red ladder seen through it" width="1100" height="1012"><span class="flag">Geometry</span></div>
+              <div class="pbody">
+                <p class="cap">Round opening, cast in place. Non-standard geometry starts with layout. The form, the rebar and the pour all have to land where the drawings put it.</p>
+                <p class="tags">#concreteforming #formwork #Toronto</p>
+              </div>
+            </article>
+            <article class="post">
+              <div class="who"><span class="av" aria-hidden="true"><i></i></span><div><b>prospectcf</b><small>Carousel &middot; Fri</small></div></div>
+              <div class="media cover"><span class="count">1/5</span><span class="s">Sequencing</span><span class="big">Before the pour.</span><span class="sm">What we stage and check before concrete goes in &rarr;</span></div>
+              <div class="pbody">
+                <p class="cap">Most of a good pour happens before the truck arrives. Swipe for what we stage and check first.</p>
+                <p class="tags">#concreteconstruction #Ontario</p>
+              </div>
+            </article>
+          </div>
+          <p class="fine" style="margin-top:8px">Sample captions. Your team confirms every technical fact before anything is posted.</p>
         </div>
-        <div class="post-foot"><span><b>Pillar:</b> Sequencing</span><span><b>For:</b> engineers, lenders</span></div>
-      </article>
+      </section>
     </div>
-    <p class="note">Sample captions. Your team confirms every technical fact before anything is posted.</p>
-  </div>
-</section>
 
-<section class="gut" aria-labelledby="t-title">
-  <div class="wrap">
-    <span class="chev">03 · Tone of voice</span>
-    <h2 id="t-title" style="margin-top:16px">How PROSPECT sounds</h2>
-    <p class="sub">Taken from your homepage: short lines, exact terms, no hype. These rules keep every post that way, whoever writes it.</p>
-    <div class="tone">
-      <div class="rule"><h3>Name the element, the condition, the method</h3><p class="do">"Wall pour, restricted excavation, staged placement."</p><p class="dont">"Another great day on site!"</p></div>
-      <div class="rule"><h3>Use the trade's words, then explain once</h3><p class="do">"ICI work: industrial, commercial and institutional buildings."</p><p class="dont">Jargon with no explanation for the lender reading it.</p></div>
-      <div class="rule"><h3>Show the work, skip the adjectives</h3><p class="do">A clean photo and one plain sentence.</p><p class="dont">"Amazing," "proud," "excited," "world-class."</p></div>
-      <div class="rule"><h3>Safety is visible in every photo</h3><p class="do">PPE on, edges protected, a clean site.</p><p class="dont">A strong shot that shows a missing harness.</p></div>
+    <div class="terms">
+      <p><b>Phases 1 and 2 take the first week.</b> Posting starts in week two, twice a week, with a short monthly look at what got seen.</p>
+      <div class="rate">$40/hr<small>4 hrs a week, ongoing</small></div>
     </div>
-  </div>
-</section>
 
-<section class="alt gut" aria-labelledby="w-title">
-  <div class="wrap">
-    <span class="chev">04 · Workflow</span>
-    <h2 id="w-title" style="margin-top:16px">Two posts a week, in 4 hours</h2>
-    <p class="sub">The field crew already takes photos. This turns them into posts without adding work to the site.</p>
-    <div class="flow">
-      <div class="step"><span class="day">Monday</span><h3>Photos in</h3><p>The site lead drops 5 to 10 photos in a shared folder, with one line each on what it shows.</p><span class="hrs">Crew: 10 min</span></div>
-      <div class="step"><span class="day">Tuesday</span><h3>Pick and write</h3><p>I pick two, match them to a pillar and write the captions to the tone guide.</p><span class="hrs">Me: 2 hrs</span></div>
-      <div class="step"><span class="day">Wednesday</span><h3>Check and set</h3><p>Your team checks the facts. Your designer sets anything that needs a graphic.</p><span class="hrs">Me: 1 hr</span></div>
-      <div class="step"><span class="day">Thu + Fri</span><h3>Post and review</h3><p>Posts go out. Once a month, a short look at what got seen and by whom.</p><span class="hrs">Me: 1 hr</span></div>
-    </div>
-    <div class="where">
-      <div><b>LinkedIn first</b>Clients, engineers and lenders are there. It's the credibility account.</div>
-      <div><b>Instagram second</b>The site photos work well there, and it reaches the trades you want to hire.</div>
-    </div>
-  </div>
-</section>
+    <footer class="foot">
+      <p>Prepared by Chris Hornak for PROSPECT Concrete Forming. Photos are PROSPECT's own, from prospectcf.ca.</p>
+      <p><a href="https://chrishornak.com/hire">chrishornak.com/hire</a></p>
+    </footer>
+  </article>
+</main>
 
-<section class="offer gut" aria-label="Offer">
-  <div class="wrap">
-    <div>
-      <h2>The first two weeks</h2>
-      <ol>
-        <li>Review the site and brand, and set the account names and bios.</li>
-        <li>Agree the pillars and tone guide with you and your designer.</li>
-        <li>Set up the photo folder and the weekly rhythm.</li>
-        <li>Publish the first posts.</li>
-      </ol>
-    </div>
-    <div class="rate">$40/hr<small>4 hrs a week, ongoing</small></div>
-  </div>
-</section>
-
-<footer class="sign gut">
-  <div class="wrap">
-    <span>Made by Chris Hornak from prospectcf.ca, Nov 30, 2026. Photos are PROSPECT's own.</span>
-    <a href="https://chrishornak.com/hire">chrishornak.com/hire</a>
-  </div>
-</footer>
+<div class="toast no-print" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function () {
+  var t = document.getElementById('toast');
+  function show(msg) { t.textContent = msg; t.classList.add('show'); setTimeout(function () { t.classList.remove('show'); }, 2200); }
+  var btn = document.getElementById('shareBtn');
+  btn.addEventListener('click', function () {
+    var url = location.href;
+    if (navigator.share) {
+      navigator.share({ title: document.title, url: url }).catch(function () {});
+    } else if (navigator.clipboard) {
+      navigator.clipboard.writeText(url).then(function () { show('Link copied'); }, function () { show(url); });
+    } else {
+      show(url);
+    }
+  });
+})();
+</script>
 </body>
 </html>
