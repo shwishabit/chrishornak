@@ -1,5 +1,5 @@
 {
- "savedAt": "2026-11-19",
+ "savedAt": "2026-11-30",
  "note": "ac-fixtures score baseline: per check per split, plus each site’s yeses and trade word. score --gate fails when a check gets more wrong cells than this.",
  "cells": {
   "dev": {
@@ -148,10 +148,10 @@
     "uncNo": 0
    },
    "ask": {
-    "tp": 48,
+    "tp": 49,
     "fp": 0,
     "fn": 2,
-    "tn": 8,
+    "tn": 7,
     "uncYes": 0,
     "uncNo": 0
    },
@@ -344,7 +344,13 @@
    "unclear": [],
    "trade": "Auto Repair",
    "ask": null,
-   "siteType": "service"
+   "siteType": "service",
+   "cta": {
+    "text": "Contact Us",
+    "goes": "contact",
+    "clear": true,
+    "href": "/contact-us/"
+   }
   },
   "directiveconsulting.com": {
    "yes": [
@@ -366,7 +372,13 @@
    "unclear": [],
    "trade": "Agency",
    "ask": "Unlock My Audit",
-   "siteType": "service"
+   "siteType": "service",
+   "cta": {
+    "text": "Explore Partnership",
+    "goes": "booking",
+    "clear": false,
+    "href": "https://directiveconsulting.com/book-intro-call/"
+   }
   },
   "directom.com": {
    "yes": [
@@ -390,12 +402,19 @@
    "unclear": [],
    "trade": "Agency",
    "ask": "Get My Free Strategic Audit",
-   "siteType": "service"
+   "siteType": "service",
+   "cta": {
+    "text": "Talk with a strategist today",
+    "goes": "form",
+    "clear": true,
+    "href": "#footer_cta"
+   }
   },
   "disruptiveadvertising.com": {
    "yes": [
     "about",
     "address",
+    "ask",
     "credentials",
     "focus",
     "https",
@@ -410,8 +429,14 @@
    ],
    "unclear": [],
    "trade": "Agency",
-   "ask": null,
-   "siteType": "service"
+   "ask": "Get Your Free Marketing Audit",
+   "siteType": "service",
+   "cta": {
+    "text": "Get Your Free Marketing Audit",
+    "goes": "other",
+    "clear": true,
+    "href": null
+   }
   },
   "egconley.com": {
    "yes": [
@@ -427,7 +452,13 @@
    "unclear": [],
    "trade": "Accounting Firm",
    "ask": "Schedule A Consultation",
-   "siteType": "service"
+   "siteType": "service",
+   "cta": {
+    "text": "Schedule A Consultation",
+    "goes": "form",
+    "clear": true,
+    "href": null
+   }
   },
   "findoncpa.com": {
    "yes": [
@@ -448,7 +479,13 @@
    "unclear": [],
    "trade": "Accounting Firm",
    "ask": "BOOK A CONSULTATION",
-   "siteType": "service"
+   "siteType": "service",
+   "cta": {
+    "text": "BOOK A CONSULTATION",
+    "goes": "info",
+    "clear": true,
+    "href": "/pages/top-accounting-firm-pittsburgh-pennsylvania"
+   }
   },
   "frewplumbing.com": {
    "yes": [
@@ -466,7 +503,13 @@
    "unclear": [],
    "trade": "Plumbing",
    "ask": "CALL NOW 412-761-5711",
-   "siteType": "service"
+   "siteType": "service",
+   "cta": {
+    "text": "CALL NOW 412-761-5711",
+    "goes": "call",
+    "clear": true,
+    "href": "tel:412-761-5711"
+   }
   },
   "gleasonfamilydentistry.com": {
    "yes": [
@@ -482,7 +525,13 @@
    "unclear": [],
    "trade": "Dentistry",
    "ask": null,
-   "siteType": "service"
+   "siteType": "service",
+   "cta": {
+    "text": "Our Services",
+    "goes": "info",
+    "clear": false,
+    "href": "https://gleasonfamilydentistry.com/services"
+   }
   },
   "grazemarketing.com": {
    "yes": [
@@ -501,7 +550,13 @@
    "unclear": [],
    "trade": "Agency",
    "ask": "GET STARTED",
-   "siteType": "service"
+   "siteType": "service",
+   "cta": {
+    "text": "GET STARTED",
+    "goes": "contact",
+    "clear": false,
+    "href": "/contact/"
+   }
   },
   "group8a.com": {
    "yes": [
@@ -518,7 +573,13 @@
    "unclear": [],
    "trade": "Agency",
    "ask": "Let's Talk",
-   "siteType": "service"
+   "siteType": "service",
+   "cta": {
+    "text": "LETS CONNECT",
+    "goes": "contact",
+    "clear": false,
+    "href": "/pages/contact-us"
+   }
   },
   "hawkemedia.com": {
    "yes": [
@@ -540,7 +601,13 @@
    "unclear": [],
    "trade": "Agency",
    "ask": "Let's Talk",
-   "siteType": "service"
+   "siteType": "service",
+   "cta": {
+    "text": "Let's Talk",
+    "goes": "form",
+    "clear": false,
+    "href": "https://hawkemedia.com/free-consultation"
+   }
   },
   "ignitevisibility.com": {
    "yes": [
@@ -563,7 +630,13 @@
    "unclear": [],
    "trade": "Agency",
    "ask": "Get Started",
-   "siteType": "service"
+   "siteType": "service",
+   "cta": {
+    "text": "SPEAK WITH AN EXPERT",
+    "goes": "contact",
+    "clear": true,
+    "href": "https://go.ignitevisibility.com/contact-us/"
+   }
   },
   "kabodnar.com": {
    "yes": [
@@ -583,7 +656,13 @@
    "unclear": [],
    "trade": "Attorney",
    "ask": "Facing a Legal Issue? Let's talk solutions",
-   "siteType": "service"
+   "siteType": "service",
+   "cta": {
+    "text": "REACH OUT TO ME",
+    "goes": "other",
+    "clear": true,
+    "href": "#consultation"
+   }
   },
   "lagourmandinebakery.com": {
    "yes": [
@@ -598,7 +677,13 @@
    "unclear": [],
    "trade": "Bakery",
    "ask": "Order Now!",
-   "siteType": "service"
+   "siteType": "service",
+   "cta": {
+    "text": "Email Us",
+    "goes": "contact",
+    "clear": true,
+    "href": "mailto:&#108;&#97;&#119;&#114;&#101;&#110;&#99;&#101;&#118;&#105;&#108;&#108;&#101;&#64;&#108;&#97;&#103;&#111;&#117;&#114;&#109;&#97;&#110;&#100;&#105;&#110;&#101;&#98;&#97;&#107;&#101;&#114;&#121;&#46;&#99;&#111;&#109;"
+   }
   },
   "lebovitzlaw.com": {
    "yes": [
@@ -622,7 +707,13 @@
    "unclear": [],
    "trade": "Attorneys",
    "ask": "Schedule a Consultation",
-   "siteType": "service"
+   "siteType": "service",
+   "cta": {
+    "text": "Schedule a Consultation",
+    "goes": "contact",
+    "clear": true,
+    "href": "/contact-us/"
+   }
   },
   "lewishairsalon.com": {
    "yes": [
@@ -636,7 +727,13 @@
    "unclear": [],
    "trade": "salon",
    "ask": "Book online",
-   "siteType": "service"
+   "siteType": "service",
+   "cta": {
+    "text": "Book an Appointment",
+    "goes": "booking",
+    "clear": true,
+    "href": "/book-online"
+   }
   },
   "nogood.io": {
    "yes": [
@@ -657,7 +754,13 @@
    "unclear": [],
    "trade": "Agency",
    "ask": "Get Started",
-   "siteType": "service"
+   "siteType": "service",
+   "cta": {
+    "text": "Contact us",
+    "goes": "contact",
+    "clear": true,
+    "href": "https://nogood.io/contact-us/"
+   }
   },
   "paperboxseo.com": {
    "yes": [
@@ -680,7 +783,13 @@
    "unclear": [],
    "trade": "Agency",
    "ask": "Schedule a Call",
-   "siteType": "service"
+   "siteType": "service",
+   "cta": {
+    "text": "Get My Free SEO & AI Visibility Analysis",
+    "goes": "info",
+    "clear": true,
+    "href": "https://forms.paperboxseo.com/aivisibility-912431"
+   }
   },
   "pghdma.com": {
    "yes": [
@@ -703,7 +812,13 @@
    "unclear": [],
    "trade": "Agency",
    "ask": "Get a Free Consultation",
-   "siteType": "service"
+   "siteType": "service",
+   "cta": {
+    "text": "Start a Project",
+    "goes": "contact",
+    "clear": true,
+    "href": "/contact-us/"
+   }
   },
   "powerdigitalmarketing.com": {
    "yes": [
@@ -727,7 +842,13 @@
    "unclear": [],
    "trade": "Agency",
    "ask": "Lock in a free audit before you go.",
-   "siteType": "service"
+   "siteType": "service",
+   "cta": {
+    "text": "All Marketplaces",
+    "goes": "info",
+    "clear": false,
+    "href": "https://powerdigitalmarketing.com/marketplaces/"
+   }
   },
   "powermarketingcompany.com": {
    "yes": [
@@ -745,7 +866,13 @@
    "unclear": [],
    "trade": "Marketing Company",
    "ask": null,
-   "siteType": "service"
+   "siteType": "service",
+   "cta": {
+    "text": "CONTACT",
+    "goes": "contact",
+    "clear": true,
+    "href": "https://www.powermarketingcompany.com/contact"
+   }
   },
   "proudfoot-services.com": {
    "yes": [
@@ -767,7 +894,13 @@
    "unclear": [],
    "trade": "Plumbing",
    "ask": "SCHEDULE SERVICE",
-   "siteType": "service"
+   "siteType": "service",
+   "cta": {
+    "text": "Call Us",
+    "goes": "call",
+    "clear": true,
+    "href": "tel: 1-888-461-2198"
+   }
   },
   "reimaginemainstreet.com": {
    "yes": [
@@ -788,7 +921,13 @@
    ],
    "trade": "design services",
    "ask": null,
-   "siteType": "service"
+   "siteType": "service",
+   "cta": {
+    "text": "CONTACT RMS",
+    "goes": "contact",
+    "clear": true,
+    "href": "https://reimaginemainstreet.com/contact-us/"
+   }
   },
   "rootstopetalsstudio.com": {
    "yes": [
@@ -809,7 +948,13 @@
    "unclear": [],
    "trade": "Florist",
    "ask": "Continue shopping",
-   "siteType": "ecommerce"
+   "siteType": "ecommerce",
+   "cta": {
+    "text": "Join the Flower Club!",
+    "goes": "shop",
+    "clear": true,
+    "href": "/collections/flowerclub"
+   }
   },
   "ruffingautomotive.com": {
    "yes": [
@@ -829,7 +974,13 @@
    "unclear": [],
    "trade": "Auto Repair",
    "ask": "Call to Schedule",
-   "siteType": "service"
+   "siteType": "service",
+   "cta": {
+    "text": "Call to Schedule",
+    "goes": "call",
+    "clear": true,
+    "href": "tel:4125619911"
+   }
   },
   "schultheisbros.com": {
    "yes": [
@@ -853,7 +1004,13 @@
    "unclear": [],
    "trade": "Roofing",
    "ask": "Schedule Service",
-   "siteType": "service"
+   "siteType": "service",
+   "cta": {
+    "text": "Schedule Service",
+    "goes": "other",
+    "clear": true,
+    "href": null
+   }
   },
   "seerinteractive.com": {
    "yes": [
@@ -873,7 +1030,13 @@
    "unclear": [],
    "trade": "agency",
    "ask": "Let's Talk",
-   "siteType": "service"
+   "siteType": "service",
+   "cta": {
+    "text": "Let's get started →",
+    "goes": "contact",
+    "clear": false,
+    "href": "https://www.seerinteractive.com/contact"
+   }
   },
   "siegemedia.com": {
    "yes": [
@@ -894,7 +1057,13 @@
    "unclear": [],
    "trade": "Agency",
    "ask": "Lets Talk",
-   "siteType": "service"
+   "siteType": "service",
+   "cta": {
+    "text": "Get an Assessment",
+    "goes": "info",
+    "clear": true,
+    "href": "https://www.siegemedia.com/business-form"
+   }
   },
   "singlegrain.com": {
    "yes": [
@@ -915,7 +1084,13 @@
    "unclear": [],
    "trade": "Agency",
    "ask": "Talk to an Expert",
-   "siteType": "service"
+   "siteType": "service",
+   "cta": {
+    "text": "Talk to an Expert",
+    "goes": "other",
+    "clear": true,
+    "href": "javascript:;"
+   }
   },
   "smartsites.com": {
    "yes": [
@@ -938,7 +1113,13 @@
    "unclear": [],
    "trade": "Agency",
    "ask": "Get a free proposal",
-   "siteType": "service"
+   "siteType": "service",
+   "cta": {
+    "text": "Get a free proposal",
+    "goes": "contact",
+    "clear": true,
+    "href": "https://www.smartsites.com/contact/"
+   }
   },
   "studioboothsalon.com": {
    "yes": [
@@ -960,7 +1141,13 @@
    "unclear": [],
    "trade": "hair salon",
    "ask": "Book Now",
-   "siteType": "service"
+   "siteType": "service",
+   "cta": {
+    "text": "Book Now",
+    "goes": "other",
+    "clear": true,
+    "href": "https://login.meevo.com/studiobooth/ob?locationId=103427"
+   }
   },
   "swiftgrowth.marketing": {
    "yes": [
@@ -980,7 +1167,13 @@
    "unclear": [],
    "trade": "Studio",
    "ask": "Start a Conversation",
-   "siteType": "service"
+   "siteType": "service",
+   "cta": {
+    "text": "Start a Conversation",
+    "goes": "contact",
+    "clear": true,
+    "href": "/contact"
+   }
   },
   "threeriversdent.com": {
    "yes": [
@@ -997,7 +1190,8 @@
    "unclear": [],
    "trade": "dent removal services",
    "ask": null,
-   "siteType": "service"
+   "siteType": "service",
+   "cta": null
   },
   "thriveagency.com": {
    "yes": [
@@ -1020,8 +1214,14 @@
    ],
    "unclear": [],
    "trade": "Agency",
-   "ask": "GET FREE PROPOSAL",
-   "siteType": "service"
+   "ask": "SEND MY FREE PROPOSAL",
+   "siteType": "service",
+   "cta": {
+    "text": "SPEAK WITH AN INTERNET MARKETING CONSULTANT",
+    "goes": "contact",
+    "clear": true,
+    "href": "/contact/"
+   }
   },
   "tjdentalpa.com": {
    "yes": [
@@ -1034,7 +1234,8 @@
    "unclear": [],
    "trade": "Dental",
    "ask": null,
-   "siteType": "service"
+   "siteType": "service",
+   "cta": null
   },
   "victoriousseo.com": {
    "yes": [
@@ -1058,7 +1259,13 @@
    "unclear": [],
    "trade": "Agency",
    "ask": "Book a Call",
-   "siteType": "service"
+   "siteType": "service",
+   "cta": {
+    "text": "Get pricing",
+    "goes": "other",
+    "clear": true,
+    "href": "#CTA"
+   }
   },
   "wahlheatingandcooling.com": {
    "yes": [
@@ -1081,7 +1288,13 @@
    "unclear": [],
    "trade": "Plumbing",
    "ask": "Schedule Service Book",
-   "siteType": "service"
+   "siteType": "service",
+   "cta": {
+    "text": "Call (412) 276-9245",
+    "goes": "call",
+    "clear": true,
+    "href": "tel:4122769245"
+   }
   },
   "webfx.com": {
    "yes": [
@@ -1104,7 +1317,13 @@
    "unclear": [],
    "trade": "Agency",
    "ask": "Get a Proposal",
-   "siteType": "service"
+   "siteType": "service",
+   "cta": {
+    "text": "Get My Free Proposal",
+    "goes": "form",
+    "clear": true,
+    "href": null
+   }
   },
   "wildrisebakery.com": {
    "yes": [
@@ -1114,7 +1333,8 @@
    "unclear": [],
    "trade": "Bakery",
    "ask": null,
-   "siteType": "service"
+   "siteType": "service",
+   "cta": null
   },
   "mtviewroofing.com": {
    "yes": [
@@ -1133,7 +1353,13 @@
    "unclear": [],
    "trade": "Roofing",
    "ask": "Call Now",
-   "siteType": "service"
+   "siteType": "service",
+   "cta": {
+    "text": "Learn About Roof Types We DO",
+    "goes": "info",
+    "clear": false,
+    "href": "https://mtviewroofing.com/types-of-roofs-we-do/"
+   }
   },
   "idahoroofingcontractors.com": {
    "yes": [
@@ -1159,7 +1385,13 @@
    ],
    "trade": "Roofing",
    "ask": "Request A quote",
-   "siteType": "service"
+   "siteType": "service",
+   "cta": {
+    "text": "Request A quote",
+    "goes": "contact",
+    "clear": true,
+    "href": "/contact-us/"
+   }
   },
   "peakroofingidaho.com": {
    "yes": [
@@ -1182,7 +1414,13 @@
    "unclear": [],
    "trade": "Roofing",
    "ask": "Get a Free Roof Inspection",
-   "siteType": "service"
+   "siteType": "service",
+   "cta": {
+    "text": "Free Inspection",
+    "goes": "contact",
+    "clear": true,
+    "href": "/contact-us"
+   }
   },
   "allandalevetclinic.com": {
    "yes": [
@@ -1201,7 +1439,13 @@
    "unclear": [],
    "trade": "Veterinary",
    "ask": "Request Appointment",
-   "siteType": "service"
+   "siteType": "service",
+   "cta": {
+    "text": "Request Appointment",
+    "goes": "booking",
+    "clear": true,
+    "href": "/forms/appointment.html"
+   }
   },
   "farwestvet.com": {
    "yes": [
@@ -1217,7 +1461,8 @@
    "unclear": [],
    "trade": "Veterinary",
    "ask": "Request Appointment",
-   "siteType": "service"
+   "siteType": "service",
+   "cta": null
   },
   "staroftexasvet.com": {
    "yes": [
@@ -1236,7 +1481,13 @@
    "unclear": [],
    "trade": "veterinary care",
    "ask": "Request Appointment",
-   "siteType": "service"
+   "siteType": "service",
+   "cta": {
+    "text": "Request Appointment",
+    "goes": "other",
+    "clear": true,
+    "href": "https://app.vello.idexx.com/book/staroftexasvet"
+   }
   },
   "center4chiropractic.com": {
    "yes": [
@@ -1253,7 +1504,13 @@
    "unclear": [],
    "trade": "Chiropractic",
    "ask": "Schedule Online",
-   "siteType": "service"
+   "siteType": "service",
+   "cta": {
+    "text": "SCHEDULE NOW",
+    "goes": "booking",
+    "clear": true,
+    "href": "/schedule.html"
+   }
   },
   "laurelhurstchiropractic.com": {
    "yes": [
@@ -1274,7 +1531,13 @@
    "unclear": [],
    "trade": "Chiropractor",
    "ask": "Request Appointment",
-   "siteType": "service"
+   "siteType": "service",
+   "cta": {
+    "text": "Request Appointment",
+    "goes": "booking",
+    "clear": true,
+    "href": "/request-appointment"
+   }
   },
   "hartmanoutdoorphotography.com": {
    "yes": [
@@ -1295,7 +1558,8 @@
    "unclear": [],
    "trade": "Photography",
    "ask": null,
-   "siteType": "service"
+   "siteType": "service",
+   "cta": null
   },
   "kathybeaverphotography.com": {
    "yes": [
@@ -1316,8 +1580,14 @@
    ],
    "unclear": [],
    "trade": "Photographer",
-   "ask": "let's chat",
-   "siteType": "service"
+   "ask": "BOOK",
+   "siteType": "service",
+   "cta": {
+    "text": "BOOK",
+    "goes": "contact",
+    "clear": true,
+    "href": "https://kathybeaverphotography.com/contact-4/"
+   }
   },
   "kirstenalexandriaphotography.com": {
    "yes": [
@@ -1339,7 +1609,13 @@
    "unclear": [],
    "trade": "Photographer",
    "ask": null,
-   "siteType": "service"
+   "siteType": "service",
+   "cta": {
+    "text": "Get In Touch",
+    "goes": "contact",
+    "clear": true,
+    "href": "/contact/"
+   }
   },
   "crosspestcontrol.com": {
    "yes": [
@@ -1360,7 +1636,13 @@
    "unclear": [],
    "trade": "Pest Control",
    "ask": "Get A Free Quote",
-   "siteType": "service"
+   "siteType": "service",
+   "cta": {
+    "text": "Get My Solution",
+    "goes": "form",
+    "clear": false,
+    "href": null
+   }
   },
   "tri-spestcontrol.com": {
    "yes": [
@@ -1382,7 +1664,13 @@
    "unclear": [],
    "trade": "Pest Control",
    "ask": "Request your FREE ESTIMATE",
-   "siteType": "service"
+   "siteType": "service",
+   "cta": {
+    "text": "Request your FREE ESTIMATE",
+    "goes": "form",
+    "clear": true,
+    "href": "/hillsboroughcounty/tampa-fl/pest-control-free-estimate"
+   }
   },
   "alleycatpestcontrol.com": {
    "yes": [
@@ -1398,7 +1686,13 @@
    "unclear": [],
    "trade": "Pest Control",
    "ask": null,
-   "siteType": "service"
+   "siteType": "service",
+   "cta": {
+    "text": "SAVE & ACCEPT",
+    "goes": "other",
+    "clear": false,
+    "href": null
+   }
   },
   "qhtattoos.com": {
    "yes": [
@@ -1415,7 +1709,13 @@
    "unclear": [],
    "trade": "Tattoo",
    "ask": null,
-   "siteType": "service"
+   "siteType": "service",
+   "cta": {
+    "text": "Contact Us",
+    "goes": "contact",
+    "clear": true,
+    "href": "/contact"
+   }
   },
   "pilgrimagetattoo.com": {
    "yes": [
@@ -1435,7 +1735,13 @@
    "unclear": [],
    "trade": "tattoo parlor",
    "ask": "Request an appointment",
-   "siteType": "service"
+   "siteType": "service",
+   "cta": {
+    "text": "Request an appointment",
+    "goes": "other",
+    "clear": true,
+    "href": "https://web.getporter.io/shop/pilgrimage-tattoo/request"
+   }
   },
   "black13tattoo.com": {
    "yes": [
@@ -1450,7 +1756,13 @@
    "unclear": [],
    "trade": "Tattoo",
    "ask": "BOOK NOW",
-   "siteType": "service"
+   "siteType": "service",
+   "cta": {
+    "text": "BOOK NOW",
+    "goes": "booking",
+    "clear": true,
+    "href": "/appointment"
+   }
   },
   "bigriveryoga.com": {
    "yes": [
@@ -1469,7 +1781,13 @@
    "unclear": [],
    "trade": "Yoga",
    "ask": "Book Now",
-   "siteType": "service"
+   "siteType": "service",
+   "cta": {
+    "text": "BOOK A CLASS",
+    "goes": "booking",
+    "clear": true,
+    "href": "/minneapolis-yoga-class-schedule"
+   }
   },
   "nokomisyoga.com": {
    "yes": [
@@ -1482,7 +1800,8 @@
    "unclear": [],
    "trade": "Yoga",
    "ask": null,
-   "siteType": "service"
+   "siteType": "service",
+   "cta": null
   },
   "kenwoodyogastudio.com": {
    "yes": [
@@ -1496,7 +1815,13 @@
    "unclear": [],
    "trade": "Yoga",
    "ask": "Sign Up",
-   "siteType": "service"
+   "siteType": "service",
+   "cta": {
+    "text": "Save My Place",
+    "goes": "signup",
+    "clear": false,
+    "href": "https://www.kenwoodyogastudio.com/sign-up"
+   }
   },
   "bloemdecor.com": {
    "yes": [
@@ -1515,7 +1840,8 @@
    "unclear": [],
    "trade": "Florist",
    "ask": "Shop Online",
-   "siteType": "ecommerce"
+   "siteType": "ecommerce",
+   "cta": null
   },
   "everestflowers.com": {
    "yes": [
@@ -1536,7 +1862,13 @@
    ],
    "trade": "Florist",
    "ask": "Shop",
-   "siteType": "ecommerce"
+   "siteType": "ecommerce",
+   "cta": {
+    "text": "Shop",
+    "goes": "info",
+    "clear": true,
+    "href": "https://everestflowers.com/sacramento-florist-flower-delivery/"
+   }
   },
   "sacflower.net": {
    "yes": [
@@ -1557,7 +1889,13 @@
    ],
    "trade": "Florist",
    "ask": "Shop",
-   "siteType": "ecommerce"
+   "siteType": "ecommerce",
+   "cta": {
+    "text": "Shop",
+    "goes": "info",
+    "clear": true,
+    "href": "https://sacflower.net/sacramento-florist-flower-delivery/"
+   }
   },
   "landvisiondesigns.com": {
    "yes": [
@@ -1583,7 +1921,13 @@
    ],
    "trade": "Landscaping",
    "ask": "SCHEDULE A CALL",
-   "siteType": "service"
+   "siteType": "service",
+   "cta": {
+    "text": "CONTACT US",
+    "goes": "contact",
+    "clear": true,
+    "href": "https://www.landvisiondesigns.com/contact/"
+   }
   },
   "hardisonlandscaping.com": {
    "yes": [
@@ -1603,7 +1947,13 @@
    "unclear": [],
    "trade": "Landscape",
    "ask": "Call Us Today",
-   "siteType": "service"
+   "siteType": "service",
+   "cta": {
+    "text": "View Our Work",
+    "goes": "info",
+    "clear": false,
+    "href": "/portfolio"
+   }
   },
   "norrislandscaping.com": {
    "yes": [
@@ -1624,7 +1974,13 @@
    "unclear": [],
    "trade": "Landscaping",
    "ask": null,
-   "siteType": "service"
+   "siteType": "service",
+   "cta": {
+    "text": "Contact Us",
+    "goes": "contact",
+    "clear": true,
+    "href": "/contact-us/"
+   }
   },
   "angelinaspastries.com": {
    "yes": [
@@ -1637,7 +1993,13 @@
    "unclear": [],
    "trade": "Bakery",
    "ask": null,
-   "siteType": "service"
+   "siteType": "service",
+   "cta": {
+    "text": "Contact Us!",
+    "goes": "other",
+    "clear": true,
+    "href": null
+   }
   },
   "atamcmurray.com": {
    "yes": [
@@ -1655,7 +2017,13 @@
    "unclear": [],
    "trade": "School",
    "ask": null,
-   "siteType": "service"
+   "siteType": "service",
+   "cta": {
+    "text": "Click Here",
+    "goes": "info",
+    "clear": false,
+    "href": "/#eb95359c-f4e7-44c5-af94-142378d025f8"
+   }
   },
   "blueskycsi.com": {
    "yes": [
@@ -1671,7 +2039,13 @@
    "unclear": [],
    "trade": "closing services",
    "ask": null,
-   "siteType": "service"
+   "siteType": "service",
+   "cta": {
+    "text": "Contact Our Team",
+    "goes": "contact",
+    "clear": true,
+    "href": "https://www.blueskycsi.com/contact-us"
+   }
   },
   "cts-pgh.com": {
    "yes": [
@@ -1682,7 +2056,8 @@
    "unclear": [],
    "trade": null,
    "ask": null,
-   "siteType": "service"
+   "siteType": "service",
+   "cta": null
   },
   "southwestcommunitieschamber.org": {
    "yes": [
@@ -1691,7 +2066,13 @@
    "unclear": [],
    "trade": null,
    "ask": null,
-   "siteType": "service"
+   "siteType": "service",
+   "cta": {
+    "text": "DAFTARKAN SEKARANG",
+    "goes": "other",
+    "clear": false,
+    "href": "https://ael.ink/5agxltqxf0h9"
+   }
   },
   "confluencefp.com": {
    "yes": [
@@ -1711,7 +2092,13 @@
    "unclear": [],
    "trade": "Wealth Management",
    "ask": "Get Started Now",
-   "siteType": "service"
+   "siteType": "service",
+   "cta": {
+    "text": "Request A Meeting",
+    "goes": "booking",
+    "clear": true,
+    "href": "https://www.confluencefp.com/schedule-your-complimentary-consultation/#complimentary-consultation-form-column"
+   }
   },
   "jeffhancher.com": {
    "yes": [
@@ -1731,7 +2118,13 @@
    ],
    "trade": "Firm",
    "ask": "Order Now!",
-   "siteType": "service"
+   "siteType": "service",
+   "cta": {
+    "text": "Register Here",
+    "goes": "info",
+    "clear": true,
+    "href": "https://www.jeffhancher.com/event"
+   }
   },
   "millersace.com": {
    "yes": [
@@ -1748,7 +2141,13 @@
    "unclear": [],
    "trade": "Shop",
    "ask": null,
-   "siteType": "service"
+   "siteType": "service",
+   "cta": {
+    "text": "View Ad",
+    "goes": "other",
+    "clear": false,
+    "href": "https://exchange.pageflip.site/publications/AceRedHotBuysFN"
+   }
   },
   "ajbuerkle.com": {
    "yes": [
@@ -1767,7 +2166,13 @@
    "unclear": [],
    "trade": "HVAC",
    "ask": "Request Service",
-   "siteType": "service"
+   "siteType": "service",
+   "cta": {
+    "text": "Request Service",
+    "goes": "form",
+    "clear": true,
+    "href": null
+   }
   },
   "aladdinseatery.com": {
    "yes": [
@@ -1784,7 +2189,13 @@
    ],
    "trade": "Catering",
    "ask": "Order Now",
-   "siteType": "service"
+   "siteType": "service",
+   "cta": {
+    "text": "Come And See Us",
+    "goes": "locations",
+    "clear": true,
+    "href": "https://aladdins.com/locations/"
+   }
   },
   "bareskin-laser.com": {
    "yes": [
@@ -1805,7 +2216,13 @@
    "unclear": [],
    "trade": "Practice",
    "ask": "BOOK TODAY",
-   "siteType": "service"
+   "siteType": "service",
+   "cta": {
+    "text": "BOOK TODAY",
+    "goes": "info",
+    "clear": true,
+    "href": "https://bareskin-laser.com/consultations/"
+   }
   },
   "bergerchiropracticwellness.com": {
    "yes": [
@@ -1823,7 +2240,13 @@
    "unclear": [],
    "trade": "medical clinic",
    "ask": "CALL NOW",
-   "siteType": "service"
+   "siteType": "service",
+   "cta": {
+    "text": "Contact Us",
+    "goes": "contact",
+    "clear": true,
+    "href": "https://www.bergerchiropracticwellness.com/contact"
+   }
   },
   "berniceaschweissllc.com": {
    "yes": [
@@ -1840,7 +2263,13 @@
    "unclear": [],
    "trade": "Firm",
    "ask": "Bernice A Schweiss Free Consultation",
-   "siteType": "service"
+   "siteType": "service",
+   "cta": {
+    "text": "View Our Services",
+    "goes": "info",
+    "clear": false,
+    "href": "/our-services"
+   }
   },
   "binbath.com": {
    "yes": [
@@ -1852,7 +2281,13 @@
    "unclear": [],
    "trade": "Cleaning",
    "ask": null,
-   "siteType": "service"
+   "siteType": "service",
+   "cta": {
+    "text": "Pick a location",
+    "goes": "locations",
+    "clear": true,
+    "href": null
+   }
   },
   "bootcampfit360.com": {
    "yes": [
@@ -1866,7 +2301,13 @@
    "unclear": [],
    "trade": "Gym",
    "ask": "Get started",
-   "siteType": "service"
+   "siteType": "service",
+   "cta": {
+    "text": "FREE WEEK OF BOOTCAMP",
+    "goes": "other",
+    "clear": true,
+    "href": "https://bootcampfit360.pushpress.com/landing/plans/plan_ae71cd9e16888e"
+   }
   },
   "capstonequalityservices.com": {
    "yes": [
@@ -1885,7 +2326,13 @@
    "unclear": [],
    "trade": "Contractor",
    "ask": "Request Consultation",
-   "siteType": "service"
+   "siteType": "service",
+   "cta": {
+    "text": "Request Consultation",
+    "goes": "form",
+    "clear": true,
+    "href": "/request-consultation"
+   }
   },
   "monexglobal.com": {
    "yes": [
@@ -1910,7 +2357,13 @@
    ],
    "trade": "financial service",
    "ask": "Get Started",
-   "siteType": "service"
+   "siteType": "service",
+   "cta": {
+    "text": "Get Started",
+    "goes": "contact",
+    "clear": false,
+    "href": "/contact"
+   }
   }
  }
 }

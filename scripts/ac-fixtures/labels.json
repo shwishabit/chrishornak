@@ -138,7 +138,7 @@
    "schema": true,
    "focus": true,
    "seen": true,
-   "ask": false,
+   "ask": true,
    "siteType": "service",
    "cta": "Get Your Free Marketing Audit",
    "ctaGoes": "form",
@@ -158,7 +158,7 @@
    "schema": "JSON-LD @type Organization",
    "focus": "links /seo-services/, /advertising-services/ppc-management/, /social-media-advertising/, /amazon-marketing-services/ + more",
    "seen": "1 place(s): linkedin.com/company/disruptive-advertising/; Inc 500 / DesignRush / Clutch award badges are images with no link",
-   "ask": "only \"Contact Us\", phone, and \"Indispensable Marketer Audit\" (a tool/quiz style offer); no book/quote/proposal ask",
+   "ask": "Chris 2026-11-30: yes. The hero's \"Get Your Free Marketing Audit\" button (his checked main CTA, clear) is a direct ask, not a tool. Was: only \"Contact Us\", phone, and \"Indispensable Marketer Audit\" read as a tool/quiz offer",
    "siteType": "digital marketing agency",
    "cta": "close call: hero BTNs #40/#44 (role=button, cursor-pointer) have raw HTML labels and no link in buttons list; label taken from digest text right after hero headline; destination guessed as audit form"
   }

@@ -1241,7 +1241,8 @@ export function readB2bSignals(html: string, pageUrl: string): B2bSignals {
   // ask. A plain contact step stays the contact; a location picker is a step, not an ask.
   const mainCta = pickMainCta(html, pageUrl)
   if (!demo && mainCta && !isContactStep(mainCta)) {
-    if (mainCta.clear && CTA_ASK_GOES.includes(mainCta.goes)) {
+    // A button with no link (a script opens the form: disruptiveadvertising.com) counts by its ask words.
+    if (mainCta.clear && (CTA_ASK_GOES.includes(mainCta.goes) || isStrongAsk(mainCta.text, mainCta.href, pageUrl, pageHost))) {
       demo = mainCta.text
       askFrom = 'page'
       askGuess = null
