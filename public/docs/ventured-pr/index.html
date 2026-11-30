@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Reviewing Ventured PR</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="How Chris Hornak would review the Ventured PR website for buyer clarity and conversion, with a sample of the deliverable.">
+<meta property="og:title" content="How I'd review the Ventured PR site">
+<meta property="og:description" content="The founder's path, the first tests, and a sample of the review. By Chris Hornak.">
+<meta property="og:url" content="https://chrishornak.com/docs/ventured-pr">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400&display=swap">
+<style>
+/* Layout: an editor's memo. Text column on the left, margin comments on the right, the way the real review would arrive in a Google Doc. */
+:root{
+  color-scheme: light only;
+  --desk:#e8e9ec; --paper:#ffffff; --ink:#1b2230; --ink-2:#4b5363; --rule:#d9dce2;
+  --mark:#fde8a6; --mark-line:#e2b93b; --note:#fffaf0; --note-line:#ecd9a8;
+  --navy:#22324f; --fix:#a33a2c; --worth:#9a6a12; --keep:#2f6b4f;
+  --serif:"Source Serif 4", Georgia, "Times New Roman", serif;
+  --sans:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--desk);color:var(--ink);font:17px/1.65 var(--serif);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:40px 64px}
+a{color:var(--navy)}
+:focus-visible{outline:3px solid var(--mark-line);outline-offset:2px}
+.sheet{max-width:1060px;margin:0 auto;background:var(--paper);border:1px solid var(--rule);border-radius:4px;box-shadow:0 20px 50px -34px rgba(27,34,48,.5);padding:clamp(24px,5vw,64px)}
+.meta{font:500 .78rem/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 18px}
+h1{font:600 clamp(1.9rem,4vw,2.6rem)/1.15 var(--serif);margin:0 0 14px;text-wrap:balance;max-width:24ch}
+.lede{font-size:1.12rem;color:var(--ink-2);max-width:60ch;margin:0}
+h2{font:600 .82rem/1.3 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--navy);margin:0 0 14px}
+hr{border:0;border-top:1px solid var(--rule);margin:40px 0}
+mark{background:var(--mark);box-shadow:inset 0 -2px 0 var(--mark-line);padding:0 2px;color:inherit}
+
+/* text + margin comment rows */
+.row{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:36px;align-items:start}
+.row + .row{margin-top:26px}
+.row p{margin:0 0 12px;max-width:62ch}
+.note{background:var(--note);border:1px solid var(--note-line);border-radius:8px;padding:12px 14px;font:400 .88rem/1.5 var(--sans);color:var(--ink);position:relative}
+.note .who{display:flex;align-items:center;gap:8px;font-weight:600;font-size:.8rem;margin-bottom:6px}
+.note .who i{width:22px;height:22px;border-radius:50%;background:var(--navy);color:#fff;font:600 .66rem/22px var(--sans);text-align:center;font-style:normal}
+.note p{margin:0}
+
+/* the sentence test */
+.blank{font:400 clamp(1.3rem,3vw,1.75rem)/1.4 var(--serif);margin:6px 0 14px}
+.blank u{text-decoration:none;display:inline-block;min-width:3.6em;border-bottom:2px solid var(--ink);margin:0 4px}
+.filled{font-size:1.05rem;border-left:3px solid var(--mark-line);padding-left:14px;color:var(--ink)}
+.small{font:400 .85rem/1.5 var(--sans);color:var(--ink-2)}
+
+/* founder path */
+.path{list-style:none;margin:0;padding:0;counter-reset:q;display:flex;flex-direction:column;gap:14px;max-width:66ch}
+.path li{counter-increment:q;display:grid;grid-template-columns:34px minmax(0,1fr);gap:4px 12px}
+.path li::before{content:counter(q);grid-row:span 2;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--navy);color:var(--navy);font:600 .85rem/25px var(--sans);text-align:center;margin-top:2px}
+.path b{font-weight:600;font-size:1.08rem}
+.path span{color:var(--ink-2);font-size:.98rem}
+
+/* sample deliverable */
+.table-wrap{overflow-x:auto;border:1px solid var(--rule);border-radius:6px}
+table{border-collapse:collapse;width:100%;min-width:720px;font:400 .92rem/1.5 var(--sans)}
+th{font-weight:600;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);text-align:left;background:#f5f6f8;padding:10px 14px;border-bottom:1px solid var(--rule)}
+td{padding:14px;vertical-align:top;border-bottom:1px solid var(--rule)}
+tr:last-child td{border-bottom:0}
+td q{font-family:var(--serif);font-size:1rem}
+.tag{display:inline-block;font:600 .7rem/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;padding:5px 8px;border-radius:99px;border:1.5px solid currentColor;white-space:nowrap}
+.tag.fix{color:var(--fix)} .tag.worth{color:var(--worth)} .tag.keep{color:var(--keep)}
+.illus{font:400 .85rem/1.5 var(--sans);color:var(--ink-2);margin:10px 0 0}
+
+/* domain + offer */
+.code{font-family:var(--mono);font-size:.9rem;background:#f5f6f8;border:1px solid var(--rule);border-radius:4px;padding:1px 6px}
+.checks{margin:0;padding-left:1.1rem;max-width:62ch}
+.checks li{margin-bottom:6px}
+.offer{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 32px;align-items:center;background:var(--navy);color:#fff;border-radius:8px;padding:26px 28px}
+.offer p{margin:0;max-width:56ch}
+.offer b{font-weight:600}
+.price{font:600 2rem/1 var(--serif);text-align:right}
+.price small{display:block;font:400 .8rem/1.4 var(--sans);opacity:.8;margin-top:6px}
+.sign{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;font:400 .92rem/1.5 var(--sans);color:var(--ink-2);margin-top:28px}
+.sign a{font-weight:600}
+
+@media (max-width:820px){
+  .row{grid-template-columns:1fr;gap:12px}
+  .offer{grid-template-columns:1fr}
+  .price{text-align:left}
+}
+</style>
+</head>
+<body>
+<main class="sheet">
+  <p class="meta"><span>For Amanda Shareghi · Ventured PR</span><span>From Chris Hornak</span><span>Nov 30, 2026</span></p>
+  <h1>How I'd review the Ventured PR site</h1>
+  <p class="lede">Your new site isn't public yet, so I won't guess at your copy. Here is how I'd run the review, the order a founder reads your homepage in, and a sample of what you'd get back.</p>
+
+  <hr>
+
+  <section aria-labelledby="s1">
+    <h2 id="s1">The first thing I'd check</h2>
+    <div class="row">
+      <div>
+        <p>A founder or CEO lands on the homepage. In about ten seconds, can they finish this sentence?</p>
+        <p class="blank">Ventured PR helps <u>&nbsp;</u> get <u>&nbsp;</u>.</p>
+        <p>If the first screen fills both blanks, they keep reading. If it doesn't, the services, proof and calls to action below it barely get a look. So I check the first screen before anything else.</p>
+        <p class="filled">Ventured PR helps <mark>venture-backed founders, seed to Series C,</mark> get <mark>senior communications counsel and earned media</mark> without hiring an agency.</p>
+        <p class="small">An example built only from your job post. Your site may already say it better.</p>
+      </div>
+      <aside class="note" aria-label="Margin comment">
+        <div class="who"><i>CH</i>Chris Hornak</div>
+        <p>Both blanks need the buyer's words. "Seed to Series C" tells a founder in two seconds that this is for a company like theirs.</p>
+      </aside>
+    </div>
+  </section>
+
+  <hr>
+
+  <section aria-labelledby="s2">
+    <h2 id="s2">The founder's path, in the order they read</h2>
+    <div class="row">
+      <ol class="path">
+        <li><b>"Is this for a company like mine?"</b><span>Stage and sector on the first screen.</span></li>
+        <li><b>"Why her, and not an agency?"</b><span>The senior person does the work. Say that plainly, near the top.</span></li>
+        <li><b>"Has she done this before?"</b><span>Proof sits next to the claim it backs: named outcomes, coverage, clients you can name.</span></li>
+        <li><b>"What would working together look like?"</b><span>Engagement options with scope and a rough shape, not just a list of services.</span></li>
+        <li><b>"What happens if I reach out?"</b><span>One clear next step, and what happens after the click.</span></li>
+      </ol>
+      <aside class="note" aria-label="Margin comment">
+        <div class="who"><i>CH</i>Chris Hornak</div>
+        <p>I walk the site through these five questions in order. Where a question goes unanswered, the founder stops. That spot goes to the top of the list.</p>
+      </aside>
+    </div>
+  </section>
+
+  <hr>
+
+  <section aria-labelledby="s3">
+    <h2 id="s3">What you'd get back</h2>
+    <div class="row">
+      <div>
+        <p>A short, ranked review in a Google Doc or PDF, with comments on the page itself. Each item says what works, where a buyer gets stuck, and the replacement copy I'd suggest. Here is one sample row.</p>
+      </div>
+      <aside class="note" aria-label="Margin comment">
+        <div class="who"><i>CH</i>Chris Hornak</div>
+        <p>Ranked, so you know what to fix before launch and what can wait. No long strategy document.</p>
+      </aside>
+    </div>
+    <div class="table-wrap" style="margin-top:18px">
+      <table>
+        <thead><tr><th>Where</th><th>What a founder reads</th><th>Friction</th><th>Suggested copy</th><th>Priority</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>Hero headline</td>
+            <td><q>Strategic communications for innovative companies.</q></td>
+            <td>Any firm could say it. No stage, no sector, no reason to pick you over an agency.</td>
+            <td><q>Senior comms counsel for venture-backed founders, seed to Series C.</q></td>
+            <td><span class="tag fix">Fix first</span></td>
+          </tr>
+          <tr>
+            <td>Hero button</td>
+            <td><q>Contact us</q></td>
+            <td>It doesn't say what happens next, so a busy founder puts it off.</td>
+            <td><q>Book a 20-minute intro call</q></td>
+            <td><span class="tag worth">Worth fixing</span></td>
+          </tr>
+          <tr>
+            <td>Services</td>
+            <td>Positioning, narrative strategy, earned media</td>
+            <td>Clear and in the buyer's words.</td>
+            <td>Keep it.</td>
+            <td><span class="tag keep">Fine as is</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="illus">Illustration only. The quoted lines are common on advisory sites, not taken from yours.</p>
+  </section>
+
+  <hr>
+
+  <section aria-labelledby="s4">
+    <h2 id="s4">One launch check</h2>
+    <div class="row">
+      <div>
+        <p>Today <span class="code">venturedpr.com</span> sends visitors to a parked <span class="code">/lander</span> page. At launch I'd confirm:</p>
+        <ul class="checks">
+          <li>the domain points to the new site, with and without <span class="code">www</span></li>
+          <li>the page title and share preview look right when a founder pastes your link into Slack or email</li>
+          <li>the contact form actually reaches your inbox</li>
+        </ul>
+      </div>
+      <aside class="note" aria-label="Margin comment">
+        <div class="who"><i>CH</i>Chris Hornak</div>
+        <p>Checked once on Nov 30. It's a five-minute check, and I'd include it with the review.</p>
+      </aside>
+    </div>
+  </section>
+
+  <hr>
+
+  <section class="offer" aria-label="Offer">
+    <p><b>Send me the staging link and I'll send the first-screen review free, by the next day.</b> If it's useful, the full review comes back in 3 days as comments in a Google Doc.</p>
+    <div class="price">$250<small>full review, fixed</small></div>
+  </section>
+
+  <div class="sign">
+    <span>Chris Hornak. Recent B2B advisory site: <a href="https://www.pontivaadvisory.com">pontivaadvisory.com</a></span>
+    <a href="https://chrishornak.com/hire">chrishornak.com/hire</a>
+  </div>
+</main>
+</body>
+</html>
