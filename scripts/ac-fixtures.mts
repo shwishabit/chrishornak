@@ -19,6 +19,8 @@
  *   npx tsx scripts/ac-fixtures.mts findability [--out f.json] [--base g.json]
  *                                                          the same pages through the Findability Check; --base shows what moved
  *   npx tsx scripts/ac-fixtures.mts digest a.com            the page as a labeller reads it: text, links, images, schema
+ *   npx tsx scripts/ac-fixtures.mts buttons a.com           every link, button and form in page order (zone, place, button
+ *                                                          marks, inline-CSS fill, repeats): for the main-CTA labels
  *
  * Saved pages: scripts/ac-fixtures/pages/ (git-ignored: other people's HTML).
  * Labels: scripts/ac-fixtures/labels.json, rubric in scripts/ac-fixtures/RUBRIC.md.
@@ -49,6 +51,7 @@ const { PROOF_CHECKS, SHOWN_CHECKS, parseSite } = await import('../src/lib/autho
 const { extractText, findAboutPage, findJsonLdBlocks } = await import('../src/lib/proof-signals')
 const { readB2bSignals } = await import('../src/lib/b2b-signals')
 type SiteType = import('../src/lib/b2b-signals').SiteType
+type CtaGoes = 'form' | 'booking' | 'checkout' | 'shop' | 'signup' | 'locations' | 'call' | 'contact' | 'info' | 'other'
 
 const DIR = join(dirname(fileURLToPath(import.meta.url)), 'ac-fixtures')
 const PAGES = join(DIR, 'pages')
@@ -69,8 +72,15 @@ interface Label {
   group: string
   /** true = the site shows it · false = it doesn't · null = can't tell, not scored.
    *  `ask` and `siteType` (2026-11-19) are b2b-signals reads, scored beside the Authority Check. */
-  expect: Partial<Record<ProofId, boolean | null>> & { ask?: boolean | null; siteType?: SiteType | null }
-  why?: Partial<Record<ProofId | B2bId, string>>
+  expect: Partial<Record<ProofId, boolean | null>> & {
+    ask?: boolean | null
+    siteType?: SiteType | null
+    /** Main CTA (2026-11-30, RUBRIC.md "Main CTA"): the button's words, where it leads, whether the words say what happens. */
+    cta?: string | null
+    ctaGoes?: CtaGoes | null
+    ctaClear?: boolean | null
+  }
+  why?: Partial<Record<ProofId | B2bId | 'cta', string>>
 }
 
 const fileOf = (domain: string) => join(PAGES, `${domain}.json`)
@@ -436,6 +446,157 @@ function digest(domain: string) {
   console.log(lines.join('\n'))
 }
 
+/* ── buttons (2026-11-30, button-first CTA labels) ─────────────────────────
+ * Every link, button and form on the saved homepage in PAGE ORDER, not
+ * ranked, so a labeller picks the main CTA by look and place, not by what the
+ * engine would pick. Per item: where it sits (header / nav / footer / body,
+ * from tags, roles and site-wide class names), how far down the visible text
+ * it starts, button marks in the code, a fill or border the page's own inline
+ * CSS gives it (external CSS is not saved), where it goes, and how often the
+ * same words or link repeat. Saved code only: no network.
+ * ─────────────────────────────────────────────────────────────────────── */
+
+const VOID_TAGS = new Set(['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr', 'path', 'circle', 'rect', 'line', 'polygon', 'use', 'stop'])
+const BTN_CLASS_RE = /btn|button|cta/i
+const FILL_DECL_RE = /(?:^|;|\s)(?:background(?:-color)?\s*:\s*(?!\s*(?:transparent|none|inherit|initial|unset)\b)[^;]+|border(?:-width)?\s*:\s*(?!\s*(?:none|0(?:px)?\b))[^;]+)/i
+
+function buttons(domain: string) {
+  const fx = load(domain)
+  if (!fx.home) return console.log('no homepage saved')
+  const html = fx.home.body
+  const pageUrl = fx.home.finalUrl
+  const host = new URL(pageUrl).hostname.replace(/^www\./, '')
+  const attr = (tag: string, n: string) =>
+    tag.match(new RegExp(`\\s${n}\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\\s"'>]+))`, 'i'))?.slice(1).find((v) => v !== undefined) ?? ''
+
+  // Classes the page's own CSS paints (fill or border): the code fallback for "looks like a button".
+  const painted = new Set<string>()
+  const css = [...html.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map((m) => m[1]).join('\n')
+  for (const r of css.replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+    if (!FILL_DECL_RE.test(r[2])) continue
+    for (const sel of r[1].split(',')) {
+      const subject = sel.trim().split(/\s+|>|\+|~/).filter(Boolean).pop() ?? ''
+      for (const c of subject.matchAll(/\.([\w-]+)/g)) painted.add(c[1])
+    }
+  }
+
+  // One pass over the tags: a stack tells the zone; visible text before each item tells how far down it is.
+  type Zone = 'header' | 'nav' | 'footer' | null
+  const zoneOf = (tag: string, open: string): Zone => {
+    // Page-wide wrappers carry theme words ("footer-widgets" on ignitevisibility.com's <body>): never a zone.
+    if (tag === 'html' || tag === 'body' || tag === 'main') return null
+    const role = attr(open, 'role').toLowerCase()
+    const names = `${attr(open, 'class')} ${attr(open, 'id')}`
+    // Footer from whole class / id names only ("site-footer", "footer-v2"), never a part:
+    // a form's own "gform-footer" box (smartsites.com) is not the page footer.
+    const tokens = names.split(/\s+/).filter(Boolean)
+    const whole = (word: string) => new RegExp(`^((site|page|global|main|ss)[-_]?)?${word}([-_]?(v\\d+|wrap|wrapper|area|container|main|widgets|section|inner|outer|top|bottom))?$|^elementor-location-${word}$`, 'i')
+    if (tag === 'footer' || role === 'contentinfo' || tokens.some((t) => whole('footer').test(t))) return 'footer'
+    if (tag === 'nav' || role === 'navigation' || /(^|[\s_-])(nav|navbar|navigation|menu)([\s_-]|$)/i.test(names)) return 'nav'
+    // Header stays loose ("header-actions" holds bigriveryoga.com's "Book Now" pill): a header button counts anyway.
+    if (tag === 'header' || role === 'banner' || /(^|[\s_-])((site|page|global|main)-?)?header([\s_-]|$)|masthead|location-header/i.test(names)) return 'header'
+    return null
+  }
+  interface Item { kind: 'link' | 'button' | 'form'; at: number; zone: string; open: string; text: string; href: string; marks: string[]; extra: string }
+  const items: Item[] = []
+  const stack: { tag: string; zone: Zone }[] = []
+  let textLen = 0
+  let inBody = !/<body\b/i.test(html)
+  // A tag ends at the first ">" outside quotes: thriveagency.com's hero button has "<img …>" inside a data- attribute.
+  const TOKEN_RE = /<!--[\s\S]*?-->|<(script|style|noscript|template|svg)\b(?:[^>"']|"[^"]*"|'[^']*')*>[\s\S]*?<\/\1\s*>|<\/?([a-zA-Z][\w:-]*)\b(?:[^>"']|"[^"]*"|'[^']*')*>|[^<]+|</g
+  for (const m of html.matchAll(TOKEN_RE)) {
+    const tok = m[0]
+    if (m[1]) continue
+    if (!m[2]) {
+      // Menu text is not counted: a big drop-down menu would push the hero far down the count (singlegrain.com).
+      if (inBody && !tok.startsWith('<') && !stack.some((s) => s.zone === 'nav')) textLen += tok.replace(/&[#\w]+;/g, ' ').replace(/\s+/g, ' ').trim().length
+      continue
+    }
+    const tag = m[2].toLowerCase()
+    if (tok.startsWith('</')) {
+      const i = stack.map((s) => s.tag).lastIndexOf(tag)
+      if (i >= 0) stack.length = i
+      continue
+    }
+    if (tag === 'body') inBody = true
+    const zoneHere = (): string => {
+      const z = [...stack].reverse().find((s) => s.zone)?.zone
+      return z ?? 'body'
+    }
+    const role = attr(tok, 'role').toLowerCase()
+    const isButton = tag === 'button' || (tag === 'input' && /^(submit|button)$/i.test(attr(tok, 'type'))) || role === 'button'
+    if (inBody && (tag === 'a' || isButton)) {
+      const rest = html.slice((m.index ?? 0) + tok.length)
+      // The element's inside up to its own close tag (counting nested same-name tags: a role=button <div> holds divs).
+      let close = -1
+      if (tag !== 'input') {
+        let depth = 0
+        for (const t of rest.slice(0, 8000).matchAll(new RegExp(`<(/?)${tag}\\b[^>]*>`, 'gi'))) {
+          if (!t[1]) depth++
+          else if (depth-- === 0) {
+            close = t.index ?? -1
+            break
+          }
+        }
+      }
+      const inner = rest.slice(0, close >= 0 ? close : 300)
+      const innerImgAlt = inner.match(/<img\b[^>]*>/i)?.[0]
+      const text = (
+        (tag === 'input' ? attr(tok, 'value') : extractText(inner)) ||
+        attr(tok, 'aria-label') ||
+        attr(tok, 'title') ||
+        (innerImgAlt ? `[img ${attr(innerImgAlt, 'alt') || attr(innerImgAlt, 'src').split('/').pop()}]` : '')
+      ).replace(/\s+/g, ' ').trim()
+      const cls = attr(tok, 'class')
+      const marks: string[] = []
+      if (tag === 'button' || tag === 'input') marks.push(tag === 'input' ? 'submit' : 'button-tag')
+      if (role === 'button') marks.push('role=button')
+      if (BTN_CLASS_RE.test(cls)) marks.push('btn-class')
+      if (/\sdata-[\w-]*cta[\w-]*/i.test(tok)) marks.push('data-cta')
+      if (cls.split(/\s+/).some((c) => painted.has(c)) || FILL_DECL_RE.test(attr(tok, 'style'))) marks.push('css-fill')
+      // Utility classes (Tailwind and kin): a fill or border plus padding is a drawn button.
+      else if (/(^|\s)(\w+:)?(bg-(?!transparent|none|opacity|clip|cover|contain|center|no-repeat|fixed|gradient|left|right|top|bottom)[\w-[\]#/.]+|border(-\d)?)(\s|$)/.test(cls) && /(^|\s)(\w+:)?(px|py|p)-[\d[]/.test(cls)) marks.push('utility-fill')
+      items.push({ kind: tag === 'a' && !isButton ? 'link' : 'button', at: textLen, zone: zoneHere(), open: tok, text, href: attr(tok, 'href'), marks, extra: cls ? `class: ${cls.slice(0, 80)}` : '' })
+    }
+    if (inBody && tag === 'form') {
+      const end = html.slice(m.index ?? 0).search(/<\/form\s*>/i)
+      const body = end > 0 ? html.slice(m.index ?? 0, (m.index ?? 0) + end) : ''
+      const fields = [...body.matchAll(/<(input|textarea|select)\b[^>]*>/gi)].filter((f) => !/type\s*=\s*["']?(hidden|submit|button)/i.test(f[0]))
+      const kinds = fields.map((f) => (f[1].toLowerCase() === 'input' ? attr(f[0], 'type') || 'text' : f[1].toLowerCase()))
+      items.push({ kind: 'form', at: textLen, zone: zoneHere(), open: tok, text: '', href: attr(tok, 'action'), marks: [], extra: `${fields.length} field(s): ${kinds.join(', ')}` })
+    }
+    if (!VOID_TAGS.has(tag) && !tok.endsWith('/>')) stack.push({ tag, zone: zoneOf(tag, tok) })
+  }
+
+  const goes = (raw: string) => {
+    const href = raw.replace(/&colon;/gi, ':').replace(/&sol;/gi, '/').replace(/&period;/gi, '.').replace(/&amp;/gi, '&')
+    if (!href) return '(no link)'
+    if (/^tel:/i.test(href)) return `call ${href.slice(4)}`
+    if (/^mailto:/i.test(href)) return `email ${href.slice(7, 60)}`
+    if (/^(javascript:|#$)/i.test(href)) return '(script)'
+    if (href.startsWith('#')) return `this page ${href}`
+    try {
+      const u = new URL(href, pageUrl)
+      const h = u.hostname.replace(/^www\./, '')
+      return h === host || h.endsWith(`.${host}`) ? `${u.pathname}${u.search}`.slice(0, 90) : `${h}${u.pathname}`.slice(0, 90)
+    } catch {
+      return href.slice(0, 90)
+    }
+  }
+  const key = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()
+  const total = Math.max(textLen, 1)
+  console.log(`# ${domain} · ${pageUrl} · ${items.length} items · ${total} visible chars, menu text not counted (first screen ≈ the first 300–600 chars)`)
+  console.log(`# marks: button-tag / submit / role=button / btn-class / data-cta = code says button; css-fill = the page's inline CSS paints it; utility-fill = bg-/border + padding classes`)
+  items.forEach((it, i) => {
+    const where = `@${String(Math.round((100 * it.at) / total)).padStart(2)}% ${String(it.at).padStart(5)}c`
+    if (it.kind === 'form') return console.log(`${String(i + 1).padStart(3)} ${where} [${it.zone}] FORM → ${goes(it.href)} · ${it.extra}`)
+    const sameText = it.text ? items.filter((x) => x.kind !== 'form' && key(x.text) === key(it.text)).length : 0
+    const sameHref = it.href && !it.href.startsWith('#') ? items.filter((x) => x.href === it.href).length : 0
+    const rep = [sameText > 1 ? `words×${sameText}` : '', sameHref > 1 ? `link×${sameHref}` : ''].filter(Boolean).join(' ')
+    console.log(`${String(i + 1).padStart(3)} ${where} [${it.zone}] ${it.marks.length ? `BTN(${it.marks.join(',')})` : 'link'} “${it.text.slice(0, 70)}” → ${goes(it.href)}${rep ? ` · ${rep}` : ''}${it.marks.length ? ` · ${it.extra}` : ''}`)
+  })
+}
+
 /* ── findability ────────────────────────────────────────────────────────────
  * The shared rules (proof-signals.ts) also score the Findability Check, so
  * every change there is measured here too: each saved homepage through
@@ -502,5 +663,6 @@ else if (cmd === 'split') makeSplit()
 else if (cmd === 'refresh') await refresh()
 else if (cmd === 'findability') await findability(flag('--out'), flag('--base'))
 else if (cmd === 'digest') for (const d of args) digest(d)
+else if (cmd === 'buttons') for (const d of args) buttons(d)
 else if (cmd === 'list') console.log(readdirSync(PAGES).map((f) => f.replace(/\.json$/, '')).join('\n'))
 else console.log('Use: record <domains…> | score [--out file] | findability [--out file] [--base file] | digest <domain> | list')

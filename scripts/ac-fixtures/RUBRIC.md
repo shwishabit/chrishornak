@@ -35,3 +35,29 @@ Added 2026-11-19 (engine round 3, research #4 and #8). These two are read by `b2
 | `siteType` What the site is | a string, not true / false: `"service"` (sells a service: local business, practice, firm, agency, studio, restaurant), `"ecommerce"` (the homepage's main job is selling products online: a product grid, prices, add to cart, a cart), `"saas"` (sells software or an app people sign up for: plans, sign up, log in, an app link). A service business with a small side shop (gift cards, a few products) is `"service"`. `null` when the page does both about equally. | |
 
 `ask` is scored against the labelled `siteType` (a store's shop ask counts, a service site's needs a direct ask), so an `ask` miss is never a site-type miss in disguise. `siteType` is scored as "store or software found": right = same type; a wrong type or a store read as service is wrong; unclear has its own column.
+
+Added 2026-11-30 (button-first CTA, backlog Next; Chris picked option 1: label from the saved code only, test the browser look on our own sites). Read the page with `npx tsx scripts/ac-fixtures.mts buttons <domain>` (every link and button in page order, not ranked) beside `digest`.
+
+**Main CTA:** the one button a first-time visitor reads as "the next step" on this homepage. Judge it the way a person looking at the page would, from the code:
+
+1. **It looks like a button**, not a text link: a `<button>`, a submit, `role="button"`, a class with btn / button / cta (any case, `heroButton`, `elementor-button`, `sqs-block-button`), a `data-*cta*` mark, or page CSS that gives it a fill or border. A plain text link counts only when nothing on the page looks like a button.
+2. **Not chrome:** plain menu links, footer, legal, cookie, login / account, cart icon, social and skip links never count. A button-styled item in the header (a "Book now" pill) **does** count: it is the site's own pick for the ask.
+3. **Pick by weight**, in this order: in the first screen (hero or header) → repeats down the page (same words or same place) → goes somewhere that starts buying (form, checkout, cart, booking tool, sign-up, quote page, shop) → bigger (hero over a small card button).
+4. **Words do not pick it.** A big "Learn more" hero button with no other button is the main CTA; it is just not clear.
+
+Chris's review of the close calls (2026-11-30) sharpened 1 and 3:
+
+- **Hero beats header.** A button in the hero outranks a header or menu button for a first-time visitor (mtviewroofing.com: hero "Request a Quote" over header "Call Now"). A header button wins only when it goes clearly further toward buying than the hero's (victoriousseo.com: header "Book a Call" to a booking page over hero "Get pricing", which only scrolls).
+- **Biggest and clearest wins over "is it a button".** A large, clear step in its own panel beats a small link that the code happens to style (the BloomNation flower shops: "Join Now" in the rewards panel over "See all flowers").
+- **A weak CTA is still the CTA.** When the main step is there but poor ("Contact Us" with no stronger ask), keep it as `cta` with `ctaClear: false` (half points); `null` only when nothing works as a next step (davesmithauto.net, farwestvet.com).
+- Buttons that only a script adds, or that came after the page was saved, are still labelled as Chris sees them, with "NOT in the saved code" in `why.cta`: the code engine cannot find them, the browser read can.
+
+| Field | Value |
+|---|---|
+| `cta` | the button's words as shown (trimmed), or `null` when nothing looks like a button and no text link works as the next step |
+| `ctaGoes` | where it leads: `form` (a lead form on this page or a contact / quote page with a form), `booking` (Calendly, Acuity, a booking page), `checkout` (cart, buy, add to cart), `shop` (shop or collection page), `signup` (sign up, start free, app), `locations` (a location picker: pick your city or store first, then the local site), `call` (`tel:`), `contact` (a contact page with no form seen, or `mailto:`), `info` (a services, about or other read-more page), `other`; `null` when `cta` is `null` |
+| `ctaClear` | `true` when the words say what happens next for a buyer (Book a free call, Get a quote, Shop the sale, Start free trial, Call now); `false` when they do not (Learn more, Let's go, Discover, Click here, a brand slogan); `null` when `cta` is `null` |
+
+Close calls go in `why.cta` starting "close call". Two buttons side by side in the hero ("Get a quote" · "Our work"): pick the one that goes further toward buying. A store whose hero says "Shop now": that is the CTA (`shop`, clear). A site whose only button is a chat bubble: `null` (the chat box is the softer contact, scored apart).
+
+**Location picker (Chris, 2026-11-30, binbath.com):** when the homepage's first step is choosing a location (a list of cities, a store finder, "Select your location") and that leads to each location's own page, the picker IS the main CTA, even as plain text links: `cta` = "Pick a location" (or the picker's own words when it has them), `ctaGoes` = `locations`, `ctaClear` = `true` when the visitor can see what they pick (the cities are named, or the words say "choose your location").
