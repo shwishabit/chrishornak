@@ -285,16 +285,13 @@ export const blueskyPosts: BlueskyPost[] = [
     date: '2026-11-12',
     parts: [
       {
-        text: 'Google tells you the exact words people typed before they found you.\n\nMost owners never look.',
+        text: "Google tells you the exact words people typed before they found you.\n\nMost owners never look.\n\nIt's free in Google Search Console. \n\nOpen Performance, then Queries. Find a search where you show up a lot but few people click.\n\nRewrite that page's title in the words they typed. Check again in a month.",
         video: {
           src: '/videos/bluesky/2026-11-12.mp4',
           width: 1080,
           height: 1350,
           alt: 'Step-by-step animation in Google Search Console. 1, open Performance. 2, choose the Queries tab. 3, sort by Impressions. 4, find a search with lots of impressions but few clicks. 5, rewrite that page\'s title in the words people typed. 6, check the same search again in a month.',
         },
-      },
-      {
-        text: "It's in Search Console, Google's free report. Open Performance, then Queries.\n\nSort by impressions. Find a search where you show up a lot but few people click.\n\nRewrite that page's title in the words they typed. Check the same search again in a month.",
       },
     ],
   },
@@ -487,6 +484,281 @@ export const blueskyPosts: BlueskyPost[] = [
       {
         text: "Cyber Monday trick: you changed your share picture, but the old one still pops up?\n\nPlatforms remember a picture by its file name. Save the new one under a new name, then refresh the link in LinkedIn's Post Inspector.\n\nchrishornak.com/blog/og-image",
         link: 'https://chrishornak.com/blog/og-image',
+      },
+    ],
+  },
+  {
+    date: '2026-12-01',
+    parts: [
+      {
+        text: "Your best review is from 2023? To most shoppers, it barely counts.\n\n74% of people only care about reviews from the last three months. That's BrightLocal's 2026 survey of 1,002 US adults.\n\nAsk your last 3 happy customers for a review this week.\n\nbrightlocal.com/research/local-consumer-review-survey",
+        image: {
+          src: '/images/bluesky/2026-12-01.jpg',
+          width: 1800,
+          height: 945,
+          alt: 'A big "74%" next to the words "only care about reviews from the last three months." A row of twelve month blocks, numbered 1 to 12, where only 10, 11 and 12 glow teal. Below: "Older reviews still show. Most people skip them." Source: BrightLocal Local Consumer Review Survey 2026, 1,002 US adults.',
+        },
+      },
+    ],
+  },
+  {
+    date: '2026-12-02',
+    parts: [
+      {
+        text: 'December is when owners plan next year.\n\nMost plans are a list of channels. "Post more. Run ads. Redo the site."\n\nThat\'s a to-do list, not a plan.\n\nA plan starts with one sentence: who you\'re for and why they pick you. Everything else hangs on it.\n\nchrishornak.com/signal/strategy-first',
+        link: 'https://chrishornak.com/signal/strategy-first',
+      },
+    ],
+  },
+  {
+    date: '2026-12-03',
+    parts: [
+      {
+        text: "This fall I rebuilt the Shopify store for a coffee add-in brand.\n\nBefore I touched the design, I listed every app the store paid for.\n\nTwo of them did the same job. Both were billing real subscribers.",
+      },
+      {
+        text: "Nobody set that up on purpose. Apps pile up. A new one gets added, the old one never leaves.\n\nOpen your store's app list today. For each one, ask two things: what does this do, and does something else already do it?",
+      },
+    ],
+  },
+  {
+    date: '2026-12-04',
+    parts: [
+      {
+        text: "Your website doesn't need more pages. It needs fewer dead ends.\n\nEvery page should end with a next step. A button. A phone number. A link to the next question they'll have.\n\nA page that ends in nothing is where visitors leave.",
+      },
+    ],
+  },
+  {
+    date: '2026-12-05',
+    parts: [
+      {
+        text: 'Happy Hanukkah to everyone celebrating.\n\nEight nights of light. Enjoy every one.',
+      },
+    ],
+  },
+  {
+    date: '2026-12-06',
+    parts: [
+      {
+        text: "A slow website doesn't lose you sales loudly.\n\nIt loses them quietly, one back button at a time.",
+      },
+    ],
+  },
+  {
+    date: '2026-12-07',
+    parts: [
+      {
+        text: 'People spend about 57% of their time on your page before they scroll at all.\n\nThat\'s from a 2018 Nielsen Norman Group eye-tracking study.\n\nSo your first screen has one job: say what you do, who it\'s for, and what to do next.\n\nnngroup.com/articles/scrolling-and-attention',
+        image: {
+          src: '/images/bluesky/2026-12-07.jpg',
+          width: 1800,
+          height: 945,
+          alt: 'A big "57%" next to the words "of time on a page happens before the first scroll." Two bars: a teal one for the first screen at 57% and a grey one for the first two screens at 74%. Source: Nielsen Norman Group, Scrolling and Attention, 2018.',
+        },
+      },
+    ],
+  },
+  {
+    date: '2026-12-08',
+    parts: [
+      {
+        text: "Google reads your website. So does ChatGPT. Neither one squints.\n\nIf your page doesn't say plainly what you do and where, they guess. Usually wrong.\n\nThe free Findability Check reads your site the way they do, then lists the fixes.\n\nchrishornak.com/audit",
+        link: 'https://chrishornak.com/audit',
+      },
+    ],
+  },
+  {
+    date: '2026-12-09',
+    parts: [
+      {
+        text: "Year-end test: find your website's numbers from last January.\n\nVisits. Calls. Form fills. Sales. Put them next to this month.\n\nCan't find January? That's the first fix for next year. You can't grow what you never wrote down.\n\nchrishornak.com/blog/measure-website-changes",
+        link: 'https://chrishornak.com/blog/measure-website-changes',
+      },
+    ],
+  },
+  {
+    date: '2026-12-10',
+    parts: [
+      {
+        text: "45% of people now use ChatGPT or other AI tools to find local businesses. A year ago it was 6%.\n\nThat's from BrightLocal's 2026 survey.\n\nAsk one to recommend a business like yours in your town. If it can't describe you, it can't send anyone.\n\nbrightlocal.com/research/local-consumer-review-survey",
+        image: {
+          src: '/images/bluesky/2026-12-10.jpg',
+          width: 1800,
+          height: 945,
+          alt: 'A big "45%" next to the words "use ChatGPT or other AI tools to find local businesses." Two bars: a short dim one for 6% last year and a long teal one for 45% this year. Source: BrightLocal Local Consumer Review Survey 2026, 1,002 US adults.',
+        },
+      },
+    ],
+  },
+  {
+    date: '2026-12-11',
+    parts: [
+      {
+        text: 'Shop owners: when is the last day to order for Christmas?\n\nIf a shopper has to email you to ask, they\'ve already bought from a store that put the date on the page.\n\nOne line, right by the Add to Cart button: "Order by Dec 18 for delivery by the 24th." Use your real date.',
+      },
+    ],
+  },
+  {
+    date: '2026-12-12',
+    parts: [
+      {
+        text: 'Busy is not a strategy.\n\nIt just looks like one from the inside.',
+      },
+    ],
+  },
+  {
+    date: '2026-12-13',
+    parts: [
+      {
+        text: 'Half of marketing is being easy to reach.\n\nThe other half is being worth it.',
+      },
+    ],
+  },
+  {
+    date: '2026-12-14',
+    parts: [
+      {
+        text: "89% of people expect owners to reply to reviews. Good ones and bad ones. (BrightLocal, 2026.)\n\nA reply to a bad review isn't for the angry customer. It's for the next hundred people who read it.\n\nStay calm. Say what you fixed. Keep it short.",
+      },
+    ],
+  },
+  {
+    date: '2026-12-15',
+    parts: [
+      {
+        text: "Who would a stranger trust more: you or your top competitor?\n\nNot who's better. Who looks more trusted online. Reviews, real names, other sites that mention you.\n\nThe free Authority Check scores you both, side by side.\n\nchrishornak.com/authority-check",
+        link: 'https://chrishornak.com/authority-check',
+      },
+    ],
+  },
+  {
+    date: '2026-12-16',
+    parts: [
+      {
+        text: "A website isn't a project. It's a garden.\n\nLaunch day is planting day. Then apps age, prices change, staff leave, hours shift.\n\nThe sites that still work in year three are the ones someone kept tending.",
+      },
+    ],
+  },
+  {
+    date: '2026-12-17',
+    parts: [
+      {
+        text: 'Put a real person on your website.\n\nA name. A face. "I\'m Dana. I own the shop."\n\nPeople buy from people. Google\'s own guide for site owners asks the same question: who made this?\n\nA stock photo of a handshake is not a person.',
+      },
+    ],
+  },
+  {
+    date: '2026-12-18',
+    parts: [
+      {
+        text: "Most blog mistakes aren't made by bad writers. They're made at 4:55 on a Friday.\n\nA broken link. A missing title. A picture with no description.\n\nA short checklist before anything goes live catches all three. Boring? Yes. That's why it works.\n\nchrishornak.com/blog/publishing-checklist",
+        link: 'https://chrishornak.com/blog/publishing-checklist',
+      },
+    ],
+  },
+  {
+    date: '2026-12-19',
+    parts: [
+      {
+        text: 'Clear beats clever.\n\nEvery time someone has to guess what you mean, a few people stop guessing.',
+      },
+    ],
+  },
+  {
+    date: '2026-12-20',
+    parts: [
+      {
+        text: 'Good marketing makes the right people feel seen.\n\nAnd the wrong people feel fine about leaving.',
+      },
+    ],
+  },
+  {
+    date: '2026-12-21',
+    parts: [
+      {
+        text: "Shortest day of the year, so here's a short job.\n\nSearch your business on Google. Look at the photos on your listing.\n\nIf the newest one is a blurry shot a customer took in 2022, that's your storefront now. Add three fresh photos. Ten minutes.",
+      },
+    ],
+  },
+  {
+    date: '2026-12-22',
+    parts: [
+      {
+        text: 'Test your website words: could a competitor paste them onto their site and change nothing?\n\n"Quality service. Fair prices. Customer first." Yes, they could.\n\nWords that fit anyone sell no one. Say the thing only you can say.',
+      },
+    ],
+  },
+  {
+    date: '2026-12-23',
+    parts: [
+      {
+        text: "Last-minute shoppers are out right now, phone in hand.\n\nSell gift cards? Put them at the top of your homepage today. One tap to buy.\n\nA gift card is the only gift that never ships late.",
+      },
+    ],
+  },
+  {
+    date: '2026-12-24',
+    parts: [
+      {
+        text: "Christmas Eve. Close the laptop.\n\nThe list will still be there next week. The people around you tonight are the point.",
+      },
+    ],
+  },
+  {
+    date: '2026-12-25',
+    parts: [
+      {
+        text: 'Merry Christmas.\n\nHope your day is loud, warm and full of good food.',
+      },
+    ],
+  },
+  {
+    date: '2026-12-26',
+    parts: [
+      {
+        text: 'Returns season starts today.\n\nA clear return policy is a sales tool. People buy more easily when they know leaving is easy.',
+      },
+    ],
+  },
+  {
+    date: '2026-12-27',
+    parts: [
+      {
+        text: "Next year's best idea is probably one you had this year and never finished.",
+      },
+    ],
+  },
+  {
+    date: '2026-12-28',
+    parts: [
+      {
+        text: 'Three questions for your website before January:\n\n1. Can a stranger tell what you do in five seconds?\n2. Does every page end with a next step?\n3. Do you know how many people contacted you through it this year?\n\nThree yeses beat a redesign.',
+      },
+    ],
+  },
+  {
+    date: '2026-12-29',
+    parts: [
+      {
+        text: "You'll share your website a lot in January. New offers, new hires, new-year posts.\n\nWhen you paste your link, a picture and title pop up. That's the first thing people see.\n\nNo picture, or the wrong one? Check it free: chrishornak.com/og-image-checker",
+        link: 'https://chrishornak.com/og-image-checker',
+      },
+    ],
+  },
+  {
+    date: '2026-12-30',
+    parts: [
+      {
+        text: "Don't set next year's marketing goals in followers.\n\nSet them in what you want to happen. Calls booked. Orders. People on your email list.\n\nFollowers are nice. They don't pay rent.",
+      },
+    ],
+  },
+  {
+    date: '2026-12-31',
+    parts: [
+      {
+        text: "Thanks for reading along this year.\n\nSee you in 2027. Let's make it a clear one.",
       },
     ],
   },
