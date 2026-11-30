@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Telltale Hero Ideas</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Three homepage hero ideas and a short audit for Telltale, made by Chris Hornak.">
+<meta property="og:title" content="Three hero ideas for Telltale">
+<meta property="og:description" content="Homepage hero ideas in Telltale's own brand, plus a short audit. By Chris Hornak.">
+<meta property="og:image" content="https://chrishornak.com/docs/telltale/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://chrishornak.com/docs/telltale/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+/* Layout: a quiet review frame (light stone) around three full-width heroes drawn in Telltale's own brand. */
+:root{
+  color-scheme: light only;
+  /* Telltale brand, read from telltalestories.com */
+  --forest:#12352b; --forest-2:#183f38; --cream:#f8f2e4; --paper:#fbf7ee; --linen:#f3e9d5;
+  --garnet:#7b1d24; --clay:#d58b68; --gold:#e3c25e; --gold-ink:#2a2420; --ink:#2a2420; --ink-2:#4a4038;
+  /* Review frame */
+  --frame:#e9e7e1; --frame-ink:#22211e; --frame-muted:#5f5c55; --frame-line:#d3d0c8; --frame-card:#ffffff;
+  --display:"Libre Caslon Display", Georgia, "Times New Roman", serif;
+  --serif:"Newsreader", Georgia, "Times New Roman", serif;
+  --sans:"Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--frame);color:var(--frame-ink);font:16px/1.55 var(--sans)}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--clay);outline-offset:3px}
+.gut{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+
+/* ---------- review frame ---------- */
+.intro{padding-block:48px 28px}
+.intro .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:start}
+.kicker{font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--frame-muted);margin:0 0 10px}
+.intro h1{font:400 clamp(2rem,4vw,2.9rem)/1.08 var(--serif);margin:0 0 16px;text-wrap:balance}
+.intro p{margin:0 0 12px;max-width:60ch}
+.now{background:var(--frame-card);border:1px solid var(--frame-line);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.now img{border-radius:6px;border:1px solid var(--frame-line)}
+.now figcaption{font-size:.9rem;color:var(--frame-muted)}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.jump a{font-weight:600;font-size:.92rem;text-decoration:none;border:1px solid var(--frame-line);background:var(--frame-card);padding:7px 12px;border-radius:99px}
+.jump a:hover{border-color:var(--frame-ink)}
+
+.idea-head{padding-block:44px 16px}
+.idea-head .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px 32px}
+.idea-head h2{font:400 1.75rem/1.15 var(--serif);margin:0}
+.idea-head h2 span{font:700 .8rem var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--frame-muted);display:block;margin-bottom:6px}
+.idea-head p{margin:0;max-width:56ch;color:var(--frame-muted)}
+.stage{padding-bottom:8px}
+.stage .wrap{border-radius:12px;overflow:hidden;box-shadow:0 1px 0 var(--frame-line),0 18px 40px -24px rgba(34,33,30,.45)}
+.why{padding-block:14px 8px}
+.why .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.why div{background:var(--frame-card);border:1px solid var(--frame-line);border-radius:10px;padding:14px 16px;font-size:.95rem}
+.why b{display:block;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--frame-muted);margin-bottom:4px}
+
+/* ---------- shared Telltale pieces ---------- */
+.tt{font-family:var(--sans);color:var(--ink);position:relative}
+.tt-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px clamp(20px,4vw,56px)}
+.tt-logo{display:block;height:38px;width:auto}
+.tt-nav{display:flex;gap:22px;font-size:.95rem;font-weight:600}
+.tt-nav a{text-decoration:none;border-bottom:1px solid transparent}
+.tt-nav a:hover{border-bottom-color:currentColor}
+.on-forest{background:var(--forest);color:var(--cream);--brand-forest:var(--cream)}
+.on-forest .tt-logo{color:var(--cream)}
+.on-cream{background:var(--linen);--brand-forest:#183f38}
+.on-cream .tt-logo{color:var(--forest)}
+.btn{display:inline-flex;flex-direction:column;align-items:flex-start;gap:2px;text-decoration:none;border-radius:8px;padding:12px 18px;font-weight:700;font-size:1.02rem;line-height:1.2;border:0;cursor:pointer}
+.btn small{display:block;font-weight:400;font-size:.86rem;opacity:.85}
+.btn-forest{background:var(--forest);color:var(--cream)}
+.btn-gold{background:var(--gold);color:var(--gold-ink)}
+.btn-line{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.link{font-weight:600;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}
+.price{font-size:.95rem}
+.price s{opacity:.6;margin-right:6px}
+.price b{font-weight:700}
+.facts{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 22px;font-size:.93rem}
+.facts li{display:flex;gap:8px;align-items:baseline}
+.facts li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--clay);flex:none;transform:translateY(-2px)}
+
+/* ---------- Idea A: two doors ---------- */
+.a-body{padding:8px clamp(20px,4vw,56px) 52px}
+.a-head{max-width:760px;margin-bottom:30px}
+.a-head h3{font:400 clamp(2.3rem,5vw,3.9rem)/1.03 var(--display);margin:0 0 14px;text-wrap:balance}
+.a-head p{font-size:1.15rem;margin:0;max-width:52ch;color:#e6dcc6}
+.doors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.door{background:var(--paper);color:var(--ink);border-radius:10px;overflow:hidden;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+.door img{width:100%;height:100%;object-fit:cover;min-height:240px}
+.door-copy{padding:22px 22px 24px;display:flex;flex-direction:column;gap:12px}
+.door-tag{font:700 .74rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--garnet)}
+.door h4{font:400 1.75rem/1.1 var(--serif);margin:0;color:var(--forest)}
+.door p{margin:0;color:var(--ink-2)}
+.door .btns{display:flex;flex-direction:column;gap:8px;margin-top:auto}
+.door .btn{justify-content:flex-start}
+
+/* ---------- Idea B: the book is the hero ---------- */
+.b-body{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center;padding:10px clamp(20px,4vw,56px) 60px}
+.b-copy{display:flex;flex-direction:column;gap:18px}
+.eyebrow{font:700 .78rem var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--garnet)}
+.b-copy h3{font:400 clamp(2.4rem,5vw,4rem)/1.02 var(--display);margin:0;color:var(--forest);text-wrap:balance}
+.b-copy p{font-size:1.15rem;margin:0;max-width:44ch;color:var(--ink-2)}
+.b-ctas{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
+.b-alt{font-size:.98rem;color:var(--ink-2)}
+.book-scene{position:relative;padding:34px 10px}
+.snap{position:absolute;background:#fff;padding:7px 7px 18px;box-shadow:0 10px 22px -12px rgba(18,53,43,.55);width:24%}
+.snap img{aspect-ratio:1;object-fit:cover}
+.snap.s1{left:-2%;top:0;transform:rotate(-7deg)}
+.snap.s2{right:0;top:-4px;transform:rotate(6deg)}
+.snap.s3{left:4%;bottom:48px;transform:rotate(5deg)}
+.snap.s4{right:3%;bottom:52px;transform:rotate(-5deg)}
+.book{position:relative;z-index:1;margin:0 auto;width:88%;display:grid;grid-template-columns:1fr 1fr;background:var(--forest);padding:9px;border-radius:6px;box-shadow:0 26px 40px -24px rgba(18,53,43,.8)}
+.page{background:var(--paper);padding:20px 18px 14px;min-height:100%;display:flex;flex-direction:column;gap:8px;font-family:var(--serif);color:var(--ink)}
+.page:first-child{box-shadow:inset -14px 0 18px -16px rgba(0,0,0,.35)}
+.page:last-child{box-shadow:inset 14px 0 18px -16px rgba(0,0,0,.35)}
+.page img{aspect-ratio:4/5;object-fit:cover;filter:grayscale(1) contrast(1.05)}
+.page .cap{font-style:italic;font-size:.8rem;line-height:1.35;color:var(--ink-2)}
+.page .runner{font:600 .6rem var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--ink-2);text-align:center}
+.page .q{font-size:1.12rem;line-height:1.2;color:var(--forest);margin:0}
+.page .a{font-size:.84rem;line-height:1.45;margin:0}
+.page .folio{margin-top:auto;text-align:center;font-size:.7rem;color:var(--ink-2)}
+.sample-note{position:relative;z-index:2;font-size:.8rem;color:var(--ink-2);text-align:center;margin:30px 0 0}
+
+/* ---------- Idea C: try a question ---------- */
+.c-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;padding:10px clamp(20px,4vw,56px) 60px}
+.c-ask{display:flex;flex-direction:column;gap:16px}
+.c-ask .eyebrow{color:var(--gold)}
+.c-ask h3{font:400 clamp(2.2rem,4.6vw,3.6rem)/1.05 var(--display);margin:0;text-wrap:balance}
+.c-ask label{font-weight:600;font-size:.95rem}
+.c-ask textarea{width:100%;min-height:130px;resize:vertical;border-radius:8px;border:1.5px solid #3d6157;background:#0d2a22;color:var(--cream);font:1.05rem/1.5 var(--serif);padding:14px 16px}
+.c-ask textarea::placeholder{color:#9fb3a9}
+.c-hint{font-size:.9rem;color:#c9d6cf;margin:-6px 0 0}
+.c-ctas{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center}
+.c-page{background:var(--paper);color:var(--ink);border-radius:4px;padding:30px 30px 22px;font-family:var(--serif);box-shadow:0 30px 50px -28px rgba(0,0,0,.7);transform:rotate(1.2deg);display:flex;flex-direction:column;gap:14px;max-width:470px;justify-self:center;width:100%}
+.c-page .runner{font:600 .62rem var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--ink-2);text-align:center}
+.c-page h4{font-weight:400;font-size:1.45rem;line-height:1.2;color:var(--forest);margin:0}
+.c-page .answer{font-size:1rem;line-height:1.55;margin:0;white-space:pre-wrap;min-height:5.5em}
+.c-page figure{margin:0;display:grid;grid-template-columns:1fr 1.3fr;gap:12px;align-items:end}
+.c-page figure img{aspect-ratio:1;object-fit:cover;filter:sepia(.25)}
+.c-page figcaption{font-style:italic;font-size:.85rem;color:var(--ink-2)}
+.c-page .folio{text-align:center;font-size:.72rem;color:var(--ink-2)}
+
+/* ---------- findings ---------- */
+.find{padding-block:56px 30px}
+.find .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px}
+.find h2{font:400 1.9rem/1.15 var(--serif);margin:0 0 10px}
+.find .lead{margin:0;color:var(--frame-muted);max-width:40ch}
+.find ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px;counter-reset:f}
+.find li{counter-increment:f;background:var(--frame-card);border:1px solid var(--frame-line);border-radius:10px;padding:16px 18px 16px 58px;position:relative}
+.find li::before{content:counter(f);position:absolute;left:18px;top:15px;width:26px;height:26px;border-radius:50%;background:var(--forest);color:var(--cream);font-weight:700;font-size:.85rem;display:grid;place-items:center}
+.find li b{display:block;font-size:1.05rem;margin-bottom:3px}
+.find li p{margin:0;color:var(--frame-muted);font-size:.96rem}
+.find li.good::before{content:"✓";background:#2f6b57}
+.sig{padding-block:18px 64px}
+.sig .wrap{border-top:1px solid var(--frame-line);padding-top:22px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;color:var(--frame-muted);font-size:.95rem}
+.sig a{font-weight:600;color:var(--frame-ink)}
+
+@media (max-width:900px){
+  .intro .wrap,.find .wrap{grid-template-columns:1fr}
+  .why .wrap{grid-template-columns:1fr}
+  .tt-nav{display:none}
+  .doors{grid-template-columns:1fr}
+  .b-body,.c-body{grid-template-columns:1fr}
+  .book-scene{order:-1}
+}
+@media (max-width:520px){
+  .door{grid-template-columns:1fr}
+  .door img{min-height:0;aspect-ratio:16/9}
+  .snap{width:30%}
+  .page{padding:12px 10px 10px}
+  .page .a{font-size:.72rem}
+  .page .q{font-size:.92rem}
+  .btn{width:100%}
+}
+@media (prefers-reduced-motion:no-preference){
+  .btn{transition:transform .15s ease}
+  .btn:hover{transform:translateY(-1px)}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"></svg>
+
+<header class="intro gut">
+  <div class="wrap">
+    <div>
+      <p class="kicker">For Scott Rogener · Telltale · Nov 30, 2026</p>
+      <h1>Three hero ideas for telltalestories.com</h1>
+      <p>Your holiday hero is warm and well made. It asks one screen to do two jobs, though. Gift buyers get two big buttons. People writing their own story get a small text link at the bottom.</p>
+      <p>Each idea below fixes that in a different way. All three use your fonts, colors and photos, and none depend on the holiday. Each is built in HTML and CSS, so it works on a phone too. Resize the window to see it.</p>
+      <nav class="jump" aria-label="Jump to an idea">
+        <a href="#idea-a">A · Two doors</a>
+        <a href="#idea-b">B · The book first</a>
+        <a href="#idea-c">C · Try a question</a>
+        <a href="#audit">What else I'd fix</a>
+      </nav>
+    </div>
+    <figure class="now">
+      <img src="img/current.jpg" alt="Telltale's homepage today: a holiday hero with a family photo, the headline 'A gift they'll open again and again', two gift buttons and a small 'Start your story' link" width="1440" height="900">
+      <figcaption>Today, Nov 30. "Start your story" is the small link at the bottom right.</figcaption>
+    </figure>
+  </div>
+</header>
+
+<!-- ================= IDEA A ================= -->
+<section id="idea-a" aria-labelledby="a-title">
+  <div class="idea-head gut"><div class="wrap">
+    <h2 id="a-title"><span>Idea A</span>Two doors</h2>
+    <p>Both buyers get an equal way in. You say what Telltale is once, then let each person pick their own path.</p>
+  </div></div>
+  <div class="stage gut"><div class="wrap">
+    <div class="tt on-forest">
+      <div class="tt-bar">
+        <a href="#idea-a" aria-label="Telltale home"><svg class="tt-logo" viewBox="11 58 293 71" role="img" aria-label="Telltale"><path d="M 47.2 67.6 C 36.4 61.3 23.8 61.3 14.08 64 L 14.08 106.48 C 23.8 103.96 36.4 103.96 47.2 110.08 C 58 103.96 70.6 103.96 80.32 106.48 L 80.32 64 C 70.6 61.3 58 61.3 47.2 67.6 Z" fill="none" stroke="var(--brand-forest, #183f38)" stroke-width="2.7" stroke-linejoin="round"></path><path d="M 45.58 68.32 L 48.82 68.32 L 48.82 127 L 47.2 124.48 L 45.58 127 Z" fill="#d58b68"></path><path d="M196.76 109 200.86 110.12 200.85 111.06 185.63 110.93 185.64 109.98 189.75 108.94 190.1 70.22Q189.7 69.93 189 69.49Q188.29 69.05 187.33 68.47Q186.36 67.89 185.17 67.19L185.17 66.49L196.89 63.78L197.22 63.79L197.11 69.6ZM180.99 109 185.13 110.11 185.12 111.06 169.75 110.93 169.76 109.99 173.91 108.94 174.22 70.23Q173.81 69.94 173.1 69.5Q172.39 69.06 171.41 68.48Q170.43 67.9 169.23 67.2L169.23 66.5L181.06 63.78L181.4 63.78L181.3 69.6ZM156.54 78.45Q160.01 78.47 162.53 79.94Q165.05 81.4 166.5 84.2Q167.95 86.99 168.22 91.02L147.48 90.89L147.5 88.79L164.45 88.77L161.28 90.14Q161.04 86.72 160.35 84.57Q159.66 82.41 158.5 81.39Q157.33 80.36 155.61 80.35Q153.39 80.34 151.78 81.65Q150.17 82.96 149.29 85.62Q148.42 88.28 148.4 92.31Q148.37 97.28 149.65 100.42Q150.94 103.57 153.41 105.05Q155.88 106.54 159.43 106.56Q161.08 106.57 162.63 106.15Q164.17 105.72 165.58 104.84Q166.98 103.96 168.13 102.59L168.76 103.13Q166.77 106.34 164.76 108.25Q162.75 110.17 160.55 111Q158.35 111.84 155.75 111.83Q151.55 111.8 148.27 109.89Q144.98 107.99 143.12 104.37Q141.26 100.76 141.29 95.62Q141.32 90.95 143.11 87.04Q144.91 83.13 148.31 80.77Q151.72 78.42 156.54 78.45ZM115.71 66.81 123.9 66.84 123.76 108.5 129.19 109.99 129.19 111.03 110.12 110.96 110.12 109.93 115.57 108.47ZM137.84 68.06 101.73 67.94 105.4 67.22 98.97 79.83 97.9 79.59 99.88 63.22 100.49 63.23 105.7 66.22 102.49 65.6 137.09 65.72 133.93 66.32 139.16 63.36 139.77 63.36 141.64 79.74 140.57 79.97 134.23 67.32ZM214.65 102.4Q214.67 104.65 216.03 105.77Q217.4 106.89 219.78 106.87Q221.12 106.86 222.59 106.6Q224.07 106.35 226.01 105.75L226.02 106.9Q223.22 108.8 221.36 109.86Q219.51 110.92 218.12 111.35Q216.72 111.78 215.25 111.8Q213.16 111.82 211.45 110.94Q209.74 110.07 208.71 108.19Q207.67 106.31 207.65 103.31L207.48 83.93L203.36 81.07L203.36 80.48Q203.74 80.21 204.51 79.71Q205.28 79.22 206.32 78.53Q207.36 77.85 208.6 77.03Q209.84 76.21 211.19 75.32Q212.54 74.43 213.88 73.53L214.39 73.53L214.45 80.16ZM211.92 82.98 211.89 79.14 224.84 79.03 224.34 82.87ZM245.86 90.49 246.12 92.07Q242.32 93.3 239.95 94.44Q237.59 95.58 236.34 96.73Q235.09 97.89 234.63 99.18Q234.17 100.47 234.18 102.03Q234.2 104.65 235.56 105.93Q236.93 107.21 238.94 107.19Q240.49 107.18 241.64 106.53Q242.8 105.87 243.45 104.63Q244.1 103.38 244.09 101.59L243.99 87.21Q243.97 84.28 242.51 82.72Q241.05 81.16 238.05 81.18Q236.64 81.19 235.25 81.41Q233.86 81.63 232.98 82.05L234.5 80.53Q234.38 81.98 234.17 83.26Q233.97 84.53 233.69 85.47Q233.41 86.41 233.02 86.91Q232.58 87.48 231.7 87.82Q230.83 88.16 229.87 88.17Q228.61 88.17 227.92 87.69Q227.22 87.2 227.22 86.25Q227.21 84.91 228.46 83.55Q229.72 82.18 231.77 81.04Q233.81 79.89 236.26 79.18Q238.71 78.48 241.08 78.46Q244.71 78.44 246.91 79.51Q249.11 80.58 250.1 82.55Q251.1 84.53 251.12 87.22L251.24 105.05Q251.25 106.02 251.55 106.62Q251.85 107.22 252.41 107.5Q252.96 107.77 253.69 107.77Q254.62 107.76 255.56 107.45Q256.49 107.15 257.48 106.49L257.48 107.66Q255.29 110.15 253.46 110.94Q251.62 111.73 249.61 111.74Q247.63 111.76 246.45 110.91Q245.26 110.07 244.72 108.42Q244.18 106.78 244.08 104.39L244.28 104.44Q243.75 106.67 242.57 108.33Q241.39 109.99 239.71 110.9Q238.03 111.81 236 111.83Q232.05 111.85 229.56 109.76Q227.07 107.66 227.04 103.75Q227.03 101.72 227.71 100.13Q228.4 98.54 230.36 97.09Q232.32 95.64 236.06 94.07Q239.8 92.49 245.86 90.49ZM268.09 108.95 272.32 110.01 272.32 110.96 256.68 111.04 256.68 110.09 260.89 108.99 260.7 70.27Q260.28 69.99 259.55 69.56Q258.82 69.13 257.82 68.56Q256.81 68 255.58 67.31L255.57 66.61L267.58 63.74L267.92 63.74L267.89 69.56ZM289.41 78.42Q292.93 78.41 295.49 79.85Q298.05 81.29 299.55 84.07Q301.05 86.86 301.36 90.88L280.36 90.95L280.36 88.85L297.52 88.67L294.32 90.07Q294.04 86.64 293.33 84.5Q292.61 82.35 291.42 81.34Q290.23 80.32 288.49 80.33Q286.24 80.34 284.62 81.66Q283 82.99 282.14 85.66Q281.28 88.33 281.29 92.36Q281.31 97.32 282.64 100.46Q283.97 103.59 286.49 105.05Q289.01 106.51 292.6 106.5Q294.28 106.49 295.84 106.06Q297.4 105.62 298.81 104.73Q300.23 103.83 301.38 102.45L302.02 102.99Q300.03 106.21 298.02 108.15Q296 110.08 293.78 110.94Q291.56 111.8 288.93 111.8Q284.68 111.82 281.33 109.94Q277.98 108.06 276.06 104.47Q274.14 100.87 274.13 95.73Q274.11 91.07 275.89 87.13Q277.67 83.2 281.1 80.82Q284.53 78.44 289.41 78.42Z" fill="currentColor"></path></svg></a>
+        <nav class="tt-nav" aria-label="Telltale (mockup)"><a href="#idea-a">For your parents</a><a href="#idea-a">For new parents</a><a href="#idea-a">Your own story</a><a href="#idea-a">Sign in</a></nav>
+      </div>
+      <div class="a-body">
+        <div class="a-head">
+          <h3>Their stories, in a book you can hold.</h3>
+          <p>Guided questions, one at a time. They answer in their own words and photos. We print the book.</p>
+        </div>
+        <div class="doors">
+          <article class="door">
+            <img src="img/for-parents.jpg" alt="An older woman lifting an old photograph from a box, a book open beside her" width="1100" height="733" loading="lazy">
+            <div class="door-copy">
+              <span class="door-tag">Give it</span>
+              <h4>A gift they'll open again and again</h4>
+              <p>They answer the questions. You give the book.</p>
+              <p class="price"><s>$99</s><b>$80</b> includes the printed book</p>
+              <div class="btns">
+                <a class="btn btn-gold" href="#idea-a">Give a Life Story book<small>For a mom or dad</small></a>
+                <a class="btn btn-line" href="#idea-a">Give a First Year book<small>For a new or expecting mom</small></a>
+              </div>
+            </div>
+          </article>
+          <article class="door">
+            <img src="img/home-kitchen.jpg" alt="An old snapshot of a father and his daughter laughing at a kitchen table" width="800" height="1000" loading="lazy">
+            <div class="door-copy">
+              <span class="door-tag">Write it</span>
+              <h4>Your own story, one question at a time</h4>
+              <p>You don't need to be a writer. Answer a question when you have a minute, and add a photo from your phone.</p>
+              
+              <div class="btns">
+                <a class="btn btn-forest" href="#idea-a">Start your story<small>One question at a time</small></a>
+                <a class="link" href="#idea-a">Have a gift code? Redeem it</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </div></div>
+  <div class="why gut"><div class="wrap">
+    <div><b>What changes</b>"Start your story" becomes a full door, not a footnote.</div>
+    <div><b>Why</b>The headline says what Telltale is before anyone picks a path.</div>
+    <div><b>Holiday version</b>Add the ribbon and "Or set it to arrive on Christmas morning" to the gift door.</div>
+  </div></div>
+</section>
+
+<!-- ================= IDEA B ================= -->
+<section id="idea-b" aria-labelledby="b-title">
+  <div class="idea-head gut"><div class="wrap">
+    <h2 id="b-title"><span>Idea B</span>The book first</h2>
+    <p>Your best line is in the second section today: "They don't need to be a writer." It answers the first worry a gift buyer has, so this idea leads with it and shows the finished book right away.</p>
+  </div></div>
+  <div class="stage gut"><div class="wrap">
+    <div class="tt on-cream">
+      <div class="tt-bar">
+        <a href="#idea-b" aria-label="Telltale home"><svg class="tt-logo" viewBox="11 58 293 71" role="img" aria-label="Telltale"><path d="M 47.2 67.6 C 36.4 61.3 23.8 61.3 14.08 64 L 14.08 106.48 C 23.8 103.96 36.4 103.96 47.2 110.08 C 58 103.96 70.6 103.96 80.32 106.48 L 80.32 64 C 70.6 61.3 58 61.3 47.2 67.6 Z" fill="none" stroke="var(--brand-forest, #183f38)" stroke-width="2.7" stroke-linejoin="round"></path><path d="M 45.58 68.32 L 48.82 68.32 L 48.82 127 L 47.2 124.48 L 45.58 127 Z" fill="#d58b68"></path><path d="M196.76 109 200.86 110.12 200.85 111.06 185.63 110.93 185.64 109.98 189.75 108.94 190.1 70.22Q189.7 69.93 189 69.49Q188.29 69.05 187.33 68.47Q186.36 67.89 185.17 67.19L185.17 66.49L196.89 63.78L197.22 63.79L197.11 69.6ZM180.99 109 185.13 110.11 185.12 111.06 169.75 110.93 169.76 109.99 173.91 108.94 174.22 70.23Q173.81 69.94 173.1 69.5Q172.39 69.06 171.41 68.48Q170.43 67.9 169.23 67.2L169.23 66.5L181.06 63.78L181.4 63.78L181.3 69.6ZM156.54 78.45Q160.01 78.47 162.53 79.94Q165.05 81.4 166.5 84.2Q167.95 86.99 168.22 91.02L147.48 90.89L147.5 88.79L164.45 88.77L161.28 90.14Q161.04 86.72 160.35 84.57Q159.66 82.41 158.5 81.39Q157.33 80.36 155.61 80.35Q153.39 80.34 151.78 81.65Q150.17 82.96 149.29 85.62Q148.42 88.28 148.4 92.31Q148.37 97.28 149.65 100.42Q150.94 103.57 153.41 105.05Q155.88 106.54 159.43 106.56Q161.08 106.57 162.63 106.15Q164.17 105.72 165.58 104.84Q166.98 103.96 168.13 102.59L168.76 103.13Q166.77 106.34 164.76 108.25Q162.75 110.17 160.55 111Q158.35 111.84 155.75 111.83Q151.55 111.8 148.27 109.89Q144.98 107.99 143.12 104.37Q141.26 100.76 141.29 95.62Q141.32 90.95 143.11 87.04Q144.91 83.13 148.31 80.77Q151.72 78.42 156.54 78.45ZM115.71 66.81 123.9 66.84 123.76 108.5 129.19 109.99 129.19 111.03 110.12 110.96 110.12 109.93 115.57 108.47ZM137.84 68.06 101.73 67.94 105.4 67.22 98.97 79.83 97.9 79.59 99.88 63.22 100.49 63.23 105.7 66.22 102.49 65.6 137.09 65.72 133.93 66.32 139.16 63.36 139.77 63.36 141.64 79.74 140.57 79.97 134.23 67.32ZM214.65 102.4Q214.67 104.65 216.03 105.77Q217.4 106.89 219.78 106.87Q221.12 106.86 222.59 106.6Q224.07 106.35 226.01 105.75L226.02 106.9Q223.22 108.8 221.36 109.86Q219.51 110.92 218.12 111.35Q216.72 111.78 215.25 111.8Q213.16 111.82 211.45 110.94Q209.74 110.07 208.71 108.19Q207.67 106.31 207.65 103.31L207.48 83.93L203.36 81.07L203.36 80.48Q203.74 80.21 204.51 79.71Q205.28 79.22 206.32 78.53Q207.36 77.85 208.6 77.03Q209.84 76.21 211.19 75.32Q212.54 74.43 213.88 73.53L214.39 73.53L214.45 80.16ZM211.92 82.98 211.89 79.14 224.84 79.03 224.34 82.87ZM245.86 90.49 246.12 92.07Q242.32 93.3 239.95 94.44Q237.59 95.58 236.34 96.73Q235.09 97.89 234.63 99.18Q234.17 100.47 234.18 102.03Q234.2 104.65 235.56 105.93Q236.93 107.21 238.94 107.19Q240.49 107.18 241.64 106.53Q242.8 105.87 243.45 104.63Q244.1 103.38 244.09 101.59L243.99 87.21Q243.97 84.28 242.51 82.72Q241.05 81.16 238.05 81.18Q236.64 81.19 235.25 81.41Q233.86 81.63 232.98 82.05L234.5 80.53Q234.38 81.98 234.17 83.26Q233.97 84.53 233.69 85.47Q233.41 86.41 233.02 86.91Q232.58 87.48 231.7 87.82Q230.83 88.16 229.87 88.17Q228.61 88.17 227.92 87.69Q227.22 87.2 227.22 86.25Q227.21 84.91 228.46 83.55Q229.72 82.18 231.77 81.04Q233.81 79.89 236.26 79.18Q238.71 78.48 241.08 78.46Q244.71 78.44 246.91 79.51Q249.11 80.58 250.1 82.55Q251.1 84.53 251.12 87.22L251.24 105.05Q251.25 106.02 251.55 106.62Q251.85 107.22 252.41 107.5Q252.96 107.77 253.69 107.77Q254.62 107.76 255.56 107.45Q256.49 107.15 257.48 106.49L257.48 107.66Q255.29 110.15 253.46 110.94Q251.62 111.73 249.61 111.74Q247.63 111.76 246.45 110.91Q245.26 110.07 244.72 108.42Q244.18 106.78 244.08 104.39L244.28 104.44Q243.75 106.67 242.57 108.33Q241.39 109.99 239.71 110.9Q238.03 111.81 236 111.83Q232.05 111.85 229.56 109.76Q227.07 107.66 227.04 103.75Q227.03 101.72 227.71 100.13Q228.4 98.54 230.36 97.09Q232.32 95.64 236.06 94.07Q239.8 92.49 245.86 90.49ZM268.09 108.95 272.32 110.01 272.32 110.96 256.68 111.04 256.68 110.09 260.89 108.99 260.7 70.27Q260.28 69.99 259.55 69.56Q258.82 69.13 257.82 68.56Q256.81 68 255.58 67.31L255.57 66.61L267.58 63.74L267.92 63.74L267.89 69.56ZM289.41 78.42Q292.93 78.41 295.49 79.85Q298.05 81.29 299.55 84.07Q301.05 86.86 301.36 90.88L280.36 90.95L280.36 88.85L297.52 88.67L294.32 90.07Q294.04 86.64 293.33 84.5Q292.61 82.35 291.42 81.34Q290.23 80.32 288.49 80.33Q286.24 80.34 284.62 81.66Q283 82.99 282.14 85.66Q281.28 88.33 281.29 92.36Q281.31 97.32 282.64 100.46Q283.97 103.59 286.49 105.05Q289.01 106.51 292.6 106.5Q294.28 106.49 295.84 106.06Q297.4 105.62 298.81 104.73Q300.23 103.83 301.38 102.45L302.02 102.99Q300.03 106.21 298.02 108.15Q296 110.08 293.78 110.94Q291.56 111.8 288.93 111.8Q284.68 111.82 281.33 109.94Q277.98 108.06 276.06 104.47Q274.14 100.87 274.13 95.73Q274.11 91.07 275.89 87.13Q277.67 83.2 281.1 80.82Q284.53 78.44 289.41 78.42Z" fill="currentColor"></path></svg></a>
+        <nav class="tt-nav" aria-label="Telltale (mockup)"><a href="#idea-b">For your parents</a><a href="#idea-b">For new parents</a><a href="#idea-b">Your own story</a><a href="#idea-b">Sign in</a></nav>
+      </div>
+      <div class="b-body">
+        <div class="b-copy">
+          <span class="eyebrow">Life story books</span>
+          <h3>They don't need to be a writer.</h3>
+          <p>We guide them through it, one question at a time. Their words and old photos become a printed book for the whole family.</p>
+          <div class="b-ctas">
+            <a class="btn btn-forest" href="#idea-b">Give a Life Story book<small>$80, printed book included</small></a>
+            <a class="link" href="#idea-b">See a sample book</a>
+          </div>
+          <ul class="facts">
+            <li>One question at a time</li>
+            <li>Help when they're stuck</li>
+            <li>Printed and sent to their door</li>
+          </ul>
+          <p class="b-alt">Writing your own? <a class="link" href="#idea-b">Start your story</a> · New mom? <a class="link" href="#idea-b">First Year book</a></p>
+        </div>
+        <div class="book-scene" aria-label="A sample Telltale book spread">
+          <div class="snap s1"><img src="img/print-couple-car.jpg" alt="" width="296" height="370" loading="lazy"></div>
+          <div class="snap s2"><img src="img/print-graduation.jpg" alt="" width="640" height="800" loading="lazy"></div>
+          <div class="snap s3"><img src="img/print-siblings.jpg" alt="" width="480" height="480" loading="lazy"></div>
+          <div class="snap s4"><img src="img/print-phone-call.jpg" alt="" width="640" height="800" loading="lazy"></div>
+          <div class="book">
+            <div class="page">
+              <img src="img/print-steps.jpg" alt="An old snapshot of a father on the front steps with his son and daughter" width="480" height="480" loading="lazy">
+              <p class="cap">Dad on the front steps with us, the summer we moved in.</p>
+              <span class="folio">42</span>
+            </div>
+            <div class="page">
+              <span class="runner">Our story</span>
+              <p class="q">What do you hope your children remember about you?</p>
+              <p class="a">That I was always at that table in the morning. The house was loud, and somebody always had a story. I hope they remember the noise.</p>
+              <span class="folio">43</span>
+            </div>
+          </div>
+          <p class="sample-note">Sample spread built from your photos. The answer is placeholder text.</p>
+        </div>
+      </div>
+    </div>
+  </div></div>
+  <div class="why gut"><div class="wrap">
+    <div><b>What changes</b>The price and the printed book show on the first screen.</div>
+    <div><b>Why</b>Someone spending $80 on a gift wants to see what arrives before they buy.</div>
+    <div><b>Holiday version</b>Swap the eyebrow for "Gifts for the holidays" and keep the ribbon on the book.</div>
+  </div></div>
+</section>
+
+<!-- ================= IDEA C ================= -->
+<section id="idea-c" aria-labelledby="c-title">
+  <div class="idea-head gut"><div class="wrap">
+    <h2 id="c-title"><span>Idea C</span>Try a question</h2>
+    <p>The guided memoir is your product, so let people try it in the hero. Type an answer and watch it turn into a book page. Then the buttons make sense.</p>
+  </div></div>
+  <div class="stage gut"><div class="wrap">
+    <div class="tt on-forest">
+      <div class="tt-bar">
+        <a href="#idea-c" aria-label="Telltale home"><svg class="tt-logo" viewBox="11 58 293 71" role="img" aria-label="Telltale"><path d="M 47.2 67.6 C 36.4 61.3 23.8 61.3 14.08 64 L 14.08 106.48 C 23.8 103.96 36.4 103.96 47.2 110.08 C 58 103.96 70.6 103.96 80.32 106.48 L 80.32 64 C 70.6 61.3 58 61.3 47.2 67.6 Z" fill="none" stroke="var(--brand-forest, #183f38)" stroke-width="2.7" stroke-linejoin="round"></path><path d="M 45.58 68.32 L 48.82 68.32 L 48.82 127 L 47.2 124.48 L 45.58 127 Z" fill="#d58b68"></path><path d="M196.76 109 200.86 110.12 200.85 111.06 185.63 110.93 185.64 109.98 189.75 108.94 190.1 70.22Q189.7 69.93 189 69.49Q188.29 69.05 187.33 68.47Q186.36 67.89 185.17 67.19L185.17 66.49L196.89 63.78L197.22 63.79L197.11 69.6ZM180.99 109 185.13 110.11 185.12 111.06 169.75 110.93 169.76 109.99 173.91 108.94 174.22 70.23Q173.81 69.94 173.1 69.5Q172.39 69.06 171.41 68.48Q170.43 67.9 169.23 67.2L169.23 66.5L181.06 63.78L181.4 63.78L181.3 69.6ZM156.54 78.45Q160.01 78.47 162.53 79.94Q165.05 81.4 166.5 84.2Q167.95 86.99 168.22 91.02L147.48 90.89L147.5 88.79L164.45 88.77L161.28 90.14Q161.04 86.72 160.35 84.57Q159.66 82.41 158.5 81.39Q157.33 80.36 155.61 80.35Q153.39 80.34 151.78 81.65Q150.17 82.96 149.29 85.62Q148.42 88.28 148.4 92.31Q148.37 97.28 149.65 100.42Q150.94 103.57 153.41 105.05Q155.88 106.54 159.43 106.56Q161.08 106.57 162.63 106.15Q164.17 105.72 165.58 104.84Q166.98 103.96 168.13 102.59L168.76 103.13Q166.77 106.34 164.76 108.25Q162.75 110.17 160.55 111Q158.35 111.84 155.75 111.83Q151.55 111.8 148.27 109.89Q144.98 107.99 143.12 104.37Q141.26 100.76 141.29 95.62Q141.32 90.95 143.11 87.04Q144.91 83.13 148.31 80.77Q151.72 78.42 156.54 78.45ZM115.71 66.81 123.9 66.84 123.76 108.5 129.19 109.99 129.19 111.03 110.12 110.96 110.12 109.93 115.57 108.47ZM137.84 68.06 101.73 67.94 105.4 67.22 98.97 79.83 97.9 79.59 99.88 63.22 100.49 63.23 105.7 66.22 102.49 65.6 137.09 65.72 133.93 66.32 139.16 63.36 139.77 63.36 141.64 79.74 140.57 79.97 134.23 67.32ZM214.65 102.4Q214.67 104.65 216.03 105.77Q217.4 106.89 219.78 106.87Q221.12 106.86 222.59 106.6Q224.07 106.35 226.01 105.75L226.02 106.9Q223.22 108.8 221.36 109.86Q219.51 110.92 218.12 111.35Q216.72 111.78 215.25 111.8Q213.16 111.82 211.45 110.94Q209.74 110.07 208.71 108.19Q207.67 106.31 207.65 103.31L207.48 83.93L203.36 81.07L203.36 80.48Q203.74 80.21 204.51 79.71Q205.28 79.22 206.32 78.53Q207.36 77.85 208.6 77.03Q209.84 76.21 211.19 75.32Q212.54 74.43 213.88 73.53L214.39 73.53L214.45 80.16ZM211.92 82.98 211.89 79.14 224.84 79.03 224.34 82.87ZM245.86 90.49 246.12 92.07Q242.32 93.3 239.95 94.44Q237.59 95.58 236.34 96.73Q235.09 97.89 234.63 99.18Q234.17 100.47 234.18 102.03Q234.2 104.65 235.56 105.93Q236.93 107.21 238.94 107.19Q240.49 107.18 241.64 106.53Q242.8 105.87 243.45 104.63Q244.1 103.38 244.09 101.59L243.99 87.21Q243.97 84.28 242.51 82.72Q241.05 81.16 238.05 81.18Q236.64 81.19 235.25 81.41Q233.86 81.63 232.98 82.05L234.5 80.53Q234.38 81.98 234.17 83.26Q233.97 84.53 233.69 85.47Q233.41 86.41 233.02 86.91Q232.58 87.48 231.7 87.82Q230.83 88.16 229.87 88.17Q228.61 88.17 227.92 87.69Q227.22 87.2 227.22 86.25Q227.21 84.91 228.46 83.55Q229.72 82.18 231.77 81.04Q233.81 79.89 236.26 79.18Q238.71 78.48 241.08 78.46Q244.71 78.44 246.91 79.51Q249.11 80.58 250.1 82.55Q251.1 84.53 251.12 87.22L251.24 105.05Q251.25 106.02 251.55 106.62Q251.85 107.22 252.41 107.5Q252.96 107.77 253.69 107.77Q254.62 107.76 255.56 107.45Q256.49 107.15 257.48 106.49L257.48 107.66Q255.29 110.15 253.46 110.94Q251.62 111.73 249.61 111.74Q247.63 111.76 246.45 110.91Q245.26 110.07 244.72 108.42Q244.18 106.78 244.08 104.39L244.28 104.44Q243.75 106.67 242.57 108.33Q241.39 109.99 239.71 110.9Q238.03 111.81 236 111.83Q232.05 111.85 229.56 109.76Q227.07 107.66 227.04 103.75Q227.03 101.72 227.71 100.13Q228.4 98.54 230.36 97.09Q232.32 95.64 236.06 94.07Q239.8 92.49 245.86 90.49ZM268.09 108.95 272.32 110.01 272.32 110.96 256.68 111.04 256.68 110.09 260.89 108.99 260.7 70.27Q260.28 69.99 259.55 69.56Q258.82 69.13 257.82 68.56Q256.81 68 255.58 67.31L255.57 66.61L267.58 63.74L267.92 63.74L267.89 69.56ZM289.41 78.42Q292.93 78.41 295.49 79.85Q298.05 81.29 299.55 84.07Q301.05 86.86 301.36 90.88L280.36 90.95L280.36 88.85L297.52 88.67L294.32 90.07Q294.04 86.64 293.33 84.5Q292.61 82.35 291.42 81.34Q290.23 80.32 288.49 80.33Q286.24 80.34 284.62 81.66Q283 82.99 282.14 85.66Q281.28 88.33 281.29 92.36Q281.31 97.32 282.64 100.46Q283.97 103.59 286.49 105.05Q289.01 106.51 292.6 106.5Q294.28 106.49 295.84 106.06Q297.4 105.62 298.81 104.73Q300.23 103.83 301.38 102.45L302.02 102.99Q300.03 106.21 298.02 108.15Q296 110.08 293.78 110.94Q291.56 111.8 288.93 111.8Q284.68 111.82 281.33 109.94Q277.98 108.06 276.06 104.47Q274.14 100.87 274.13 95.73Q274.11 91.07 275.89 87.13Q277.67 83.2 281.1 80.82Q284.53 78.44 289.41 78.42Z" fill="currentColor"></path></svg></a>
+        <nav class="tt-nav" aria-label="Telltale (mockup)"><a href="#idea-c">For your parents</a><a href="#idea-c">For new parents</a><a href="#idea-c">Your own story</a><a href="#idea-c">Sign in</a></nav>
+      </div>
+      <div class="c-body">
+        <div class="c-ask">
+          <span class="eyebrow">Try the first question</span>
+          <h3>What do you hope your children remember about you?</h3>
+          <label for="c-answer">Your answer</label>
+          <textarea id="c-answer" placeholder="Start typing. A line or two is plenty."></textarea>
+          <p class="c-hint">Your words stay on this page. Nothing is saved.</p>
+          <div class="c-ctas">
+            <a class="btn btn-gold" href="#idea-c">Start your story<small>One question at a time</small></a>
+            <a class="link" href="#idea-c">Or give it to a mom or dad</a>
+          </div>
+        </div>
+        <article class="c-page" aria-live="polite">
+          <span class="runner">Chapter one</span>
+          <h4>What do you hope your children remember about you?</h4>
+          <p class="answer" id="c-out"></p>
+          <figure>
+            <img src="img/print-dance.jpg" alt="An old black-and-white photo of a couple dancing at a backyard party" width="720" height="480" loading="lazy">
+            <figcaption>Add a photo from your phone and a caption in your words.</figcaption>
+          </figure>
+          <span class="folio">1</span>
+        </article>
+      </div>
+    </div>
+  </div></div>
+  <div class="why gut"><div class="wrap">
+    <div><b>What changes</b>Visitors do the first step of the product before they pay.</div>
+    <div><b>Why</b>Once someone has typed a real answer, "Start your story" is the obvious next click.</div>
+    <div><b>Build note</b>The typed answer could carry into /books/new, so it is waiting there after sign-up.</div>
+  </div></div>
+</section>
+
+<!-- ================= AUDIT ================= -->
+<section id="audit" class="find gut" aria-labelledby="f-title">
+  <div class="wrap">
+    <div>
+      <h2 id="f-title">What else I'd fix</h2>
+      <p class="lead">From a homepage audit I ran today. Most important first. The first three are about trust and clarity. The rest are quick technical fixes.</p>
+    </div>
+    <ol>
+      <li><b>Show proof near the buy buttons</b><p>There are no reviews, no About page, no founder and no contact email on the homepage. The domain is new this year. For an $80 gift for a parent, a short "who makes Telltale" note, a sample book and a few real customer words would do a lot.</p></li>
+      <li><b>Put the price on the first screen</b><p>"$80, was $99, printed book included" first shows up in the second section. Gift buyers look for it early.</p></li>
+      <li><b>Move "They don't need to be a writer" up</b><p>It answers the first worry a gift buyer has ("will Mom actually do this?"). Today it is a bullet under "Who's it for?"</p></li>
+      <li><b>Quick technical fixes</b><p>Google's accessibility test flags some low-contrast text. 6 of 19 images have no alt text. The page title is 63 characters, and Google cuts it at about 60. The share title repeats the site name. telltalestories.com takes an extra redirect hop to www.</p></li>
+      <li class="good"><b>Already strong</b><p>The page is fast (about 1.6 s on a phone), search engines can read it, and your photography and the "Pictures are half the story" spread are excellent. I'd keep all of it.</p></li>
+    </ol>
+  </div>
+</section>
+
+<footer class="sig gut">
+  <div class="wrap">
+    <span>Made by Chris Hornak. Built in plain HTML and CSS, so your team can lift any of these straight into the site.</span>
+    <a href="https://chrishornak.com/hire">chrishornak.com/hire</a>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var box = document.getElementById('c-answer');
+  var out = document.getElementById('c-out');
+  var sample = "That I was always at that table in the morning. The house was loud, and somebody always had a story. I hope they remember the noise.";
+  function draw(){ out.textContent = box.value.trim() ? box.value : sample; }
+  box.addEventListener('input', draw);
+  draw();
+})();
+</script>
+</body>
+</html>
