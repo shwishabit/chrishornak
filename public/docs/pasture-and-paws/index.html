@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pasture & Paws Meta Launch</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="A one-page Meta ads launch plan for Pasture & Paws: tracking, route targeting and launch campaigns for Dec 7. Prepared by Chris Hornak.">
+<meta property="og:title" content="Pasture & Paws: Meta ads, ready for Dec 7">
+<meta property="og:description" content="Tracking that counts new subscribers, ZIP targeting for both routes, and the launch campaigns. One page, by Chris Hornak.">
+<meta property="og:image" content="https://chrishornak.com/docs/pasture-and-paws/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://chrishornak.com/docs/pasture-and-paws">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: one US-letter page, three phases top to bottom (tracking, targeting, campaigns). Pasture & Paws forest green, warm brown and cream, Fraunces headlines. House one-pager shell: control bar, Share, Print / Save PDF. */
+:root{
+  color-scheme: light only;
+  --forest:#2e4a40; --forest-2:#3f5f52; --brown:#7a4b26; --amber:#c98a3e; --cream:#f7f2e8; --sage:#e4ebe5;
+  --ink:#2a2622; --ink-2:#5d564e; --faint:#8d857b; --line:#e6e0d5;
+  --display:"Fraunces", Georgia, "Times New Roman", serif;
+  --body:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+*{box-sizing:border-box}
+body{font-family:var(--body);line-height:1.45;color:var(--ink);margin:0;background:#ebe6dc}
+p,ul,ol,h1,h2,h3,figure{margin:0}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+@page{size:letter;margin:0}
+
+.bar{width:calc(8.5in * 1.5);max-width:100%;margin:0 auto;padding:24px 16px}
+.bar > div{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff;padding:16px 20px;border-radius:14px;border:1px solid #e2dccf}
+.bar .lab{font:600 12px var(--body);color:var(--faint);letter-spacing:.06em;text-transform:uppercase}
+.bar .btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{font:600 14px var(--body);padding:10px 18px;border-radius:10px;border:1px solid #d3ccbf;background:#fff;color:#4a443d;cursor:pointer;text-decoration:none}
+.btn:hover{border-color:#7a7166;color:var(--ink)}
+.btn.primary{background:var(--forest);border-color:var(--forest);color:#fff}
+.btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+
+.wrap{display:flex;justify-content:center;padding-bottom:50px;overflow-x:auto}
+.page{background:#fff;width:8.5in;height:11in;display:flex;flex-direction:column;overflow:hidden;position:relative}
+
+.band{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px .6in;background:var(--forest);color:#fff;flex-shrink:0}
+.band .mark{font:700 15px var(--display);letter-spacing:.01em}
+.band .r{text-align:right}
+.band .eye{font:700 7px var(--body);letter-spacing:.2em;text-transform:uppercase;color:#f0d9b5}
+.band .for{font:500 8px var(--body);opacity:.85;margin-top:2px}
+
+.hero{padding:18px .6in 4px;flex-shrink:0}
+h1{font:700 23px/1.12 var(--display);letter-spacing:-.01em;color:var(--forest);text-wrap:balance}
+.intro{margin-top:7px;font-size:10px;line-height:1.55;color:var(--ink-2);max-width:6.2in}
+
+.phases{flex:1;display:flex;flex-direction:column;justify-content:space-around;padding:0 .6in;min-height:0}
+.phase{display:grid;grid-template-columns:.62in minmax(0,1fr);column-gap:.18in;padding:17px 0;border-top:1px solid var(--line)}
+.phase:first-child{border-top:0}
+.phase.grow{}
+.rail .n{font:700 32px/.85 var(--display);color:var(--brown)}
+.rail .t{font:700 7px/1.3 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2);margin-top:7px}
+.rail .d{font:600 7.5px/1.3 var(--body);color:var(--amber);margin-top:4px}
+.ph-h{font:700 12.5px/1.2 var(--display);color:var(--forest);margin-bottom:8px}
+.lbl{font:700 6.5px/1.2 var(--body);letter-spacing:.18em;text-transform:uppercase;color:var(--faint);margin-bottom:4px}
+
+/* phase 1 */
+.p1{display:grid;grid-template-columns:1fr 1.25fr;gap:.2in}
+.found{background:var(--cream);border-left:3px solid var(--amber);padding:8px 10px;font-size:9px;line-height:1.5}
+.found b{color:var(--brown)}
+.steps{list-style:none;padding:0;display:grid;gap:5px;counter-reset:s}
+.steps li{position:relative;padding-left:16px;font-size:9px;line-height:1.45;color:var(--ink-2);counter-increment:s}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;font:700 9.5px var(--display);color:var(--brown)}
+.steps b{color:var(--ink);font-weight:600}
+
+/* phase 2 */
+.routes{display:grid;grid-template-columns:1fr 1fr .9fr;gap:.16in}
+.route{background:var(--sage);padding:9px 10px}
+.route h3{font:700 10.5px var(--display);color:var(--forest);margin-bottom:3px}
+.route p{font-size:8.5px;line-height:1.45;color:var(--ink-2)}
+.excl{font-size:8.5px;line-height:1.5;color:var(--ink-2)}
+.excl b{color:var(--ink);font-weight:600}
+
+/* phase 3 */
+.p3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.16in;align-items:start}
+.plan-col{display:flex;flex-direction:column;gap:8px}
+.cmp{border:1px solid var(--line);padding:7px 9px}
+.cmp b{display:block;font:700 9.5px var(--display);color:var(--forest)}
+.cmp span{display:block;font-size:8.2px;line-height:1.4;color:var(--ink-2);margin-top:2px}
+.cmp em{font-style:normal;font:700 6.5px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--amber)}
+.fifty{background:var(--forest);color:#fff;padding:8px 10px;font-size:8.2px;line-height:1.45}
+.fifty b{display:block;font:700 10px var(--display);color:#f0d9b5;margin-bottom:2px}
+.ad{border:1px solid var(--line);display:flex;flex-direction:column;font-size:8px}
+.ad-h{display:flex;align-items:center;gap:6px;padding:6px 8px}
+.ad-av{width:18px;height:18px;border-radius:50%;background:var(--forest);color:#fff;display:grid;place-items:center;font:700 9px var(--display);flex:none}
+.ad-h b{font-size:8px;font-weight:600;display:block;line-height:1.1}
+.ad-h small{font-size:6.5px;color:var(--faint)}
+.ad .txt{padding:0 8px 6px;line-height:1.45;color:var(--ink)}
+.ad .img{aspect-ratio:4/5;overflow:hidden}
+.ad .img img{width:100%;height:100%;object-fit:cover}
+.ad-cta{display:flex;align-items:center;justify-content:space-between;gap:6px;background:var(--cream);padding:6px 8px}
+.ad-cta span{font-size:6.5px;color:var(--faint);display:block}
+.ad-cta b{font:700 8.5px var(--display);color:var(--ink)}
+.ad-cta i{font-style:normal;font-size:7.5px;font-weight:600;background:#e3ddd2;padding:4px 7px;border-radius:4px;white-space:nowrap}
+
+.terms{margin:0 .6in;display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--cream);border:1px solid var(--line);padding:11px 16px;flex-shrink:0}
+.terms p{font-size:9.2px;line-height:1.45;color:var(--ink-2)}
+.terms p b{color:var(--ink)}
+.rate{font:700 22px/1 var(--display);color:var(--forest);white-space:nowrap;text-align:right}
+.rate small{display:block;font:600 7.5px/1.3 var(--body);color:var(--ink-2);margin-top:3px}
+.foot{margin-top:10px;padding:8px .6in;display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);flex-shrink:0}
+.foot p{font-size:7.2px;color:var(--faint)}
+.foot a{font-weight:700;color:var(--ink);text-decoration:none}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:13px;padding:8px 14px;border-radius:8px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+
+@media screen and (min-width:769px){
+  .page{zoom:1.5;-moz-transform:scale(1.5);-moz-transform-origin:top center;box-shadow:0 1px 3px rgba(0,0,0,.08),0 20px 60px rgba(0,0,0,.07);flex-shrink:0}
+  @supports (-moz-appearance:none){.page{margin-bottom:50% !important}}
+}
+@media print{
+  body{background:#fff !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .no-print{display:none !important}
+  .wrap{display:block;padding:0}
+  .page{zoom:1 !important;box-shadow:none !important;width:8.5in !important;height:11in !important;page-break-inside:avoid}
+}
+@media screen and (max-width:768px){
+  html,body{max-width:100%;overflow-x:hidden;background:#fff}
+  .bar{padding:1rem}
+  .bar > div{flex-direction:column;align-items:stretch}
+  .bar .btn{flex:1 1 45%;text-align:center;font-size:13px}
+  .wrap{padding:0}
+  .page{width:100%;height:auto;overflow:visible}
+  .band{padding:14px 1.25rem;flex-wrap:wrap}
+  .band .eye{font-size:10px} .band .for{font-size:11px} .band .mark{font-size:18px}
+  .hero{padding:20px 1.25rem 8px}
+  h1{font-size:clamp(24px,7vw,30px)}
+  .intro{font-size:16px}
+  .phases{padding:0 1.25rem}
+  .phase{grid-template-columns:1fr;row-gap:10px;padding:20px 0}
+  .rail{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .rail .t,.rail .d{margin-top:0;font-size:10px}
+  .ph-h{font-size:18px}
+  .lbl{font-size:10px}
+  .p1,.routes,.p3{grid-template-columns:1fr}
+  .found,.steps li,.route p,.excl,.cmp span,.fifty{font-size:14px}
+  .route h3,.cmp b{font-size:16px}
+  .ad{font-size:13px;max-width:420px}
+  .ad-h b{font-size:13px} .ad-h small,.ad-cta span{font-size:11px} .ad-cta b{font-size:14px} .ad-cta i{font-size:12px}
+  .terms{margin:8px 1.25rem 0;flex-direction:column;align-items:flex-start}
+  .terms p{font-size:14px}
+  .rate{text-align:left;font-size:28px} .rate small{font-size:11px}
+  .foot{padding:14px 1.25rem;flex-direction:column;gap:4px}
+  .foot p{font-size:11px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none !important}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Document controls" class="bar no-print">
+  <div>
+    <span class="lab">Meta ads launch plan &middot; Pasture &amp; Paws</span>
+    <div class="btns">
+      <a class="btn" href="https://chrishornak.com/work" target="_blank" rel="noopener">See my work</a>
+      <button type="button" class="btn" id="shareBtn">Share</button>
+      <button type="button" class="btn primary" onclick="window.print()">Print / Save PDF</button>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+  <article class="page">
+
+    <header class="band">
+      <span class="mark">Pasture &amp; Paws</span>
+      <div class="r"><p class="eye">Meta ads launch plan &middot; Draft 1</p><p class="for">Prepared by Chris Hornak &middot; Nov 30, 2026</p></div>
+    </header>
+
+    <div class="hero">
+      <h1>Ready for Dec 7: tracking that counts new subscribers, and ads that stay on your routes.</h1>
+      <p class="intro">You launch on Shopify with Supr Subscriptions, delivering weekly from Salem to Portland. This plan fixes the tracking first, then builds the audiences and campaigns, so the $1,500 to $2,000 a month goes to new subscribers you can count.</p>
+    </div>
+
+    <div class="phases">
+
+      <section class="phase" aria-labelledby="p1">
+        <div class="rail"><p class="n">1</p><p class="t">Tracking</p><p class="d">Dec 1&ndash;3</p></div>
+        <div>
+          <h2 class="ph-h" id="p1">Count the first order, never the renewal</h2>
+          <div class="p1">
+            <div>
+              <p class="lbl">What I found today</p>
+              <p class="found">A Meta pixel already loads on <b>feedpastureandpaws.com</b>, added in the theme code. Theme code doesn't run on Shopify's checkout, so right now <b>Meta can't see an order</b>, new or renewal.</p>
+            </div>
+            <ol class="steps">
+              <li><b>Connect the pixel through Shopify's Facebook &amp; Instagram app,</b> with the Conversions API on, so orders are sent from Shopify's server too.</li>
+              <li><b>Send Subscribe only on a customer's first subscription order.</b> Supr renewals stay out, so one dog is one new customer.</li>
+              <li><b>Verify the domain and test it:</b> one test order in Meta's Test Events before any money is spent.</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <section class="phase" aria-labelledby="p2">
+        <div class="rail"><p class="n">2</p><p class="t">Targeting</p><p class="d">Dec 3&ndash;4</p></div>
+        <div>
+          <h2 class="ph-h" id="p2">About 40 ZIP codes, in two route groups</h2>
+          <div class="routes">
+            <div class="route"><h3>Salem route</h3><p>Salem, Keizer, Woodburn and nearby ZIPs on the delivery run.</p></div>
+            <div class="route"><h3>Portland route</h3><p>Portland, Tigard, Lake Oswego, West Linn, Tualatin, Wilsonville, Canby.</p></div>
+            <p class="excl"><b>Left out:</b> current subscribers, and every ZIP you don't deliver to. Each route gets its own ad set, so you can see which one costs less per customer.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="phase grow" aria-labelledby="p3">
+        <div class="rail"><p class="n">3</p><p class="t">Campaigns</p><p class="d">Dec 1 on</p></div>
+        <div>
+          <h2 class="ph-h" id="p3">A waitlist before launch, three ad sets after</h2>
+          <div class="p3">
+            <div class="plan-col">
+              <div class="cmp"><em>Dec 1&ndash;6</em><b>Waitlist</b><span>A lead ad: first dibs on Dec 7 delivery, plus 15% off week one with your code PARK.</span></div>
+              <div class="cmp"><em>From Dec 7</em><b>Launch: founder story</b><span>Jud and Rory, both routes.</span></div>
+              <div class="cmp"><em>From Dec 7</em><b>Launch: the food</b><span>Organic, cooked weekly, toppers from $35.</span></div>
+              <div class="cmp"><em>From Dec 7</em><b>Come back</b><span>Site visitors and waitlist who haven't ordered yet.</span></div>
+              <div class="fifty"><b>The first 50 subscribers</b>The waitlist gets the first email on Dec 7. After that, I read cost per new subscriber every day and move budget to the ad set that's winning.</div>
+            </div>
+            <article class="ad" aria-label="Example ad: founder story">
+              <div class="ad-h"><span class="ad-av" aria-hidden="true">P</span><div><b>Pasture &amp; Paws</b><small>Sponsored</small></div></div>
+              <p class="txt">It started with Rory. Now we cook organic fresh dog food every week in the Willamette Valley and bring it to your door, Salem to Portland.</p>
+              <div class="img"><img src="/docs/pasture-and-paws/img/jud-rory.jpg" alt="Jud with his dog Rory" width="900" height="900"></div>
+              <div class="ad-cta"><div><span>feedpastureandpaws.com</span><b>Fresh dog food, delivered weekly</b></div><i>Order now</i></div>
+            </article>
+            <article class="ad" aria-label="Example ad: the food">
+              <div class="ad-h"><span class="ad-av" aria-hidden="true">P</span><div><b>Pasture &amp; Paws</b><small>Sponsored</small></div></div>
+              <p class="txt">Organic turkey and Willamette Valley vegetables, cooked fresh every week. 15% off your first week with code PARK.</p>
+              <div class="img"><img src="/docs/pasture-and-paws/img/hero.jpg" alt="A golden retriever eating fresh food from a steel bowl" width="1100" height="733" style="object-position:62% 50%"></div>
+              <div class="ad-cta"><div><span>feedpastureandpaws.com</span><b>Build your dog's bowl</b></div><i>Shop now</i></div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="terms">
+      <p><b>Everything above, done by Dec 6:</b> tracking, both route audiences, the waitlist and three launch ad sets, plus a short handoff doc and a call.</p>
+      <div class="rate">$500<small>flat, setup</small></div>
+    </div>
+
+    <footer class="foot">
+      <p>Prepared by Chris Hornak for Pasture &amp; Paws. Example ads use your own photos and words from feedpastureandpaws.com.</p>
+      <p><a href="https://chrishornak.com/hire">chrishornak.com/hire</a></p>
+    </footer>
+  </article>
+</main>
+
+<div class="toast no-print" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function () {
+  var t = document.getElementById('toast');
+  function show(msg) { t.textContent = msg; t.classList.add('show'); setTimeout(function () { t.classList.remove('show'); }, 2200); }
+  document.getElementById('shareBtn').addEventListener('click', function () {
+    var url = location.href;
+    if (navigator.share) { navigator.share({ title: document.title, url: url }).catch(function () {}); }
+    else if (navigator.clipboard) { navigator.clipboard.writeText(url).then(function () { show('Link copied'); }, function () { show(url); }); }
+    else { show(url); }
+  });
+})();
+</script>
+</body>
+</html>

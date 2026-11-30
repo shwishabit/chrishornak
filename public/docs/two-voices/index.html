@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Two Voices Social Plan</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="A one-page social media plan for a leader's personal accounts and their organization's accounts, working in tandem. Prepared by Chris Hornak.">
+<meta property="og:title" content="Two voices, one plan: a social media plan">
+<meta property="og:description" content="Listen, strategy, then plan and manage: your voice and your organization's, working in tandem. One page, by Chris Hornak.">
+<meta property="og:image" content="https://chrishornak.com/docs/two-voices/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://chrishornak.com/docs/two-voices">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: one US-letter page, three phases top to bottom (listen, strategy, plan and manage). Two lanes carry the idea: coral = your voice, teal = the organization. House one-pager shell. */
+:root{
+  color-scheme: light only;
+  --you:#d9634a; --you-lt:#fbe8e2; --org:#0f6b66; --org-lt:#dcefed; --plum:#2b2238;
+  --ink:#24212b; --ink-2:#5b5764; --faint:#8b8794; --line:#e6e3ea; --wash:#f7f5f2;
+  --display:"Bricolage Grotesque", "Arial Black", Arial, sans-serif;
+  --body:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+*{box-sizing:border-box}
+body{font-family:var(--body);line-height:1.45;color:var(--ink);margin:0;background:#e9e6ec}
+p,ul,ol,h1,h2,h3,figure{margin:0}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+@page{size:letter;margin:0}
+
+.bar{width:calc(8.5in * 1.5);max-width:100%;margin:0 auto;padding:24px 16px}
+.bar > div{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff;padding:16px 20px;border-radius:14px;border:1px solid #dedae3}
+.bar .lab{font:600 12px var(--body);color:var(--faint);letter-spacing:.06em;text-transform:uppercase}
+.bar .btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{font:600 14px var(--body);padding:10px 18px;border-radius:10px;border:1px solid #d2cdd8;background:#fff;color:#45414d;cursor:pointer;text-decoration:none}
+.btn:hover{border-color:#716c7a;color:var(--ink)}
+.btn.primary{background:var(--plum);border-color:var(--plum);color:#fff}
+.btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+
+.wrap{display:flex;justify-content:center;padding-bottom:50px;overflow-x:auto}
+.page{background:#fff;width:8.5in;height:11in;display:flex;flex-direction:column;overflow:hidden;position:relative}
+
+.band{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px .6in;background:var(--plum);color:#fff;flex-shrink:0}
+.band .mark{display:flex;align-items:center;gap:8px;font:800 12px var(--display);letter-spacing:.01em}
+.band .mark i{display:flex;gap:3px}
+.band .mark i b{width:9px;height:9px;border-radius:50%}
+.band .r{text-align:right}
+.band .eye{font:700 7px var(--body);letter-spacing:.2em;text-transform:uppercase;color:#f3c7bb}
+.band .for{font:500 8px var(--body);opacity:.8;margin-top:2px}
+
+.hero{padding:18px .6in 4px;flex-shrink:0}
+h1{font:800 25px/1.05 var(--display);letter-spacing:-.02em;text-wrap:balance}
+h1 .y{color:var(--you)} h1 .o{color:var(--org)}
+.intro{margin-top:8px;font-size:10px;line-height:1.55;color:var(--ink-2);max-width:6.3in}
+
+.phases{flex:1;display:flex;flex-direction:column;justify-content:space-around;padding:0 .6in;min-height:0}
+.phase{display:grid;grid-template-columns:.62in minmax(0,1fr);column-gap:.18in;padding:15px 0;border-top:1px solid var(--line)}
+.phase:first-child{border-top:0}
+.rail .n{font:800 34px/.85 var(--display);color:var(--plum)}
+.rail .t{font:700 7px/1.3 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2);margin-top:7px}
+.rail .d{font:600 7.5px/1.3 var(--body);color:var(--you);margin-top:4px}
+.ph-h{font:800 13px/1.2 var(--display);margin-bottom:8px}
+.lbl{font:700 6.5px/1.2 var(--body);letter-spacing:.18em;text-transform:uppercase;color:var(--faint);margin-bottom:5px}
+
+/* phase 1 */
+.p1{display:grid;grid-template-columns:repeat(4,1fr);gap:.14in}
+.chk{background:var(--wash);padding:8px 9px}
+.chk b{display:block;font:800 9.5px var(--display);margin-bottom:2px}
+.chk span{display:block;font-size:8.3px;line-height:1.4;color:var(--ink-2)}
+.out{margin-top:8px;font-size:8.6px;color:var(--ink-2)}
+.out b{color:var(--ink)}
+
+/* phase 2: two lanes */
+.lanes{display:grid;grid-template-columns:1fr 1fr;gap:.16in}
+.lane{padding:9px 10px 10px;border-top:4px solid var(--c);background:var(--bg)}
+.lane h3{font:800 11px var(--display);color:var(--c);margin-bottom:5px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.lane h3 small{font:600 7px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+.lane ul{list-style:none;padding:0;display:grid;gap:3px}
+.lane li{font-size:8.8px;line-height:1.4}
+.lane li b{font-weight:700}
+.lane li span{color:var(--ink-2)}
+.tandem{margin-top:8px;display:grid;grid-template-columns:repeat(3,1fr);gap:.14in}
+.tandem p{font-size:8.5px;line-height:1.4;color:var(--ink-2);display:flex;gap:6px;align-items:flex-start}
+.tandem p i{flex:none;display:flex;margin-top:3px}
+.tandem p i b{width:7px;height:7px;border-radius:50%}
+.tandem p i b + b{margin-left:-2px}
+.tandem strong{color:var(--ink)}
+
+/* phase 3 */
+.p3{display:grid;grid-template-columns:1.05fr 1fr;gap:.18in;align-items:start}
+.week{display:grid;grid-template-columns:auto 1fr;gap:4px 8px;align-items:center}
+.week .day{font:800 8px var(--display);color:var(--ink-2);text-transform:uppercase;letter-spacing:.06em}
+.slot{font-size:8.5px;line-height:1.3;padding:5px 8px;border-left:4px solid var(--c);background:var(--bg)}
+.slot b{font-weight:700}
+.month{margin-top:8px;font-size:8.5px;line-height:1.45;color:var(--ink-2);background:var(--wash);padding:7px 9px}
+.month b{color:var(--ink)}
+.pair{display:grid;gap:7px}
+.post{border:1px solid var(--line);background:#fff}
+.ph{display:flex;align-items:center;gap:7px;padding:6px 8px}
+.av{width:20px;height:20px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font:800 8px var(--display);flex:none}
+.ph b{display:block;font-size:8px;font-weight:700;line-height:1.1}
+.ph small{font-size:6.5px;color:var(--faint)}
+.post p{padding:0 8px 7px;font-size:8.6px;line-height:1.45}
+.post p em{font-style:normal;background:var(--bg);padding:0 2px}
+.post .ref{margin:0 8px 8px;border:1px solid var(--line);padding:5px 7px;font-size:7.5px;color:var(--ink-2);display:flex;gap:6px;align-items:center}
+.post .ref i{width:16px;height:16px;border-radius:3px;background:var(--org);flex:none}
+.note{font-size:7.5px;color:var(--faint)}
+
+.terms{margin:0 .6in;display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--plum);color:#fff;padding:12px 16px;flex-shrink:0}
+.terms p{font-size:9.2px;line-height:1.45;color:#ddd6e6}
+.terms p b{color:#fff}
+.rate{font:800 22px/1 var(--display);white-space:nowrap;text-align:right}
+.rate small{display:block;font:600 7.5px/1.3 var(--body);color:#c9c0d4;margin-top:3px}
+.foot{margin-top:10px;padding:8px .6in;display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);flex-shrink:0}
+.foot p{font-size:7.2px;color:var(--faint)}
+.foot a{font-weight:700;color:var(--ink);text-decoration:none}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--plum);color:#fff;font-size:13px;padding:8px 14px;border-radius:8px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+
+@media screen and (min-width:769px){
+  .page{zoom:1.5;-moz-transform:scale(1.5);-moz-transform-origin:top center;box-shadow:0 1px 3px rgba(0,0,0,.08),0 20px 60px rgba(0,0,0,.08);flex-shrink:0}
+  @supports (-moz-appearance:none){.page{margin-bottom:50% !important}}
+}
+@media print{
+  body{background:#fff !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .no-print{display:none !important}
+  .wrap{display:block;padding:0}
+  .page{zoom:1 !important;box-shadow:none !important;width:8.5in !important;height:11in !important;page-break-inside:avoid}
+}
+@media screen and (max-width:768px){
+  html,body{max-width:100%;overflow-x:hidden;background:#fff}
+  .bar{padding:1rem}
+  .bar > div{flex-direction:column;align-items:stretch}
+  .bar .btn{flex:1 1 45%;text-align:center;font-size:13px}
+  .wrap{padding:0}
+  .page{width:100%;height:auto;overflow:visible}
+  .band{padding:14px 1.25rem;flex-wrap:wrap}
+  .band .eye{font-size:10px} .band .for{font-size:11px} .band .mark{font-size:15px}
+  .hero{padding:20px 1.25rem 8px}
+  h1{font-size:clamp(26px,8vw,34px)}
+  .intro{font-size:16px}
+  .phases{padding:0 1.25rem}
+  .phase{grid-template-columns:1fr;row-gap:10px;padding:20px 0}
+  .rail{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .rail .t,.rail .d{margin-top:0;font-size:10px}
+  .ph-h{font-size:18px}
+  .lbl{font-size:10px}
+  .p1{grid-template-columns:1fr 1fr}
+  .lanes,.tandem,.p3{grid-template-columns:1fr}
+  .chk span,.out,.lane li,.tandem p,.slot,.month,.post p{font-size:14px}
+  .chk b,.lane h3{font-size:15px}
+  .week .day{font-size:12px}
+  .ph b{font-size:13px} .ph small,.post .ref,.note{font-size:11px}
+  .terms{margin:8px 1.25rem 0;flex-direction:column;align-items:flex-start}
+  .terms p{font-size:14px}
+  .rate{text-align:left;font-size:30px} .rate small{font-size:11px}
+  .foot{padding:14px 1.25rem;flex-direction:column;gap:4px}
+  .foot p{font-size:11px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none !important}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Document controls" class="bar no-print">
+  <div>
+    <span class="lab">Social media plan &middot; For Deneine Powell</span>
+    <div class="btns">
+      <a class="btn" href="https://chrishornak.com/work" target="_blank" rel="noopener">See my work</a>
+      <button type="button" class="btn" id="shareBtn">Share</button>
+      <button type="button" class="btn primary" onclick="window.print()">Print / Save PDF</button>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+  <article class="page">
+
+    <header class="band">
+      <span class="mark"><i aria-hidden="true"><b style="background:var(--you)"></b><b style="background:var(--org)"></b></i>Two voices, one plan</span>
+      <div class="r"><p class="eye">Social media plan &middot; Draft 1</p><p class="for">For Deneine Powell &middot; Prepared by Chris Hornak &middot; Nov 30, 2026</p></div>
+    </header>
+
+    <div class="hero">
+      <h1><span class="y">Your voice</span> and <span class="o">your organization's</span>, working in tandem.</h1>
+      <p class="intro">You want strategy and management for your own professional accounts, and your organization's accounts working with your current social team. This plan sets up both so each one lifts the other. The platforms, cadence and goals are yours to set on our first call; this is how I would run it.</p>
+    </div>
+
+    <div class="phases">
+
+      <section class="phase" aria-labelledby="p1">
+        <div class="rail"><p class="n">1</p><p class="t">Listen</p><p class="d">Week 1</p></div>
+        <div>
+          <h2 class="ph-h" id="p1">Start with what's working, on every account</h2>
+          <div class="p1">
+            <div class="chk"><b>Every account</b><span>What each one posts, how often, and what gets a response.</span></div>
+            <div class="chk"><b>The audience</b><span>Who follows each voice, and who you need to reach.</span></div>
+            <div class="chk"><b>Your social team</b><span>How they work today, so I fit in, not on top.</span></div>
+            <div class="chk"><b>The goals</b><span>Growth, engagement, and one goal for the work itself.</span></div>
+          </div>
+          <p class="out"><b>You get:</b> a one-page audit and three goals we agree on.</p>
+        </div>
+      </section>
+
+      <section class="phase" aria-labelledby="p2">
+        <div class="rail"><p class="n">2</p><p class="t">Strategy</p><p class="d">Week 2</p></div>
+        <div>
+          <h2 class="ph-h" id="p2">Two lanes, each with its own job</h2>
+          <div class="lanes">
+            <div class="lane" style="--c:var(--you);--bg:var(--you-lt)">
+              <h3>Your voice <small>LinkedIn first</small></h3>
+              <ul>
+                <li><b>Point of view</b> <span>&middot; what you think about the work, and why</span></li>
+                <li><b>Leadership</b> <span>&middot; decisions, lessons, the view from your seat</span></li>
+                <li><b>People you champion</b> <span>&middot; partners, team, community</span></li>
+              </ul>
+            </div>
+            <div class="lane" style="--c:var(--org);--bg:var(--org-lt)">
+              <h3>The organization <small>Its current channels</small></h3>
+              <ul>
+                <li><b>Programs and results</b> <span>&middot; what happened, and what it changed</span></li>
+                <li><b>Calls to action</b> <span>&middot; events, asks, sign-ups</span></li>
+                <li><b>Team and community</b> <span>&middot; the people behind the work</span></li>
+              </ul>
+            </div>
+          </div>
+          <div class="tandem">
+            <p><i aria-hidden="true"><b style="background:var(--org)"></b><b style="background:var(--you)"></b></i><span><strong>The org announces,</strong> you add the why.</span></p>
+            <p><i aria-hidden="true"><b style="background:var(--you)"></b><b style="background:var(--org)"></b></i><span><strong>You share a view,</strong> the org links the proof.</span></p>
+            <p><i aria-hidden="true"><b style="background:var(--you)"></b><b style="background:var(--org)"></b></i><span><strong>One shared calendar</strong> with your social team.</span></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="phase" aria-labelledby="p3">
+        <div class="rail"><p class="n">3</p><p class="t">Plan + manage</p><p class="d">Week 3 on</p></div>
+        <div>
+          <h2 class="ph-h" id="p3">A weekly rhythm, and a pair of posts that work together</h2>
+          <div class="p3">
+            <div>
+              <div class="week">
+                <span class="day">Mon</span><span class="slot" style="--c:var(--org);--bg:var(--org-lt)"><b>Org:</b> program update</span>
+                <span class="day">Tue</span><span class="slot" style="--c:var(--you);--bg:var(--you-lt)"><b>You:</b> point-of-view post</span>
+                <span class="day">Wed</span><span class="slot" style="--c:var(--org);--bg:var(--org-lt)"><b>Org:</b> event or call to action</span>
+                <span class="day">Thu</span><span class="slot" style="--c:var(--you);--bg:var(--you-lt)"><b>You:</b> share Monday's update, with your take</span>
+                <span class="day">Fri</span><span class="slot" style="--c:var(--plum);--bg:var(--wash)"><b>Both:</b> a partner or team spotlight</span>
+              </div>
+              <p class="month"><b>Every month:</b> a short report on growth, engagement and the top posts, and next month's plan. You approve anything posted in your name.</p>
+            </div>
+            <div class="pair">
+              <article class="post" style="--c:var(--org);--bg:var(--org-lt)">
+                <div class="ph"><span class="av" aria-hidden="true">O</span><div><b>Your organization</b><small>Monday</small></div></div>
+                <p><em>[Program]</em> reached <em>[result]</em> this quarter. Here's what changed for <em>[the people it serves]</em>.</p>
+              </article>
+              <article class="post" style="--c:var(--you);--bg:var(--you-lt)">
+                <div class="ph"><span class="av" aria-hidden="true">D</span><div><b>Deneine Powell</b><small>Thursday</small></div></div>
+                <p>Why this one matters to me: <em>[your story, in your words]</em>. Proud of the team that made it happen.</p>
+                <div class="ref"><i></i><span>Your organization &middot; Monday's update</span></div>
+              </article>
+              <p class="note">Example structure. Every post uses your words and your team's facts.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="terms">
+      <p><b>Strategy and management for both voices,</b> in tandem with your social team, on Central time.</p>
+      <div class="rate">$500/wk<small>ongoing, starts with a first call</small></div>
+    </div>
+
+    <footer class="foot">
+      <p>Prepared by Chris Hornak for Deneine Powell, from the Contra post "Social Media Strategist and Manager".</p>
+      <p><a href="https://chrishornak.com/hire">chrishornak.com/hire</a></p>
+    </footer>
+  </article>
+</main>
+
+<div class="toast no-print" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function () {
+  var t = document.getElementById('toast');
+  function show(msg) { t.textContent = msg; t.classList.add('show'); setTimeout(function () { t.classList.remove('show'); }, 2200); }
+  document.getElementById('shareBtn').addEventListener('click', function () {
+    var url = location.href;
+    if (navigator.share) { navigator.share({ title: document.title, url: url }).catch(function () {}); }
+    else if (navigator.clipboard) { navigator.clipboard.writeText(url).then(function () { show('Link copied'); }, function () { show(url); }); }
+    else { show(url); }
+  });
+})();
+</script>
+</body>
+</html>
