@@ -112,6 +112,46 @@ function collect(max: number): { clicks: RenderedRead['clicks']; frames: string[
     const s = getComputedStyle(el)
     return s.visibility !== 'hidden' && s.display !== 'none' && Number(s.opacity) > 0.05
   }
+  // How a click is painted (2026-11-30, button-first CTA): 'fill' = a colored box that differs from what is
+  // behind it, 'line' = an outlined box, 'text' = plain words. The box can be the link, its only child
+  // (<a><span class="btn">) or its parent (<div class="btn"><a>), when they cover the same area.
+  const alpha = (c: string) => {
+    const m = c.match(/rgba?\(([^)]+)\)/)
+    if (!m) return c === 'transparent' ? 0 : 1
+    const p = m[1].split(/[,\s/]+/).filter(Boolean)
+    return p.length >= 4 ? Number(p[3]) : 1
+  }
+  const behind = (el: Element): string => {
+    for (let e = el.parentElement; e; e = e.parentElement) {
+      const c = getComputedStyle(e).backgroundColor
+      if (alpha(c) > 0.5) return c
+    }
+    return 'rgb(255, 255, 255)'
+  }
+  const paint = (el: Element): 'fill' | 'line' | null => {
+    const s = getComputedStyle(el)
+    if (/gradient/.test(s.backgroundImage)) return 'fill'
+    if (alpha(s.backgroundColor) > 0.5 && s.backgroundColor !== behind(el)) return 'fill'
+    const sides = [s.borderTopWidth, s.borderRightWidth, s.borderBottomWidth, s.borderLeftWidth].map(parseFloat)
+    if (sides.every((x) => x >= 1) && alpha(s.borderTopColor) > 0.3 && s.borderTopStyle !== 'none') return 'line'
+    return null
+  }
+  const same = (a: Element, b: Element) => {
+    const x = a.getBoundingClientRect()
+    const y = b.getBoundingClientRect()
+    return x.width * x.height > 0 && Math.min(x.width * x.height, y.width * y.height) / Math.max(x.width * x.height, y.width * y.height) > 0.8
+  }
+  const lookOf = (el: Element): 'fill' | 'line' | 'text' => {
+    const near = [el, ...(el.children.length === 1 ? [el.children[0]] : []), ...(el.parentElement && el.parentElement.children.length === 1 ? [el.parentElement] : [])]
+    let best: 'fill' | 'line' | null = null
+    for (const e of near) {
+      if (e !== el && !same(e, el)) continue
+      const p = paint(e)
+      if (p === 'fill') return 'fill'
+      best ??= p
+    }
+    return best ?? 'text'
+  }
   const walk = (root: Document | ShadowRoot, depth: number) => {
     if (depth > 4) return
     for (const el of Array.from(root.querySelectorAll(SEL))) {
@@ -121,7 +161,16 @@ function collect(max: number): { clicks: RenderedRead['clicks']; frames: string[
       const text = (h.innerText || h.getAttribute('aria-label') || h.value || h.title || '').replace(/\s+/g, ' ').trim().slice(0, 80)
       const href = el.tagName === 'A' ? el.getAttribute('href') : null
       if (!text && !href) continue
-      clicks.push({ text, href: href ? new URL(href, location.href).toString().slice(0, 300) : null, fixed: fixedUp(el) })
+      const r = el.getBoundingClientRect()
+      clicks.push({
+        text,
+        href: href ? new URL(href, location.href).toString().slice(0, 300) : null,
+        fixed: fixedUp(el),
+        y: Math.round(r.top + scrollY),
+        w: Math.round(r.width),
+        h: Math.round(r.height),
+        look: lookOf(el),
+      })
     }
     for (const el of Array.from(root.querySelectorAll('*'))) if (el.shadowRoot) walk(el.shadowRoot, depth + 1)
     for (const f of Array.from(root.querySelectorAll('iframe'))) {

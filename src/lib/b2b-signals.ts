@@ -996,7 +996,7 @@ function ctaGoesOf(href: string | null, pageUrl: string, pageHost: string, b: Re
   if (/[?&/](?:order(?:ing)?|order-online)\b/i.test(h.replace(/^https?:\/\/[^/]+/i, ''))) return 'shop'
   if (CART_PATH_RE.test(p) || /\/(?:give|gift|buy|order)(?:[\/.?#-]|$)/i.test(p)) return 'checkout'
   if (/\/(?:[\w-]*-)?(?:book(?:ing)?|schedule|appointments?|reserv(?:e|ations?))(?:[\/.?#-]|$)/i.test(p)) return 'booking'
-  if (DEMO_PATH_RE.test(p) || /\/(?:register|join|enrol{1,2}|membership|apply|get-started|start)(?:[\/.?#-]|$)/i.test(p)) return 'signup'
+  if (DEMO_PATH_RE.test(p) || /\/(?:register|join|enrol{1,2}|membership|apply|get-started|start|create-?(?:account|enrol{1,2}))(?:[\/.?#-]|$)/i.test(p)) return 'signup'
   if (/\/(?:[\w-]*-)?(?:quote|estimate|consult(?:ation)?|request(?:-[\w-]+)?|start-a-project|free-[\w-]+|inquir[\w-]*|enquir[\w-]*)(?:[\/.?#-]|$)/i.test(p)) return 'form'
   if (SHOP_PATH_RE.test(p) || /\/(?:menu|order-online)(?:[\/.?#-]|$)/i.test(p)) return 'shop'
   if (LOCATION_PATH_RE.test(p) || /\/locations?\/?$/i.test(p)) return 'locations'
@@ -1025,8 +1025,35 @@ const CTA_FAR_GOES: CtaGoes[] = ['form', 'booking', 'checkout', 'signup', 'shop'
 
 export interface CtaCandidate extends MainCta { score: number; why: string[] }
 
-/** Every main-CTA candidate with its points, best first (the debug view: ac-fixtures.mts cta <domain>). */
-export function rankMainCta(html: string, pageUrl: string): CtaCandidate[] {
+/* ── The browser's look (2026-11-30, Chris: "browser look", 5 misses visited once on his OK) ──
+ * With a browser read that has boxes (page-render since 2026-11-30), the page code's candidates are
+ * checked against what a 1366×900 screen showed:
+ *   - not on screen at all (a closed mega menu: victorious.com's "Get pricing") = out;
+ *   - painted buttons first: when any candidate is a colored or outlined box, plain words drop out
+ *     (nogood.io's "Contact us" has a btn class but shows as text);
+ *   - the biggest colored box in the first screen +2 (frewplumbing.com's "Request callback" over the
+ *     smaller header "Call now").
+ * No boxes (an older read, or none) = the code-only ranking, unchanged. */
+type SeenClick = RenderedRead['clicks'][number]
+const LOOK_FOLD = 900
+const CTA_BIG_FILL = 2
+/** The browser lists at most this many clicks; past it, "not seen" proves nothing. */
+const LOOK_MAX_CLICKS = 300
+const lookKey = (s: string) => s.toLowerCase().replace(/&amp;/g, '&').replace(/&#0?39;|&rsquo;|[’']/g, '').replace(/&[a-z#0-9]+;/g, ' ').replace(/[^a-z0-9&]+/g, ' ').trim()
+
+/** The browser clicks that show this candidate's words (the same words, or they start the click's text). */
+function seenAs(t: string, clicks: SeenClick[]): SeenClick[] {
+  const ck = lookKey(t)
+  if (!ck) return []
+  return clicks.filter((c) => {
+    const rk = lookKey(c.text)
+    return rk === ck || (ck.length >= 4 && rk.startsWith(`${ck} `)) || (rk.length >= 4 && ck.startsWith(`${rk} `))
+  })
+}
+
+/** Every main-CTA candidate with its points, best first (the debug view: ac-fixtures.mts cta <domain>).
+ * `seen` = the browser read's clicks, when there was one (see "The browser's look" above). */
+export function rankMainCta(html: string, pageUrl: string, seen?: SeenClick[] | null): CtaCandidate[] {
   const pageHost = pathAndHost(pageUrl, pageUrl)?.host ?? ''
   const b = readPageButtons(html)
   const heroEnd = b.h1 ? Math.max(b.h1.end + CTA_HERO_CHARS, CTA_NO_H1_HERO) : CTA_NO_H1_HERO
@@ -1050,7 +1077,8 @@ export function rankMainCta(html: string, pageUrl: string): CtaCandidate[] {
       const at = pathAndHost(href, pageUrl)
       if (at && SOCIAL_HOST_RE.test(at.host)) return true
       // Account pages are chrome, but "create an account" is a sign-up (the flower shops' "Join Now", 2026-11-30).
-      if (at && own(at.host) && !/\/(?:create|register|sign-?up|join)\b/i.test(at.path) && /\/(?:cart|account|login|log-in|signin|sign-in|my-account|privacy|terms|policies|wishlist)(?:[\/.?#-]|$)/i.test(at.path)) return true
+      // "/customer/account/createEnroll/" (BloomNation) is a sign-up too.
+      if (at && own(at.host) && !/\/(?:create\w*|register|sign-?up|join)\b/i.test(at.path) && /\/(?:cart|account|login|log-in|signin|sign-in|my-account|privacy|terms|policies|wishlist)(?:[\/.?#-]|$)/i.test(at.path)) return true
       // A link back to the homepage is the logo or "Home", not a step.
       if (at && own(at.host) && at.path.replace(/\/+$/, '') === '' && !/[?#]/.test(href)) return true
     }
@@ -1121,7 +1149,32 @@ export function rankMainCta(html: string, pageUrl: string): CtaCandidate[] {
     const goes = ctaGoesOf(c.it.href.trim() || null, pageUrl, pageHost, b, c.it)
     return CTA_FAR_GOES.includes(goes) || goes === 'call' || goes === 'contact' || ctaClearOf(c.t, goes)
   }
-  const pool = buttons.length ? buttons : cands.filter((c) => c.it.zone === 'body' && c.it.at <= heroEnd + CTA_NEAR_CHARS && worksAsStep(c))
+  let pool = buttons.length ? buttons : cands.filter((c) => c.it.zone === 'body' && c.it.at <= heroEnd + CTA_NEAR_CHARS && worksAsStep(c))
+  // The browser's look, when the read has boxes.
+  const looks = seen?.some((c) => c.look) ? seen.filter((c) => c.look) : null
+  const lookOf = new Map<(typeof cands)[number], { painted: boolean; fillTop: number | null }>()
+  if (looks) {
+    const complete = seen!.length < LOOK_MAX_CLICKS
+    for (const c of cands) {
+      const m = seenAs(c.t, looks)
+      if (!m.length) continue
+      // A plain link to the same place shares the words of a button elsewhere; a same-link match is the better one.
+      const href = c.it.href.trim() ? pathAndHost(c.it.href.trim(), pageUrl)?.url ?? null : null
+      const near = href ? m.filter((x) => x.href && x.href.replace(/\/+$/, '') === href.replace(/\/+$/, '')) : []
+      const use = near.length ? near : m
+      const fills = use.filter((x) => x.look === 'fill' && (x.y ?? Infinity) < LOOK_FOLD)
+      lookOf.set(c, {
+        painted: use.some((x) => x.look === 'fill' || x.look === 'line'),
+        fillTop: fills.length ? Math.max(...fills.map((x) => (x.w ?? 0) * (x.h ?? 0))) : null,
+      })
+    }
+    const shown = (c: (typeof cands)[number]) => !complete || lookOf.has(c)
+    const painted = cands.filter((c) => lookOf.get(c)?.painted && standsOut(c.it) && c.it.zone !== 'footer')
+    if (painted.length) pool = painted
+    else if (pool.some(shown)) pool = pool.filter(shown)
+  }
+  // The biggest colored box in the browser's first screen.
+  const bigArea = Math.max(0, ...pool.map((c) => lookOf.get(c)?.fillTop ?? 0))
   const out: CtaCandidate[] = []
   for (const c of pool) {
     const href = c.it.href.trim() || null
@@ -1141,9 +1194,12 @@ export function rankMainCta(html: string, pageUrl: string): CtaCandidate[] {
     const reps = Math.max(wordCount.get(key(c.t)) ?? 0, href && !href.startsWith('#') ? hrefCount.get(href) ?? 0 : 0)
     if (reps >= 2) add(Math.min(2, reps - 1), `repeats x${reps}`)
     if (CTA_SIZE_RE.test(c.it.cls)) add(CTA_SIZE, 'size class')
+    if (bigArea > 0 && lookOf.get(c)?.fillTop === bigArea) add(CTA_BIG_FILL, 'biggest colored box, first screen')
     // Biggest and clearest wins (Chris, 2026-11-30): on equal points a clear step beats a vague one.
     if (clear) add(CTA_CLEAR, 'clear words')
-    out.push({ text: c.t, goes, clear, href, score, why: [`@${c.it.at}c ${zoneOf(c.it)} [${c.it.marks.join(',') || 'link'}]`, ...why] })
+    const lk = lookOf.get(c)
+    const seenWhy = looks ? (lk ? (lk.painted ? ' browser: box' : ' browser: words') : ' browser: not seen') : ''
+    out.push({ text: c.t, goes, clear, href, score, why: [`@${c.it.at}c ${zoneOf(c.it)} [${c.it.marks.join(',') || 'link'}]${seenWhy}`, ...why] })
   }
   // Best first; the first on the page wins a tie (the array is in page order and sort is stable).
   // On equal points a clear step beats a vague one, then the first on the page (sort is stable).
@@ -1155,9 +1211,20 @@ const CTA_ASK_GOES: CtaGoes[] = ['form', 'booking', 'checkout', 'signup', 'shop'
 /** "Contact us", "Get in touch", a contact page: the softer next step, scored apart from the ask. */
 const isContactStep = (c: MainCta) => c.goes === 'contact' || CONTACT_WORDS_RE.test(c.text) || (c.text.length <= CONTACT_LINK_MAX && CONTACT_LINK_RE.test(c.text))
 
-function pickMainCta(html: string, pageUrl: string): MainCta | null {
-  const top = rankMainCta(html, pageUrl)[0]
+function pickMainCta(html: string, pageUrl: string, seen?: SeenClick[] | null): MainCta | null {
+  const top = rankMainCta(html, pageUrl, seen)[0]
   return top ? { text: top.text, goes: top.goes, clear: top.clear, href: top.href } : null
+}
+
+/** What the main CTA adds to the ask when the words found none: a clear main button that starts buying is
+ * the ask; one with an action word that is not clear ("Apply now") is half points (a guess), as the engine
+ * pins ask. A plain contact step stays the contact; a location picker is a step, not an ask. */
+function askOfMainCta(mainCta: MainCta | null, pageUrl: string, pageHost: string): { ask: string | null; guess: string | null } {
+  if (!mainCta || isContactStep(mainCta)) return { ask: null, guess: null }
+  // A button with no link (a script opens the form: disruptiveadvertising.com) counts by its ask words.
+  if (mainCta.clear && (CTA_ASK_GOES.includes(mainCta.goes) || isStrongAsk(mainCta.text, mainCta.href, pageUrl, pageHost))) return { ask: mainCta.text, guess: null }
+  if (mainCta.goes !== 'locations' && ASK_VERB_RE.test(mainCta.text) && mainCta.text.split(/\s+/).length <= 5) return { ask: null, guess: mainCta.text }
+  return { ask: null, guess: null }
 }
 
 export function readB2bSignals(html: string, pageUrl: string): B2bSignals {
@@ -1236,17 +1303,15 @@ export function readB2bSignals(html: string, pageUrl: string): B2bSignals {
   const np = readNonprofit(html, pageText, pageUrl, pageHost)
   const type = siteTypeOf(html, { ...seen, pricing: !!pricing, shop: !!shop, serviceAsk: pick.serviceAsk || (!!demo && askFrom !== 'page' && !NOT_SERVICE_ASK_RE.test(demo)), buyAsk: !!demo && BUY_ASK_RE.test(demo), nonprofit: { signals: np.signals, onPage: np.onPage } })
   // The main CTA, button first (2026-11-30, Chris picked "wire it in now"). Read after the site type, so the
-  // type keeps its own evidence. With no ask from the words: a clear main button that starts buying is the
-  // ask; one with an action word that is not clear ("Apply now") is half points (unclear), as the engine pins
-  // ask. A plain contact step stays the contact; a location picker is a step, not an ask.
+  // type keeps its own evidence. With no ask from the words, the main CTA can give one (askOfMainCta).
   const mainCta = pickMainCta(html, pageUrl)
-  if (!demo && mainCta && !isContactStep(mainCta)) {
-    // A button with no link (a script opens the form: disruptiveadvertising.com) counts by its ask words.
-    if (mainCta.clear && (CTA_ASK_GOES.includes(mainCta.goes) || isStrongAsk(mainCta.text, mainCta.href, pageUrl, pageHost))) {
-      demo = mainCta.text
+  if (!demo) {
+    const fromCta = askOfMainCta(mainCta, pageUrl, pageHost)
+    if (fromCta.ask) {
+      demo = fromCta.ask
       askFrom = 'page'
       askGuess = null
-    } else if (mainCta.goes !== 'locations' && ASK_VERB_RE.test(mainCta.text) && mainCta.text.split(/\s+/).length <= 5) askGuess ??= mainCta.text
+    } else if (fromCta.guess) askGuess ??= fromCta.guess
   }
   // A nonprofit's ask is its own: with one, the guess at a business ask doesn't make it unclear.
   const unclear: B2bSignals['unclear'] = [...(askGuess && !(type.siteType === 'nonprofit' && np.give) ? (['ask'] as const) : []), ...(type.typeGuess ? (['siteType'] as const) : [])]
@@ -1304,8 +1369,10 @@ const chatContact = (w: Widget): { contact: string; contactWords: string; contac
  * and a real browser's view (what is on screen after the scripts ran, fixed boxes included).
  * Each fills only what the page code left empty: a found ask is never replaced. */
 export interface RenderedRead {
-  /** Visible links and buttons once the page settled, with their words and link; fixed = stays on screen when scrolling. */
-  clicks: { text: string; href: string | null; fixed: boolean }[]
+  /** Visible links and buttons once the page settled, with their words and link; fixed = stays on screen when scrolling.
+   * Since 2026-11-30 also the box on a 1366×900 screen (y = top on the page, w × h) and its look
+   * (a colored box, an outlined box, or plain words). Older reads have none of these. */
+  clicks: { text: string; href: string | null; fixed: boolean; y?: number; w?: number; h?: number; look?: 'fill' | 'line' | 'text' }[]
   /** Scripts, frames and requests the browser loaded (for chat and booking boxes). */
   urls: string[]
 }
@@ -1317,6 +1384,8 @@ export interface LateReads {
   gtmCode?: string[]
   /** The browser's view; null = tried and failed, undefined = not tried. */
   rendered?: RenderedRead | null
+  /** The homepage code the signals were read from: with a browser read that has boxes, the main CTA is ranked again with its look. */
+  html?: string
 }
 
 export function addLateReads(b: B2bSignals, late: LateReads, pageUrl: string): B2bSignals {
@@ -1362,6 +1431,25 @@ export function addLateReads(b: B2bSignals, late: LateReads, pageUrl: string): B
     }
   }
   if (late.rendered !== undefined) out.checked.browser = !!late.rendered
+  // The main CTA again, with the browser's look; its ask or guess replaces the old pick's (never an ask from the words).
+  if (late.rendered && late.html && late.rendered.clicks.some((c) => c.look)) {
+    const next = pickMainCta(late.html, pageUrl, late.rendered.clicks)
+    const was = b.mainCta ?? null
+    if (next?.text !== was?.text || next?.goes !== was?.goes) {
+      const old = askOfMainCta(was, pageUrl, pageHost)
+      const now = askOfMainCta(next, pageUrl, pageHost)
+      out.mainCta = next
+      if (old.ask && out.demo === old.ask && out.askFrom === 'page') {
+        out.demo = null
+        out.askFrom = null
+      }
+      if (old.guess && out.askGuess === old.guess) out.askGuess = null
+      if (!out.demo && now.ask) setAsk(now.ask, 'page')
+      else if (!out.demo && now.guess) out.askGuess ??= now.guess
+      out.unclear = out.unclear.filter((u) => u !== 'ask')
+      if (out.askGuess && !(out.siteType === 'nonprofit' && out.give)) out.unclear = ['ask', ...out.unclear]
+    }
+  }
   if (late.rendered) {
     addWidgets(widgetsIn(late.rendered.urls.join('\n'), 'browser'))
     addTools(late.rendered.urls.join('\n'), 'browser')

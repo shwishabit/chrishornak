@@ -11,7 +11,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { test } from 'node:test'
 import { fileURLToPath } from 'node:url'
-import { addLateReads, broadAsk, gtmIdsIn, readB2bSignals, widgetsIn } from '../src/lib/b2b-signals'
+import { addLateReads, broadAsk, gtmIdsIn, rankMainCta, readB2bSignals, widgetsIn } from '../src/lib/b2b-signals'
 import { extractText, findJsonLdBlocks, findPerson, findTrade } from '../src/lib/proof-signals'
 import { reviewSiteOf } from '../src/lib/review-signals'
 
@@ -407,6 +407,59 @@ test('late reads: the browser view finds a fixed "Let\'s talk" box; a found ask 
   assert.equal(chat.widgets[0]?.where, 'browser')
   // A browser read that failed is not "checked".
   assert.equal(addLateReads(bare, { rendered: null }, url).checked.browser, false)
+})
+
+/* Button-first main CTA with the browser's look, 2026-11-30 (Chris: "browser look"; the misses were visited
+ * once on his OK and saved in scripts/ac-fixtures/renders/). Short copies of their shapes:
+ * frewplumbing.com (a big colored "Request callback" in the first screen beat the header's "Call now"),
+ * victorious.com (its hero "Get pricing" sits in a closed menu: the browser never shows it), nogood.io
+ * (a btn-classed "Contact us" that shows as plain words). */
+const FILLER = `<p>${'We fix pipes, drains and water heaters across the county, day and night. '.repeat(30)}</p>`
+const FREW = `<header><a class="btn" style="background:#c00" href="tel:4125550100">CALL NOW 412-555-0100</a>
+  <a class="btn" style="background:#c00" href="/ebp/pay/">PAY INVOICE</a></header>
+  <h1>Pittsburgh plumbers</h1>${FILLER.slice(0, 900)}</p>
+  <form><input name="name"><input name="phone"><button class="btn" style="background:#c00" type="submit">Request callback</button></form>
+  ${FILLER}<a class="btn" style="background:#c00" href="tel:4125550100">Call Now: 412-555-0100</a>`
+const FREW_SEEN = [
+  { text: 'CALL NOW 412-555-0100', href: 'tel:4125550100', fixed: false, y: 8, w: 203, h: 32, look: 'fill' as const },
+  { text: 'REQUEST CALLBACK', href: null, fixed: false, y: 673, w: 223, h: 43, look: 'fill' as const },
+  { text: 'Call Now: 412-555-0100', href: 'tel:4125550100', fixed: false, y: 2400, w: 223, h: 43, look: 'fill' as const },
+]
+
+test('main CTA look: the biggest colored box in the first screen wins (frewplumbing.com)', () => {
+  const url = 'https://www.frew.example/'
+  assert.equal(rankMainCta(FREW, url)[0]?.text, 'CALL NOW 412-555-0100')
+  assert.equal(rankMainCta(FREW, url, FREW_SEEN)[0]?.text, 'Request callback')
+  // An older browser read (no boxes) changes nothing.
+  assert.equal(rankMainCta(FREW, url, FREW_SEEN.map(({ text, href, fixed }) => ({ text, href, fixed })))[0]?.text, 'CALL NOW 412-555-0100')
+  // Wired through the late reads: the main CTA and its ask follow the look; without the page code they stay.
+  const b = readB2bSignals(FREW, url)
+  assert.equal(b.mainCta?.text, 'CALL NOW 412-555-0100')
+  const late = addLateReads(b, { rendered: { clicks: FREW_SEEN, urls: [] }, html: FREW }, url)
+  assert.equal(late.mainCta?.text, 'Request callback')
+  assert.equal(late.mainCta?.goes, 'form')
+  assert.equal(addLateReads(b, { rendered: { clicks: FREW_SEEN, urls: [] } }, url).mainCta?.text, 'CALL NOW 412-555-0100')
+})
+
+test('main CTA look: hidden in the browser = out; plain words lose to a painted button (victorious.com, nogood.io)', () => {
+  const url = 'https://www.agency.example/'
+  const page = `<header><nav><a class="btn btn-lg" href="/contact-us/">Contact us</a></nav></header>
+    <h1>Growth marketing agency</h1><a class="btn" href="/pricing/">Get pricing</a><a class="btn" href="/contact-us/">Get Started</a>
+    ${FILLER}<a class="btn" href="/free-consultation/">Book a Call</a>`
+  const code = rankMainCta(page, url).map((c) => c.text)
+  assert.ok(code.indexOf('Get pricing') < code.indexOf('Book a Call'), `code-only order: ${code.join(' | ')}`)
+  const contact = { text: 'CONTACT US', href: 'https://www.agency.example/contact-us/', fixed: true, y: 26, w: 194, h: 45, look: 'text' as const }
+  const book = { text: 'BOOK A CALL', href: 'https://www.agency.example/free-consultation/', fixed: false, y: 700, w: 183, h: 53, look: 'fill' as const }
+  const started = { text: 'Get Started', href: 'https://www.agency.example/contact-us/', fixed: false, y: 1552, w: 85, h: 23, look: 'fill' as const }
+  // victorious.com: the hero buttons never show; the colored "Book a Call" does.
+  const hidden = rankMainCta(page, url, [contact, book]).map((c) => c.text)
+  assert.ok(!hidden.includes('Get pricing'), 'a button the browser never showed is out')
+  assert.ok(!hidden.includes('Contact us'), 'plain words drop out when painted buttons exist')
+  assert.equal(hidden[0], 'Book a Call')
+  // nogood.io: "Contact us" shows as words, "Get Started" as a box: the box wins.
+  const words = rankMainCta(page, url, [contact, started]).map((c) => c.text)
+  assert.equal(words[0], 'Get Started')
+  assert.ok(!words.includes('Contact us'))
 })
 
 /* Service picks draft 4, 2026-11-22: ad pixels and email sign-ups by their code, for SGM's

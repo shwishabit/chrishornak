@@ -273,7 +273,7 @@ async function withLateReads(
   rendered: Promise<RenderedRead | null>,
 ): Promise<B2bSignals> {
   const [p, gtm, r] = await Promise.all([phone, b.gtm.length ? gtmCode(b.gtm) : Promise.resolve([] as string[]), rendered])
-  const late: LateReads = { gtmCode: gtm, rendered: r }
+  const late: LateReads = { gtmCode: gtm, rendered: r, html: home.body }
   if (p && p.status < 400 && p.body) {
     // The same code as the desktop read adds nothing; a different one is read on its own.
     late.phone = p.body === home.body ? b : b2bOf(p.body, p.finalUrl).b2b ?? null

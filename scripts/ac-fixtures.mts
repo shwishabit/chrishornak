@@ -21,7 +21,10 @@
  *   npx tsx scripts/ac-fixtures.mts digest a.com            the page as a labeller reads it: text, links, images, schema
  *   npx tsx scripts/ac-fixtures.mts buttons a.com           every link, button and form in page order (zone, place, button
  *                                                          marks, inline-CSS fill, repeats): for the main-CTA labels
+ *   npx tsx scripts/ac-fixtures.mts cta a.com [--code]      main-CTA candidates with points (with the saved browser read if any)
+ *   npx tsx scripts/ac-fixtures.mts look                    every saved browser read: code pick vs pick with the look vs label
  *
+ * Saved browser reads: scripts/ac-fixtures/renders/<domain>.json (git-ignored; one page-render answer each).
  * Saved pages: scripts/ac-fixtures/pages/ (git-ignored: other people's HTML).
  * Labels: scripts/ac-fixtures/labels.json, rubric in scripts/ac-fixtures/RUBRIC.md.
  * No Ahrefs or Open PageRank calls, ever (Chris, 2026-10-02: keep Ahrefs use low);
@@ -54,6 +57,7 @@ const { readB2bSignals, rankMainCta } = await import('../src/lib/b2b-signals')
 const labelsFile = (): any => JSON.parse(readFileSync(join(dirname(fileURLToPath(import.meta.url)), 'ac-fixtures', 'labels.json'), 'utf8'))
 const { readPageButtons } = await import('../src/lib/page-buttons')
 type SiteType = import('../src/lib/b2b-signals').SiteType
+type RenderedRead = import('../src/lib/b2b-signals').RenderedRead
 type CtaGoes = 'form' | 'booking' | 'checkout' | 'shop' | 'signup' | 'locations' | 'call' | 'contact' | 'info' | 'other'
 
 const DIR = join(dirname(fileURLToPath(import.meta.url)), 'ac-fixtures')
@@ -491,6 +495,46 @@ function ctaReport(labels: Record<string, Label>, sites: Baseline['sites'], show
   if (heldHidden) console.log(`(+ ${heldHidden} held-out miss(es), hidden)`)
 }
 
+/* ── look: the main CTA with a saved browser read (2026-11-30) ─────────────
+ * renders/<domain>.json = one /api/page-render answer, saved once (outside sites only on Chris's OK;
+ * git-ignored like pages/). Score stays code only, so the gate and baseline never depend on a browser.
+ * This view shows, per saved read: the code-only pick, the pick with the browser's look, and the label. */
+const RENDERS = join(DIR, 'renders')
+function renderOf(domain: string): RenderedRead['clicks'] | null {
+  const f = join(RENDERS, `${domain}.json`)
+  if (!existsSync(f)) return null
+  const j = JSON.parse(readFileSync(f, 'utf8')) as Partial<RenderedRead>
+  return Array.isArray(j.clicks) ? j.clicks : null
+}
+
+function look() {
+  const labels: Record<string, Label> = JSON.parse(readFileSync(join(DIR, 'labels.json'), 'utf8'))
+  let same = 0
+  let before = 0
+  let n = 0
+  for (const f of existsSync(RENDERS) ? readdirSync(RENDERS).filter((x) => x.endsWith('.json')) : []) {
+    const d = f.replace(/\.json$/, '')
+    if (!existsSync(fileOf(d))) {
+      console.log(`${d.padEnd(26)} no saved page code (record it first)`)
+      continue
+    }
+    const fx = load(d)
+    if (!fx.home) continue
+    const code = rankMainCta(fx.home.body, fx.home.finalUrl)[0]?.text ?? null
+    const withLook = rankMainCta(fx.home.body, fx.home.finalUrl, renderOf(d))[0]?.text ?? null
+    const want = labels[d] && 'cta' in labels[d].expect ? labels[d].expect.cta ?? null : undefined
+    const hit = (got: string | null) => (want === null ? got === null : !!(got && want && (ctaWords(got).includes(ctaWords(want)) || ctaWords(want).includes(ctaWords(got)))))
+    if (want !== undefined) {
+      n++
+      if (hit(code)) before++
+      if (hit(withLook)) same++
+    }
+    const mark = want === undefined ? ' ' : hit(withLook) ? '✓' : '✕'
+    console.log(`${mark} ${d.padEnd(26)} code “${code}” → look “${withLook}”${want === undefined ? ' (no label)' : `, label “${want}”`}`)
+  }
+  console.log(`\nLabelled sites with a browser read: ${n}. Same button: code only ${before}, with the look ${same}.`)
+}
+
 /* ── digest ─────────────────────────────────────────────────────────────── */
 
 /** What a labeller needs, without the page's scripts and styles. */
@@ -637,9 +681,11 @@ else if (cmd === 'cta')
   for (const d of args) {
     const fx = load(d)
     if (!fx.home) continue
-    const ranked = rankMainCta(fx.home.body, fx.home.finalUrl)
-    console.log(`# ${d} · main-CTA candidates, best first (label: ${JSON.stringify(labelsFile().sites?.[d]?.expect?.cta ?? labelsFile()[d]?.expect?.cta)})`)
+    const seen = args.includes('--code') ? null : renderOf(d)
+    const ranked = rankMainCta(fx.home.body, fx.home.finalUrl, seen)
+    console.log(`# ${d} · main-CTA candidates, best first (label: ${JSON.stringify(labelsFile().sites?.[d]?.expect?.cta ?? labelsFile()[d]?.expect?.cta)}) · ${seen ? 'with the saved browser read' : 'code only'}`)
     for (const c of ranked.slice(0, 8)) console.log(`${String(c.score).padStart(3)}  “${c.text}” → ${c.goes}${c.clear ? ' (clear)' : ''} · ${c.why.join(' · ')}`)
   }
+else if (cmd === 'look') look()
 else if (cmd === 'list') console.log(readdirSync(PAGES).map((f) => f.replace(/\.json$/, '')).join('\n'))
 else console.log('Use: record <domains…> | score [--out file] | findability [--out file] [--base file] | digest <domain> | list')
