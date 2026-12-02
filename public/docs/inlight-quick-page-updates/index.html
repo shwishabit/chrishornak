@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,600;1,500&family=Inter:wght@400;500;600&display=swap">
 <style>
-/* Layout: one short sheet. Her question, four items + price, the changes page by page, dates, what I need, next step. Light only: navy on ivory, gold accent. */
+/* Layout: one short sheet. Her question, the changes page by page, timeline, pricing, what I need, begin. Light only: navy on ivory, gold accent. */
 :root {
   color-scheme: light only;
   --paper: #FBF9F4;
@@ -43,7 +43,6 @@ header { display: grid; gap: 12px; }
 .item div { display: grid; gap: 2px; }
 .item b { font-weight: 600; }
 .item span { color: var(--ink-soft); font-size: 15px; }
-.item .amt { font-weight: 600; color: var(--navy); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .sum { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 16px 18px; margin-top: 14px; background: var(--gold-wash); border-radius: 4px; }
 .sum b { font-family: var(--font-display); font-size: 28px; font-weight: 600; font-variant-numeric: tabular-nums; }
 .note { margin-top: 12px; font-size: 15px; color: var(--ink-soft); }
@@ -96,18 +95,6 @@ body { margin: 0; }
   </header>
 
   <section>
-    <h2>What you get</h2>
-    <div class="items">
-      <div class="item"><div><b>Home page</b><span>Your philosophy and a "Meet Lana" section. Athlete language out.</span></div></div>
-      <div class="item"><div><b>Executive Coaching page</b><span>Athlete language replaced with your new message.</span></div></div>
-      <div class="item"><div><b>Lana page</b><span>What Lana does, privacy, and your sign-up link.</span></div></div>
-      <div class="item"><div><b>Lana email</b><span>A personal note inviting former clients to meet Lana.</span></div></div>
-    </div>
-    <div class="sum"><span>Total for all four</span><b>$200</b></div>
-    <p class="note">Includes new photos in the navy, ivory and gold look you liked, two rounds of your edits, and a link to Lana from My Journey.</p>
-  </section>
-
-  <section>
     <h2>The changes, page by page</h2>
     <div class="changes">
       <div class="change">
@@ -154,6 +141,18 @@ body { margin: 0; }
   </section>
 
   <section>
+    <h2>Pricing</h2>
+    <div class="items">
+      <div class="item"><div><b>Home page</b><span>Your philosophy and a "Meet Lana" section. Athlete language out.</span></div></div>
+      <div class="item"><div><b>Executive Coaching page</b><span>Athlete language replaced with your new message.</span></div></div>
+      <div class="item"><div><b>Lana page</b><span>What Lana does, privacy, and your sign-up link.</span></div></div>
+      <div class="item"><div><b>Lana email</b><span>A personal note inviting former clients to meet Lana.</span></div></div>
+    </div>
+    <div class="sum"><span>Total for all four</span><b>$250</b></div>
+    <p class="note">Includes new photos in the navy, ivory and gold look you liked, two rounds of your edits, and a link to Lana from My Journey.</p>
+  </section>
+
+  <section>
     <h2>What I need from you</h2>
     <ul>
       <li>Lana's monthly price</li>
@@ -164,7 +163,7 @@ body { margin: 0; }
 
   <footer>
     <p class="next">Ready to begin?</p>
-    <a class="pay" href="https://buy.stripe.com/14A00i4626xAeexc9Q18c0m" target="_blank" rel="noopener">Get started · Pay $200</a>
+    <a class="pay" href="https://buy.stripe.com/14AbJ0fOK6xAdat8XE18c0n" target="_blank" rel="noopener">Get started · Pay $250</a>
     <p class="muted">Secure payment through Stripe. Once it is paid, send me Lana's price and sign-up link, and I will start right away.</p>
     <p class="muted">Chris Hornak</p>
   </footer>
