@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>InLight Quick Page Updates</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,600;1,500&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: one short sheet. Her question, four items + price, the changes page by page, dates, what I need, next step. Light only: navy on ivory, gold accent. */
+:root {
+  color-scheme: light only;
+  --paper: #FBF9F4;
+  --sheet: #FFFFFF;
+  --navy: #1C2E52;
+  --ink-soft: #4F5A70;
+  --line: #E4DFD3;
+  --gold: #A8822E;
+  --gold-wash: #F6EEDB;
+  --font-display: "EB Garamond", Garamond, Georgia, serif;
+  --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--paper); color: var(--navy); font-family: var(--font-body); font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.sheet { max-width: 680px; margin: 40px auto 56px; background: var(--sheet); border: 1px solid var(--line); border-radius: 4px; padding: 44px clamp(20px, 6vw, 56px) 36px; display: grid; gap: 34px; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 600; text-wrap: balance; margin: 0; line-height: 1.15; }
+h1 { font-size: clamp(28px, 5vw, 38px); }
+h2 { font-size: 23px; margin-bottom: 10px; }
+h3 { font-size: 19px; }
+p { margin: 0; }
+.eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); }
+.muted { color: var(--ink-soft); }
+header { display: grid; gap: 12px; }
+.ask { font-family: var(--font-display); font-style: italic; font-size: 19px; line-height: 1.45; border-left: 2px solid var(--gold); padding-left: 14px; }
+
+.items { border-top: 1px solid var(--line); }
+.item { display: flex; justify-content: space-between; gap: 20px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.item div { display: grid; gap: 2px; }
+.item b { font-weight: 600; }
+.item span { color: var(--ink-soft); font-size: 15px; }
+.item .amt { font-weight: 600; color: var(--navy); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sum { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 16px 18px; margin-top: 14px; background: var(--gold-wash); border-radius: 4px; }
+.sum b { font-family: var(--font-display); font-size: 28px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.note { margin-top: 12px; font-size: 15px; color: var(--ink-soft); }
+
+.changes { display: grid; gap: 18px; }
+.change { display: grid; gap: 4px; }
+.change ul { font-size: 15px; }
+.keep { color: var(--ink-soft); font-size: 15px; }
+
+/* Timeline: a rail with one stop per date; the edit window is a thicker bar, launch stops are gold */
+.tl { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); }
+.tl li { position: relative; padding: 30px 12px 0 0; display: grid; gap: 2px; align-content: start; }
+.tl li::before { content: ""; position: absolute; top: 8px; left: 0; right: 0; height: 2px; background: var(--line); }
+.tl li.span::before { height: 6px; top: 6px; background: var(--navy); opacity: .25; border-radius: 3px; }
+.tl li:last-child::before { right: auto; width: 18px; }
+.tl .dot { position: absolute; top: 2px; left: 0; width: 14px; height: 14px; border-radius: 50%; background: var(--sheet); border: 2px solid var(--navy); }
+.tl li.launch .dot { background: var(--gold); border-color: var(--gold); }
+.tl b { font-family: var(--font-display); font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.tl li.launch b { color: var(--gold); }
+.tl span { font-size: 15px; color: var(--ink-soft); }
+
+ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+
+footer { border-top: 1px solid var(--line); padding-top: 20px; display: grid; gap: 6px; }
+footer .next { font-family: var(--font-display); font-size: 21px; font-weight: 600; }
+.pay { justify-self: start; display: inline-block; margin: 6px 0 4px; padding: 13px 26px; background: var(--navy); color: #FFFFFF; font-weight: 600; text-decoration: none; border-radius: 3px; }
+.pay:hover { background: #26407A; }
+.pay:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+@media (max-width: 520px) {
+  .tl { grid-template-columns: 1fr; }
+  .tl li { padding: 0 0 18px 30px; }
+  .tl li::before, .tl li.span::before { top: 0; bottom: 0; left: 6px; right: auto; width: 2px; height: auto; }
+  .tl li.span::before { width: 6px; left: 4px; }
+  .tl li:last-child::before { display: none; }
+  .tl .dot { top: 6px; }
+  .sheet { margin-block: 16px 32px; }
+}
+body { margin: 0; }
+</style>
+</head>
+<body>
+<main class="sheet">
+
+  <header>
+    <p class="eyebrow">InLight Coaching · Quick page updates</p>
+    <h1>Your updated pages live December 14, Lana's email out December 15</h1>
+    <p class="ask">"What is your cost and timing, including the quick fix and Lana's email?"</p>
+    <p class="muted">Your Squarespace site keeps its design. Only the words and photos change.</p>
+  </header>
+
+  <section>
+    <h2>What you get</h2>
+    <div class="items">
+      <div class="item"><div><b>Home page</b><span>Your philosophy and a "Meet Lana" section. Athlete language out.</span></div></div>
+      <div class="item"><div><b>Executive Coaching page</b><span>Athlete language replaced with your new message.</span></div></div>
+      <div class="item"><div><b>Lana page</b><span>What Lana does, privacy, and your sign-up link.</span></div></div>
+      <div class="item"><div><b>Lana email</b><span>A personal note inviting former clients to meet Lana.</span></div></div>
+    </div>
+    <div class="sum"><span>Total for all four</span><b>$200</b></div>
+    <p class="note">Includes new photos in the navy, ivory and gold look you liked, two rounds of your edits, and a link to Lana from My Journey.</p>
+  </section>
+
+  <section>
+    <h2>The changes, page by page</h2>
+    <div class="changes">
+      <div class="change">
+        <h3>Home</h3>
+        <ul>
+          <li>Add your philosophy: the InLight Approach and its four parts.</li>
+          <li>Add a short "Meet Lana" section.</li>
+          <li>Rewrite the Executive path card, the executive steps and two intro lines.</li>
+        </ul>
+        <p class="keep">Stays: your headline, the Inner CEO path, your testimonials.</p>
+      </div>
+      <div class="change">
+        <h3>Executive Coaching</h3>
+        <ul>
+          <li>Rewrite the top of the page: title, intro, "What I fix", the four steps and the closing.</li>
+        </ul>
+        <p class="keep">Stays: your FAQ and client examples.</p>
+      </div>
+      <div class="change">
+        <h3>Lana page</h3>
+        <ul>
+          <li>Rewrite each part: the opening, what Lana is, what she is not, and privacy.</li>
+          <li>Add the price and the sign-up link.</li>
+        </ul>
+      </div>
+      <div class="change">
+        <h3>Lana email</h3>
+        <ul>
+          <li>Finish the draft with your price, link and a personal line for each client.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="note">About 1,600 words in all. The rest of your site stays as it is.</p>
+  </section>
+
+  <section>
+    <h2>Timing</h2>
+    <ol class="tl">
+      <li><i class="dot"></i><b>Dec 7</b><span>Drafts to you</span></li>
+      <li class="span"><i class="dot"></i><b>Dec 8–11</b><span>Your edits</span></li>
+      <li class="launch"><i class="dot"></i><b>Dec 14</b><span>Pages live</span></li>
+      <li class="launch"><i class="dot"></i><b>Dec 15</b><span>Lana email sent</span></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>What I need from you</h2>
+    <ul>
+      <li>Lana's monthly price</li>
+      <li>The Lana sign-up link</li>
+      <li>Can former clients join Lana without coaching?</li>
+    </ul>
+  </section>
+
+  <footer>
+    <p class="next">Ready to begin?</p>
+    <a class="pay" href="https://buy.stripe.com/14A00i4626xAeexc9Q18c0m" target="_blank" rel="noopener">Get started · Pay $200</a>
+    <p class="muted">Secure payment through Stripe. Once it is paid, send me Lana's price and sign-up link, and I will start right away.</p>
+    <p class="muted">Chris Hornak</p>
+  </footer>
+
+</main>
+</body>
+</html>
