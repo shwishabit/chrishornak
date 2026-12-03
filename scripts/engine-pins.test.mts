@@ -548,3 +548,35 @@ test('social profiles: a host inside another name, the Meta pixel and the fbml t
   const two = auditItem(`<a href="https://www.facebook.com/acme">f</a><a href="https://x.com/acme">x</a>`, 'Social profiles')
   assert.equal(two?.status, 'pass')
 })
+
+/* Title length counts to the end of the offer (Chris, 2026-12-03, /support/title-tag): with the brand
+ * last that is the offer alone; with the brand first, or no brand we can spot, the whole title. */
+test('title length: brand last counts the offer alone, brand first counts the whole title', async () => {
+  const { parseAudit } = await import('../src/lib/audit-parser')
+  const titleItem = (title: string, url = 'https://examplestaffing.com/', head = '') => {
+    const page = {
+      url, requestedUrl: url, html: `<html lang="en"><head><title>${title}</title>${head}</head><body><h1>Hi</h1></body></html>`,
+      robotsTxt: '', sitemapXml: '', llmsTxt: '', headers: {}, statusCode: 200, isHttps: true, responseTimeMs: 100,
+    }
+    const items = parseAudit(page).categories.flatMap((c) => c.items)
+    return items.find((i) => i.label === 'Page title')!
+  }
+  // Brand last, 48-character offer, 71 in all: passes (only the brand would be cut).
+  const last = titleItem('Healthcare IT Staffing for Hospitals and Clinics | Example Staffing Co.')
+  assert.equal(last.status, 'pass')
+  assert.equal(last.value, '48 characters before your brand')
+  // The same words with the brand first: the whole title has to fit, so it is flagged.
+  const first = titleItem('Example Staffing Co. | Healthcare IT Staffing for Hospitals and Clinics')
+  assert.equal(first.status, 'warn')
+  assert.equal(first.value, '71 characters — may be cut off in search results')
+  // Brand last but the offer alone runs long: flagged on the offer's own count.
+  const long = titleItem('Healthcare IT Staffing, Contract Nurses, Travel Techs and Locum Placement Services | Example Staffing Co.')
+  assert.equal(long.status, 'fail')
+  assert.match(long.value, /^82 characters before your brand — will be cut off/)
+  // og:site_name names the brand even when the domain doesn't.
+  const named = titleItem('Healthcare IT Staffing for Hospitals and Clinics – Acme Health Talent', 'https://ahtjobs.com/', '<meta property="og:site_name" content="Acme Health Talent">')
+  assert.equal(named.value, '48 characters before your brand')
+  // No brand we can spot after the last separator: count the whole title, as before.
+  const none = titleItem('Healthcare IT Staffing for Hospitals | Contract Nurses and Locum Tenens', 'https://ahtjobs.com/')
+  assert.equal(none.value, '71 characters — may be cut off in search results')
+})

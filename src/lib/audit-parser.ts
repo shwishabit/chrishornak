@@ -174,6 +174,26 @@ function titleNaming(title: string, html: string, url: string): TitleNaming {
   return { kind: 'ok' }
 }
 
+/** The separators a title puts between its offer and the brand ("Offer | Brand", "Offer – Brand"). */
+const TITLE_SEPARATOR = /\s+[-–—:|·•»~]\s+|\s*[|·•»]\s*/g
+
+/**
+ * How much of the title has to show in full: everything up to the end of the offer (Chris, 2026-12-03,
+ * the /support/title-tag page). Google cuts long titles from the end, and a cut-off brand at the end is
+ * fine. So with the brand last we count the offer alone; with the brand first, or no brand we can
+ * spot, we count the whole title. The brand is the last part when it is one of the site's names, or
+ * starts with one ("Swift Growth Marketing" on swiftgrowth.marketing).
+ */
+function titleLengthToEndOfOffer(title: string, html: string, url: string): { length: number; beforeBrand: boolean } {
+  const seps = [...title.matchAll(TITLE_SEPARATOR)]
+  const last = seps.at(-1)
+  if (!last || last.index === undefined || last.index === 0) return { length: title.length, beforeBrand: false }
+  const tail = norm(title.slice(last.index + last[0].length))
+  const brands = siteNames(html, url)
+  const isBrand = tail && brands.some((b) => tail === b || (b.length >= 4 && tail.startsWith(b)))
+  return isBrand ? { length: title.slice(0, last.index).trimEnd().length, beforeBrand: true } : { length: title.length, beforeBrand: false }
+}
+
 /* ── 1. Search ───────────────────────────────────────────────────────── */
 
 function parseSearch(page: FetchedPage): AuditItem[] {
@@ -218,7 +238,8 @@ function parseSearch(page: FetchedPage): AuditItem[] {
   }
 
   // 2. Page title (high weight — most visible element in search results)
-  //    Graduated scoring: ≤60 pass, 61-80 warn (sliding score), >80 fail
+  //    Graduated scoring: ≤60 pass, 61-80 warn (sliding score), >80 fail, counted to the end of the offer
+//    (brand last = the offer alone; brand first = the whole title; see titleLengthToEndOfOffer).
   //    Also flags generic titles ("Homepage"), too-short titles, and titles that never name the page.
   //    Chris, 2026-11-11 (ruralhome.org passed with "Home – <business name>"): a title must say what
   //    the page is. "Home" + the site name, or the site name alone, is not optimized, whatever its length.
@@ -226,6 +247,9 @@ function parseSearch(page: FetchedPage): AuditItem[] {
   const title = rawTitle ? decodeEntities(rawTitle).replace(/\s+/g, ' ').trim() || null : null
   const naming = title ? titleNaming(title, html, url) : null
   const isGenericTitle = naming?.kind === 'generic-only'
+  // Length counts to the end of the offer: the offer alone with the brand last, the whole title otherwise.
+  const fit = title ? titleLengthToEndOfOffer(title, html, url) : { length: 0, beforeBrand: false }
+  const counted = `${fit.length} characters${fit.beforeBrand ? ' before your brand' : ''}`
 
   if (!title) {
     items.push({
@@ -288,35 +312,39 @@ function parseSearch(page: FetchedPage): AuditItem[] {
       recommendation:
         'Your title is very short. A good page title tells searchers exactly what this page is about and why they should click. Aim for 30–60 characters.',
     })
-  } else if (title.length > 80) {
+  } else if (fit.length > 80) {
     items.push({
       label: 'Page title',
       status: 'fail',
-      value: `${title.length} characters — will be heavily truncated`,
+      value: `${counted} — will be cut off in search results`,
       extracted: `<title>${truncate(title, 120)}</title>`,
       weight: 1.5,
-      recommendation: 'Your title is way too long — Google will cut it off and visitors won\'t see your full message. Aim for under 60 characters.',
+      recommendation: fit.beforeBrand
+        ? 'What the page offers is far too long. Google cuts titles from the end, so searchers never see the rest of your offer. Keep the part before your brand under 60 characters.'
+        : 'Your title is far too long. Google cuts titles from the end, so searchers never see the rest. Keep it under 60 characters, or put your brand last so only the brand gets cut.',
     })
-  } else if (title.length > 60) {
-    const titleScore = Math.max((80 - title.length) / 20, 0.1)
+  } else if (fit.length > 60) {
+    const titleScore = Math.max((80 - fit.length) / 20, 0.1)
     items.push({
       label: 'Page title',
       status: 'warn',
-      value: title.length <= 65
-        ? `${title.length} characters — slightly over, but likely fine`
-        : `${title.length} characters — may be truncated in search results`,
+      value: fit.length <= 65
+        ? `${counted} — slightly over, but likely fine`
+        : `${counted} — may be cut off in search results`,
       extracted: `<title>${truncate(title, 120)}</title>`,
       score: titleScore,
       weight: 1.5,
-      recommendation: title.length <= 65
-        ? 'Your title is a few characters over the ideal 60-character limit. It\'ll probably display fine, but trimming it slightly would be safer.'
-        : 'Keep your title under 60 characters so it displays fully in search results.',
+      recommendation: fit.length <= 65
+        ? `${fit.beforeBrand ? 'What the page offers' : 'Your title'} is a few characters over 60. It will probably show in full, but a little shorter is safer.`
+        : fit.beforeBrand
+          ? 'Keep what the page offers, the part before your brand, under 60 characters so it shows in full.'
+          : 'Keep your title under 60 characters so it shows in full, or put your brand last so only the brand gets cut.',
     })
   } else {
     items.push({
       label: 'Page title',
       status: 'pass',
-      value: `${title.length} characters`,
+      value: counted,
       extracted: `<title>${title}</title>`,
       weight: 1.5,
     })
