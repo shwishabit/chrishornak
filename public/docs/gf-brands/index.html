@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GF Brands Social Plan</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="A one-page social plan for Good F*cking Brands, with three finished example posts built from their own logos, photos and copy. Prepared by Chris Hornak.">
+<meta property="og:title" content="Good taste. Bad language. Good content. A social plan for GF Brands">
+<meta property="og:description" content="Three finished example posts, the rules, and a weekly rhythm. One page, by Chris Hornak.">
+<meta property="og:image" content="https://chrishornak.com/docs/gf-brands/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://chrishornak.com/docs/gf-brands">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Arvo:wght@700&family=Anton&display=swap">
+<style>
+/* Layout: one US-letter page. Chris Hornak's brand on the frame (dark band, teal, Sora/Inter, rate block).
+   GF Brands' brand inside the work: black, white stamp, magenta quote cards, Little F*cker red, slab + condensed type.
+   Order: hero in GF's world, 1 rules, 2 the work (three finished posts in phones, biggest), 3 weekly rhythm, rate. */
+:root{
+  color-scheme: light only;
+  /* Chris Hornak frame */
+  --ch-ink:#0a0a0a; --ch-teal:#2dd4a8; --ch-teal-deep:#0f7a5f; --ch-soft:#c9c9c9;
+  --ink:#141716; --ink-2:#555b59; --faint:#8a8f8d; --line:#e4e6e5; --wash:#f4f5f4;
+  --ch-display:"Sora", "Arial Black", Arial, sans-serif;
+  --body:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* GF Brands (sampled from drinkgfb.com art) */
+  --gf-black:#0b0b0b; --gf-magenta:#ac005f; --gf-red:#c02020; --gf-cream:#f6f2ec;
+  --gf-slab:"Arvo", Rockwell, "Courier New", serif;
+  --gf-cond:"Anton", Impact, "Arial Narrow", sans-serif;
+}
+*{box-sizing:border-box}
+body{font-family:var(--body);line-height:1.45;color:var(--ink);margin:0;background:#e6e8e7}
+p,ul,ol,h1,h2,h3,figure{margin:0}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+@page{size:letter;margin:0}
+
+.bar{width:calc(8.5in * 1.5);max-width:100%;margin:0 auto;padding:24px 16px}
+.bar > div{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--ch-ink);padding:14px 20px;border-radius:14px}
+.bar .lab{display:flex;align-items:center;gap:12px;font:600 12px var(--body);color:var(--ch-soft);letter-spacing:.06em;text-transform:uppercase}
+.bar .lab img{height:18px;width:auto}
+.bar .btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{font:600 14px var(--body);padding:10px 18px;border-radius:10px;border:1px solid #2c2c2c;background:#141414;color:#f0f0f0;cursor:pointer;text-decoration:none}
+.btn:hover{border-color:#616161}
+.btn.primary{background:var(--ch-teal);border-color:var(--ch-teal);color:var(--ch-ink)}
+.btn:focus-visible{outline:2px solid var(--ch-teal);outline-offset:2px}
+
+.wrap{display:flex;justify-content:center;padding-bottom:50px;overflow-x:auto}
+.page{background:#fff;width:8.5in;height:11in;display:flex;flex-direction:column;overflow:hidden;position:relative}
+
+/* Chris band */
+.band{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px .5in;background:var(--ch-ink);color:#fff;flex-shrink:0}
+.band img{height:13px;width:auto}
+.band .r{text-align:right}
+.band .eye{font:700 6.5px var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--ch-teal)}
+.band .for{font:500 7.5px var(--body);color:var(--ch-soft);margin-top:2px}
+
+/* Hero in GF's world */
+.hero{background:var(--ch-ink);color:#fff;padding:18px .5in 19px;display:grid;grid-template-columns:auto 1fr;gap:.22in;align-items:center;flex-shrink:0}
+.hero .stamp{width:1.05in;height:1.05in;border-radius:50%;overflow:hidden}
+.hero .stamp img{width:100%;height:100%;object-fit:cover}
+.hero h1{font:700 25px/1.12 var(--gf-slab);letter-spacing:-.01em;text-wrap:balance}
+.hero h1 em{font-style:normal;color:#e0287d}
+.hero p{margin-top:6px;font-size:9.4px;line-height:1.5;color:#cfcfcf;max-width:5.6in}
+.hero p b{color:#fff}
+
+.secs{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;padding:6px .5in 6px;min-height:0}
+.sec{display:grid;grid-template-columns:.42in minmax(0,1fr);column-gap:.14in}
+.num{font:800 32px/.9 var(--ch-display);color:var(--ch-ink)}
+.num small{display:block;font:700 6.5px/1.3 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--ch-teal-deep);margin-top:6px}
+.sh{font:700 14px/1.2 var(--ch-display);margin-bottom:9px;color:var(--ch-ink)}
+
+/* 1 rules */
+.rules{display:grid;grid-template-columns:repeat(4,1fr);gap:.1in}
+.rule{border-top:3px solid var(--ch-ink);padding:6px 0 0}
+.rule b{display:block;font:700 10.5px var(--ch-display)}
+.rule span{display:block;font-size:9px;line-height:1.4;color:var(--ink-2);margin-top:2px}
+
+/* 2 the work */
+.phones{display:grid;grid-template-columns:repeat(3,1fr);gap:.2in;align-items:start}
+.shot .cap{display:flex;justify-content:space-between;align-items:baseline;gap:6px;margin-bottom:5px}
+.shot .cap b{font:700 8.5px var(--ch-display);color:var(--ch-ink)}
+.shot .cap span{font:600 6.5px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--ch-teal-deep);white-space:nowrap}
+.phone{background:#151515;border-radius:22px;padding:5px;box-shadow:0 1px 2px rgba(0,0,0,.25),0 10px 24px rgba(0,0,0,.18)}
+.screen{border-radius:17px;overflow:hidden;aspect-ratio:9/18.6;min-height:0;contain:size;position:relative;background:#fff;display:flex;flex-direction:column}
+.screen::before{content:"";position:absolute;top:5px;left:50%;width:46px;height:12px;margin-left:-23px;border-radius:8px;background:#000;z-index:5}
+.sb{display:flex;justify-content:space-between;align-items:center;padding:6px 13px 3px;font:600 7px var(--body);flex-shrink:0;position:relative;z-index:2}
+.sb svg{width:26px;height:8px}
+.app{display:flex;align-items:center;gap:6px;padding:4px 9px;flex-shrink:0}
+.av{width:17px;height:17px;border-radius:50%;overflow:hidden;flex:none;background:#000}
+.av img{width:100%;height:100%;object-fit:cover}
+.app b{font-size:7.6px;font-weight:700}
+.app small{font-size:6.3px;color:#8a8a8a;display:block;margin-top:-1px}
+.app .fol{margin-left:auto;font:700 6.5px var(--body);padding:3px 7px;border-radius:5px;background:#efefef;color:#111}
+.acts{display:flex;gap:9px;padding:6px 9px 3px;flex-shrink:0}
+.acts svg{width:12px;height:12px}
+.acts .sv{margin-left:auto}
+.capt{padding:0 9px;font-size:7.2px;line-height:1.4;color:#111}
+.capt b{font-weight:700}
+.capt .m{color:#8a8a8a;display:block;margin-top:3px}
+
+/* A: Little F*cker Reel, one centered axis */
+.reel{background:#000;color:#fff}
+.reel .lf{margin:2px auto 0;width:70%;height:44px;overflow:hidden}
+.reel .lf img{width:100%;height:100%;object-fit:contain}
+.reel .body{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 14px}
+.flav{font:700 6.2px var(--body);letter-spacing:.18em;text-transform:uppercase;color:#ff3b30;margin-bottom:7px;display:flex;align-items:center;gap:6px}
+.flav::before,.flav::after{content:"";width:14px;height:1px;background:#ff3b30}
+.big{font:400 28px/.94 var(--gf-cond);text-transform:uppercase;letter-spacing:.005em}
+.big .r{color:#ff3b30;display:block;margin-top:3px}
+.stk{margin-top:11px;background:#fff;color:#111;border-radius:9px;padding:8px 11px 9px;width:84%;box-shadow:0 4px 14px rgba(0,0,0,.5)}
+.stk small{display:block;font:700 5.8px var(--body);letter-spacing:.18em;text-transform:uppercase;color:var(--gf-red);margin-bottom:5px}
+.stk p{font:400 12px/1.25 var(--gf-cond);text-transform:uppercase;display:flex;align-items:flex-end;justify-content:center;gap:4px;white-space:nowrap}
+.stk p i{display:inline-block;width:42px;border-bottom:1.5px solid #111;height:10px}
+.rail{position:absolute;right:8px;bottom:58px;display:flex;flex-direction:column;gap:10px;z-index:2}
+.rail svg{width:12px;height:12px}
+.reel .rcap{padding:6px 34px 8px 10px;font-size:7px;line-height:1.4;color:#eee;flex-shrink:0}
+.reel .rcap b{font-weight:700;margin-right:3px}
+.prog{height:2px;background:rgba(255,255,255,.25);margin:0 10px 7px}
+.prog i{display:block;width:38%;height:100%;background:#fff}
+
+/* B: tasting notes post. Notes card sits on the dark top-right, the label stays clear, the score is a stamp in GF's own logo language */
+.photo{position:relative;flex:1;min-height:0;overflow:hidden;background:#000}
+.photo > img{width:100%;height:100%;object-fit:cover;object-position:36% 60%}
+.notes{position:absolute;top:9px;right:9px;width:58%;background:#fff;border-left:3px solid var(--gf-magenta);padding:8px 9px 10px}
+.notes .k{font:700 8.8px/1.1 var(--gf-slab);color:#111}
+.notes .k span{display:block;font:700 5px var(--body);letter-spacing:.14em;white-space:nowrap;text-transform:uppercase;color:var(--gf-magenta);margin-bottom:3px}
+.notes dl{margin:6px 0 0;display:grid;gap:5px}
+.notes dl div{border-top:1px solid #eee;padding-top:4px}
+.notes dt{font:700 5.2px var(--body);letter-spacing:.18em;text-transform:uppercase;color:#8a8a8a}
+.notes dd{margin:1px 0 0;font:700 7.8px/1.25 var(--gf-slab);color:#111}
+.score{position:absolute;right:13px;top:146px;width:62px;height:62px;border-radius:50%;background:#fff;color:var(--gf-magenta);display:grid;place-items:center;text-align:center;transform:rotate(-12deg);box-shadow:0 0 0 2px #fff,0 0 0 3.5px var(--gf-magenta),0 6px 14px rgba(0,0,0,.45)}
+.score::before{content:"";position:absolute;inset:4px;border-radius:50%;border:1px dashed var(--gf-magenta)}
+.score p{font:700 5px var(--body);letter-spacing:.2em;text-transform:uppercase}
+.score b{display:block;font:700 9.6px/1 var(--gf-slab);letter-spacing:.02em;white-space:nowrap;margin:2px 0 1px;color:#111}
+.score span{display:block;font:700 9.6px/1 var(--gf-slab);color:var(--gf-magenta)}
+
+/* C: fan line card, in GF's quote-card style */
+.qcard{position:relative;flex:1;min-height:0;display:grid;grid-template-columns:1fr .9fr;background:var(--gf-magenta)}
+.qcard > img{width:100%;height:100%;object-fit:cover;object-position:30% 30%}
+.qcard .q{position:absolute;right:8px;bottom:14px;width:60%;background:#fff;padding:11px 11px 10px;box-shadow:0 6px 16px rgba(0,0,0,.28)}
+.qcard .q .mk{font:700 30px/.7 var(--gf-slab);color:var(--gf-magenta);height:15px}
+.qcard .q p{font:700 10.6px/1.26 var(--gf-slab);color:#111;margin-top:2px}
+.qcard .q .by{font:600 6.2px var(--body);color:#666;margin-top:7px}
+.qcard .q .brand{font:700 5.4px var(--body);letter-spacing:.18em;color:var(--gf-magenta);margin-top:7px;padding-top:6px;border-top:1px solid #eee}
+.dots{display:flex;justify-content:center;gap:3px;padding:5px 0 0}
+.dots b{width:4px;height:4px;border-radius:50%;background:#c9c9c9}
+.dots b:first-child{background:#3897f0}
+
+.worknote{margin-top:7px;font-size:7.6px;color:var(--faint)}
+
+/* 3 rhythm */
+.days{display:grid;grid-template-columns:repeat(5,1fr);gap:.07in}
+.day{background:var(--wash);padding:6px 8px 7px;border-top:3px solid var(--c)}
+.day b{display:block;font:700 7px var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
+.day span{display:block;font:700 9.6px/1.3 var(--ch-display);margin-top:3px;color:var(--ch-ink)}
+.month{margin-top:7px;font-size:9px;line-height:1.45;color:var(--ink-2)}
+.month b{color:var(--ink)}
+
+/* Chris rate block */
+.terms{margin:0 .5in;display:grid;grid-template-columns:1fr auto;align-items:center;gap:18px;background:var(--ch-ink);color:#fff;padding:12px 16px;flex-shrink:0;border-radius:6px}
+.terms p{font-size:8.8px;line-height:1.5;color:var(--ch-soft)}
+.terms p b{color:#fff}
+.terms p + p{margin-top:4px}
+.terms .proof{color:#9a9a9a;font-size:8px}
+.terms .proof b{color:var(--ch-teal)}
+.rate{font:800 23px/1 var(--ch-display);white-space:nowrap;text-align:right;color:#fff}
+.rate small{display:block;font:600 7.2px/1.3 var(--body);color:var(--ch-teal);margin-top:4px}
+.foot{margin-top:8px;padding:7px .5in 9px;display:flex;justify-content:space-between;gap:12px;flex-shrink:0}
+.foot p{font-size:7px;color:var(--faint)}
+.foot a{font-weight:700;color:var(--ch-ink);text-decoration:none}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ch-ink);color:#fff;font-size:13px;padding:8px 14px;border-radius:8px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+
+@media screen and (min-width:769px){
+  .page{zoom:1.5;-moz-transform:scale(1.5);-moz-transform-origin:top center;box-shadow:0 1px 3px rgba(0,0,0,.08),0 20px 60px rgba(0,0,0,.08);flex-shrink:0}
+  @supports (-moz-appearance:none){.page{margin-bottom:50% !important}}
+}
+@media print{
+  body{background:#fff !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .no-print{display:none !important}
+  .wrap{display:block;padding:0}
+  .page{zoom:1 !important;box-shadow:none !important;width:8.5in !important;height:11in !important;page-break-inside:avoid}
+}
+@media screen and (max-width:768px){
+  html,body{max-width:100%;overflow-x:hidden;background:#fff}
+  .bar{padding:1rem}
+  .bar > div{flex-direction:column;align-items:stretch}
+  .bar .btn{flex:1 1 45%;text-align:center;font-size:13px}
+  .wrap{padding:0}
+  .page{width:100%;height:auto;overflow:visible}
+  .band{padding:14px 1.25rem;flex-wrap:wrap}
+  .band img{height:18px} .band .eye{font-size:10px} .band .for{font-size:11px}
+  .hero{padding:22px 1.25rem;grid-template-columns:1fr}
+  .hero .stamp{width:88px;height:88px}
+  .hero h1{font-size:clamp(24px,7vw,30px)}
+  .hero p{font-size:15px}
+  .secs{padding:8px 1.25rem}
+  .sec{grid-template-columns:1fr;row-gap:8px;padding:18px 0}
+  .num{display:flex;align-items:baseline;gap:10px}
+  .num small{margin-top:0;font-size:10px}
+  .sh{font-size:18px}
+  .rules{grid-template-columns:1fr 1fr;gap:14px}
+  .rule b{font-size:15px} .rule span{font-size:14px}
+  .phones{grid-template-columns:1fr;gap:26px;max-width:290px;margin:0 auto}
+  .shot .cap b{font-size:13px} .shot .cap span{font-size:10px}
+  .worknote{font-size:12px;text-align:center}
+  .days{grid-template-columns:1fr}
+  .day b{font-size:11px} .day span{font-size:15px}
+  .month{font-size:14px}
+  .terms{margin:8px 1.25rem 0;grid-template-columns:1fr}
+  .terms p{font-size:14px} .terms .proof{font-size:13px}
+  .rate{text-align:left;font-size:30px} .rate small{font-size:11px}
+  .foot{padding:14px 1.25rem;flex-direction:column;gap:4px}
+  .foot p{font-size:11px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none !important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.4 4.5 7 4.5c2.1 0 3.6 1.2 5 3 1.4-1.8 2.9-3 5-3 3.6 0 5.6 3.5 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-comment" viewBox="0 0 24 24"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.4L3.5 20l1.2-4.2A8.5 8.5 0 1 1 20.5 11.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3 10.5 13.5M21 3l-6.5 18-4-7.5L3 9.5 21 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-sb" viewBox="0 0 34 10"><rect x="0" y="6" width="2.4" height="3.5" rx=".6" fill="currentColor"/><rect x="3.6" y="4.5" width="2.4" height="5" rx=".6" fill="currentColor"/><rect x="7.2" y="2.8" width="2.4" height="6.7" rx=".6" fill="currentColor"/><rect x="10.8" y="1" width="2.4" height="8.5" rx=".6" fill="currentColor"/><path d="M15.8 4.2a5.2 5.2 0 0 1 7 0M17.2 5.9a3 3 0 0 1 4.2 0" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><circle cx="19.3" cy="8" r=".9" fill="currentColor"/><rect x="25" y="1.5" width="7.6" height="7" rx="1.8" fill="none" stroke="currentColor" stroke-width=".9" opacity=".5"/><rect x="26.2" y="2.7" width="5.2" height="4.6" rx="1" fill="currentColor"/></symbol>
+    <symbol id="i-save" viewBox="0 0 24 24"><path d="M6 3.5h12v17l-6-4.5-6 4.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<nav aria-label="Document controls" class="bar no-print">
+  <div>
+    <span class="lab"><img src="/docs/gf-brands/img/ch-wordmark.png" alt="Chris Hornak" width="600" height="124">Social plan for GF Brands</span>
+    <div class="btns">
+      <a class="btn" href="https://chrishornak.com/work" target="_blank" rel="noopener">See my work</a>
+      <button type="button" class="btn" id="shareBtn">Share</button>
+      <button type="button" class="btn primary" onclick="window.print()">Print / Save PDF</button>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+  <article class="page">
+
+    <header class="band">
+      <img src="/docs/gf-brands/img/ch-wordmark.png" alt="Chris Hornak" width="600" height="124">
+      <div class="r"><p class="eye">Social media plan &middot; Draft 1</p><p class="for">For Good F*cking Brands &middot; Prepared by Chris Hornak &middot; Dec 2, 2026</p></div>
+    </header>
+
+    <div class="hero">
+      <div class="stamp"><img src="/docs/gf-brands/img/gfb-stamp-dark.jpg" alt="Good F*cking Brands logo" width="500" height="500"></div>
+      <div>
+        <h1>Let the label do the swearing. <em>Let the content be funny.</em></h1>
+        <p>Your copy already has the voice: <b>&ldquo;Absof*ckinglutely.&rdquo; &ldquo;Hits like a face slap.&rdquo;</b> This plan turns it into running bits people share, made from your own bottles, photos and lines, and keeps every account safe on every platform.</p>
+      </div>
+    </div>
+
+    <div class="secs">
+
+      <section class="sec" aria-labelledby="s1">
+        <p class="num">1<small>Rules</small></p>
+        <div>
+          <h2 class="sh" id="s1">Set the rules once, so the jokes can run every day</h2>
+          <div class="rules">
+            <div class="rule"><b>21+ only</b><span>Age-gate every account and every creator post.</span></div>
+            <div class="rule"><b>The label says it</b><span>The bottle carries the name. Captions and ads say GF.</span></div>
+            <div class="rule"><b>One bleep style</b><span>One way to write the word, the same on every post.</span></div>
+            <div class="rule"><b>What works now</b><span>Which posts get shares, saves and comments today.</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec" aria-labelledby="s2">
+        <p class="num">2<small>The work</small></p>
+        <div>
+          <h2 class="sh" id="s2">Three running bits, made for your feed</h2>
+          <div class="phones">
+
+            <figure class="shot">
+              <figcaption class="cap"><b>Hits like&hellip;</b><span>Tue &middot; Reel</span></figcaption>
+              <div class="phone"><div class="screen reel">
+                <div class="sb"><span>9:41</span><svg aria-hidden="true"><use href="#i-sb"/></svg></div>
+                <div class="lf"><img src="/docs/gf-brands/img/lf-logo.jpg" alt="Little F*cker logo" width="900" height="368"></div>
+                <div class="body">
+                  <span class="flav">Cherry Lime Sour</span>
+                  <p class="big">Looks like candy.<span class="r">Hits like consequences.</span></p>
+                  <div class="stk"><small>Your turn</small><p>Looks like <i></i></p><p>Hits like <i></i></p></div>
+                </div>
+                <div class="rail" aria-hidden="true"><svg><use href="#i-heart"/></svg><svg><use href="#i-comment"/></svg><svg><use href="#i-send"/></svg></div>
+                <p class="rcap"><b>gfbrands</b>Six flavors. Six warnings. Finish the line in the comments.</p>
+                <div class="prog"><i></i></div>
+              </div></div>
+            </figure>
+
+            <figure class="shot">
+              <figcaption class="cap"><b>Tasting notes, honestly</b><span>Mon &middot; Post</span></figcaption>
+              <div class="phone"><div class="screen">
+                <div class="sb"><span>9:41</span><svg aria-hidden="true"><use href="#i-sb"/></svg></div>
+                <div class="app"><span class="av"><img src="/docs/gf-brands/img/gfb-stamp-dark.jpg" alt="" width="500" height="500"></span><div><b>gfbrands</b><small>Good F*cking Wine</small></div><span class="fol">Follow</span></div>
+                <div class="photo">
+                  <img src="/docs/gf-brands/img/red-wine.jpg" alt="Good F*cking Wine red blend bottle beside a cocktail" width="700" height="849">
+                  <div class="notes">
+                    <p class="k"><span>Tasting notes, honestly</span>The Red Blend</p>
+                    <dl>
+                      <div><dt>Nose</dt><dd>Dark fruit.</dd></div>
+                      <div><dt>Taste</dt><dd>Smooth. Juicy.</dd></div>
+                      <div><dt>Pairs with</dt><dd>Cold pizza at 11pm.</dd></div>
+                    </dl>
+                  </div>
+                  <div class="score" role="img" aria-label="Score: f*cking good"><div><p>Score</p><b>F*CKING</b><span>GOOD</span></div></div>
+                </div>
+                <div class="acts" aria-hidden="true"><svg><use href="#i-heart"/></svg><svg><use href="#i-comment"/></svg><svg><use href="#i-send"/></svg><svg class="sv"><use href="#i-save"/></svg></div>
+                <p class="capt"><b>gfbrands</b> No wine-speak. One score. Episode 3: the Red Blend.<span class="m">View all comments</span></p>
+              </div></div>
+            </figure>
+
+            <figure class="shot">
+              <figcaption class="cap"><b>Your lines, our feed</b><span>Wed &middot; Fan line</span></figcaption>
+              <div class="phone"><div class="screen">
+                <div class="sb"><span>9:41</span><svg aria-hidden="true"><use href="#i-sb"/></svg></div>
+                <div class="app"><span class="av"><img src="/docs/gf-brands/img/gfb-stamp-dark.jpg" alt="" width="500" height="500"></span><div><b>gfbrands</b><small>Fan line of the week</small></div><span class="fol">Follow</span></div>
+                <div class="qcard">
+                  <img src="/docs/gf-brands/img/fan-blazer.jpg" alt="A fan in a white blazer holding a bottle of Good F*cking Vodka" width="700" height="861">
+                  <span></span>
+                  <div class="q">
+                    <p class="mk">&ldquo;</p>
+                    <p>Looks like ros&eacute;. Hits like a group chat at 2am.</p>
+                    <p class="by">&mdash; a fan, in the comments</p>
+                    <p class="brand">GOOD F*CKING BRANDS</p>
+                  </div>
+                </div>
+                <div class="dots" aria-hidden="true"><b></b><b></b><b></b></div>
+                <div class="acts" aria-hidden="true"><svg><use href="#i-heart"/></svg><svg><use href="#i-comment"/></svg><svg><use href="#i-send"/></svg><svg class="sv"><use href="#i-save"/></svg></div>
+                <p class="capt"><b>gfbrands</b> Best line of the week. Yours could be next.<span class="m">View all comments</span></p>
+              </div></div>
+            </figure>
+          </div>
+          <p class="worknote">Example posts, built from your own logos, photos and copy on drinkgfb.com. The fan card uses your current quote-card style. Every post goes through you before it goes up.</p>
+        </div>
+      </section>
+
+      <section class="sec" aria-labelledby="s3">
+        <p class="num">3<small>Rhythm</small></p>
+        <div>
+          <h2 class="sh" id="s3">A weekly rhythm you approve once a month</h2>
+          <div class="days">
+            <div class="day" style="--c:var(--gf-magenta)"><b>Mon</b><span>Tasting notes, honestly</span></div>
+            <div class="day" style="--c:var(--gf-red)"><b>Tue</b><span>&ldquo;Hits like&rdquo; Reel</span></div>
+            <div class="day" style="--c:var(--gf-black)"><b>Wed</b><span>Fan line of the week</span></div>
+            <div class="day" style="--c:var(--gf-magenta)"><b>Thu</b><span>A wrong pairing</span></div>
+            <div class="day" style="--c:var(--gf-red)"><b>Fri</b><span>Creator post</span></div>
+          </div>
+          <p class="month"><b>Every month:</b> reach, shares, follower growth and the best fan lines, plus next month's calendar. Small comedy creators get a 12-pack sleeve and the &ldquo;Hits like&rdquo; line as their brief.</p>
+        </div>
+      </section>
+    </div>
+
+    <div class="terms">
+      <div>
+        <p><b>Strategy, 3 posts a week (1 Reel), comments, creator outreach</b> and a monthly report.</p>
+        <p class="proof"><b>Recent work:</b> I just helped VidaRich, a consumer nutrition brand, launch their new Shopify store. For a local juice bar, Instagram grew 33% and Facebook 50% in one quarter.</p>
+      </div>
+      <div class="rate">$1,000/mo<small>ongoing, starts with a first call</small></div>
+    </div>
+
+    <footer class="foot">
+      <p>Prepared by Chris Hornak for Good F*cking Brands, from the Contra post &ldquo;Social Media and Creative Brand Strategist&rdquo;.</p>
+      <p><a href="https://chrishornak.com/hire">chrishornak.com/hire</a></p>
+    </footer>
+  </article>
+</main>
+
+<div class="toast no-print" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function () {
+  var t = document.getElementById('toast');
+  function show(msg) { t.textContent = msg; t.classList.add('show'); setTimeout(function () { t.classList.remove('show'); }, 2200); }
+  document.getElementById('shareBtn').addEventListener('click', function () {
+    var url = location.href;
+    if (navigator.share) { navigator.share({ title: document.title, url: url }).catch(function () {}); }
+    else if (navigator.clipboard) { navigator.clipboard.writeText(url).then(function () { show('Link copied'); }, function () { show(url); }); }
+    else { show(url); }
+  });
+})();
+</script>
+</body>
+</html>
