@@ -213,7 +213,7 @@ function parseSearch(page: FetchedPage): AuditItem[] {
       extracted: `<meta name="robots" content="${robotsMeta}" />`,
       weight: 2,
       recommendation:
-        'Your page has a "noindex" tag, which tells Google not to show it in search results. If this page should be findable, remove the noindex directive.',
+        'Your page has a "noindex" tag, which tells Google not to show it in search results. If this page should be findable, change the tag to "index, follow", or leave the tag out.',
     })
   } else if (isNofollow) {
     items.push({
@@ -223,7 +223,7 @@ function parseSearch(page: FetchedPage): AuditItem[] {
       extracted: `<meta name="robots" content="${robotsMeta}" />`,
       weight: 2,
       recommendation:
-        'Your page has a "nofollow" directive, which tells Google not to follow any links on this page. This kills your internal linking structure and prevents Google from discovering your other pages. Remove the nofollow directive.',
+        'Your page has a "nofollow" tag, which tells Google not to follow the links on this page. Google then can\'t use this page\'s links to find your other pages. Change the tag to "index, follow", or leave the tag out.',
     })
   } else {
     items.push({
@@ -417,7 +417,7 @@ function parseSearch(page: FetchedPage): AuditItem[] {
       extracted: [...canonicalUrls].join(' vs '),
       weight: 1.5,
       recommendation:
-        'Your page has multiple canonical tags pointing to different URLs. This sends contradictory signals to Google — it\'s worse than having no canonical at all. Remove the extras and keep one.',
+        'Your page has more than one canonical tag, and they name different addresses. Google may ignore them and pick the main address on its own. Keep one, with the full address you want Google to show.',
     })
   } else if (canonicalUrls.size === 1) {
     const canonical = [...canonicalUrls][0]
@@ -509,7 +509,7 @@ function parseSearch(page: FetchedPage): AuditItem[] {
       status: 'warn',
       value: 'No robots.txt found',
       recommendation:
-        'A robots.txt file tells search engines which parts of your site they can crawl. Without one, crawlers will access everything — which is usually fine, but having one gives you control.',
+        'Nothing is blocked. Google says a missing robots.txt file is fine: it can crawl every page. Add one if you want to point search engines to your sitemap.',
     })
   }
 
