@@ -31,6 +31,8 @@ export interface FetchedPage {
   html: string
   robotsTxt: string
   sitemapXml: string
+  /** The address the sitemap answered at, after redirects. Optional: older saved pages lack it. */
+  sitemapUrl?: string
   llmsTxt: string
   headers: Record<string, string>
   statusCode: number
@@ -532,7 +534,7 @@ function parseSearch(page: FetchedPage): AuditItem[] {
       value: 'Sitemap exists but isn\'t referenced in robots.txt',
       recommendation:
         'Your sitemap exists but crawlers might miss it. Add this line to your robots.txt: Sitemap: ' +
-        new URL('/sitemap.xml', url).href,
+        (page.sitemapUrl || new URL('/sitemap.xml', url).href),
     })
   } else {
     items.push({

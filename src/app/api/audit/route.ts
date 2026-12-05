@@ -217,6 +217,9 @@ export async function GET(request: NextRequest) {
       sitemapResult && sitemapResult.status >= 200 && sitemapResult.status < 400
         ? sitemapResult.body
         : '',
+    // Where the sitemap really answered (after redirects), so the robots.txt tip names it:
+    // plain WordPress has /wp-sitemap.xml and no /sitemap.xml (/support/sitemap, 2026-12-05).
+    sitemapUrl: sitemapResult ? sitemapResult.finalUrl : undefined,
     llmsTxt:
       llmsTxtResult && llmsTxtResult.status >= 200 && llmsTxtResult.status < 400
         ? llmsTxtResult.body
