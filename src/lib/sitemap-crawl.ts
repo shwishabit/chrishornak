@@ -36,7 +36,11 @@ export const TIME_BUDGET_MS = 85_000
 export const MAX_SKIPPED_LISTED = 500
 export const PAGE_MAX_BYTES = 1_500_000
 export const ROBOTS_MAX_BYTES = 500_000
-export const DEFAULT_CONCURRENCY = 4
+export const DEFAULT_CONCURRENCY = 2
+/** At least this long between two page starts (at most 4 a second). Bot shields such as Vercel's
+ * DDoS Mitigation challenge fast bursts from one address and then challenge the site's real
+ * visitors too, so the crawl stays slower than a person clicking around (2026-12-05). */
+export const MIN_GAP_MS = 250
 
 /* ── URLs ───────────────────────────────────────────────────────────────── */
 
@@ -352,6 +356,8 @@ export interface CrawlOptions {
   maxReads?: number
   timeBudgetMs?: number
   concurrency?: number
+  /** Least time between two page starts. Default MIN_GAP_MS. */
+  minGapMs?: number
   /** When the whole request began (the budget counts from here). Default: now() at crawl start. */
   startedAt?: number
   /** Extra check, e.g. the client hung up. */
@@ -450,7 +456,10 @@ export async function crawlSite(
   const budget = options.timeBudgetMs ?? TIME_BUDGET_MS
   const t0 = options.startedAt ?? deps.now()
   const { origin, robots } = prep
-  const delayMs = robots.crawlDelay !== null && robots.crawlDelay > 0 ? robots.crawlDelay * 1000 : 0
+  const delayMs = Math.max(
+    robots.crawlDelay !== null && robots.crawlDelay > 0 ? robots.crawlDelay * 1000 : 0,
+    options.minGapMs ?? MIN_GAP_MS,
+  )
   const concurrency = robots.crawlDelay !== null ? 1 : (options.concurrency ?? DEFAULT_CONCURRENCY)
 
   const included: { url: string; title: string | null }[] = []

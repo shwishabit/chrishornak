@@ -519,7 +519,7 @@ test('crawl: Crawl-delay means one at a time with the gap', async () => {
   assert.ok(starts[1] - starts[0] >= 3000 || starts.length === 1)
 })
 
-test('crawl: without a delay, up to 4 reads overlap', async () => {
+test('crawl: without a crawl-delay, up to 2 reads overlap', async () => {
   const links = ['/1', '/2', '/3', '/4', '/5', '/6']
   const pages: Record<string, FakePage> = { [`${ORIGIN}/`]: { body: page('Home', '', links) } }
   for (const l of links) pages[`${ORIGIN}${l}`] = { body: page(l) }
@@ -536,15 +536,27 @@ test('crawl: without a delay, up to 4 reads overlap', async () => {
       return site.fetchPage(u)
     },
   }
+  await crawlSite(startOf(site), deps, { minGapMs: 0 })
+  assert.equal(maxActive, 2)
+})
+
+test('crawl: page starts are at least 250 ms apart by default', async () => {
+  const links = ['/1', '/2', '/3', '/4']
+  const pages: Record<string, FakePage> = { [`${ORIGIN}/`]: { body: page('Home', '', links) } }
+  for (const l of links) pages[`${ORIGIN}${l}`] = { body: page(l) }
+  const site = build(pages)
+  const starts: number[] = []
+  const deps = { ...site, fetchPage: async (u: string) => (starts.push(site.now()), site.fetchPage(u)) }
   await crawlSite(startOf(site), deps)
-  assert.equal(maxActive, 4)
+  assert.equal(starts.length, 4)
+  for (let i = 1; i < starts.length; i++) assert.ok(starts[i] - starts[i - 1] >= 250, `gap ${starts[i] - starts[i - 1]}`)
 })
 
 test('crawl: skipped list is capped, total is not', async () => {
   const links = Array.from({ length: 600 }, (_, i) => `/p${i}`)
   const pages: Record<string, FakePage> = { [`${ORIGIN}/`]: { body: page('Home', '', links) } }
   const site = build(pages) // every link is a 404-less miss: fetch returns null -> 'error'
-  const r = await crawlSite(startOf(site), site, { maxReads: 1000 })
+  const r = await crawlSite(startOf(site), site, { maxReads: 1000, minGapMs: 0 })
   assert.equal(r.skipped.length, 500)
   assert.equal(r.skippedTotal, 600)
 })
