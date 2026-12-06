@@ -1,6 +1,7 @@
 /* ── Redirect check (pure logic) ───────────────────────────────────────────
- * Behind GET /api/redirect-check: the domain input is normalized, the four start
- * URLs (http/https x bare/www) are walked hop by hop, and every hop is recorded.
+ * Behind GET /api/redirect-check: the input (a domain, or any page address) is normalized,
+ * the four start URLs (http/https x bare/www, each with the same path) are walked hop by hop,
+ * and every hop is recorded.
  * No network here: the route hands in the real fetch + DNS check, the tests fake them.
  * Raw facts only; SGM writes the words.
  * ─────────────────────────────────────────────────────────────────────── */
@@ -39,36 +40,45 @@ export interface RedirectCheckResult {
   input: string
   bare: string
   www: string
+  /** Path + query from the input, '/' for a bare domain. The same on all four starts. */
+  path: string
   checkedAt: string
   starts: RedirectStart[]
 }
 
 export const MAX_HOPS = 10
 export const MAX_HOST_LENGTH = 253
+export const MAX_PATH_LENGTH = 1000
 
-/** The host out of whatever was typed: lowercase, no scheme/path/port/trailing dot. Null = not a usable domain. */
-export function normalizeDomainInput(input: string): { bare: string; www: string } | null {
+/**
+ * The host and path out of whatever was typed: host lowercase, no scheme/port/trailing dot;
+ * path = pathname + query ('/' for a bare domain), no #fragment. Null = not usable.
+ */
+export function normalizeDomainInput(input: string): { bare: string; www: string; path: string } | null {
   let s = (input ?? '').trim()
   if (!s) return null
   s = s.replace(/^[a-z][a-z0-9+.-]*:\/\//i, '')
-  s = s.split(/[/?#]/)[0]
   let host: string
+  let path: string
   try {
-    host = new URL(`http://${s}`).hostname
+    const u = new URL(`http://${s}`)
+    host = u.hostname
+    path = `${u.pathname || '/'}${u.search}`
   } catch {
     return null
   }
+  if (path.length > MAX_PATH_LENGTH) return null
   host = host.toLowerCase().replace(/\.+$/, '')
   if (!host.includes('.') || host.length > MAX_HOST_LENGTH) return null
   if (!/^[a-z0-9._-]+$/.test(host)) return null
   const bare = host.replace(/^www\./, '')
   if (!bare.includes('.')) return null
-  return { bare, www: `www.${bare}` }
+  return { bare, www: `www.${bare}`, path }
 }
 
-/** The four starting URLs, always in this order. */
-export function startUrls(bare: string, www: string): string[] {
-  return [`http://${bare}/`, `http://${www}/`, `https://${bare}/`, `https://${www}/`]
+/** The four starting URLs, always in this order. path starts with '/'. */
+export function startUrls(bare: string, www: string, path = '/'): string[] {
+  return [`http://${bare}${path}`, `http://${www}${path}`, `https://${bare}${path}`, `https://${www}${path}`]
 }
 
 /* ── Error mapping ──────────────────────────────────────────────────────── */
@@ -210,9 +220,10 @@ export async function followStart(start: string, deps: HopDeps): Promise<Redirec
 
 export async function checkRedirects(
   input: string,
-  norm: { bare: string; www: string },
+  norm: { bare: string; www: string; path?: string },
   deps: HopDeps,
 ): Promise<RedirectCheckResult> {
-  const starts = await Promise.all(startUrls(norm.bare, norm.www).map((u) => followStart(u, deps)))
-  return { input, bare: norm.bare, www: norm.www, checkedAt: new Date().toISOString(), starts }
+  const path = norm.path || '/'
+  const starts = await Promise.all(startUrls(norm.bare, norm.www, path).map((u) => followStart(u, deps)))
+  return { input, bare: norm.bare, www: norm.www, path, checkedAt: new Date().toISOString(), starts }
 }

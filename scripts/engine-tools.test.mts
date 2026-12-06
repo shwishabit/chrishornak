@@ -50,6 +50,25 @@ test('redirect: input is normalized to bare + www', () => {
   assert.equal(normalizeDomainInput('www.'), null)
 })
 
+test('redirect: a page address keeps its path and query on all four starts', () => {
+  for (const [input, path] of [
+    ['example.com', '/'],
+    ['example.com/', '/'],
+    ['https://www.example.com/about', '/about'],
+    ['HTTP://WWW.Example.COM./x?y=1#z', '/x?y=1'],
+    ['example.com/old-page/', '/old-page/'],
+  ]) {
+    assert.equal(normalizeDomainInput(input)?.path, path, input)
+  }
+  assert.equal(normalizeDomainInput(`example.com/${'a'.repeat(1000)}`), null)
+  assert.deepEqual(startUrls('example.com', 'www.example.com', '/old-page?x=1'), [
+    'http://example.com/old-page?x=1',
+    'http://www.example.com/old-page?x=1',
+    'https://example.com/old-page?x=1',
+    'https://www.example.com/old-page?x=1',
+  ])
+})
+
 test('redirect: four starts in the fixed order', () => {
   assert.deepEqual(startUrls('example.com', 'www.example.com'), [
     'http://example.com/',

@@ -1,4 +1,4 @@
-/* ── GET /api/redirect-check?domain= ───────────────────────────────────────
+/* ── GET /api/redirect-check?domain= (a domain or any page address) ───────────────────────────────────────
  * Key-only engine route for SGM. Walks http/https x bare/www by hand and
  * returns every hop. Raw facts; the pure logic is in lib/redirect-check.ts.
  * ─────────────────────────────────────────────────────────────────────── */
@@ -42,7 +42,7 @@ export async function GET(request: NextRequest) {
   const norm = normalizeDomainInput(input)
   if (!norm) {
     return NextResponse.json(
-      { error: 'Enter a domain like example.com (it needs a dot and must be under 254 characters).' },
+      { error: 'Enter a domain like example.com, or a page like example.com/about.' },
       { status: 400 },
     )
   }
