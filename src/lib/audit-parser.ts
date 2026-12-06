@@ -38,6 +38,8 @@ export interface FetchedPage {
   statusCode: number
   isHttps: boolean
   responseTimeMs: number
+  /** Time to first byte of the final page. Optional: older saved pages lack it (then responseTimeMs is used). */
+  ttfbMs?: number
   /** Concatenated CSS from linked external stylesheets — capped by route.ts.
    * Optional for backwards compat; checks that need it should fall back to inline `<style>` only. */
   externalCss?: string
@@ -607,34 +609,34 @@ function parseSearch(page: FetchedPage): AuditItem[] {
     })
   }
 
-  // 8. Response time — single-shot measurement, so noisy by definition.
-  // Cold-start hosting can spike a single fetch by 5-10 seconds even on
-  // healthy sites. Thresholds widened + copy now flags the methodology.
-  // Weight 0.5 — influenced by network and server factors outside the page.
-  const ms = page.responseTimeMs
-  if (ms < 1500) {
+  // 8. Response time = time to first byte (TTFB), Google's bar: 0.8 s good, over 1.8 s poor
+  // (web.dev/articles/ttfb; Chris, support review row 34, 2026-12-05). One request, so a cold
+  // start can spike it: the copy says so and asks for a re-run. Older saved pages have no
+  // ttfbMs and fall back to the whole download time. Weight 0.5: network and server, not the page.
+  const ms = page.ttfbMs ?? page.responseTimeMs
+  if (ms <= 800) {
     items.push({
       label: 'Response time',
       status: 'pass',
-      value: `${ms}ms (single request)`,
+      value: `${ms}ms to first byte (single request)`,
       weight: 0.5,
     })
-  } else if (ms < 5000) {
+  } else if (ms <= 1800) {
     items.push({
       label: 'Response time',
       status: 'warn',
-      value: `${ms}ms — slower than ideal (single request)`,
+      value: `${ms}ms to first byte — slower than Google's 0.8 s (single request)`,
       recommendation:
-        'Your page took over 1.5 seconds to respond on a single test request. Could be a cold start, a slow database query, or a hosting issue. Re-run the audit a few times — if the number is consistent, it\'s worth investigating with your hosting provider.',
+        'Your server took over 0.8 seconds to start answering on a single test request. Google calls 0.8 seconds or less good. Could be a cold start, a slow database query, or a hosting issue. Re-run the audit a few times — if the number is consistent, it\'s worth investigating with your hosting provider.',
       weight: 0.5,
     })
   } else {
     items.push({
       label: 'Response time',
       status: 'fail',
-      value: `${ms}ms — too slow (single request — could be cold start)`,
+      value: `${ms}ms to first byte — over Google's 1.8 s (single request — could be cold start)`,
       recommendation:
-        'Your page took over 5 seconds to respond. This is severe enough to hurt SEO and user experience even if it\'s a cold-start outlier. Re-run a couple times to confirm — if it\'s consistent, talk to your hosting provider about server performance, caching, or a faster plan.',
+        'Your server took over 1.8 seconds to start answering. Google calls that poor. Re-run a couple times to confirm a cold start isn\'t the cause — if it\'s consistent, talk to your hosting provider about server performance, caching, or a faster plan.',
       weight: 0.5,
     })
   }

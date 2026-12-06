@@ -369,6 +369,14 @@ export function buildChecks(
       else if (w! < 200 || h! < 200) {
         row.status = 'fail'
         row.fix = `Your image is ${w} × ${h}. Meta does not allow images under 200 × 200. Make it 1200 × 630.`
+      } else if (w! < 401) {
+        // LinkedIn: "Images less than 401 pixels wide display as a thumbnail image."
+        row.status = 'warn'
+        row.fix = `Your image is ${w} × ${h}. LinkedIn shows images under 401 px wide as a small thumbnail, not a full-width card. Make it 1200 × 630.`
+      } else if (w! < 600 || h! < 315) {
+        // Meta: under 600 × 315 "will still display ... but the size will be much smaller."
+        row.status = 'warn'
+        row.fix = `Your image is ${w} × ${h}. Meta shows images under 600 × 315 much smaller. Make it 1200 × 630.`
       } else {
         row.status = 'warn'
         row.fix = `Your image is ${w} × ${h}. Make it at least 1200 × 630.`

@@ -174,7 +174,7 @@ export async function GET(request: NextRequest) {
     sitemapResults.push(await safeFetch(robotsSitemapUrl, MAX_AUX))
   }
 
-  const sitemapResult = sitemapResults.find(
+  let sitemapResult = sitemapResults.find(
     (r) => r && r.status >= 200 && r.status < 400 && r.body.length > 100,
   ) ?? null
 
@@ -182,6 +182,16 @@ export async function GET(request: NextRequest) {
   const pageError = pageErrorMessage(pageResult, parsed.hostname)
   if (!pageResult || pageError) {
     return NextResponse.json({ error: pageError }, { status: 502, headers })
+  }
+
+  // WordPress on "Plain" permalinks serves its sitemap at /?sitemap=index, not /wp-sitemap.xml
+  // (WP_Sitemaps_Index::get_index_url). Only for a WordPress page with no sitemap yet, and only
+  // when the answer really is a sitemap: any other site answers /?... with its home page.
+  if (!sitemapResult && /\/wp-(content|includes)\//.test(pageResult.body)) {
+    const plain = await safeFetch(`${parsed.origin}/?sitemap=index`, MAX_AUX)
+    if (plain && plain.status >= 200 && plain.status < 400 && /<(sitemapindex|urlset)\b/i.test(plain.body)) {
+      sitemapResult = plain
+    }
   }
 
   // Extract security headers (same set as proxy.mjs)
@@ -228,6 +238,7 @@ export async function GET(request: NextRequest) {
     statusCode: pageResult.status,
     isHttps: pageResult.finalUrl.startsWith('https'),
     responseTimeMs: pageResult.responseTimeMs,
+    ttfbMs: pageResult.ttfbMs,
     externalCss,
     ogImage: ogImageResult,
   }

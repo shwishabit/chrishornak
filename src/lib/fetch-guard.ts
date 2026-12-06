@@ -116,7 +116,10 @@ export interface FetchResult {
   status: number
   finalUrl: string
   headers: Headers
+  /** Start to the whole body read (redirects included). */
   responseTimeMs: number
+  /** Start to the final page's headers (redirects, DNS and connection included): Google's TTFB. */
+  ttfbMs?: number
 }
 
 const MAX_REDIRECTS = 5
@@ -179,6 +182,8 @@ export async function safeFetch(
         current = next.toString()
         continue
       }
+      // fetch() resolves when the headers arrive, so this is time to first byte.
+      const ttfbMs = Date.now() - start
       const body = await readCapped(res, maxBytes)
       return {
         body,
@@ -186,6 +191,7 @@ export async function safeFetch(
         finalUrl: current,
         headers: res.headers,
         responseTimeMs: Date.now() - start,
+        ttfbMs,
       }
     }
   } catch {

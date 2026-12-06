@@ -605,3 +605,35 @@ test('title length: brand last counts the offer alone, brand first counts the wh
   const none = titleItem('Healthcare IT Staffing for Hospitals | Contract Nurses and Locum Tenens', 'https://ahtjobs.com/')
   assert.equal(none.value, '71 characters — may be cut off in search results')
 })
+
+test('response time: time to first byte on Google\'s bar, 0.8 s good, over 1.8 s poor (support row 34, 2026-12-05)', async () => {
+  const { parseAudit } = await import('../src/lib/audit-parser')
+  const item = (t: { ttfbMs?: number; responseTimeMs: number }) => {
+    const url = 'https://example.org/'
+    const page = { url, requestedUrl: url, html: '<html lang="en"><head><title>Hi</title></head><body><h1>Hi</h1></body></html>',
+      robotsTxt: '', sitemapXml: '', llmsTxt: '', headers: {}, statusCode: 200, isHttps: true, ...t }
+    return parseAudit(page).categories.flatMap((c) => c.items).find((i) => i.label === 'Response time')!
+  }
+  // The first byte decides, not the whole download.
+  assert.equal(item({ ttfbMs: 400, responseTimeMs: 1600 }).status, 'pass')
+  assert.equal(item({ ttfbMs: 800, responseTimeMs: 900 }).status, 'pass')
+  assert.equal(item({ ttfbMs: 801, responseTimeMs: 900 }).status, 'warn')
+  assert.equal(item({ ttfbMs: 1800, responseTimeMs: 2000 }).status, 'warn')
+  assert.equal(item({ ttfbMs: 1801, responseTimeMs: 2000 }).status, 'fail')
+  assert.match(item({ ttfbMs: 1200, responseTimeMs: 1300 }).value, /^1200ms to first byte/)
+  // An older saved page with no first-byte time falls back to the whole time.
+  assert.equal(item({ responseTimeMs: 1000 }).status, 'warn')
+})
+
+test('share image size: LinkedIn under 401 px wide, Meta under 600 × 315 (support row 35, 2026-12-05)', async () => {
+  const { buildChecks } = await import('../src/lib/og-check')
+  const tags = { title: 'Hi', description: null, type: null, url: null, image: 'https://example.org/a.png', imageAlt: null, imageWidth: null, imageHeight: null, siteName: null }
+  const size = (width: number, height: number) =>
+    buildChecks(tags, { url: tags.image, status: 200, contentType: 'image/png', bytes: 1000, width, height }, 'example.org').find((r) => r.id === 'size')!
+  assert.match(size(400, 210).fix!, /LinkedIn shows images under 401 px wide as a small thumbnail/)
+  assert.match(size(500, 262).fix!, /Meta shows images under 600 × 315 much smaller/)
+  assert.match(size(800, 300).fix!, /Meta shows images under 600 × 315/)
+  assert.equal(size(800, 420).fix, 'Your image is 800 × 420. Make it at least 1200 × 630.')
+  assert.equal(size(150, 150).status, 'fail')
+  assert.equal(size(1200, 630).status, 'pass')
+})

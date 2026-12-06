@@ -13,7 +13,7 @@ export const ISSUE_DESCRIPTIONS: Record<string, string> = {
   'Crawl permissions': 'Whether robots.txt accidentally blocks search engines from reading the page.',
   'Sitemap': 'A map of all pages that helps search engines find and index everything the site publishes.',
   'URL redirects': 'Whether the address forwards cleanly to one canonical version (http→https, www→non-www).',
-  'Response time': 'How quickly the server returns the page. Slow responses frustrate visitors and dampen rankings.',
+  'Response time': 'How quickly the server starts to answer (time to first byte). Google calls 0.8 seconds or less good. Slow responses frustrate visitors and dampen rankings.',
   'Meta refresh redirect': 'An outdated redirect method that hurts SEO and accessibility. Modern sites use server redirects.',
   'Page rendering': "Whether the page's content is in the HTML, versus requiring JavaScript that some crawlers won't run.",
 
