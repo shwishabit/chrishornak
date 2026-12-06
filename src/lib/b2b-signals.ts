@@ -161,6 +161,11 @@ const DEMO_PATH_RE = /\/(?:[\w-]*-)?(?:demo|request-demo|book-demo|free-trial|tr
 // "contact" part ("/contact-info", "/location-contact"), not contact lenses.
 const CONTACT_PATH_RE = /\/(?:(?:[\w-]+-)?contact(?!-?lens)(?:-[\w-]+)?|get-in-touch|reach-us)(?:[\/.?#]|$)/i
 const CONTACT_WORDS_RE = /^(?:contact(?: us)?|get in touch|reach out)$/i
+// A button that says "Get in touch" is a direct ask (2026-12-05, Chris: pontivaadvisory.com's "Get in Touch"
+// hero + menu buttons read as "No button that names the next step"). Only a button or link whose words START
+// with it; a sentence that holds the words stays out. It still sets the contact link too. "Contact us" stays
+// the softer contact step.
+const GET_IN_TOUCH_ASK_RE = /^(?:please |let(?:'|’)?s )?get in touch\b/i
 // Short link words that lead to a contact page, wherever they sit ("Location & Contact", "Contact Us Today",
 // "Call us" as a page link). Weaker than a direct ask (8 of 20), never nothing.
 const CONTACT_LINK_RE = /\b(?:contact(?!\s*lens)|get in touch|reach (?:out|us)|request (?:more )?info(?:rmation)?|talk to us|email us|message us|send (?:us )?a message)\b/i
@@ -573,7 +578,8 @@ const STORE_WIN = 4
 const SERVICE_ASK_WEIGHT = 2
 // The asks a store or an app makes too; any other direct ask is a service business's.
 // Gift and story words (2026-11-30): "Give a Life Story book", "Start your story" sell a product, not a service.
-const NOT_SERVICE_ASK_RE = /\b(?:demo|trial|sign ?up|free plan|start (?:for )?free|try (?:it |us )?(?:for )?free|get started|shop|buy|order|cart|give|gift|send|stor(?:y|ies))\b/i
+// "Get in touch" (2026-12-05) is an ask, but any kind of site says it, so it says nothing about the type.
+const NOT_SERVICE_ASK_RE = /\b(?:get in touch|demo|trial|sign ?up|free plan|start (?:for )?free|try (?:it |us )?(?:for )?free|get started|shop|buy|order|cart|give|gift|send|stor(?:y|ies))\b/i
 // An ask that buys a thing (a store signal, weak): "Give a Life Story book", "Send a gift box", "Buy the kit".
 const BUY_ASK_RE = /^(?:give|gift|send|buy|order)\b/i
 
@@ -839,7 +845,7 @@ function mainLine(inner: string): string {
 /** A clear ask by its words or where it goes: the same test for the page code and the browser read. */
 function isStrongAsk(t: string, href: string | null, pageUrl: string, pageHost: string): boolean {
   if (href && /^\s*tel:/i.test(href)) return SERVICE_ASK_RE.test(t) || TEL_BOOK_RE.test(t.replace(/[\d()+.\s-]{7,}/g, ' '))
-  if (t && (DEMO_WORDS_RE.test(t) || SERVICE_ASK_RE.test(t) || broadAsk(t))) return true
+  if (t && (DEMO_WORDS_RE.test(t) || SERVICE_ASK_RE.test(t) || broadAsk(t) || (t.length <= CONTACT_LINK_MAX && GET_IN_TOUCH_ASK_RE.test(t)))) return true
   const at = href ? pathAndHost(href, pageUrl) : null
   const own = !!at && (at.host === pageHost || at.host.endsWith(`.${pageHost}`))
   return !!at && ((own && DEMO_PATH_RE.test(at.path)) || MEETING_HOST_RE.test(at.host))

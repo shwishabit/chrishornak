@@ -177,10 +177,35 @@ test('ask: booking words on a phone button, ordering, and a guess is never a pas
   assert.equal(g.demo, null)
   assert.deepEqual(g.unclear, ['ask'])
   assert.equal(g.askGuess, 'Apply now')
-  // Contact words and plain links are never a guess.
-  const c = read(`<h1>Photos</h1><a class="btn" href="/contact">Get In Touch</a><a class="btn" href="/schedule">Class Schedule</a><a class="btn" href="/schedule">Class Schedule</a>`)
+  // Contact words and plain links are never a guess. ("Get In Touch" is a direct ask since 2026-12-05.)
+  const c = read(`<h1>Photos</h1><a class="btn" href="/contact">Contact Us</a><a class="btn" href="/schedule">Class Schedule</a><a class="btn" href="/schedule">Class Schedule</a>`)
+  assert.equal(c.demo, null)
   assert.equal(c.askGuess, null)
   assert.deepEqual(c.unclear, [])
+})
+
+/* pontivaadvisory.com, 2026-12-05: the hero and menu buttons say "Get in Touch" (an arrow icon inside),
+ * and the report said "No button that names the next step". Chris: a "Get in touch" button is a direct ask. */
+test('ask: a "Get in touch" button is a direct ask; "Contact us" stays a contact link', () => {
+  const read = (html: string) => readB2bSignals(html, 'https://www.pontivaadvisory.com/')
+  const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12"/></svg>'
+  const pontiva = read(`<header><nav><a href="#services">Services</a><a href="#contact" class="inline-flex bg-primary">Get in Touch ${arrow}</a></nav></header>
+    <h1>Independent operating partner for energy in emerging markets</h1>
+    <a href="#contact" class="inline-flex bg-primary">Get in Touch ${arrow}</a>
+    <section id="contact"><form><button type="submit">Send Message</button></form></section>`)
+  assert.equal(pontiva.demo, 'Get in Touch')
+  assert.equal(pontiva.askFrom, 'page')
+  assert.deepEqual(pontiva.unclear, [])
+  // "Let's get in touch" counts too; a sentence that only holds the words does not.
+  assert.equal(read(`<h1>Acme</h1><a href="/contact">Let's get in touch</a>`).demo, "Let's get in touch")
+  assert.equal(read(`<h1>Acme</h1><a href="/contact">Questions? Our team is happy to get in touch</a>`).demo, null)
+  // "Contact us" is still the softer step: a contact link, no ask.
+  const contactOnly = read(`<h1>Acme</h1><a href="/contact" class="btn">Contact Us</a>`)
+  assert.equal(contactOnly.demo, null)
+  assert.equal(contactOnly.contactKind, 'page')
+  // The words say nothing about the site type: a store with a "Get in touch" link stays a store.
+  const store = read(`<a href="/cart" class="header-cart">Cart</a><a href="/shop">Shop</a><h1>Fresh flowers</h1><p>$45.00</p><p>$60.00</p><p>$85.00</p><a href="/contact">Get in touch</a>`)
+  assert.equal(store.siteType, 'ecommerce')
 })
 
 /* Engine round 3 (research #8): weighted site type, with unclear when neither side wins. */

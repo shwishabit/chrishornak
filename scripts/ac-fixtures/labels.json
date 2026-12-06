@@ -2017,7 +2017,7 @@
    "schema": true,
    "focus": true,
    "seen": true,
-   "ask": false,
+   "ask": true,
    "siteType": "service",
    "cta": "Get In Touch",
    "ctaGoes": "contact",
@@ -2037,7 +2037,7 @@
    "schema": "Organization and ProfessionalService JSON-LD",
    "focus": "links /asheville-wedding-packages/, /asheville-elopement-photographer/, /asheville-engagement-photographer/, /film-wedding-photographer/",
    "seen": "2+ place(s): photobugcommunity.com (Junebug honorable mention), bestofavl.com/listing/2023/photographer, travelguidesasheville.com, romanticasheville.com, exploreasheville.com/listings/...",
-   "ask": "\"Get In Touch\", \"Contact for full pricing\", form headed \"Get In Touch\"; no book/inquire-for-date ask",
+   "ask": "\"Get In Touch\", \"Contact for full pricing\", form headed \"Get In Touch\"; no book/inquire-for-date ask. Yes since 2026-12-05: a \"Get in touch\" button is a direct ask (Chris, pontivaadvisory.com)",
    "siteType": "wedding photographer",
    "cta": "item #13 @5%, kb-button, repeats #31; contact page"
   }
