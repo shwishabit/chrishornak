@@ -12,6 +12,7 @@
     "lint": "next lint",
     "type-check": "tsc --noEmit",
     "test:engine": "npx tsx --test scripts/engine-pins.test.mts",
+    "test:tools": "npx tsx --test scripts/engine-tools.test.mts",
     "eval:engine": "npx tsx scripts/ac-fixtures.mts score --gate"
   },
   "dependencies": {
