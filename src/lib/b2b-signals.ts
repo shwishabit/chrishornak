@@ -134,8 +134,9 @@ const PRICING_PATH_RE = /\/(?:(?:[\w-]*-)?(?:pricing|prices)|plans(?:-(?:and-)?p
 const PRICING_WORDS_RE = /^(?:see |view |our |compare )?(?:pricing|prices|plans(?: (?:and|&) pricing)?|pricing (?:and|&) plans)$/i
 
 const DEMO_WORDS_RE =
-  /\b(?:(?:book|request|get|schedule|see|watch|take|try) (?:a |the |your )?(?:free |live |product |personali[sz]ed )?(?:demo|tour)|(?:start|begin|get|try) (?:your |a |my )?(?:free |\d+[- ]day )+(?:trial|plan)|free trial|try (?:it |us )?(?:for )?free|(?:talk|speak|chat) (?:to|with) (?:a |an |our |one of our )?(?:sales|team|experts?|specialists?|strategists?|consultants?|advisors?|advisers?)|contact sales|get a (?:quote|proposal)|book a (?:call|meeting|consultation|strategy call)|start a (?:project|conversation)|let(?:'|’)?s talk|schedule a (?:call|meeting|consultation)|request a (?:quote|proposal|consultation)|get a free (?:quote|audit|consultation|proposal|assessment)|get started|start here|start now|(?:claim|get|grab|request|start|try) (?:a |an |your |my )?(?:first )?free (?!shipping|returns|delivery)[a-z-]+|get (?:your |my )?first [a-z-]+ free)\b/i
-// "Start here" / "Get started" added 2026-10-07 (Chris, t1dtips.com's "Just Diagnosed? Start Here." is its next step).
+  /\b(?:(?:book|request|get|schedule|see|watch|take|try) (?:a |the |your )?(?:free |live |product |personali[sz]ed )?(?:demo|tour)|(?:start|begin|get|try) (?:your |a |my )?(?:free |\d+[- ]day )+(?:trial|plan)|free trial|try (?:it |us )?(?:for )?free|(?:talk|speak|chat) (?:to|with) (?:a |an |our |one of our )?(?:sales|team|experts?|specialists?|strategists?|consultants?|advisors?|advisers?)|contact sales|get a (?:quote|proposal)|book a (?:call|meeting|consultation|strategy call)|start a (?:project|conversation)|let(?:'|’)?s talk|schedule a (?:call|meeting|consultation)|request a (?:quote|proposal|consultation)|get a free (?:quote|audit|consultation|proposal|assessment)|start here|start now|(?:claim|get|grab|request|start|try) (?:a |an |your |my )?(?:first )?free (?!shipping|returns|delivery)[a-z-]+|get (?:your |my )?first [a-z-]+ free)\b/i
+// "Start here" added 2026-10-07 (Chris, t1dtips.com's "Just Diagnosed? Start Here." is its next step). "Get started" taken out
+// 2026-12-07 (Chris, support review row 51): NN/g calls it vague, so it is an unclear ask (askGuess, half points).
 // A service or local business's ask (2026-10-16: SGM's own "Tell us about your project" scored as a plain contact
 // link while "Start a project" to the same page scored as a direct ask). Estimates, appointments, call-backs and
 // "Call now" (a tel: link with call words; a bare phone number stays a contact detail, not an ask).
@@ -150,7 +151,7 @@ const SERVICE_ASK_RE =
 // gift words. Verbs give / gift / send / order / create / build; offers book, story, gift, kit, box, bundle,
 // subscription, membership. Gift cards stay out (a side shop, RUBRIC.md siteType).
 const ASK_VERB_RE = /^(?:let(?:'|’)?s |please )?(?:book|schedule|request|get|claim|grab|start|try|apply|reserve|enrol{1,2}|hire|plan|arrange|unlock|give|gift|send|order|create|build)\b/i
-const ASK_OFFER_RE = /\b(?:free|calls?|demos?|quotes?|consult(?:ation)?s?|proposals?|estimates?|trials?|samples?|audits?|assessments?|reviews?|appointments?|meetings?|sessions?|projects?|posts?|tours?|walkthroughs?|strateg(?:y|ies)|started|pricing|spots?|seats?|books?|stor(?:y|ies)|gifts?|kits?|box(?:es)?|bundles?|subscriptions?|memberships?)\b/i
+const ASK_OFFER_RE = /\b(?:free|calls?|demos?|quotes?|consult(?:ation)?s?|proposals?|estimates?|trials?|samples?|audits?|assessments?|reviews?|appointments?|meetings?|sessions?|projects?|posts?|tours?|walkthroughs?|strateg(?:y|ies)|pricing|spots?|seats?|books?|stor(?:y|ies)|gifts?|kits?|box(?:es)?|bundles?|subscriptions?|memberships?)\b/i
 const ASK_TALK_RE = /^(?:let(?:'|’)?s (?:talk|chat|connect)|(?:talk|speak|chat) (?:to|with) )/i
 const NOT_AN_ASK_RE = /\b(?:shipping|returns|delivery|guides?|e-?books?|checklists?|templates?|tools?|newsletters?|webinars?|courses?|resources?|apps?|downloads?|directions|updates|gift ?cards?|gift certificates?)\b/i
 export const broadAsk = (t: string): boolean =>
@@ -817,6 +818,9 @@ function readLeadFormAsk(html: string): string | null {
  * strong candidate is the ask (most points, then first on the page). With no
  * strong one, an action word plus weak points of 3+ make the ask UNCLEAR
  * (askGuess): a guess is never a pass. Contact words stay the contact link. The lead form's ask stays the fallback. */
+// "Get started" is an ask, but a vague one (Chris, 2026-12-07, support review row 51; NN/g "Get Started"):
+// never a direct ask, always at least a guess, so the report asks for words that say what happens (half points).
+const GET_STARTED_RE = /^(?:let(?:'|’)?s )?get started\b/i
 const ASK_STRONG = 3
 const ASK_UNCLEAR = 3
 const ASK_PATH_RE = /\/(?:[\w-]*-)?(?:book(?:ing)?|schedule|appointments?|quote|estimate|consult(?:ation)?|get-started|start-a-project|request(?:-[\w-]+)?|give|gift|order|checkout)(?:[\/.?#-]|$)/i
@@ -915,7 +919,7 @@ function bestAsk(html: string, pageUrl: string, pageHost: string): AskPick {
     const run = ctaRuns.get(ctaKey(c) ?? '')
     const marked =
       !!run && run.n >= 2 && run.top && !!t && t.split(/\s+/).length <= 7 &&
-      !(NOT_AN_ASK_RE.test(t) || NOT_A_BUTTON_RE.test(t) || LOGIN_WORDS_RE.test(t) || CONTACT_WORDS_RE.test(t) || CONTACT_LINK_RE.test(t))
+      !(NOT_AN_ASK_RE.test(t) || NOT_A_BUTTON_RE.test(t) || LOGIN_WORDS_RE.test(t) || CONTACT_WORDS_RE.test(t) || CONTACT_LINK_RE.test(t) || GET_STARTED_RE.test(t))
     const byWords = isStrongAsk(t, c.href, pageUrl, pageHost)
     const strong = byWords || marked
     if (!strong && (!t || NOT_AN_ASK_RE.test(t) || NOT_A_BUTTON_RE.test(t) || LOGIN_WORDS_RE.test(t) || SHOP_WORDS_RE.test(t) || CONTACT_WORDS_RE.test(t) || CONTACT_LINK_RE.test(t) || tel)) continue
@@ -933,7 +937,7 @@ function bestAsk(html: string, pageUrl: string, pageHost: string): AskPick {
     const pick = { text: t || 'Demo link', score, at: c.at }
     if (strong) {
       if (!best || score > best.score) best = pick
-    } else if (score >= ASK_UNCLEAR && (!guess || score > guess.score)) guess = pick
+    } else if ((score >= ASK_UNCLEAR || GET_STARTED_RE.test(t)) && (!guess || score > guess.score)) guess = pick
   }
   return { ask: best?.text ?? null, guess: best ? null : guess?.text ?? null, serviceAsk }
 }
