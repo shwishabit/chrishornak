@@ -1088,3 +1088,40 @@ a.tile { display: block; }
   .rq-reacts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .rq-card { padding: 16px; }
 }
+
+/* ── InLight copy review (2026-12-07): words on the site now (struck) beside the new words ── */
+.rvx.t-inlight {
+  --x-bg: #FAF7F0; --x-ink: #142240; --x-muted: #55607A; --x-line: #E4DDCD; --x-line-strong: #CFC6B4; --x-tint: #F2EEE4;
+  --x-dark: #142240; --x-on-dark: #FAF7F0; --x-brand: #142240; --x-on-brand: #FAF7F0; --x-accent: #1198D7;
+  --x-btn-bg: #142240; --x-btn-ink: #FFFFFF; --x-card-bg: #FFFFFF; --x-card-ink: #142240; --x-card-muted: #55607A;
+  --x-display: var(--f-serif), Georgia, serif; --x-display-w: 500; --x-display-ls: 0;
+  --x-body: var(--f-figtree), system-ui, sans-serif;
+}
+.rvx .cp { display: flex; flex-direction: column; gap: 14px; padding-block: clamp(28px, 4vw, 52px); border-bottom: 1px solid var(--x-line); }
+.rvx .cp-where { color: var(--x-muted); font-size: 15px; max-width: 70ch; }
+.rvx .cp-tag { display: block; font-size: 13px; font-weight: 700; color: var(--x-muted); margin-bottom: 6px; }
+.rvx .cp-now { border: 1px dashed var(--x-line-strong); border-radius: 12px; padding: 14px 18px; color: #8A8276; font-size: 15px; }
+.rvx .cp-now s { text-decoration-thickness: 1px; }
+.rvx .cp-new { background: #FFFFFF; border: 1px solid var(--x-line); border-left: 4px solid var(--x-accent); border-radius: 12px; padding: clamp(18px, 2.4vw, 28px); display: flex; flex-direction: column; gap: 12px; max-width: 820px; }
+.rvx .cp-new .cp-tag { color: #0B7FBB; margin-bottom: 0; }
+.rvx .cp h3.display { font-size: clamp(26px, 2.6vw, 34px); line-height: 1.1; }
+.rvx .cp-sub { font-style: italic; color: var(--x-muted); margin-top: -6px; }
+.rvx .cp ul, .rvx .cp ol { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 8px; }
+.rvx .cp ul.cp-checks { list-style: none; padding-left: 0; }
+.rvx .cp ul.cp-checks li::before { content: "✔ "; color: #0B7FBB; }
+.rvx .cp-btn { align-self: flex-start; background: #1198D7; color: #FFFFFF; border-radius: 8px; padding: 10px 16px; font-size: 15px; font-weight: 600; }
+.rvx .cp-link { color: #0B7FBB; text-decoration: underline; }
+.rvx .cp-small { font-size: 15px; color: var(--x-muted); }
+.rvx .cp-merge { background: #E6F3FB; color: #0B6A9C; border-radius: 6px; padding: 0 6px; }
+.rvx .cp-keep { font-size: 14.5px; color: var(--x-muted); }
+.rvx .cp-q { background: #FFFFFF; border: 1px solid var(--x-line); border-radius: 12px; padding: clamp(18px, 2.4vw, 28px); display: flex; flex-direction: column; gap: 10px; max-width: 820px; }
+.rvx .cp-plans { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.rvx .cp-plans > div { border: 1px solid var(--x-line); border-radius: 10px; padding: 14px 16px; background: var(--x-bg); }
+.rvx .cp-plans b { white-space: nowrap; }
+.rvx .cp-photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.rvx .cp-photos figure { border: 1px solid var(--x-line); border-radius: 12px; overflow: hidden; background: #FFFFFF; }
+.rvx .cp-photos figure.cp-pick { border: 2px solid #1198D7; }
+.rvx .cp-photos img { width: 100%; height: auto; aspect-ratio: 1.91; object-fit: cover; }
+.rvx .cp-photos figcaption { padding: 8px 10px; font-size: 13.5px; color: var(--x-muted); }
+.rvx .cp-photos figcaption b { color: #0B7FBB; display: block; }
+@media (max-width: 700px) { .rvx .cp-photos, .rvx .cp-plans { grid-template-columns: minmax(0, 1fr); } }
