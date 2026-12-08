@@ -26,7 +26,7 @@ import {
 import { lookupOpenPageRank } from '@/lib/open-pagerank'
 import { lookupDomainRating } from '@/lib/ahrefs'
 import { MAX_HTML, liveReader, looksBroken, readSite } from '@/lib/authority-read'
-import { domainRegistered, wikidataItem } from '@/lib/public-records'
+import { domainRegisteredOn, wikidataItem } from '@/lib/public-records'
 import { extractText } from '@/lib/proof-signals'
 import {
   MAX_RIVALS,
@@ -286,7 +286,7 @@ async function readSites(sites: SiteInput[], deadline: number, firstIsYou: boole
   const bares = sites.map((s) => s.bare)
 
   // The public records for the "good to know" rows start first and run alongside everything else.
-  const records = Promise.all(bares.map((b) => Promise.all([domainRegistered(b), wikidataItem(b)])))
+  const records = Promise.all(bares.map((b) => Promise.all([domainRegisteredOn(b), wikidataItem(b)])))
   // Your homepage's late reads start now too (SGM's check only).
   const lateYou = lateOrigin && firstIsYou
     ? {
@@ -327,12 +327,16 @@ async function readSites(sites: SiteInput[], deadline: number, firstIsYou: boole
     ),
   )
   const recs = await records
+  // Registration day + the site's own start year, for SGM's "is this a new business?" read (2026-12-08).
+  const age: ({ registered: string; founded?: number } | null)[] = sites.map(() => null)
   reads.forEach((read, i) => {
     if (!read) return
-    const [year, item] = recs[i]
-    if (year) {
+    const [on, item] = recs[i]
+    const year = on ? Number(on.slice(0, 4)) : null
+    if (on && year) {
       // The site's own start year, when it gives one ("since 1998", "established 2004").
       const said = extractText(pages[i]!.body).match(/\b(?:since|established|est\.?|founded)(?: in)? ((?:19|20)\d\d)\b/i)?.[1]
+      age[i] = { registered: on, ...(said ? { founded: Number(said) } : {}) }
       read.proof.push('age')
       read.evidence.age = `First registered in ${year}${said ? `; the site says ${said}${Number(said) < year ? ', older than the domain, which is common' : ''}` : ''}`
     }
@@ -364,6 +368,7 @@ async function readSites(sites: SiteInput[], deadline: number, firstIsYou: boole
       ...(read?.seen.length ? { seenCount: read.seen.length } : {}),
       ...(read ? { evidence: read.evidence } : {}),
       ...(read?.updated ? { updated: read.updated } : {}),
+      ...(age[i] ? { age: age[i]! } : {}),
       ...(b2b && read ? (i === 0 ? (youB2b ? { b2b: youB2b } : {}) : b2bOf(pages[i]!.body, pages[i]!.finalUrl)) : {}),
       // Your own card gets the owner's wording; a rival's keeps the short one.
       ...(err ? { pageError: i === 0 && firstIsYou && pageFailed(pages[0]) ? yourPageError(pages[0], s.host) : err } : {}),

@@ -335,6 +335,8 @@ export interface SiteResult {
   pageError?: string
   /** The sitemap's newest date (shown only). Missing when there's no sitemap. */
   updated?: Updated
+  /** The domain's RDAP registration day (YYYY-MM-DD) and the start year the site states, if any (shown only). */
+  age?: { registered: string; founded?: number }
   /** profile=b2b only (SGM's check): what a B2B buyer looks for. Reported, never scored. */
   b2b?: B2bSignals
 }

@@ -31,12 +31,19 @@ async function getJson(url: string, headers: Record<string, string> = {}): Promi
 
 /** The year the domain was first registered, or null. */
 export async function domainRegistered(bare: string): Promise<number | null> {
+  const on = await domainRegisteredOn(bare)
+  return on ? Number(on.slice(0, 4)) : null
+}
+
+/** The domain's registration day (YYYY-MM-DD) from RDAP, or null. SGM's report uses it to tell a new
+ *  site (under a year old) from an old one (2026-12-08: the "no reviews yet?" line for new businesses). */
+export async function domainRegisteredOn(bare: string): Promise<string | null> {
   const data = (await getJson(`https://rdap.org/domain/${encodeURIComponent(bare)}`, { Accept: 'application/rdap+json' })) as {
     events?: { eventAction?: string; eventDate?: string }[]
   } | null
   const date = data?.events?.find((e) => e.eventAction === 'registration')?.eventDate
   const year = date ? Number(date.slice(0, 4)) : NaN
-  return year >= 1985 && year <= new Date().getUTCFullYear() ? year : null
+  return year >= 1985 && year <= new Date().getUTCFullYear() && /^\d{4}-\d{2}-\d{2}/.test(date!) ? date!.slice(0, 10) : null
 }
 
 /** The Wikidata item (not a person) that names this domain as its official website (P856), or null. */
