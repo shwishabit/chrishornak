@@ -33,7 +33,7 @@ export const inlightPageUpdates: ReviewContent = {
   title: 'InLight: your page updates and Lana email',
   client: 'Svetlana Whitener, InLight Coaching',
   intro:
-    'Svetlana, here are the new words for your Home, Executive Coaching, Lana and My Journey pages, plus Lana’s email and photo options. Your design stays as it is. In place of the athlete, I used the language from your own branding document: from high performance to sustainable excellence, respond rather than react, lead from your light. Pick a page at the top, tap Like, Don’t like or Change it next to each part, and type anything you want changed. When you are done, go to Finish and press Finalize review. Your edits are welcome through December 11.',
+    'Svetlana, here are the new words for your Home, Executive Coaching, Lana and My Journey pages, plus Lana’s email and photo options. Your design stays as it is. Home is now rebuilt in the order of your branding document, with your notes in. The other pages are the same as before, so please look at those too. In place of the athlete, I used the language from your own branding document: from high performance to sustainable excellence, respond rather than react, lead from your light. Pick a page at the top, tap Like, Don’t like or Change it next to each part, and type anything you want changed. When you are done, go to Finish and press Finalize review. Your edits are welcome through December 12.',
   assets: DIR,
   options: [
     {
@@ -48,51 +48,84 @@ export const inlightPageUpdates: ReviewContent = {
           key: 'home',
           label: 'Home',
           sections: [
-            sec('H1', 'New: The InLight Approach', {
-              where: 'After “The Path to Transformation isn’t AI. It’s Human.”, before “Choose Your Evolution”.',
-              html: `<h3 class="display">The InLight Approach</h3><p class="cp-sub">From high performance to sustainable excellence.</p>
-<p>Exceptional leadership starts within. It becomes visible in the impact you have on the people around you. My coaching brings together emotional intelligence, executive experience and strategic thinking to strengthen four dimensions:</p>
-<ul><li><b>Self-Awareness.</b> Recognize your triggers, beliefs, patterns, strengths and blind spots.</li>
+            sec('N1', 'Top of the page', {
+              where: 'Home now follows the order of your branding document, with your notes in. Your headline stays.',
+              now: 'Most executive coaching is structured advice dressed up as growth… · Explore Executive Path · Explore Inner Path · If your coaching sessions are just frameworks, check-ins, and advice, you’re in the “AI Zone.”…',
+              html: `<p class="cp-small">Executive Leadership · Emotional Intelligence · AI-Enhanced Coaching</p>
+<h3 class="display">Lead From Your Light.</h3><p class="cp-sub">Powered by Strategic Clarity. Guided by Elevated EQ.</p>
+<p>You have the experience. You have the intelligence. But are you leading at your full potential?</p>
+<p>I help seasoned executives, entrepreneurs and emerging leaders move from managing complexity to creating meaningful impact.</p>
+<span class="cp-btn">Explore Executive Coaching</span> <span class="cp-btn">Meet Lana</span>`,
+            }),
+            sec('N2', 'New: The Leadership Gap', {
+              where: 'Your document says “You may have an EQ gap.” I took out “may” to make it bolder. Put it back if you prefer.',
+              html: `<h3 class="display">You don’t have a skill gap. You have an EQ gap.</h3>
+<p>You built your career on intelligence, drive and hard work. But the challenges that matter most now are not solved by working harder or knowing more. You may recognize some of these:</p>
+<ul><li><b>Strategic overwhelm.</b> Urgent demands take your time, and the future gets what is left.</li>
+<li><b>Accountability breakdown.</b> You delegate, but your team still waits for you to decide.</li>
+<li><b>Emotional interference.</b> Frustration, impatience or self-doubt shape your decisions and relationships.</li>
+<li><b>Leadership isolation.</b> You carry the hard decisions alone, with no space to reflect or test your thinking.</li>
+<li><b>Change fatigue.</b> You are asked to lead transformation and keep performance high at the same time.</li></ul>
+<p><b>The gap is not what you know. It is how you turn what you know into how you lead.</b></p>`,
+            }),
+            sec('N3', 'The InLight Philosophy', {
+              where: 'Self-Innovation is in. I went with “Philosophy”: it is your own word, and it says what you believe, not only what you do. Your line “The Path to Transformation isn’t AI. It’s Human.” moves into Meet Lana.',
+              now: 'The Path to Transformation isn’t AI. It’s Human.',
+              html: `<h3 class="display">The InLight Philosophy</h3><p class="cp-sub">From high performance to sustainable excellence.</p>
+<p>Exceptional leadership starts within. It becomes visible in the impact you have on the people around you. Together, we strengthen four dimensions:</p>
+<ul><li><b>Self-Innovation.</b> See your triggers, beliefs, patterns and blind spots clearly, then reinvent the ones that hold you back.</li>
 <li><b>Emotional Intelligence.</b> Navigate emotions, respond rather than react, and build stronger relationships.</li>
 <li><b>Strategic Leadership.</b> Rise above operational demands, widen your view and lead transformation.</li>
 <li><b>Relational Impact.</b> Build trust, communicate with influence, delegate with confidence and grow accountable teams.</li></ul>
 <p>Intellectual strength with emotional depth. Strategic vision with human connection.</p>`,
             }),
-            sec('H2', 'Line under “Choose Your Evolution”', {
-              now: 'Select the trajectory that aligns with your championship level.',
-              html: '<p>Two paths. Both start with you. Choose the one that fits where you are now.</p>',
+            sec('N4', 'Executive Coaching', {
+              where: 'One bold section in place of the two path cards and both four-step blocks, so “Pinpoint, The Truth” is gone. Your “initiate a lasting change” is in. The last line depends on your answer in Questions (Q3).',
+              now: 'Choose Your Evolution · The Executive Athlete · The 90/10 Training Path · The Inner CEO Path · The Executive Algorithm (Pinpoint, Refuel, Align, Command) · Inner CEO Activation',
+              html: `<p class="cp-small">The Executive EQ Coaching Program</p>
+<h3 class="display">Your next level of leadership starts within.</h3>
+<p>For leaders ready to initiate a lasting change, in how they lead and in what their organization becomes. Together, we focus on:</p>
+<ul class="cp-checks"><li>Executive presence and confidence</li><li>Strategic clarity and better decisions</li><li>Moving from control to trust</li><li>Accountable, high-performing teams</li><li>The difficult conversations</li><li>Leading change with resilience</li><li>Closing the gap between your potential and your impact</li></ul>
+<p>This is not about becoming someone else. It is about becoming the leader you are capable of being.</p>
+<span class="cp-btn">Explore Executive Coaching →</span>
+<p class="cp-small" style="margin-top:16px">Looking inward first? Inner Leadership coaching starts with purpose and your Mattering Map. <span class="cp-link">Explore the Inner Path →</span></p>`,
             }),
-            sec('H3', 'Executive path card', {
-              now: 'The Executive Athlete · The 90/10 Training Path · “Pros spend 90% of their time training and 10% performing…” · High-Performance skill drills · Enter Your Executive Training',
-              html: `<h3 class="display">Executive Path: The Strategic Leader</h3><p class="cp-sub">Strategic Clarity, Guided by EQ</p>
-<p>You already know how to perform. The next level asks for something different: leading change while you are in the middle of it. We work on the patterns that pull you back into firefighting, so you spend your time shaping outcomes instead of reacting to them.</p>
-<ul class="cp-checks"><li>Honest feedback at the right moment</li><li>Responding, not reacting, under pressure</li><li>Overcoming avoidance stories</li></ul>
-<span class="cp-btn">Explore the Executive Path</span>`,
-              keep: 'The Inner CEO card next to it stays as it is.',
-            }),
-            sec('H4', 'Executive steps', {
-              now: 'The Executive Algorithm · “…from operational leader to visionary champion.” · 2. Refuel · 4. Command Championship',
-              html: `<h3 class="display">From Reacting to Leading</h3><p class="cp-sub">Four steps from operational leader to visionary leader.</p>
-<ol><li><b>Pinpoint, The Truth.</b> See the interpersonal patterns and avoidance stories that quietly limit your impact.</li>
-<li><b>Respond, Under Pressure.</b> Use your emotional intelligence to respond, not react, when the stakes and the pace are high.</li>
-<li><b>Align, Strategy and Timing.</b> Adjust when reality changes the plan, so your strategy stays responsive, resilient and effective.</li>
-<li><b>Lead, The Change.</b> Lead with the presence and insight AI cannot give, and build a team that owns its results.</li></ol>`,
-              keep: 'The Inner CEO Activation steps stay as they are.',
-            }),
-            sec('H5', 'New: Meet Lana', {
-              where: 'After the Inner CEO steps, before the “About me” part.',
-              html: `<h3 class="display">Meet Lana</h3><p class="cp-sub">Your InLight AI Coaching Companion</p>
-<p>The path to transformation is human. But much of it happens when I am not in the room: the conversation you keep putting off, the decision you keep postponing, the moment you catch yourself reacting instead of choosing. Lana is there for those moments. She is built on my coaching method. She always tells you she is an AI. And anything serious comes back to me.</p>
-<p>AI provides continuity. Human coaching provides depth.</p>
+            sec('N5', 'New: Meet Lana', {
+              html: `<p class="cp-small">Your InLight AI Coaching Companion</p>
+<h3 class="display">Your coaching doesn’t end when the session does.</h3>
+<p>The path to transformation is human. But much of it happens when I am not in the room: the conversation you keep putting off, the decision you keep postponing, the moment you catch yourself reacting instead of choosing. That is where growth becomes real.</p>
+<p>Lana is there for those moments. She is built on my coaching method. She always tells you she is an AI. And anything serious comes back to me.</p>
+<p>AI provides continuity. Human coaching provides depth. Lana doesn’t replace our work together. She extends it.</p>
 <p class="cp-small">For my current and former clients, from $50 a month.</p>
 <span class="cp-btn">Meet Lana →</span>`,
             }),
-            sec('H6', 'About me part', {
+            sec('N6', 'Meet Svetlana', {
+              where: 'Your photo goes larger here, as your document suggests. “It is about clarity.” is now a full sentence. Please check two facts in Questions (Q4).',
               now: 'Unlock your championship level. · “…their current plateau is a failure of training, not talent.”',
-              html: '<h3 class="display">Make your leadership matter.</h3><p>My work is for leaders who realize that their plateau is not about talent. It is about clarity.</p>',
-              keep: 'The rest of this part, your numbers and your testimonials stay as they are.',
+              html: `<p class="cp-small">Meet Svetlana Whitener</p>
+<h3 class="display">Make your leadership matter.</h3>
+<p>I’m Svetlana Whitener, an ICF Master Certified Coach and the founder of InLight Coaching. For more than 20 years, I have partnered with executives, entrepreneurs and emerging leaders through their hardest leadership challenges.</p>
+<p>My own path started in business: international business leadership, a company of my own, and executive HR. With more than 6,000 hours of one-on-one coaching, I know the demands of the executive seat from the inside.</p>
+<p>My work is for leaders who realize their plateau is not about talent. It is about the clarity to see what holds them back, and the courage to change it.</p>
+<p><b>20+</b> Years Experience · <b>MCC</b> Master Certified · <b>6,000+</b> Coaching Hours</p>
+<span class="cp-btn">More About Me</span>`,
             }),
-            sec('H7', 'Menu', { now: 'Companion (beta)', html: '<p>Meet Lana</p>' }),
+            sec('N7', 'New: Who We Work With', {
+              html: `<h3 class="display">For leaders ready to make their next move.</h3>
+<ul><li><b>Seasoned executives.</b> Ready to widen their strategic influence and lead at enterprise level.</li>
+<li><b>Entrepreneurs and business owners.</b> Ready to scale their leadership and build accountable teams.</li>
+<li><b>Emerging CEOs and high-potential leaders.</b> Preparing for more responsibility and harder challenges.</li>
+<li><b>Transformational leaders.</b> Leading change while keeping people, culture and performance connected.</li></ul>`,
+              keep: 'Your client quotes and the logo strip follow this part, as they are now.',
+            }),
+            sec('N8', 'New: Your Invitation', {
+              where: 'The last part of the page. The button goes to your Clarity Call page.',
+              html: `<h3 class="display">What would become possible if you led at your full potential?</h3>
+<p>You don’t need another year of working harder, carrying more, or repeating the same patterns. You need the clarity to see what matters, the courage to challenge what holds you back, and the emotional intelligence to turn insight into action.</p>
+<p>Your next chapter of leadership begins with a choice. Let’s make it matter.</p>
+<span class="cp-btn">Schedule an Introductory Conversation</span>`,
+            }),
+            sec('N9', 'Menu', { now: 'Companion (beta)', html: '<p>Meet Lana</p>' }),
           ],
         },
         {
@@ -223,12 +256,12 @@ export const inlightPageUpdates: ReviewContent = {
           key: 'photos',
           label: 'Photos',
           sections: [
-            photos('PA', 'Photo for The InLight Approach', 'A. The InLight Approach (Home). Clean light across a plain room: clarity, with no person needed. Tell me A1, A2 or A3 in the note.', [
+            photos('PA', 'Photo for The InLight Philosophy', 'A. The InLight Philosophy (Home). Clean light across a plain room: clarity, with no person needed. Tell me A1, A2 or A3 in the note.', [
               ['a1.jpg', 'A white block in soft light on a white floor', 'Giorgio Trovato'],
               ['a2.jpg', 'Warm stripes of sunlight on a wall', 'Tim Scalzo'],
               ['a3.jpg', 'A bright office with plants and morning sun', 'FlippingBook'],
             ]),
-            photos('PB', 'Photo for Executive', 'B. Executive card and Executive page. A small leadership conversation in a bright office. Tell me B1, B2 or B3 in the note.', [
+            photos('PB', 'Photo for Executive', 'B. Executive Coaching (Home) and the Executive page. A small leadership conversation in a bright office. Tell me B1, B2 or B3 in the note.', [
               ['b1.jpg', 'Four colleagues in a meeting in a bright office', 'Vitaly Gariev'],
               ['b2.jpg', 'Two women talking at a desk over a tablet', 'Amy Hirschi'],
               ['b3.jpg', 'An empty boardroom with tall windows', 'Benjamin Child'],
@@ -256,11 +289,16 @@ export const inlightPageUpdates: ReviewContent = {
             }),
             note('Q2', 'Your hero’s journey idea', `<h3 class="display">Your hero’s journey idea</h3>
 <p>On November 24 you mentioned replacing the athlete with a hero’s journey. Your branding document, which came the next day, uses different words, so I built the pages on those. If you would still like the hero’s journey, tell me and I will work it in.</p>`),
+            note('Q3', 'Your Inner Leadership path', `<h3 class="display">Your Inner Leadership path</h3>
+<p>Your branding document has no place for the Inner CEO path, and Home sells it today. I suggest one short line under Executive Coaching that links to Inner Leadership, so that page and Mattering keep their visitors (see N4). Keep the line, or take it out?</p>`),
+            note('Q4', 'Two facts to check', `<h3 class="display">Two facts to check</h3>
+<p>These come from your branding document. Please confirm them before they go on your site:</p>
+<ul><li>More than 6,000 hours of one-on-one coaching</li><li>Your path into coaching: international business leadership, a company of your own, and executive HR</li></ul>`),
           ],
         },
       ],
     },
   ],
   fineprint:
-    'Words drafted December 7, 2026 from your live pages, your 2027 branding document, your Join the Companion and Companion Privacy pages, and our messages of December 2 to 6. Photos from Unsplash (free to use): Giorgio Trovato, Tim Scalzo, FlippingBook, Vitaly Gariev, Amy Hirschi, Benjamin Child, Fotógrafo Samuel Cruz, Brunxs, Zahraa Hassan. — Chris',
+    'Home rebuilt December 8, 2026 from your notes and your 2027 branding document. Other words drafted December 7, 2026 from your live pages, your 2027 branding document, your Join the Companion and Companion Privacy pages, and our messages of December 2 to 6. Photos from Unsplash (free to use): Giorgio Trovato, Tim Scalzo, FlippingBook, Vitaly Gariev, Amy Hirschi, Benjamin Child, Fotógrafo Samuel Cruz, Brunxs, Zahraa Hassan. — Chris',
 }
