@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HHobson Cyber Advisory: first brand direction</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="A first direction for HHobson Cyber Advisory: wordmark and monogram, a one-page style guide, the homepage at desktop and phone width, and a board bio layout. One page.">
+<meta property="og:title" content="A first brand direction for HHobson Cyber Advisory">
+<meta property="og:description" content="Logo, style guide, homepage and board bio in one first direction, by Chris Hornak. One page.">
+<meta property="og:image" content="https://chrishornak.com/docs/hhobson/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://chrishornak.com/docs/hhobson">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Source+Serif+4:wght@400;600;700&family=Source+Sans+3:wght@400;500;600&display=swap">
+<style>
+/* One US-letter page. Chris Hornak's brand on the frame (dark band, teal, Sora/Inter, rate block).
+   HHobson Cyber Advisory's first direction inside the work: ink #14202E, navy #25405B, brass #7E6032,
+   paper #F6F3EC, stone #E3DDCF, slate #5C6975. Type: Source Serif 4 + Source Sans 3 (open source). */
+:root{
+  color-scheme: light only;
+  --ch-ink:#0a0a0a; --ch-teal:#2dd4a8; --ch-teal-deep:#0f7a5f; --ch-soft:#c9c9c9;
+  --ink:#141716; --ink-2:#555b59; --faint:#8a8f8d; --line:#e4e6e5;
+  --ch-display:"Sora", "Arial Black", Arial, sans-serif;
+  --body:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --h-ink:#14202E; --h-navy:#25405B; --h-brass:#7E6032; --h-paper:#F6F3EC; --h-stone:#E3DDCF; --h-slate:#5C6975; --h-white:#fff;
+  --h-serif:"Source Serif 4", Georgia, "Times New Roman", serif;
+  --h-sans:"Source Sans 3", "Segoe UI", Arial, sans-serif;
+}
+*{box-sizing:border-box}
+body{font-family:var(--body);line-height:1.45;color:var(--ink);margin:0;background:#e6e8e7}
+p,ul,ol,h1,h2,h3,figure{margin:0}
+ol,ul{padding:0;list-style:none}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+@page{size:letter;margin:0}
+
+.bar{width:calc(8.5in * 1.5);max-width:100%;margin:0 auto;padding:24px 16px}
+.bar > div{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--ch-ink);padding:14px 20px;border-radius:14px}
+.bar .lab{display:flex;align-items:center;gap:12px;font:600 12px var(--body);color:var(--ch-soft);letter-spacing:.06em;text-transform:uppercase}
+.bar .lab img{height:18px;width:auto}
+.bar .btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{font:600 14px var(--body);padding:10px 18px;border-radius:10px;border:1px solid #2c2c2c;background:#141414;color:#f0f0f0;cursor:pointer;text-decoration:none}
+.btn:hover{border-color:#616161}
+.btn.primary{background:var(--ch-teal);border-color:var(--ch-teal);color:var(--ch-ink)}
+.btn:focus-visible{outline:2px solid var(--ch-teal);outline-offset:2px}
+
+.wrap{display:flex;justify-content:center;padding-bottom:50px;overflow-x:auto}
+.page{background:#fff;width:8.5in;height:11in;display:flex;flex-direction:column;overflow:hidden;position:relative}
+
+.band{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px .5in;background:var(--ch-ink);color:#fff;flex-shrink:0}
+.band img{height:13px;width:auto}
+.band .r{text-align:right}
+.band .eye{font:700 6.5px var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--ch-teal)}
+.band .for{font:500 7.5px var(--body);color:var(--ch-soft);margin-top:2px}
+
+.hero{padding:13px .5in 6px;flex-shrink:0}
+.hero h1{font:700 22px/1.12 var(--ch-display);letter-spacing:-.02em;color:var(--ch-ink);text-wrap:balance;max-width:6.7in}
+.hero h1 span{color:var(--ch-teal-deep);display:block}
+.hero p{margin-top:6px;font-size:9.4px;line-height:1.5;color:var(--ink-2);max-width:6.7in}
+
+.secs{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;padding:2px .5in 4px;min-height:0}
+.sec{display:grid;grid-template-columns:.42in minmax(0,1fr);column-gap:.14in}
+.num{font:800 30px/.9 var(--ch-display);color:var(--ch-ink)}
+.num small{display:block;font:700 6.5px/1.3 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--ch-teal-deep);margin-top:6px}
+.sh{font:700 12.5px/1.2 var(--ch-display);margin-bottom:6px;color:var(--ch-ink);display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.sh em{font:600 6.4px var(--body);font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:var(--ch-teal-deep);border:1px solid var(--ch-teal-deep);border-radius:99px;padding:2px 6px}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) 2.05in;column-gap:.16in;align-items:start}
+
+/* ---------- HHobson Cyber Advisory, first direction ---------- */
+/* 1 logo suite */
+.logos{display:grid;grid-template-columns:1.5fr 1.5fr 1fr .95fr;gap:7px}
+.tile{border-radius:4px;height:92px;position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:8px}
+.tile.l{background:var(--h-paper);border:1px solid var(--h-stone);color:var(--h-ink)}
+.tile.d{background:var(--h-ink);color:var(--h-paper)}
+.tile .cap{position:absolute;left:7px;bottom:5px;font:600 5.6px var(--h-sans);letter-spacing:.12em;text-transform:uppercase;opacity:.65}
+.wm{font-family:var(--h-serif);line-height:1;text-align:left}
+.wm b{display:block;font-weight:700;font-size:25px;letter-spacing:-.015em}
+.wm i{display:flex;align-items:center;gap:5px;margin-top:5px;font:500 italic 9.6px var(--h-serif);letter-spacing:.01em;color:var(--h-brass)}
+.wm i::before{content:"";width:16px;height:1px;background:currentColor;flex:none}
+.tile.d .wm i{color:#C9A869}
+.mono{display:grid;place-items:center;font:700 22px/1 var(--h-serif);letter-spacing:-.07em;position:relative}
+.mono::after{content:"";position:absolute;left:22%;right:22%;bottom:17%;height:1.5px;background:var(--h-brass)}
+.mono.s{width:46px;height:46px;border-radius:3px;background:var(--h-ink);color:var(--h-paper)}
+.mono.s2{width:46px;height:46px;border-radius:3px;background:var(--h-paper);color:var(--h-ink);border:1px solid var(--h-stone)}
+.pair{display:flex;gap:6px}
+.fav{display:flex;align-items:flex-end;gap:7px}
+.fav .mono{background:var(--h-ink);color:var(--h-paper);border-radius:2px}
+.fav .mono::after{height:1px;bottom:15%}
+.f16{width:16px;height:16px;font-size:8px;letter-spacing:-.08em}
+.f32{width:32px;height:32px;font-size:16px}
+.f48{width:48px;height:48px;font-size:24px}
+.tile.d .mono.s{background:var(--h-paper);color:var(--h-ink)}
+
+/* 3 style guide */
+.sg{display:grid;gap:12px;border:1px solid var(--h-stone);background:var(--h-paper);border-radius:4px;padding:11px 12px;color:var(--h-ink)}
+.sg h4{font:700 5.8px var(--h-sans);letter-spacing:.16em;text-transform:uppercase;color:var(--h-brass);margin:0 0 3px}
+.sw{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.sw p{font:600 5.8px/1.3 var(--h-sans);color:var(--h-slate)}
+.sw p span{display:block;height:30px;border-radius:2px;margin-bottom:3px;border:1px solid rgba(20,32,46,.12)}
+.sw p b{display:block;color:var(--h-ink);font-weight:600}
+.sg2{display:grid;grid-template-columns:1.25fr 1fr;gap:12px}
+.ty{display:flex;gap:10px;align-items:flex-end}
+.ty div{font-size:5.8px;line-height:1.3;color:var(--h-slate);font-family:var(--h-sans)}
+.ty b{display:block;font-size:23px;line-height:1;color:var(--h-ink);font-weight:600;margin-bottom:2px}
+.ty .a b{font-family:var(--h-serif)}
+.ty .b b{font-family:var(--h-sans)}
+.tynote{font:500 5.8px/1.4 var(--h-sans);color:var(--h-slate);margin-top:4px}
+.sp{display:flex;align-items:flex-end;gap:5px}
+.sp p{font:600 5.4px var(--h-sans);color:var(--h-slate);text-align:center}
+.sp p span{display:block;background:var(--h-navy);margin:0 auto 2px;width:100%}
+.bts{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.bt{font:600 7px/1 var(--h-sans);text-align:center;padding:6px 3px;border-radius:2px;display:block}
+.bt.def{background:var(--h-ink);color:var(--h-paper)}
+.bt.hov{background:var(--h-navy);color:var(--h-paper)}
+.bt.foc{background:var(--h-ink);color:var(--h-paper);outline:1.5px solid var(--h-brass);outline-offset:1.5px}
+.bt.dis{background:var(--h-stone);color:#8b8f93}
+.bts small{display:block;font:600 5.2px var(--h-sans);letter-spacing:.1em;text-transform:uppercase;color:var(--h-slate);text-align:center;margin-top:3px}
+
+/* 4 board bio */
+.bio{width:2.05in;aspect-ratio:8.5/11;background:#fff;border:1px solid var(--h-stone);box-shadow:0 8px 20px -12px rgba(20,32,46,.45);display:flex;flex-direction:column;color:var(--h-ink);font-family:var(--h-sans);overflow:hidden}
+.bio .top{background:var(--h-ink);color:var(--h-paper);padding:7px 10px 6px;display:flex;justify-content:space-between;align-items:center}
+.bio .top .wm b{font-size:11px}
+.bio .top .wm i{font-size:5.6px;margin-top:2px}
+.bio .top .wm i::before{width:8px}
+.bio .body{padding:9px 10px 6px;flex:1;display:flex;flex-direction:column;gap:5px}
+.bio .id{display:grid;grid-template-columns:.5in 1fr;gap:8px;align-items:center}
+.ph{aspect-ratio:4/5;border:1px dashed #9aa3ab;background:var(--h-paper);font:600 5.2px/1.3 var(--h-sans);color:var(--h-slate);display:grid;place-items:center;text-align:center;padding:2px}
+.bio h5{margin:0;font:700 11px/1.05 var(--h-serif);letter-spacing:-.01em}
+.bio .role{font:500 italic 7px var(--h-serif);color:var(--h-brass);margin-top:2px}
+.rule2{height:1px;background:var(--h-stone);margin:1px 0}
+.bio h6{margin:0;font:700 5.4px var(--h-sans);letter-spacing:.16em;text-transform:uppercase;color:var(--h-brass)}
+.blank{font:500 italic 6.4px/1.35 var(--h-serif);color:var(--h-slate);border-left:1.5px solid var(--h-brass);padding-left:5px;margin-top:2px}
+.bio .foot2{font:500 5.2px var(--h-sans);color:var(--h-slate);border-top:1px solid var(--h-stone);padding:4px 10px;display:flex;justify-content:space-between}
+
+/* 2 homepage: desktop + phone */
+.home{display:grid;grid-template-columns:minmax(0,1fr) 1.45in;gap:14px;align-items:start}
+.dsk{font-size:7.5px;background:#fff;border:1px solid #cfd3d6;border-radius:6px;overflow:hidden;box-shadow:0 14px 28px -16px rgba(20,32,46,.55);font-family:var(--h-sans);color:var(--h-ink)}
+.dsk .chrome{background:#eceef0;height:14px;display:flex;align-items:center;gap:3px;padding:0 6px}
+.dsk .chrome i{width:4px;height:4px;border-radius:50%;background:#c3c8cc}
+.dsk .chrome u{margin-left:8px;text-decoration:none;font:500 5.4px var(--h-sans);background:#fff;border-radius:3px;padding:2px 10px;color:var(--h-slate)}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:8px 20px;background:var(--h-paper);border-bottom:1px solid var(--h-stone)}
+.nav .wm b{font-size:1.6em}
+.nav .wm i{font-size:.78em;margin-top:2px}
+.nav .wm i::before{width:9px}
+.nav ul{display:flex;gap:13px;font:500 6.6px var(--h-sans);color:var(--h-slate)}
+.nav ul .on{color:var(--h-ink);border-bottom:1.5px solid var(--h-brass);padding-bottom:1px}
+.hero2{background:var(--h-paper);padding:22px 20px 20px;display:grid;grid-template-columns:1.35fr .65fr;gap:20px;align-items:end}
+.kick{font:700 5.8px var(--h-sans);letter-spacing:.2em;text-transform:uppercase;color:var(--h-brass)}
+.hero2 h2{font:600 2.6em/1.08 var(--h-serif);letter-spacing:-.02em;margin:6px 0 8px;color:var(--h-ink);text-wrap:balance}
+.hero2 p{font:400 7.6px/1.55 var(--h-sans);color:var(--h-slate);max-width:230px}
+.ctas{display:flex;gap:6px;margin-top:10px}
+.ctas span{font:600 6.6px var(--h-sans);padding:5px 10px;border-radius:2px}
+.ctas .p{background:var(--h-ink);color:var(--h-paper)}
+.ctas .s{border:1px solid var(--h-ink);color:var(--h-ink)}
+.side2{border-left:1px solid var(--h-stone);padding-left:14px;display:grid;gap:6px}
+.side2 p{font:italic 500 6.6px/1.4 var(--h-serif);color:var(--h-slate);border-left:2px solid var(--h-brass);padding-left:6px}
+.side2 p b{display:block;font:700 5.2px var(--h-sans);font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:var(--h-brass);margin-bottom:1px}
+.pa{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--h-stone)}
+.pa div{padding:11px 16px 13px;border-right:1px solid var(--h-stone)}
+.pa div:last-child{border-right:0}
+.pa small{font:700 5.2px var(--h-sans);letter-spacing:.18em;color:var(--h-brass)}
+.pa h3{font:600 10.5px/1.15 var(--h-serif);margin:3px 0 4px}
+.pa p{font:400 6.6px/1.5 var(--h-sans);color:var(--h-slate)}
+.pa em{display:block;margin-top:5px;font:600 6px var(--h-sans);font-style:normal;color:var(--h-navy)}
+.foot3{background:var(--h-ink);color:var(--h-paper);padding:8px 20px;display:flex;justify-content:space-between;align-items:center;font:500 6px var(--h-sans)}
+.foot3 .wm b{font-size:1.65em}
+.foot3 .wm i{display:none}
+.foot3 span{color:#aab3bc}
+
+.ph-phone{background:#0b0f14;border-radius:18px;padding:4px;width:1.45in;font-size:7px;font-family:var(--h-sans);color:var(--h-ink);box-shadow:0 14px 28px -16px rgba(20,32,46,.7)}
+.scr{background:var(--h-paper);border-radius:14px;overflow:hidden}
+.scr .nav2{display:flex;justify-content:space-between;align-items:center;padding:7px 8px;border-bottom:1px solid var(--h-stone)}
+.scr .wm b{font-size:1.75em}
+.scr .wm i{font-size:.78em;margin-top:2px}
+.scr .wm i::before{width:7px}
+.burger{width:11px;display:grid;gap:2px}
+.burger i{height:1px;background:var(--h-ink)}
+.scr .hh{padding:10px 9px 9px}
+.scr h2{font:600 13.5px/1.1 var(--h-serif);letter-spacing:-.02em;margin:5px 0 6px;text-wrap:balance}
+.scr .hh p{font:400 6.8px/1.5 var(--h-sans);color:var(--h-slate)}
+.scr .ctas{flex-direction:column;gap:4px}
+.scr .ctas span{text-align:center;padding:6px}
+.scr .rows{border-top:1px solid var(--h-stone);background:#fff}
+.scr .rows div{padding:7px 9px;border-bottom:1px solid var(--h-stone);display:flex;justify-content:space-between;align-items:center;font:600 8.2px var(--h-serif)}
+.scr .rows div::after{content:"\203A";color:var(--h-brass);font:600 10px var(--h-sans)}
+.scr .strip{padding:7px 9px;background:var(--h-ink);color:var(--h-paper);font:500 italic 6.4px/1.4 var(--h-serif)}
+.views{margin-top:6px;font:500 7.4px/1.45 var(--body);color:var(--ink-2)}
+.views b{color:var(--ch-ink);font-weight:700}
+
+/* ---------- terms + footer ---------- */
+.terms{margin:0 .5in;display:grid;grid-template-columns:1fr auto;align-items:center;gap:18px;background:var(--ch-ink);color:#fff;padding:10px 16px;flex-shrink:0;border-radius:6px}
+.terms p{font-size:8.4px;line-height:1.5;color:var(--ch-soft)}
+.terms p b{color:#fff}
+.terms p + p{margin-top:3px}
+.terms .proof{color:#9a9a9a;font-size:7.6px}
+.terms .proof b{color:var(--ch-teal)}
+.rate{font:800 23px/1 var(--ch-display);white-space:nowrap;text-align:right;color:#fff}
+.rate small{display:block;font:600 7.2px/1.3 var(--body);color:var(--ch-teal);margin-top:4px}
+.foot{margin-top:6px;padding:6px .5in 8px;display:flex;justify-content:space-between;gap:12px;flex-shrink:0}
+.foot p{font-size:7px;color:var(--faint)}
+.foot a{font-weight:700;color:var(--ch-ink);text-decoration:none}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ch-ink);color:#fff;font-size:13px;padding:8px 14px;border-radius:8px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+
+@media screen and (min-width:769px){
+  .page{zoom:1.5;-moz-transform:scale(1.5);-moz-transform-origin:top center;box-shadow:0 1px 3px rgba(0,0,0,.08),0 20px 60px rgba(0,0,0,.08);flex-shrink:0}
+  @supports (-moz-appearance:none){.page{margin-bottom:50% !important}}
+}
+@media print{
+  body{background:#fff !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .no-print{display:none !important}
+  .wrap{display:block;padding:0}
+  .page{zoom:1 !important;box-shadow:none !important;width:8.5in !important;height:11in !important;page-break-inside:avoid}
+}
+@media screen and (max-width:768px){
+  html,body{max-width:100%;overflow-x:hidden;background:#fff}
+  .bar{padding:1rem}
+  .bar > div{flex-direction:column;align-items:stretch}
+  .bar .btn{flex:1 1 45%;text-align:center;font-size:13px}
+  .wrap{padding:0}
+  .page{width:100%;height:auto;overflow:visible}
+  .band{padding:14px 1.25rem;flex-wrap:wrap}
+  .band img{height:18px} .band .eye{font-size:10px} .band .for{font-size:11px}
+  .hero{padding:22px 1.25rem}
+  .hero h1{font-size:clamp(23px,6.6vw,29px)}
+  .hero p{font-size:15px}
+  .secs{padding:8px 1.25rem}
+  .sec{grid-template-columns:1fr;row-gap:8px;padding:18px 0}
+  .num{display:flex;align-items:baseline;gap:10px}
+  .num small{margin-top:0;font-size:10px}
+  .sh{font-size:18px} .sh em{font-size:9px}
+  .duo{grid-template-columns:1fr}
+  .logos{grid-template-columns:1fr 1fr;gap:8px}
+  .tile{height:128px}
+  .wm b{font-size:26px} .wm i{font-size:11px}
+  .tile .cap{font-size:8px}
+  .mono.s,.mono.s2{width:52px;height:52px;font-size:25px}
+  .home{grid-template-columns:1fr;justify-items:center}
+  .dsk{font-size:calc((100vw - 2.5rem) / 67.5);width:100%}
+  .ph-phone{width:210px;font-size:10px}
+  .views{font-size:13px;text-align:left}
+  .sg{padding:12px;gap:12px}
+  .sg h4{font-size:9px}
+  .sw p{font-size:9px} .sw p span{height:30px}
+  .sg2{grid-template-columns:1fr}
+  .ty b{font-size:32px} .ty div{font-size:9px} .tynote{font-size:10px}
+  .sp p{font-size:8px}
+  .bt{font-size:10px;padding:9px 3px} .bts small{font-size:7.5px}
+  .bio{width:100%;max-width:330px;margin:0 auto}
+  .terms{margin:8px 1.25rem 0;grid-template-columns:1fr}
+  .terms p{font-size:14px} .terms .proof{font-size:13px}
+  .rate{text-align:left;font-size:30px} .rate small{font-size:11px}
+  .foot{padding:14px 1.25rem;flex-direction:column;gap:4px}
+  .foot p{font-size:11px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none !important}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Document controls" class="bar no-print">
+  <div>
+    <span class="lab"><img src="/docs/hhobson/img/ch-wordmark.png" alt="Chris Hornak" width="600" height="124">First direction for HHobson Cyber Advisory</span>
+    <div class="btns">
+      <a class="btn" href="https://chrishornak.com/work" target="_blank" rel="noopener">See my work</a>
+      <button type="button" class="btn" id="shareBtn">Share</button>
+      <button type="button" class="btn primary" onclick="window.print()">Print / Save PDF</button>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+  <article class="page">
+
+    <header class="band">
+      <img src="/docs/hhobson/img/ch-wordmark.png" alt="Chris Hornak" width="600" height="124">
+      <div class="r"><p class="eye">Brand and editorial &middot; First direction</p><p class="for">For HHobson Cyber Advisory &middot; Prepared by Chris Hornak &middot; Dec 8, 2026</p></div>
+    </header>
+
+    <div class="hero">
+      <h1>Institutional and understated. <span>No hacker tropes. Here is the first look.</span></h1>
+      <p>This is the work from your post, made on the look you asked for: a boutique law firm, not a security vendor. Light ground, ink type, one restrained accent. Facts about you stay as labelled blanks until your final copy arrives.</p>
+    </div>
+
+    <div class="secs">
+
+      <section class="sec" aria-labelledby="s1">
+        <p class="num">1<small>Logo</small></p>
+        <div>
+          <h2 class="sh" id="s1">Wordmark and monogram <em>Concept 1 of 3</em></h2>
+          <div class="logos">
+            <div class="tile l"><div class="wm"><b>HHobson</b><i>Cyber Advisory</i></div><span class="cap">Wordmark, light</span></div>
+            <div class="tile d"><div class="wm"><b>HHobson</b><i>Cyber Advisory</i></div><span class="cap">Wordmark, ink</span></div>
+            <div class="tile l"><div class="pair"><span class="mono s">HH</span><span class="mono s2">HH</span></div><span class="cap">Monogram</span></div>
+            <div class="tile l"><div class="fav"><span class="mono f16">HH</span><span class="mono f32">HH</span><span class="mono f48">HH</span></div><span class="cap">Favicon 16 &middot; 32 &middot; 48</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec" aria-labelledby="s2">
+        <p class="num">2<small>Homepage</small></p>
+        <div>
+          <h2 class="sh" id="s2">Home, at desktop and at phone width</h2>
+          <div class="home">
+            <div>
+              <div class="dsk" role="img" aria-label="Desktop mockup of the HHobson Cyber Advisory homepage">
+                <div class="chrome"><i></i><i></i><i></i><u>hhobson.com</u></div>
+                <div class="nav">
+                  <div class="wm"><b>HHobson</b><i>Cyber Advisory</i></div>
+                  <ul><li class="on">Home</li><li>Practice areas</li><li>About</li><li>Insights</li><li>Contact</li></ul>
+                </div>
+                <div class="hero2">
+                  <div>
+                    <p class="kick">Cyber advisory</p>
+                    <h2>Independent cyber advice for boards, executives and counsel.</h2>
+                    <p>[One sentence on how you work, from your final copy.]</p>
+                    <div class="ctas"><span class="p">Get in touch</span><span class="s">Practice areas</span></div>
+                  </div>
+                  <div class="side2">
+                    <p><b>Board seats</b>[Your board seats and committees]</p>
+                    <p><b>Credentials</b>[Your certifications and affiliations]</p>
+                  </div>
+                </div>
+                <div class="pa">
+                  <div><small>01</small><h3>Board service</h3><p>Advising directors on how cyber risk is overseen and reported.</p><em>Read more &rarr;</em></div>
+                  <div><small>02</small><h3>Fractional CISO</h3><p>Security leadership for organizations that need it part time.</p><em>Read more &rarr;</em></div>
+                  <div><small>03</small><h3>Expert witness</h3><p>Independent expert opinion for counsel and the court.</p><em>Read more &rarr;</em></div>
+                </div>
+                <div class="foot3"><div class="wm"><b>HHobson</b><i>Cyber Advisory</i></div><span>Practice areas &middot; About &middot; Insights &middot; Contact</span></div>
+              </div>
+              <p class="views"><b>Home shown.</b> Practice areas, About, Insights (index and post) and Contact follow in the same system, each at desktop and phone width.</p>
+            </div>
+
+            <figure class="ph-phone" role="img" aria-label="Phone mockup of the HHobson Cyber Advisory homepage">
+              <div class="scr">
+                <div class="nav2"><div class="wm"><b>HHobson</b><i>Cyber Advisory</i></div><span class="burger"><i></i><i></i><i></i></span></div>
+                <div class="hh">
+                  <p class="kick">Cyber advisory</p>
+                  <h2>Independent cyber advice for boards, executives and counsel.</h2>
+                  <p>[One sentence on how you work, from your final copy.]</p>
+                  <div class="ctas"><span class="p">Get in touch</span><span class="s">Practice areas</span></div>
+                </div>
+                <div class="rows"><div>Board service</div><div>Fractional CISO</div><div>Expert witness</div></div>
+                <div class="strip">[Your board seats and credentials]</div>
+              </div>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <div class="duo">
+        <section class="sec" aria-labelledby="s3">
+          <p class="num">3<small>Guide</small></p>
+          <div>
+            <h2 class="sh" id="s3">One-page style guide</h2>
+            <div class="sg">
+              <div>
+                <h4>Palette</h4>
+                <div class="sw">
+                  <p><span style="background:#14202E"></span><b>Ink</b>#14202E</p>
+                  <p><span style="background:#25405B"></span><b>Navy</b>#25405B</p>
+                  <p><span style="background:#7E6032"></span><b>Brass</b>#7E6032</p>
+                  <p><span style="background:#F6F3EC"></span><b>Paper</b>#F6F3EC</p>
+                  <p><span style="background:#E3DDCF"></span><b>Stone</b>#E3DDCF</p>
+                  <p><span style="background:#5C6975"></span><b>Slate</b>#5C6975</p>
+                </div>
+              </div>
+              <div class="sg2">
+                <div>
+                  <h4>Type</h4>
+                  <div class="ty"><div class="a"><b>Aa</b>Source Serif 4<br>Headings</div><div class="b"><b>Aa</b>Source Sans 3<br>Text and interface</div></div>
+                  <p class="tynote">Open source, self-hosted in the final files. No Google font tracking.</p>
+                </div>
+                <div>
+                  <h4>Spacing, px</h4>
+                  <div class="sp">
+                    <p><span style="height:4px"></span>4</p><p><span style="height:8px"></span>8</p><p><span style="height:16px"></span>16</p><p><span style="height:24px"></span>24</p><p><span style="height:36px"></span>40</p><p><span style="height:48px"></span>64</p>
+                  </div>
+                </div>
+              </div>
+              <div>
+                <h4>Buttons</h4>
+                <div class="bts">
+                  <div><span class="bt def">Get in touch</span><small>Default</small></div>
+                  <div><span class="bt hov">Get in touch</span><small>Hover</small></div>
+                  <div><span class="bt foc">Get in touch</span><small>Focus</small></div>
+                  <div><span class="bt dis">Get in touch</span><small>Disabled</small></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="sec" aria-labelledby="s4" style="grid-template-columns:1fr">
+          <div>
+            <h2 class="sh" id="s4" style="margin-left:0"><span style="font:800 30px/.9 var(--ch-display)">4</span> Board bio</h2>
+            <div class="bio" role="img" aria-label="Preview of the one-page board bio layout">
+              <div class="top"><div class="wm"><b>HHobson</b><i>Cyber Advisory</i></div><span class="mono s" style="width:20px;height:20px;font-size:10px;background:var(--h-paper);color:var(--h-ink)">HH</span></div>
+              <div class="body">
+                <div class="id">
+                  <div class="ph">[Your photo]</div>
+                  <div><h5>Heather Hobson</h5><p class="role">[Your title]</p></div>
+                </div>
+                <div class="rule2"></div>
+                <div><h6>Summary</h6><p class="blank">[Two sentences on your board and advisory work]</p></div>
+                <div><h6>Board service</h6><p class="blank">[Your board seats and committees]</p></div>
+                <div><h6>Credentials</h6><p class="blank">[Your certifications and degrees]</p></div>
+                <div><h6>Experience</h6><p class="blank">[Your roles and years]</p></div>
+              </div>
+              <div class="foot2"><span>[Your email]</span><span>[Your website]</span></div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <div class="terms">
+      <div>
+        <p><b>Logo suite, one-page style guide, five views at desktop and phone width, and the print-ready board bio.</b> I design in code, so the views are live responsive pages with the specs written out.</p>
+        <p class="proof"><b>Closest work:</b> Pontiva Advisory and Tommie Whitener, linked in my message. Jan 8, 2027 is doable.</p>
+      </div>
+      <div class="rate">$3,000<small>fixed, whole project</small></div>
+    </div>
+
+    <footer class="foot">
+      <p>Prepared by Chris Hornak for HHobson Cyber Advisory, from the Contra post &ldquo;Senior Brand and Editorial Designer&rdquo;.</p>
+      <p><a href="https://chrishornak.com/hire">chrishornak.com/hire</a></p>
+    </footer>
+  </article>
+</main>
+
+<div class="toast no-print" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function () {
+  var t = document.getElementById('toast');
+  function show(msg) { t.textContent = msg; t.classList.add('show'); setTimeout(function () { t.classList.remove('show'); }, 2200); }
+  document.getElementById('shareBtn').addEventListener('click', function () {
+    var url = location.href;
+    if (navigator.share) { navigator.share({ title: document.title, url: url }).catch(function () {}); }
+    else if (navigator.clipboard) { navigator.clipboard.writeText(url).then(function () { show('Link copied'); }, function () { show(url); }); }
+    else { show(url); }
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>8Figure Creative Quick-Win Audit</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="A phone-first, ranked quick-win audit of 8figurecreative.com, in the format Chris Hornak would use for your Shopify CRO client. One page.">
+<meta property="og:title" content="8figurecreative.com scores 68 for buyers. The gap is proof.">
+<meta property="og:description" content="A ranked quick-win audit of 8Figure Creative's own site, by Chris Hornak. One page.">
+<meta property="og:image" content="https://chrishornak.com/docs/8figure/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://chrishornak.com/docs/8figure">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600&display=swap">
+<style>
+/* One US-letter page. Chris Hornak's brand on the frame (dark band, teal, Sora/Inter, rate block).
+   8Figure Creative's brand inside the audit: ink #070A14, surface #0E1322, line #1C2338,
+   cobalt #3D5AFE, peri #6E86FF, paper #F3F5FB, mist #DCE1EE, slate #7D869F, Inter Tight 500
+   (CSS variables read from 8figurecreative.com, Dec 8 2026). */
+:root{
+  color-scheme: light only;
+  --ch-ink:#0a0a0a; --ch-teal:#2dd4a8; --ch-teal-deep:#0f7a5f; --ch-soft:#c9c9c9;
+  --ink:#141716; --ink-2:#555b59; --faint:#8a8f8d; --line:#e4e6e5;
+  --ch-display:"Sora", "Arial Black", Arial, sans-serif;
+  --body:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* 8Figure */
+  --f-ink:#070A14; --f-surface:#0E1322; --f-line:#1C2338; --f-line2:#2A3350;
+  --f-cobalt:#3D5AFE; --f-peri:#6E86FF; --f-paper:#F3F5FB; --f-mist:#DCE1EE; --f-slate:#7D869F;
+  --f-red:#ff6b6b; --f-amber:#ffc35a; --f-green:#3ddc97;
+  --f-head:"Inter Tight", "Inter", Arial, sans-serif;
+}
+*{box-sizing:border-box}
+body{font-family:var(--body);line-height:1.45;color:var(--ink);margin:0;background:#e6e8e7}
+p,ul,ol,h1,h2,h3,figure{margin:0}
+ol,ul{padding:0;list-style:none}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+@page{size:letter;margin:0}
+
+.bar{width:calc(8.5in * 1.5);max-width:100%;margin:0 auto;padding:24px 16px}
+.bar > div{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--ch-ink);padding:14px 20px;border-radius:14px}
+.bar .lab{display:flex;align-items:center;gap:12px;font:600 12px var(--body);color:var(--ch-soft);letter-spacing:.06em;text-transform:uppercase}
+.bar .lab img{height:18px;width:auto}
+.bar .btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{font:600 14px var(--body);padding:10px 18px;border-radius:10px;border:1px solid #2c2c2c;background:#141414;color:#f0f0f0;cursor:pointer;text-decoration:none}
+.btn:hover{border-color:#616161}
+.btn.primary{background:var(--ch-teal);border-color:var(--ch-teal);color:var(--ch-ink)}
+.btn:focus-visible{outline:2px solid var(--ch-teal);outline-offset:2px}
+
+.wrap{display:flex;justify-content:center;padding-bottom:50px;overflow-x:auto}
+.page{background:#fff;width:8.5in;height:11in;display:flex;flex-direction:column;overflow:hidden;position:relative}
+
+.band{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px .5in;background:var(--ch-ink);color:#fff;flex-shrink:0}
+.band img{height:13px;width:auto}
+.band .r{text-align:right}
+.band .eye{font:700 6.5px var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--ch-teal)}
+.band .for{font:500 7.5px var(--body);color:var(--ch-soft);margin-top:2px}
+
+.hero{padding:15px .5in 8px;flex-shrink:0}
+.hero h1{font:700 26px/1.1 var(--ch-display);letter-spacing:-.02em;color:var(--ch-ink);text-wrap:balance;max-width:6.6in}
+.hero h1 span{color:var(--ch-teal-deep)}
+.hero p{margin-top:8px;font-size:10px;line-height:1.5;color:var(--ink-2);max-width:6.7in}
+
+.secs{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;padding:2px .5in 4px;min-height:0}
+.sec{display:grid;grid-template-columns:.42in minmax(0,1fr);column-gap:.14in}
+.num{font:800 32px/.9 var(--ch-display);color:var(--ch-ink)}
+.num small{display:block;font:700 6.5px/1.3 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--ch-teal-deep);margin-top:6px}
+.sh{font:700 14px/1.2 var(--ch-display);margin-bottom:8px;color:var(--ch-ink)}
+
+/* ---------- the audit, in 8Figure's world ---------- */
+.rep{background:var(--f-ink);border-radius:12px;color:var(--f-paper);padding:18px 18px 16px;display:grid;grid-template-columns:1.85in minmax(0,1fr);gap:18px;position:relative;overflow:hidden;box-shadow:0 10px 26px -14px rgba(7,10,20,.6)}
+.rep::before{content:"";position:absolute;left:-30%;top:-40%;width:90%;height:90%;background:radial-gradient(closest-side,rgba(61,90,254,.22),transparent);pointer-events:none}
+.rep > *{position:relative}
+.side{display:flex;flex-direction:column;gap:12px}
+.rep-logo{width:1.15in}
+.score{background:var(--f-surface);border:1px solid var(--f-line);border-radius:10px;padding:10px 10px 9px}
+.score .top{display:flex;align-items:center;gap:9px}
+.ring{width:46px;height:46px;flex:none;border-radius:50%;background:conic-gradient(var(--f-amber) 0 70%, var(--f-line2) 70% 100%);display:grid;place-items:center}
+.ring b{width:36px;height:36px;border-radius:50%;background:var(--f-surface);display:grid;place-items:center;font:600 15px var(--f-head);color:var(--f-paper)}
+.score .lbl{font:600 9.4px/1.25 var(--f-head);color:var(--f-paper)}
+.score .lbl small{display:block;font:500 6.8px/1.4 var(--body);color:var(--f-slate);margin-top:2px}
+.cats{margin-top:10px;display:grid;gap:5px}
+.cat{display:grid;grid-template-columns:.5in 1fr 26px;align-items:center;gap:5px;font:500 7.2px var(--body);color:var(--f-mist)}
+.cat i{height:4px;border-radius:9px;background:var(--f-line2);position:relative;overflow:hidden}
+.cat i::after{content:"";position:absolute;inset:0;width:var(--v);border-radius:9px;background:var(--c,var(--f-peri))}
+.cat em{font-style:normal;text-align:right;color:var(--f-paper);font-weight:600}
+.tally{display:flex;gap:8px;margin-top:8px;padding-top:7px;border-top:1px solid var(--f-line);font:600 6.4px var(--body);color:var(--f-mist)}
+.tally span::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;margin-right:3px;background:var(--d);vertical-align:1px}
+.phone{background:#000;border-radius:16px;padding:4px;border:1px solid var(--f-line2);width:1.5in;align-self:center}
+.phone img{border-radius:12px;aspect-ratio:390/560;object-fit:cover;object-position:top}
+.phone + .cap2{font:500 6.8px/1.35 var(--body);color:var(--f-slate);text-align:center;margin-top:-4px}
+
+.list-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:9px}
+.list-h b{font:600 13px var(--f-head);letter-spacing:-.01em}
+.list-h b span{color:var(--f-peri)}
+.list-h small{font:600 6.6px var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--f-slate)}
+.wins{display:grid;gap:5px;counter-reset:w}
+.win{counter-increment:w;background:var(--f-surface);border:1px solid var(--f-line);border-radius:8px;padding:6px 10px 6px 31px;position:relative}
+.win::before{content:counter(w);position:absolute;left:9px;top:7px;width:15px;height:15px;border-radius:50%;background:var(--f-cobalt);color:#fff;font:600 7.8px/15px var(--f-head);text-align:center}
+.win .t{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.win h3{font:600 9.8px/1.25 var(--f-head);color:var(--f-paper);letter-spacing:-.005em}
+.tags{display:flex;gap:3px;flex:none}
+.tag{font:600 6px/1 var(--body);letter-spacing:.06em;text-transform:uppercase;padding:2.5px 5px;border-radius:99px;border:1px solid var(--f-line2);color:var(--f-mist);white-space:nowrap}
+.tag.red{border-color:rgba(255,107,107,.45);color:var(--f-red)}
+.tag.amb{border-color:rgba(255,195,90,.4);color:var(--f-amber)}
+.win p{font-size:7.4px;line-height:1.45;color:var(--f-mist);margin-top:3px}
+.win p b{color:var(--f-paper);font-weight:600}
+.win code{font:500 7px ui-monospace,Consolas,monospace;color:var(--f-peri)}
+.keep{margin-top:8px;border:1px dashed var(--f-line2);border-radius:8px;padding:8px 10px;font-size:7.7px;line-height:1.45;color:var(--f-mist)}
+.keep b{color:var(--f-green);font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:6.6px;margin-right:4px}
+
+.paste{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:10px;border-top:1px solid var(--f-line);padding-top:12px}
+.paste .ph{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline}
+.paste .ph b{font:600 11px var(--f-head)}
+.paste .ph b span{color:var(--f-peri)}
+.paste .ph small{font:600 6.6px var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--f-slate)}
+.pc{background:#05070f;border:1px solid var(--f-line);border-radius:8px;padding:8px 10px;min-width:0}
+.pc .k{display:flex;justify-content:space-between;font:600 6.4px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--f-slate);margin-bottom:5px}
+.pc .k em{font-style:normal;color:var(--f-peri);letter-spacing:.04em}
+.pc .was{font-size:7.2px;line-height:1.45;color:var(--f-slate);text-decoration:line-through;text-decoration-color:rgba(255,107,107,.7)}
+.pc .now{font-size:8.4px;line-height:1.5;color:var(--f-paper)}
+.pc .cut{font-size:6.8px;line-height:1.45;color:var(--f-slate);margin-top:6px;padding-top:6px;border-top:1px dashed var(--f-line2)}
+.pc pre{margin:0;font:500 6.7px/1.5 ui-monospace,Consolas,monospace;color:var(--f-mist);white-space:pre-wrap;word-break:break-word}
+.pc pre i{font-style:normal;color:var(--f-peri)}
+.pc pre u{text-decoration:none;color:#9be7c4}
+
+/* ---------- 2 how ---------- */
+.rules{display:grid;grid-template-columns:repeat(4,1fr);gap:.1in}
+.rule{border-top:3px solid var(--ch-ink);padding:6px 0 0}
+.rule b{display:block;font:700 10.6px var(--ch-display)}
+.rule b small{display:block;font:700 6.6px var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--ch-teal-deep);margin-bottom:2px}
+.rule span{display:block;font-size:8.8px;line-height:1.45;color:var(--ink-2);margin-top:2px}
+
+.terms{margin:0 .5in;display:grid;grid-template-columns:1fr auto;align-items:center;gap:18px;background:var(--ch-ink);color:#fff;padding:11px 16px;flex-shrink:0;border-radius:6px}
+.terms p{font-size:8.6px;line-height:1.5;color:var(--ch-soft)}
+.terms p b{color:#fff}
+.terms p + p{margin-top:4px}
+.terms .proof{color:#9a9a9a;font-size:7.8px}
+.terms .proof b{color:var(--ch-teal)}
+.rate{font:800 23px/1 var(--ch-display);white-space:nowrap;text-align:right;color:#fff}
+.rate small{display:block;font:600 7.2px/1.3 var(--body);color:var(--ch-teal);margin-top:4px}
+.foot{margin-top:8px;padding:7px .5in 9px;display:flex;justify-content:space-between;gap:12px;flex-shrink:0}
+.foot p{font-size:7px;color:var(--faint)}
+.foot a{font-weight:700;color:var(--ch-ink);text-decoration:none}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ch-ink);color:#fff;font-size:13px;padding:8px 14px;border-radius:8px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+
+@media screen and (min-width:769px){
+  .page{zoom:1.5;-moz-transform:scale(1.5);-moz-transform-origin:top center;box-shadow:0 1px 3px rgba(0,0,0,.08),0 20px 60px rgba(0,0,0,.08);flex-shrink:0}
+  @supports (-moz-appearance:none){.page{margin-bottom:50% !important}}
+}
+@media print{
+  body{background:#fff !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .no-print{display:none !important}
+  .wrap{display:block;padding:0}
+  .page{zoom:1 !important;box-shadow:none !important;width:8.5in !important;height:11in !important;page-break-inside:avoid}
+}
+@media screen and (max-width:768px){
+  html,body{max-width:100%;overflow-x:hidden;background:#fff}
+  .bar{padding:1rem}
+  .bar > div{flex-direction:column;align-items:stretch}
+  .bar .btn{flex:1 1 45%;text-align:center;font-size:13px}
+  .wrap{padding:0}
+  .page{width:100%;height:auto;overflow:visible}
+  .band{padding:14px 1.25rem;flex-wrap:wrap}
+  .band img{height:18px} .band .eye{font-size:10px} .band .for{font-size:11px}
+  .hero{padding:22px 1.25rem}
+  .hero h1{font-size:clamp(24px,7vw,30px)}
+  .hero p{font-size:15px}
+  .secs{padding:8px 1.25rem}
+  .sec{grid-template-columns:1fr;row-gap:8px;padding:18px 0}
+  .num{display:flex;align-items:baseline;gap:10px}
+  .num small{margin-top:0;font-size:10px}
+  .sh{font-size:18px}
+  .rep{grid-template-columns:1fr;padding:16px;gap:16px}
+  .rep-logo{width:130px}
+  .score{padding:14px}
+  .ring{width:64px;height:64px} .ring b{width:50px;height:50px;font-size:21px}
+  .score .lbl{font-size:14px} .score .lbl small{font-size:11px}
+  .cat{grid-template-columns:80px 1fr 40px;font-size:11px;gap:8px} .cat i{height:6px}
+  .tally{font-size:11px}
+  .phone{width:200px}
+  .phone + .cap2{font-size:11px}
+  .list-h{flex-direction:column;gap:2px} .list-h b{font-size:18px} .list-h small{font-size:10px}
+  .win{padding:10px 12px 10px 40px}
+  .win::before{left:11px;top:10px;width:20px;height:20px;font-size:11px;line-height:20px}
+  .win .t{flex-direction:column;gap:5px}
+  .win h3{font-size:14px} .tag{font-size:9px;padding:4px 7px}
+  .win p{font-size:12.5px} .win code{font-size:11.5px}
+  .keep{font-size:12.5px} .keep b{font-size:10px}
+  .paste{grid-template-columns:1fr} .paste .ph{flex-direction:column;gap:2px} .paste .ph b{font-size:17px} .paste .ph small{font-size:10px}
+  .pc .cut{font-size:11.5px} .pc .k{font-size:10px} .pc .was{font-size:12px} .pc .now{font-size:13px} .pc pre{font-size:11px}
+  .rules{grid-template-columns:1fr 1fr;gap:14px}
+  .rule b{font-size:15px} .rule b small{font-size:10px} .rule span{font-size:14px}
+  .terms{margin:8px 1.25rem 0;grid-template-columns:1fr}
+  .terms p{font-size:14px} .terms .proof{font-size:13px}
+  .rate{text-align:left;font-size:30px} .rate small{font-size:11px}
+  .foot{padding:14px 1.25rem;flex-direction:column;gap:4px}
+  .foot p{font-size:11px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none !important}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Document controls" class="bar no-print">
+  <div>
+    <span class="lab"><img src="/docs/8figure/img/ch-wordmark.png" alt="Chris Hornak" width="600" height="124">Quick-win audit for 8Figure Creative</span>
+    <div class="btns">
+      <a class="btn" href="https://chrishornak.com/work" target="_blank" rel="noopener">See my work</a>
+      <button type="button" class="btn" id="shareBtn">Share</button>
+      <button type="button" class="btn primary" onclick="window.print()">Print / Save PDF</button>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+  <article class="page">
+
+    <header class="band">
+      <img src="/docs/8figure/img/ch-wordmark.png" alt="Chris Hornak" width="600" height="124">
+      <div class="r"><p class="eye">Shopify CRO &middot; Sample audit</p><p class="for">For 8Figure Creative &middot; Prepared by Chris Hornak &middot; Dec 8, 2026</p></div>
+    </header>
+
+    <div class="hero">
+      <h1>8figurecreative.com scores 68 for buyers. <span>The gap is proof, not the pitch.</span></h1>
+      <p>I followed a buyer through your homepage with my site audit (126 checks, from search to the next step), then read it at phone width. It&rsquo;s the format your Dubai client would get: phone first, ranked by payoff, and nothing that already converts gets touched.</p>
+    </div>
+
+    <div class="secs">
+
+      <section class="sec" aria-labelledby="s1">
+        <p class="num">1<small>The audit</small></p>
+        <div>
+          <h2 class="sh" id="s1">Ranked quick wins for 8figurecreative.com</h2>
+
+          <div class="rep">
+            <div class="side">
+              <img class="rep-logo" src="/docs/8figure/img/8fc-logo.svg" alt="8Figure Creative" width="875" height="213">
+              <div class="score">
+                <div class="top">
+                  <span class="ring"><b>68</b></span>
+                  <p class="lbl">Buyer score<small>Strong contender<br>126 checks &middot; Dec 8, 2026</small></p>
+                </div>
+                <div class="cats">
+                  <p class="cat">1 Ask <i style="--v:70%"></i><em>14/20</em></p>
+                  <p class="cat">2 Share <i style="--v:50%;--c:var(--f-amber)"></i><em>5/10</em></p>
+                  <p class="cat">3 View <i style="--v:72%"></i><em>18/25</em></p>
+                  <p class="cat">4 Verify <i style="--v:44%;--c:var(--f-red)"></i><em>11/25</em></p>
+                  <p class="cat">5 Decide <i style="--v:100%;--c:var(--f-green)"></i><em>20/20</em></p>
+                </div>
+                <p class="tally"><span style="--d:var(--f-red)">Buyers leave at step 4</span></p>
+              </div>
+              <figure class="phone"><img src="/docs/8figure/img/phone-fold.jpg" alt="8figurecreative.com on a phone: the headline 'We'll beat your top creative in 90 days, guaranteed.' under a 5-star rating" width="560" height="1212"></figure>
+              <p class="cap2">Read at 390 px, like an iPhone.</p>
+            </div>
+
+            <div>
+              <div class="list-h"><b>Fix in this order <span>&middot; most payoff first</span></b><small>Phone first</small></div>
+              <ol class="wins">
+                <li class="win">
+                  <div class="t"><h3>Give careful buyers proof they can check</h3><span class="tags"><span class="tag red">Step 4</span><span class="tag">Biggest gap</span></span></div>
+                  <p><b>Found:</b> proof scores 11 of 25. Your reviews, numbers and team are there, but there's no About page, no address and no credentials a buyer can check. Authority is 2 of 20. <b>Fix:</b> give Ole's story its own About page, put the business address in the footer, and list Meta partner status or awards if you have them.</p>
+                </li>
+                <li class="win">
+                  <div class="t"><h3>Add a privacy notice and a consent banner</h3><span class="tags"><span class="tag red">Trust</span><span class="tag">1 hr</span></span></div>
+                  <p><b>Found:</b> the Meta Pixel and Microsoft Clarity run on every visit, with no privacy link and no consent banner. The Calendly embed hides its own GDPR banner (<code>hide_gdpr_banner=1</code>). <b>Fix:</b> a privacy page in the footer, and tags that wait for consent. You're in Norway, so GDPR applies.</p>
+                </li>
+                <li class="win">
+                  <div class="t"><h3>Say what you do in the first screen</h3><span class="tags"><span class="tag amb">Step 3</span><span class="tag">15 min</span></span></div>
+                  <p><b>Found:</b> the headline sells the result, but the first screen never names the trade. The audit had to guess &ldquo;Consulting&rdquo; from lower on the page. <b>Fix:</b> keep the headline. Change the line under it to name the work, for example &ldquo;Meta ad creative for 7- and 8-figure DTC brands.&rdquo;</p>
+                </li>
+                <li class="win">
+                  <div class="t"><h3>Help Google and AI tools read you</h3><span class="tags"><span class="tag amb">Step 1</span><span class="tag">45 min</span></span></div>
+                  <p><b>Found:</b> no structured data, sitemap, robots.txt or canonical tag. Asked about you, an AI tool &ldquo;couldn&rsquo;t find phone number or address or About page.&rdquo; <b>Fix:</b> Organization, Person (Ole) and FAQPage markup from your own text, plus the three files.</p>
+                </li>
+                <li class="win">
+                  <div class="t"><h3>Fix the shared-link preview</h3><span class="tags"><span class="tag amb">Step 2</span><span class="tag">20 min</span></span></div>
+                  <p><b>Found:</b> your share image is a 1080 &times; 1080 square, so LinkedIn crops it. It has no description, and the share title repeats the site name. <b>Fix:</b> a 1200 &times; 630 image, an <code>og:image:alt</code> line, and a shorter share title.</p>
+                </li>
+                <li class="win">
+                  <div class="t"><h3>Make the phone page lighter and tidier</h3><span class="tags"><span class="tag amb">Step 3</span><span class="tag">1 hr</span></span></div>
+                  <p><b>Found:</b> phone speed is 67 of 100. 49 of 53 images are PNG and none lazy-load. 24 images have no alt text, and there's no main page region. <b>Fix:</b> WebP with <code>loading="lazy"</code> below the hero, alt text on logos and team photos, a <code>&lt;main&gt;</code> wrapper, and a 143-character meta description.</p>
+                </li>
+              </ol>
+              <p class="keep"><b>Leave alone</b>&ldquo;Book a call&rdquo; scores a perfect 20 of 20 as the next step. Also keep the guaranteed-results headline, your numbers with real context ($49K to $336K a month) and the Trustpilot-verified quotes.</p>
+            </div>
+            <div class="paste">
+              <p class="ph"><b>Ready to paste <span>&middot; fixes 4 and 6, written</span></b><small>From your own page text</small></p>
+              <div class="pc">
+                <p class="k">Meta description <em>173 &rarr; 143 characters</em></p>
+                
+                <p class="now">Boutique creative partner for 7- and 8-figure DTC brands. Research, creators, AI video, statics and daily Meta media buying from one lean team.</p>
+                <p class="cut">Drops &ldquo;8Figure Creative is a&rdquo; and &ldquo;briefs&rdquo;. Same meaning, and Google shows all of it.</p>
+              </div>
+              <div class="pc">
+                <p class="k">FAQPage markup <em>1 of your 11 questions</em></p>
+<pre>{ <i>"@type"</i>: <u>"FAQPage"</u>, <i>"mainEntity"</i>: [{
+  <i>"@type"</i>: <u>"Question"</u>,
+  <i>"name"</i>: <u>"How long until I see results?"</u>,
+  <i>"acceptedAnswer"</i>: { <i>"@type"</i>: <u>"Answer"</u>,
+    <i>"text"</i>: <u>"The first batch of ads launches within 2 to 3 weeks of onboarding. From there, we test and read the data every week."</u> }
+}, &hellip; ] }</pre>
+              </div>
+            </div>
+          
+          </div>
+        </div>
+      </section>
+
+      <section class="sec" aria-labelledby="s2">
+        <p class="num">2<small>Your client</small></p>
+        <div>
+          <h2 class="sh" id="s2">How I&rsquo;d run the Dubai home care store</h2>
+          <div class="rules">
+            <div class="rule"><b><small>Days 1 to 4</small>Audit, phone first</b><span>Home, product pages, cart and checkout. A ranked list like the one above.</span></div>
+            <div class="rule"><b><small>Day 1</small>Clarity goes in</b><span>Installed on day one, so real sessions are waiting when the audit lands.</span></div>
+            <div class="rule"><b><small>After approval</small>Duplicate theme</b><span>Built in a copy and tested in preview with every app running.</span></div>
+            <div class="rule"><b><small>By Fri, Dec 18</small>Live after sign-off</b><span>Only approved changes. If it already converts, we leave it alone.</span></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="terms">
+      <div>
+        <p><b>Audit, Clarity and the approved fixes, built in Shopify.</b> I can start tomorrow, Dec 9, and I&rsquo;m on Eastern time.</p>
+        <p class="proof"><b>Recent Shopify work:</b> I launched VidaRich&rsquo;s new Shopify store and wholesale flow, set up GA4, Clarity and Search Console, and took it to a 99 findability score. Gamma Light Therapy&rsquo;s Shopify store is on my Site Care Plan.</p>
+      </div>
+      <div class="rate">$1,200<small>fixed, first project</small></div>
+    </div>
+
+    <footer class="foot">
+      <p>Prepared by Chris Hornak for 8Figure Creative, from the Contra post &ldquo;Shopify CRO designer for audits and landing pages&rdquo;.</p>
+      <p><a href="https://chrishornak.com/hire">chrishornak.com/hire</a></p>
+    </footer>
+  </article>
+</main>
+
+<div class="toast no-print" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function () {
+  var t = document.getElementById('toast');
+  function show(msg) { t.textContent = msg; t.classList.add('show'); setTimeout(function () { t.classList.remove('show'); }, 2200); }
+  document.getElementById('shareBtn').addEventListener('click', function () {
+    var url = location.href;
+    if (navigator.share) { navigator.share({ title: document.title, url: url }).catch(function () {}); }
+    else if (navigator.clipboard) { navigator.clipboard.writeText(url).then(function () { show('Link copied'); }, function () { show(url); }); }
+    else { show(url); }
+  });
+})();
+</script>
+</body>
+</html>
