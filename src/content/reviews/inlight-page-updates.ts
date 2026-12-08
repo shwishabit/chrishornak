@@ -55,11 +55,11 @@ export const inlightPageUpdates: ReviewContent = {
 <h3 class="display">Lead From Your Light.</h3><p class="cp-sub">Powered by Strategic Clarity. Guided by Elevated EQ.</p>
 <p>You have the experience. You have the intelligence. But are you leading at your full potential?</p>
 <p>I help seasoned executives, entrepreneurs and emerging leaders move from managing complexity to creating meaningful impact.</p>
+<p><b>Lead with clarity. Inspire with heart. Make your leadership matter.</b></p>
 <span class="cp-btn">Explore Executive Coaching</span> <span class="cp-btn">Meet Lana</span>`,
             }),
             sec('N2', 'New: The Leadership Gap', {
-              where: 'Your document says “You may have an EQ gap.” I took out “may” to make it bolder. Put it back if you prefer.',
-              html: `<h3 class="display">You don’t have a skill gap. You have an EQ gap.</h3>
+              html: `<h3 class="display">You don’t have a skill gap. You may have an EQ gap.</h3>
 <p>You built your career on intelligence, drive and hard work. But the challenges that matter most now are not solved by working harder or knowing more. You may recognize some of these:</p>
 <ul><li><b>Strategic overwhelm.</b> Urgent demands take your time, and the future gets what is left.</li>
 <li><b>Accountability breakdown.</b> You delegate, but your team still waits for you to decide.</li>
@@ -73,18 +73,18 @@ export const inlightPageUpdates: ReviewContent = {
               now: 'The Path to Transformation isn’t AI. It’s Human.',
               html: `<h3 class="display">The InLight Philosophy</h3><p class="cp-sub">From high performance to sustainable excellence.</p>
 <p>Exceptional leadership starts within. It becomes visible in the impact you have on the people around you. Together, we strengthen four dimensions:</p>
-<ul><li><b>Self-Innovation.</b> See your triggers, beliefs, patterns and blind spots clearly, then reinvent the ones that hold you back.</li>
+<ul><li><b>Self-Innovation.</b> See your triggers, beliefs, patterns, strengths and blind spots clearly, then reinvent whatever no longer serves your leadership.</li>
 <li><b>Emotional Intelligence.</b> Navigate emotions, respond rather than react, and build stronger relationships.</li>
 <li><b>Strategic Leadership.</b> Rise above operational demands, widen your view and lead transformation.</li>
 <li><b>Relational Impact.</b> Build trust, communicate with influence, delegate with confidence and grow accountable teams.</li></ul>
-<p>Intellectual strength with emotional depth. Strategic vision with human connection.</p>`,
+<p>Intellectual strength with emotional depth. Strategic vision with human connection. Ambition with sustainable performance.</p>`,
             }),
             sec('N4', 'Executive Coaching', {
               where: 'One bold section in place of the two path cards and both four-step blocks, so “Pinpoint, The Truth” is gone. Your “initiate a lasting change” is in. The last line depends on your answer in Questions (Q3).',
               now: 'Choose Your Evolution · The Executive Athlete · The 90/10 Training Path · The Inner CEO Path · The Executive Algorithm (Pinpoint, Refuel, Align, Command) · Inner CEO Activation',
               html: `<p class="cp-small">The Executive EQ Coaching Program</p>
 <h3 class="display">Your next level of leadership starts within.</h3>
-<p>For leaders ready to initiate a lasting change, in how they lead and in what their organization becomes. Together, we focus on:</p>
+<p>For leaders ready to expand their influence, strengthen their presence and initiate a lasting change in what their organization becomes. Together, we focus on:</p>
 <ul class="cp-checks"><li>Executive presence and confidence</li><li>Strategic clarity and better decisions</li><li>Moving from control to trust</li><li>Accountable, high-performing teams</li><li>The difficult conversations</li><li>Leading change with resilience</li><li>Closing the gap between your potential and your impact</li></ul>
 <p>This is not about becoming someone else. It is about becoming the leader you are capable of being.</p>
 <span class="cp-btn">Explore Executive Coaching →</span>
@@ -106,6 +106,7 @@ export const inlightPageUpdates: ReviewContent = {
 <h3 class="display">Make your leadership matter.</h3>
 <p>I’m Svetlana Whitener, an ICF Master Certified Coach and the founder of InLight Coaching. For more than 20 years, I have partnered with executives, entrepreneurs and emerging leaders through their hardest leadership challenges.</p>
 <p>My own path started in business: international business leadership, a company of my own, and executive HR. With more than 6,000 hours of one-on-one coaching, I know the demands of the executive seat from the inside.</p>
+<p>I believe exceptional leadership is not simply about what you accomplish. It is about how you think, how you lead, how you connect with people, and the impact you leave behind. My work integrates Emotional Intelligence, strategic thinking and compassionate accountability.</p>
 <p>My work is for leaders who realize their plateau is not about talent. It is about the clarity to see what holds them back, and the courage to change it.</p>
 <p><b>20+</b> Years Experience · <b>MCC</b> Master Certified · <b>6,000+</b> Coaching Hours</p>
 <span class="cp-btn">More About Me</span>`,
