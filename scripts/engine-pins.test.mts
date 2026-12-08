@@ -643,3 +643,13 @@ test('share image size: LinkedIn under 401 px wide, Meta under 600 × 315 (suppo
   assert.equal(size(150, 150).status, 'fail')
   assert.equal(size(1200, 630).status, 'pass')
 })
+
+test('phone app: App Store link + a .app address = software; a store link alone does not decide it (2026-12-08)', () => {
+  const badges = `<h1>Plan your week</h1><a href="https://apps.apple.com/us/app/plan-it/id123456">Download on the App Store</a><a href="https://play.google.com/store/apps/details?id=app.planit">Get it on Google Play</a>`
+  const app = readB2bSignals(badges, 'https://planit.app/en/')
+  assert.equal(app.siteType, 'saas')
+  assert.ok(app.typeSignals.includes('Links to its app in the App Store or Google Play'))
+  // A restaurant on a .com that links its ordering app is still a service business.
+  const diner = readB2bSignals(`<h1>Fresh pizza in Pittsburgh</h1><a href="https://apps.apple.com/us/app/joes-pizza/id987">Order in our app</a><a href="/contact">Book a table</a>`, 'https://joespizza.com/')
+  assert.equal(diner.siteType, 'service')
+})

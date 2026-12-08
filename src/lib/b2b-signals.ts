@@ -584,9 +584,12 @@ const NOT_SERVICE_ASK_RE = /\b(?:get in touch|demo|trial|sign ?up|free plan|star
 // An ask that buys a thing (a store signal, weak): "Give a Life Story book", "Send a gift box", "Buy the kit".
 const BUY_ASK_RE = /^(?:give|gift|send|buy|order)\b/i
 
+/** An app's page in Apple's App Store or Google Play. */
+const APP_STORE_RE = /^https?:\/\/(?:apps|itunes)\.apple\.com\/(?:[a-z]{2}\/)?app\/|^https?:\/\/play\.google\.com\/store\/apps\/details/i
+
 function siteTypeOf(
   html: string,
-  f: { cart: boolean; addToCart: boolean; login: boolean; signup: boolean; appLink: boolean; pricing: boolean; shop: boolean; serviceAsk: boolean; buyAsk: boolean; saleTerms: boolean; nonprofit: { signals: [string, number][]; onPage: boolean } },
+  f: { cart: boolean; addToCart: boolean; login: boolean; signup: boolean; appLink: boolean; storeApp: boolean; appDomain: boolean; pricing: boolean; shop: boolean; serviceAsk: boolean; buyAsk: boolean; saleTerms: boolean; nonprofit: { signals: [string, number][]; onPage: boolean } },
 ): { siteType: SiteType; typeSignals: string[]; typeGuess: Exclude<SiteType, 'service'> | null } {
   const store: [string, number][] = []
   const soft: string[] = []
@@ -622,6 +625,9 @@ function siteTypeOf(
   if (/"@type"\s*:\s*"(?:SoftwareApplication|WebApplication|MobileApplication)"/.test(html)) soft.push('App details in the code (schema.org SoftwareApplication)')
   if (f.login && f.signup) soft.push('Log in and sign-up links')
   if (f.appLink) soft.push('Links to the app')
+  // Phone apps (2026-12-08). One alone never decides it (a restaurant links its ordering app); 2+ signals still rule.
+  if (f.storeApp) soft.push('Links to its app in the App Store or Google Play')
+  if (f.appDomain) soft.push('A .app web address')
   if (f.pricing && /\b(?:per (?:month|user|seat)|\/\s?(?:mo|month|user)\b|billed (?:monthly|annually|yearly))/i.test(text)) soft.push('Monthly plans')
 
   const storeScore = store.reduce((t, [, w]) => t + w, 0)
@@ -1246,7 +1252,7 @@ export function readB2bSignals(html: string, pageUrl: string): B2bSignals {
   let caseStudies: string | null = null
   let blog: string | null = null
   let shop: string | null = null
-  const seen = { cart: false, addToCart: false, login: false, signup: false, appLink: false, saleTerms: false }
+  const seen = { cart: false, addToCart: false, login: false, signup: false, appLink: false, storeApp: false, saleTerms: false }
   const reviewSites = new Set<string>()
 
   for (const a of anchors(html)) {
@@ -1274,6 +1280,8 @@ export function readB2bSignals(html: string, pageUrl: string): B2bSignals {
     if (LOGIN_WORDS_RE.test(text)) seen.login = true
     if (SIGNUP_WORDS_RE.test(text) || (own && /\/(?:signup|sign-up|register)(?:[\/.?#]|$)/i.test(at.path))) seen.signup = true
     if (at.host !== pageHost && /^(?:app|dashboard|portal|console)\./.test(at.host) && at.host.endsWith(`.${pageHost}`)) seen.appLink = true
+    // A phone app's store page (2026-12-08: an app's homepage was read as a service business; nothing counted its store links).
+    if (APP_STORE_RE.test(at.url)) seen.storeApp = true
   }
 
   // Review-site badges are often images only (G2's badges are served from g2.com / g2crowd.com).
@@ -1311,7 +1319,7 @@ export function readB2bSignals(html: string, pageUrl: string): B2bSignals {
 
   const pageText = extractText(html).replace(/\s+/g, ' ')
   const np = readNonprofit(html, pageText, pageUrl, pageHost)
-  const type = siteTypeOf(html, { ...seen, pricing: !!pricing, shop: !!shop, serviceAsk: pick.serviceAsk || (!!demo && askFrom !== 'page' && !NOT_SERVICE_ASK_RE.test(demo)), buyAsk: !!demo && BUY_ASK_RE.test(demo), nonprofit: { signals: np.signals, onPage: np.onPage } })
+  const type = siteTypeOf(html, { ...seen, appDomain: /\.app$/i.test(pageHost), pricing: !!pricing, shop: !!shop, serviceAsk: pick.serviceAsk || (!!demo && askFrom !== 'page' && !NOT_SERVICE_ASK_RE.test(demo)), buyAsk: !!demo && BUY_ASK_RE.test(demo), nonprofit: { signals: np.signals, onPage: np.onPage } })
   // The main CTA, button first (2026-11-30, Chris picked "wire it in now"). Read after the site type, so the
   // type keeps its own evidence. With no ask from the words, the main CTA can give one (askOfMainCta).
   const mainCta = pickMainCta(html, pageUrl)
