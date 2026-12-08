@@ -59,6 +59,13 @@ const UTILITY_PAD_RE = /(^|\s)(\w+:)?(px|py|p)-[\d[]/
 const TOKEN_RE = /<!--[\s\S]*?-->|<(script|style|noscript|template|svg)\b(?:[^>"'<]|"[^"]*"|'[^']*')*>[\s\S]*?<\/\1\s*>|<\/?([a-zA-Z][\w:-]*)\b(?:[^>"'<]|"[^"]*"|'[^']*')*>|[^<]+|</g
 /** Nested same-name tags followed while looking for an element's close tag; past this, it has none. */
 const MAX_NEST = 40
+/** One open/close finder per tag name, made once (a new RegExp per link was a big share of the time on huge pages). */
+const NEST_RE = new Map<string, RegExp>()
+const nestRe = (tag: string): RegExp => {
+  let re = NEST_RE.get(tag)
+  if (!re) NEST_RE.set(tag, (re = new RegExp(`<(/?)${tag}\\b[^>]*>`, 'gi')))
+  return re
+}
 
 /** An attribute's value, quoted or not (minified pages drop quotes: smartsites.com, pghdma.com). */
 // Attributes are read in order, each value consumed whole, so a name inside another value never matches:
@@ -70,17 +77,28 @@ export const attrOf = (tag: string, n: string): string => {
   for (const m of body.matchAll(ATTR_RE)) if (m[1].toLowerCase() === name) return m[2] ?? m[3] ?? m[4] ?? ''
   return ''
 }
+/** Every attribute of one tag, read once (the same rules as attrOf: the first one of a name wins). */
+const attrsOf = (tag: string): ((n: string) => string) => {
+  const all = new Map<string, string>()
+  for (const m of tag.replace(/^<\/?[\w:-]+/, '').matchAll(ATTR_RE)) {
+    const name = m[1].toLowerCase()
+    if (!all.has(name)) all.set(name, m[2] ?? m[3] ?? m[4] ?? '')
+  }
+  return (n) => all.get(n) ?? ''
+}
 
-const zoneOf = (tag: string, open: string): Exclude<Zone, 'body'> | null => {
+const wholeName = (word: string) => new RegExp(`^((site|page|global|main|ss)[-_]?)?${word}([-_]?(v\\d+|wrap|wrapper|area|container|main|widgets|section|inner|outer|top|bottom))?$|^elementor-location-${word}$`, 'i')
+const FOOTER_NAME_RE = wholeName('footer')
+
+const zoneOf = (tag: string, attr: (n: string) => string): Exclude<Zone, 'body'> | null => {
   // Page-wide wrappers carry theme words ("footer-widgets" on ignitevisibility.com's <body>): never a zone.
   if (tag === 'html' || tag === 'body' || tag === 'main') return null
-  const role = attrOf(open, 'role').toLowerCase()
-  const names = `${attrOf(open, 'class')} ${attrOf(open, 'id')}`
+  const role = attr('role').toLowerCase()
+  const names = `${attr('class')} ${attr('id')}`
   // Footer from whole class / id names only ("site-footer", "footer-v2"), never a part:
   // a form's own "gform-footer" box (smartsites.com) is not the page footer.
   const tokens = names.split(/\s+/).filter(Boolean)
-  const whole = (word: string) => new RegExp(`^((site|page|global|main|ss)[-_]?)?${word}([-_]?(v\\d+|wrap|wrapper|area|container|main|widgets|section|inner|outer|top|bottom))?$|^elementor-location-${word}$`, 'i')
-  if (tag === 'footer' || role === 'contentinfo' || tokens.some((t) => whole('footer').test(t))) return 'footer'
+  if (tag === 'footer' || role === 'contentinfo' || tokens.some((t) => FOOTER_NAME_RE.test(t))) return 'footer'
   if (tag === 'nav' || role === 'navigation' || /(^|[\s_-])(nav|navbar|navigation|menu)([\s_-]|$)/i.test(names)) return 'nav'
   // Header stays loose ("header-actions" holds bigriveryoga.com's "Book Now" pill): a header button counts anyway.
   if (tag === 'header' || role === 'banner' || /(^|[\s_-])((site|page|global|main)-?)?header([\s_-]|$)|masthead|location-header/i.test(names)) return 'header'
@@ -118,18 +136,23 @@ export function readPageButtons(html: string): PageButtons {
     const tag = m[2].toLowerCase()
     if (tok.startsWith('</')) {
       if (tag === 'h1' && h1 && h1.end < 0) h1.end = textLen
-      const i = stack.map((s) => s.tag).lastIndexOf(tag)
+      let i = stack.length - 1
+      while (i >= 0 && stack[i].tag !== tag) i--
       if (i >= 0) stack.length = i
       continue
     }
     if (tag === 'body') inBody = true
     if (tag === 'h1' && !h1 && inBody) h1 = { start: textLen, end: -1 }
-    const id = attrOf(tok, 'id')
+    const attr = attrsOf(tok)
+    const id = attr('id')
     if (id && !ids.has(id)) ids.set(id, textLen)
-    const zoneHere = (): Zone => [...stack].reverse().find((s) => s.zone)?.zone ?? 'body'
-    const inForm = stack.some((s) => s.tag === 'form')
-    const role = attrOf(tok, 'role').toLowerCase()
-    const type = attrOf(tok, 'type').toLowerCase()
+    // Walked from the top, no copies: the stack can hold 400 tags on a broken page.
+    const zoneHere = (): Zone => {
+      for (let i = stack.length - 1; i >= 0; i--) if (stack[i].zone) return stack[i].zone as Zone
+      return 'body'
+    }
+    const role = attr('role').toLowerCase()
+    const type = attr('type').toLowerCase()
     const isButton = tag === 'button' || (tag === 'input' && (type === 'submit' || type === 'button')) || role === 'button'
     if (inBody && (tag === 'a' || isButton)) {
       // A window, not the rest of the page: copying the rest for every link is slow on huge broken pages.
@@ -139,7 +162,7 @@ export function readPageButtons(html: string): PageButtons {
       let close = -1
       if (tag !== 'input') {
         let depth = 0
-        for (const t of rest.matchAll(new RegExp(`<(/?)${tag}\\b[^>]*>`, 'gi'))) {
+        for (const t of rest.matchAll(nestRe(tag))) {
           if (!t[1]) {
             if (++depth > MAX_NEST) break
           } else if (depth-- === 0) {
@@ -152,21 +175,22 @@ export function readPageButtons(html: string): PageButtons {
       const inner = full.slice(0, 4000)
       const innerImgAlt = inner.match(/<img\b[^>]*>/i)?.[0]
       const text = (
-        (tag === 'input' ? attrOf(tok, 'value') : extractText(full)) ||
-        attrOf(tok, 'aria-label') ||
-        attrOf(tok, 'title') ||
+        (tag === 'input' ? attr('value') : extractText(full)) ||
+        attr('aria-label') ||
+        attr('title') ||
         (innerImgAlt ? `[img ${attrOf(innerImgAlt, 'alt') || attrOf(innerImgAlt, 'src').split('/').pop()}]` : '')
       ).replace(/\s+/g, ' ').trim()
-      const cls = attrOf(tok, 'class')
+      const cls = attr('class')
+      const inForm = stack.some((s) => s.tag === 'form')
       const marks: Mark[] = []
       if (tag === 'button' || tag === 'input') marks.push(tag === 'input' ? 'submit' : 'button-tag')
       if (role === 'button') marks.push('role=button')
       if (BTN_CLASS_RE.test(cls)) marks.push('btn-class')
       if (/\sdata-[\w-]*cta[\w-]*/i.test(tok)) marks.push('data-cta')
-      if (cls.split(/\s+/).some((c) => painted.has(c)) || FILL_DECL_RE.test(attrOf(tok, 'style'))) marks.push('css-fill')
+      if (cls.split(/\s+/).some((c) => painted.has(c)) || FILL_DECL_RE.test(attr('style'))) marks.push('css-fill')
       // Utility classes (Tailwind and kin): a fill or border plus padding is a drawn button.
       else if (UTILITY_FILL_RE.test(cls) && UTILITY_PAD_RE.test(cls)) marks.push('utility-fill')
-      items.push({ kind: tag === 'a' && !isButton ? 'link' : 'button', at: textLen, zone: zoneHere(), open: tok, text, inner, href: attrOf(tok, 'href'), marks, cls, inForm, fields: [] })
+      items.push({ kind: tag === 'a' && !isButton ? 'link' : 'button', at: textLen, zone: zoneHere(), open: tok, text, inner, href: attr('href'), marks, cls, inForm, fields: [] })
     }
     if (inBody && tag === 'form') {
       // The form ends at its close tag, found in a lower-cased copy made once, never more than FORM_MAX chars on.
@@ -178,10 +202,10 @@ export function readPageButtons(html: string): PageButtons {
       const body = shut > start && shut - start <= FORM_MAX ? html.slice(start, shut) : ''
       const fields = [...body.matchAll(/<(input|textarea|select)\b[^>]*>/gi)].filter((f) => !/type\s*=\s*["']?(hidden|submit|button)/i.test(f[0]))
       const kinds = fields.map((f) => (f[1].toLowerCase() === 'input' ? attrOf(f[0], 'type') || 'text' : f[1].toLowerCase()))
-      items.push({ kind: 'form', at: textLen, zone: zoneHere(), open: tok, text: '', inner: '', href: attrOf(tok, 'action'), marks: [], cls: attrOf(tok, 'class'), inForm: false, fields: kinds })
+      items.push({ kind: 'form', at: textLen, zone: zoneHere(), open: tok, text: '', inner: '', href: attr('action'), marks: [], cls: attr('class'), inForm: false, fields: kinds })
     }
     // Unclosed tags on a broken page would grow the stack without end (and every check walks it): cap it.
-    if (!VOID_TAGS.has(tag) && !tok.endsWith('/>') && stack.length < MAX_DEPTH) stack.push({ tag, zone: zoneOf(tag, tok) })
+    if (!VOID_TAGS.has(tag) && !tok.endsWith('/>') && stack.length < MAX_DEPTH) stack.push({ tag, zone: zoneOf(tag, attr) })
   }
   if (h1 && h1.end < 0) h1.end = h1.start
   return { items, total: Math.max(textLen, 1), h1, ids }

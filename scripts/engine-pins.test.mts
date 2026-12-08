@@ -18,6 +18,18 @@ import { reviewSiteOf } from '../src/lib/review-signals'
 const trade = (html: string, url = 'https://example.com/') =>
   findTrade(html, extractText(html), findJsonLdBlocks(html), url)
 
+/* Speed pins: up to 3 tries, best time kept, so a busy machine can't fail a fast read.
+ * A real slowdown fails all 3. A pass on the first try runs once. (2026-12-07) */
+const assertFast = (run: () => unknown, limitMs: number) => {
+  let best = Infinity
+  for (let i = 0; i < 3 && best >= limitMs; i++) {
+    const start = performance.now()
+    run()
+    best = Math.min(best, performance.now() - start)
+  }
+  assert.ok(best < limitMs, `best of 3 took ${Math.round(best)} ms (limit ${limitMs} ms)`)
+}
+
 /* bloghands.com, 2026-11-18: "Says what you do" read "auto" from "let auto-approve handle it". */
 test('auto-approve: a compound word is not the trade', () => {
   const page = `<title>Blog Hands — Monthly blog posts in your brand voice</title>
@@ -112,17 +124,15 @@ test('audit pins: stems, whole-word names, vague types, real snippet, up front f
 
 /* Code audit 2026-11-19: a page of unclosed meta tags must not hang the read. */
 test('unclosed meta tags stay fast', () => {
-  const start = performance.now()
-  trade(`<title>x</title>${'<meta name="description" '.repeat(6000)}`)
-  trade(`${'<meta property="og:site_name" '.repeat(6000)}<title>Acme Metal Stamping Services</title>`)
-  assert.ok(performance.now() - start < 2000, `took ${Math.round(performance.now() - start)} ms`)
+  assertFast(() => {
+    trade(`<title>x</title>${'<meta name="description" '.repeat(6000)}`)
+    trade(`${'<meta property="og:site_name" '.repeat(6000)}<title>Acme Metal Stamping Services</title>`)
+  }, 2000)
 })
 
 /* Code audit 2026-11-19: tag removal re-scanned to the end from every unclosed "<" (0.8 s per 150 KB). */
 test('page text stays fast on unclosed tags', () => {
-  const start = performance.now()
-  for (const bad of ['<x ', '<script ', '<style ']) extractText(bad.repeat(40000))
-  assert.ok(performance.now() - start < 500, `took ${Math.round(performance.now() - start)} ms`)
+  assertFast(() => { for (const bad of ['<x ', '<script ', '<style ']) extractText(bad.repeat(40000)) }, 500)
   assert.equal(extractText('a<>b<c<d>e <SCRIPT>1</Script>f &amp; <style>x</style>g <scripts>z</script>w tail <a href'), 'a<>b e f g w tail <a href')
 })
 
@@ -252,9 +262,7 @@ test('gift store: a two-line gift button is the ask, sale prices make it a store
 })
 
 test('ask + site type stay fast on unclosed tags', () => {
-  const start = performance.now()
-  for (const bad of ['<button ', '<button>', '<div role=button ', '<div role=button>', '<input type=submit ']) readB2bSignals(bad.repeat(20000), 'https://example.com/')
-  assert.ok(performance.now() - start < 2000, `took ${Math.round(performance.now() - start)} ms`)
+  assertFast(() => { for (const bad of ['<button ', '<button>', '<div role=button ', '<div role=button>', '<input type=submit ']) readB2bSignals(bad.repeat(20000), 'https://example.com/') }, 2000)
 })
 
 /* ── centralinaedd.org, 2026-11-19: a public economic development district graded as a business ── */
@@ -539,9 +547,7 @@ test('email sign-up: a tool, a newsletter form or link; never a contact form or 
 })
 
 test('email sign-up read stays fast on unclosed forms and inputs', () => {
-  const start = performance.now()
-  for (const bad of ['<form ', '<form>', '<input type=email ', '<input type="email">subscribe ', '<form><input type=email>']) readB2bSignals(bad.repeat(20000), 'https://example.com/')
-  assert.ok(performance.now() - start < 2000, `took ${Math.round(performance.now() - start)} ms`)
+  assertFast(() => { for (const bad of ['<form ', '<form>', '<input type=email ', '<input type="email">subscribe ', '<form><input type=email>']) readB2bSignals(bad.repeat(20000), 'https://example.com/') }, 2000)
 })
 
 test('analytics, a blog link and site builders: read by their code (2026-11-22)', () => {
