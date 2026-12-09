@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Seller Thumbnail System: concept + working prototype by Chris Hornak</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="A thumbnail design system for sellers: three templates that take on each seller's brand, and a simple tool that turns show details and a product photo into on-brand thumbnails. Prepared by Chris Hornak.">
+<meta property="og:title" content="Every seller's show, on brand: thumbnail system concept by Chris Hornak">
+<meta property="og:description" content="Three templates, three sample sellers, and a working prototype of the seller tool.">
+<meta property="og:image" content="https://chrishornak.com/docs/seller-thumbnails/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://chrishornak.com/docs/seller-thumbnails">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,600&family=Space+Grotesk:wght@700&family=Anton&display=swap">
+<style>
+/* One US-letter page. Chris Hornak's brand on the frame (dark band, teal, Sora/Inter, rate block).
+   Inside: thumbnails drawn on canvas by the same code as the working tool below the page. */
+:root{
+  color-scheme: light only;
+  --ch-ink:#0a0a0a; --ch-teal:#2dd4a8; --ch-teal-deep:#0f7a5f; --ch-soft:#c9c9c9;
+  --ink:#141716; --ink-2:#555b59; --faint:#8a8f8d; --line:#e4e6e5; --tint:#f5f6f5;
+  --ch-display:"Sora", "Arial Black", Arial, sans-serif;
+  --body:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+*{box-sizing:border-box}
+body{font-family:var(--body);line-height:1.45;color:var(--ink);margin:0;background:#e6e8e7}
+p,ul,ol,h1,h2,h3,figure{margin:0}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+@page{size:letter;margin:0}
+.src{display:none}
+
+.bar{width:calc(8.5in * 1.5);max-width:100%;margin:0 auto;padding:24px 16px}
+.bar > div{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--ch-ink);padding:14px 20px;border-radius:14px}
+.bar .lab{display:flex;align-items:center;gap:12px;font:600 12px var(--body);color:var(--ch-soft);letter-spacing:.06em;text-transform:uppercase}
+.bar .lab img{height:18px;width:auto}
+.bar .btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{font:600 14px var(--body);padding:10px 18px;border-radius:10px;border:1px solid #2c2c2c;background:#141414;color:#f0f0f0;cursor:pointer;text-decoration:none}
+.btn:hover{border-color:#616161}
+.btn.primary{background:var(--ch-teal);border-color:var(--ch-teal);color:var(--ch-ink)}
+.btn:focus-visible{outline:2px solid var(--ch-teal);outline-offset:2px}
+
+.wrap{display:flex;justify-content:center;padding-bottom:50px;overflow-x:auto}
+.page{background:#fff;width:8.5in;height:11in;display:flex;flex-direction:column;overflow:hidden;position:relative}
+
+.band{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px .5in;background:var(--ch-ink);color:#fff;flex-shrink:0}
+.band img{height:13px;width:auto}
+.band .r{text-align:right}
+.band .eye{font:700 6.5px var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--ch-teal)}
+.band .for{font:500 7.5px var(--body);color:var(--ch-soft);margin-top:2px}
+
+.hero{padding:16px .5in 14px;border-bottom:1px solid var(--line);flex-shrink:0}
+.hero h1{font:800 25px/1.08 var(--ch-display);letter-spacing:-.02em;color:var(--ch-ink);text-wrap:balance}
+.hero h1 em{font-style:normal;color:var(--ch-teal-deep)}
+.hero p{margin-top:7px;font-size:9.3px;line-height:1.5;color:#3f4543;max-width:6.4in}
+
+.secs{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;padding:2px .5in;min-height:0}
+.sec{display:grid;grid-template-columns:.42in minmax(0,1fr);column-gap:.14in}
+.num{font:800 30px/.9 var(--ch-display);color:var(--ch-ink)}
+.num small{display:block;font:700 6.5px/1.3 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--ch-teal-deep);margin-top:6px}
+.sh{font:700 13px/1.2 var(--ch-display);margin-bottom:7px;color:var(--ch-ink)}
+
+/* 1 · the system grid */
+.sys{display:grid;grid-template-columns:1.3in repeat(3,1.32in);gap:6px 12px;align-items:center}
+.sys .colh{font:700 6.5px var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--ch-teal-deep);text-align:center}
+.sys .colh b{display:block;font:700 9px var(--ch-display);letter-spacing:0;text-transform:none;color:var(--ch-ink);margin-top:1px}
+.kit{border:1px solid var(--line);border-radius:6px;padding:6px 7px;background:var(--tint)}
+.kit .k1{font:700 8.6px/1.15 var(--ch-display);color:var(--ch-ink)}
+.kit .k2{font:500 7.2px var(--body);color:var(--faint);margin-top:1px}
+.kit .sw{display:flex;gap:3px;margin-top:5px}
+.kit .sw i{width:13px;height:13px;border-radius:3px;border:1px solid rgba(0,0,0,.08)}
+.kit .k3{font:600 7.2px var(--body);color:var(--ink-2);margin-top:4px}
+canvas.th{width:100%;height:auto;aspect-ratio:1/1;border-radius:5px;display:block;box-shadow:0 1px 2px rgba(0,0,0,.08),0 4px 12px rgba(0,0,0,.08);background:#eee}
+
+/* 2 · the tool mock */
+.tool{display:grid;grid-template-columns:2.05in minmax(0,1fr);border:1px solid #d9dcdb;border-radius:8px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.05),0 10px 24px rgba(0,0,0,.07)}
+.tool .form{background:var(--tint);border-right:1px solid var(--line);padding:9px 10px}
+.tool .form b.t{display:block;font:700 8.5px var(--ch-display);margin-bottom:5px}
+.f{display:block;font:600 5.8px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin-top:5px}
+.f span{display:block;font:500 7.4px/15px var(--body);letter-spacing:0;text-transform:none;color:var(--ink);background:#fff;border:1px solid #dcdfde;border-radius:4px;padding:0 6px;margin-top:2px;height:16px;overflow:hidden;white-space:nowrap}
+.f .up{display:flex;align-items:center;gap:6px;height:auto;padding:4px 6px;line-height:1.2}
+.f .up img{width:22px;height:22px;object-fit:cover;border-radius:3px}
+.go{display:inline-block;margin-top:8px;font:700 7.4px var(--body);background:var(--ch-ink);color:#fff;border-radius:5px;padding:4px 10px}
+.tool .out{padding:9px 11px;display:flex;flex-direction:column}
+.tool .out .oh{display:flex;justify-content:space-between;align-items:baseline;font:700 8.5px var(--ch-display)}
+.tool .out .oh span{font:500 6.6px var(--body);color:var(--faint)}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:7px}
+.opt .act{display:flex;justify-content:space-between;margin-top:4px;font:600 6.4px var(--body);color:var(--ink-2)}
+.opt .act b{color:var(--ch-teal-deep)}
+.opt.on canvas{outline:2px solid var(--ch-teal);outline-offset:2px}
+.tnote{margin-top:6px;font-size:7.4px;line-height:1.45;color:var(--faint)}
+.tnote b{color:var(--ink-2)}
+
+/* 3 · plan */
+.rules{display:grid;grid-template-columns:repeat(4,1fr);gap:.1in}
+.rule{border-top:3px solid var(--ch-ink);padding:6px 0 0}
+.rule small{display:block;font:700 6.4px var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--ch-teal-deep)}
+.rule b{display:block;font:700 9.6px var(--ch-display);margin-top:1px}
+.rule span{display:block;font-size:8.1px;line-height:1.4;color:var(--ink-2);margin-top:2px}
+
+.terms{margin:0 .5in;display:grid;grid-template-columns:1fr auto;align-items:center;gap:18px;background:var(--ch-ink);color:#fff;padding:11px 16px;flex-shrink:0;border-radius:6px}
+.terms p{font-size:8.6px;line-height:1.5;color:var(--ch-soft)}
+.terms p b{color:#fff}
+.terms p + p{margin-top:4px}
+.terms .proof{color:#9a9a9a;font-size:7.9px}
+.terms .proof b{color:var(--ch-teal)}
+.terms .proof a{color:#fff}
+.rate{font:800 23px/1 var(--ch-display);white-space:nowrap;text-align:right;color:#fff}
+.rate small{display:block;font:600 7.2px/1.3 var(--body);color:var(--ch-teal);margin-top:4px}
+.foot{margin-top:7px;padding:6px .5in 8px;display:flex;justify-content:space-between;gap:12px;flex-shrink:0}
+.foot p{font-size:6.8px;color:var(--faint)}
+.foot a{font-weight:700;color:var(--ch-ink);text-decoration:none}
+
+/* Working prototype (screen only) */
+.try{width:calc(8.5in * 1.5);max-width:100%;margin:0 auto 60px;padding:0 16px}
+.try > div{background:#fff;border-radius:14px;padding:28px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.try h2{font:800 26px/1.1 var(--ch-display);letter-spacing:-.02em}
+.try .lede{font-size:15px;color:var(--ink-2);margin-top:6px;max-width:760px}
+.tgrid{display:grid;grid-template-columns:320px minmax(0,1fr);gap:28px;margin-top:22px;align-items:start}
+.ctl label{display:block;font:600 12px var(--body);color:var(--ink-2);margin-top:12px}
+.ctl input[type=text],.ctl select{display:block;width:100%;margin-top:4px;font:500 15px var(--body);padding:9px 11px;border:1px solid #cfd3d2;border-radius:8px;background:#fff;color:var(--ink)}
+.ctl .cols{display:flex;gap:10px;margin-top:4px}
+.ctl .cols label{margin:0;flex:1;font-size:11px}
+.ctl input[type=color]{display:block;width:100%;height:36px;border:1px solid #cfd3d2;border-radius:8px;padding:2px;background:#fff;margin-top:3px}
+.ctl .kits{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.ctl .kits button{font:600 13px var(--body);padding:8px 12px;border-radius:8px;border:1px solid #cfd3d2;background:#fff;cursor:pointer}
+.ctl .kits button.on{border-color:var(--ch-ink);background:var(--ch-ink);color:#fff}
+.ctl input[type=file]{display:block;margin-top:6px;font:500 13px var(--body);color:var(--ink-2)}
+.ctl input[type=file]::file-selector-button{font:600 13px var(--body);padding:8px 12px;margin-right:10px;border-radius:8px;border:1px solid var(--ch-ink);background:var(--ch-ink);color:#fff;cursor:pointer}
+.ctl select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,#555 50%),linear-gradient(135deg,#555 50%,transparent 50%);background-position:calc(100% - 18px) 55%,calc(100% - 13px) 55%;background-size:5px 5px;background-repeat:no-repeat}
+.touts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.touts figure canvas{width:100%;height:auto;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.touts figcaption{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font:600 13px var(--body)}
+.touts figcaption button{font:600 12px var(--body);padding:6px 10px;border-radius:7px;border:1px solid var(--ch-ink);background:var(--ch-ink);color:#fff;cursor:pointer}
+.try .credit{font-size:12px;color:var(--faint);margin-top:18px}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ch-ink);color:#fff;font-size:13px;padding:8px 14px;border-radius:8px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+
+@media screen and (min-width:769px){
+  .page{zoom:1.5;-moz-transform:scale(1.5);-moz-transform-origin:top center;box-shadow:0 1px 3px rgba(0,0,0,.08),0 20px 60px rgba(0,0,0,.08);flex-shrink:0}
+  @supports (-moz-appearance:none){.page{margin-bottom:50% !important}}
+}
+@media print{
+  body{background:#fff !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .no-print{display:none !important}
+  .wrap{display:block;padding:0}
+  .page{zoom:1 !important;box-shadow:none !important;width:8.5in !important;height:11in !important;page-break-inside:avoid}
+}
+@media screen and (max-width:768px){
+  html,body{max-width:100%;overflow-x:hidden;background:#fff}
+  .bar{padding:1rem}
+  .bar > div{flex-direction:column;align-items:stretch}
+  .bar .btn{flex:1 1 45%;text-align:center;font-size:13px}
+  .wrap{padding:0}
+  .page{width:100%;height:auto;overflow:visible}
+  .band{padding:14px 1.25rem;flex-wrap:wrap}
+  .band img{height:18px} .band .eye{font-size:10px} .band .for{font-size:11px}
+  .hero{padding:22px 1.25rem}
+  .hero h1{font-size:clamp(26px,7.6vw,34px)}
+  .hero p{font-size:15px}
+  .secs{padding:8px 1.25rem}
+  .sec{grid-template-columns:1fr;row-gap:8px;padding:18px 0}
+  .num{display:flex;align-items:baseline;gap:10px}
+  .num small{margin-top:0;font-size:10px}
+  .sh{font-size:18px}
+  .sys{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .opts{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .sys .corner{display:none}
+  .sys .colh{font-size:9px} .sys .colh b{font-size:12px}
+  .sys .kit{grid-column:1 / -1;display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px}
+  .kit .k1{font-size:14px} .kit .k2,.kit .k3{font-size:11px;margin:0} .kit .sw{margin:0}
+  .tool{grid-template-columns:1fr}
+  .tool .form{border-right:0;border-bottom:1px solid var(--line)}
+  .tool .form b.t,.tool .out .oh{font-size:14px} .tool .out .oh span{font-size:11px}
+  .f{font-size:9px} .f span{font-size:13px;height:28px;line-height:26px}
+  .f .up img{width:32px;height:32px}
+  .go{font-size:12px}
+  .opt .act{font-size:10px}
+  .tnote{font-size:12px}
+  .rules{grid-template-columns:1fr 1fr;gap:14px}
+  .rule small{font-size:10px} .rule b{font-size:15px} .rule span{font-size:14px}
+  .terms{margin:8px 1.25rem 0;grid-template-columns:1fr}
+  .terms p{font-size:14px} .terms .proof{font-size:13px}
+  .rate{text-align:left;font-size:30px} .rate small{font-size:11px}
+  .foot{padding:14px 1.25rem;flex-direction:column;gap:4px}
+  .foot p{font-size:11px}
+  .try{padding:0}
+  .try > div{border-radius:0;padding:22px 1.25rem}
+  .tgrid{grid-template-columns:1fr}
+  .touts{grid-template-columns:1fr;max-width:340px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none !important}}
+</style>
+</head>
+<body>
+
+<div class="src" aria-hidden="true">
+  <img id="ph-candles" src="/docs/seller-thumbnails/img/candles.jpg" alt="">
+  <img id="ph-camera" src="/docs/seller-thumbnails/img/camera.jpg" alt="">
+  <img id="ph-records" src="/docs/seller-thumbnails/img/records.jpg" alt="">
+</div>
+
+<nav aria-label="Document controls" class="bar no-print">
+  <div>
+    <span class="lab"><img src="/docs/seller-thumbnails/img/ch-wordmark.png" alt="Chris Hornak" width="600" height="124">Thumbnail system concept</span>
+    <div class="btns">
+      <a class="btn" href="#try">Try the prototype</a>
+      <button type="button" class="btn" id="shareBtn">Share</button>
+      <button type="button" class="btn primary" onclick="window.print()">Print / Save PDF</button>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+  <article class="page">
+
+    <header class="band">
+      <img src="/docs/seller-thumbnails/img/ch-wordmark.png" alt="Chris Hornak" width="600" height="124">
+      <div class="r"><p class="eye">Branding + thumbnail automation &middot; Concept</p><p class="for">For Adam Lederer &middot; Prepared by Chris Hornak &middot; Dec 9, 2026</p></div>
+    </header>
+
+    <div class="hero">
+      <h1>One system. <em>Every seller&rsquo;s show looks like their own brand.</em></h1>
+      <p>Here is the system I would build: three thumbnail templates that take on each seller&rsquo;s logo, colors and fonts, and a simple tool where a seller types the show details, adds a product photo and picks from several options. Every thumbnail on this page is drawn by a working prototype of that tool, for three sample sellers.</p>
+    </div>
+
+    <div class="secs">
+
+      <section class="sec" aria-labelledby="s1">
+        <p class="num">1<small>System</small></p>
+        <div>
+          <h2 class="sh" id="s1">Three templates, any brand</h2>
+          <div class="sys" id="sys">
+            <span class="corner"></span>
+            <p class="colh">Template A<b>Spotlight</b></p>
+            <p class="colh">Template B<b>Split</b></p>
+            <p class="colh">Template C<b>Card</b></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec" aria-labelledby="s2">
+        <p class="num">2<small>Tool</small></p>
+        <div>
+          <h2 class="sh" id="s2">The seller fills in four things. The tool does the design.</h2>
+          <div class="tool">
+            <div class="form">
+              <b class="t">New show thumbnail</b>
+              <label class="f">Show title<span>Film Camera Friday</span></label>
+              <label class="f">Date and time<span>Fri &middot; Dec 12 &middot; 8 PM ET</span></label>
+              <label class="f">Product photo<span class="up"><img src="/docs/seller-thumbnails/img/camera.jpg" alt="">camera.jpg</span></label>
+              <label class="f">Brand kit<span>Second Shutter (saved)</span></label>
+              <span class="go">Make thumbnails</span>
+            </div>
+            <div class="out">
+              <p class="oh">Pick one <span>3 options from your brand kit</span></p>
+              <div class="opts" id="opts"></div>
+              <p class="tnote"><b>Saved once:</b> the brand kit is stored, so a seller can make the next show&rsquo;s thumbnail quickly. Sizes for each platform are set in week one.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec" aria-labelledby="s3">
+        <p class="num">3<small>Plan</small></p>
+        <div>
+          <h2 class="sh" id="s3">One month, from direction to rollout</h2>
+          <div class="rules">
+            <div class="rule"><small>Week 1</small><b>Direction</b><span>Brand kit rules: logo, 2 colors, a font pair. Safe zones for each platform crop.</span></div>
+            <div class="rule"><small>Week 2</small><b>Templates</b><span>3 to 5 templates, tested on real products and long titles.</span></div>
+            <div class="rule"><small>Week 3</small><b>Tool</b><span>Show details and photo in, several on-brand options out, ready to download.</span></div>
+            <div class="rule"><small>Week 4</small><b>Test + rollout</b><span>5 sellers try it, I fix what trips them up, plus a one-page how-to.</span></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="terms">
+      <div>
+        <p><b>Creative direction, the template system, the seller tool, testing and rollout.</b> I design and build, so the system and the tool come from one person.</p>
+        <p class="proof"><b>A free tool I built and run:</b> <a href="https://chrishornak.com/audit">chrishornak.com/audit</a> &middot; <b>Working prototype:</b> chrishornak.com/docs/seller-thumbnails</p>
+      </div>
+      <div class="rate">$5,000<small>one-time, 1 month</small></div>
+    </div>
+
+    <footer class="foot">
+      <p>Prepared by Chris Hornak for Adam Lederer, from the Contra post &ldquo;Designer / Creative Technologist &mdash; Branding &amp; Thumbnail Automation&rdquo;. Sample sellers are made up. Photos: Unsplash.</p>
+      <p><a href="https://chrishornak.com/hire">chrishornak.com/hire</a></p>
+    </footer>
+  </article>
+</main>
+
+<section class="try no-print" id="try" aria-labelledby="tryh">
+  <div>
+    <h2 id="tryh">Try the prototype</h2>
+    <p class="lede">Pick a sample seller or set your own colors, type a show title, add a product photo. Three on-brand thumbnails update as you type. Download any of them as a PNG.</p>
+    <div class="tgrid">
+      <div class="ctl">
+        <label>Start from a sample seller</label>
+        <div class="kits" id="kits"></div>
+        <label for="i-shop">Shop name</label><input type="text" id="i-shop">
+        <label for="i-title">Show title</label><input type="text" id="i-title">
+        <label for="i-when">Date and time</label><input type="text" id="i-when">
+        <label>Brand colors</label>
+        <div class="cols">
+          <label>Panel<input type="color" id="i-panel"></label>
+          <label>Text<input type="color" id="i-ink"></label>
+          <label>Accent<input type="color" id="i-chip"></label>
+        </div>
+        <label for="i-font">Headline font</label>
+        <select id="i-font"><option>Fraunces</option><option>Space Grotesk</option><option>Anton</option><option>Inter</option></select>
+        <label for="i-photo">Product photo</label><input type="file" id="i-photo" accept="image/*">
+      </div>
+      <div class="touts" id="touts"></div>
+    </div>
+    <p class="credit">Sample photos from Unsplash: candles by <a href="https://unsplash.com/@candlesbyluma?utm_source=chrishornak&amp;utm_medium=referral">Luma Candles</a>, camera by <a href="https://unsplash.com/@constantinevdokimov?utm_source=chrishornak&amp;utm_medium=referral">Konstantin Evdokimov</a>, records by <a href="https://unsplash.com/@ekrull?utm_source=chrishornak&amp;utm_medium=referral">Eric Krull</a>, on <a href="https://unsplash.com/?utm_source=chrishornak&amp;utm_medium=referral">Unsplash</a>. Your photo stays in your browser.</p>
+  </div>
+</section>
+
+<div class="toast no-print" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function () {
+  var KITS = {
+    candles: { shop: 'Wick & Hollow', kind: 'Hand-poured candles', title: 'Winter Scents Drop', when: 'Thu · Dec 11 · 7 PM ET', panel: '#f3ece2', ink: '#2a2019', chip: '#b8612f', chipInk: '#ffffff', dark: '#2a2019', font: 'Fraunces', weight: 600, photo: 'ph-candles' },
+    camera:  { shop: 'Second Shutter', kind: 'Vintage film cameras', title: 'Film Camera Friday', when: 'Fri · Dec 12 · 8 PM ET', panel: '#0f2230', ink: '#f4f1ea', chip: '#f2b544', chipInk: '#0f2230', dark: '#0f2230', font: 'Space Grotesk', weight: 700, photo: 'ph-camera' },
+    records: { shop: 'Crate Diggers Club', kind: 'Used records', title: '$1 Starts: 90s Soul', when: 'Sun · Dec 14 · 6 PM ET', panel: '#ff5a36', ink: '#161616', chip: '#161616', chipInk: '#fff3e0', dark: '#161616', font: 'Anton', weight: 400, photo: 'ph-records' }
+  };
+  var S = 1080;
+
+  function fontStr(k, px) { return (k.weight || 700) + ' ' + px + 'px "' + k.font + '"'; }
+  function wrap(ctx, text, maxW, maxLines) {
+    var words = String(text).split(/\s+/), lines = [], cur = '';
+    for (var i = 0; i < words.length; i++) {
+      var test = cur ? cur + ' ' + words[i] : words[i];
+      if (ctx.measureText(test).width > maxW && cur) { lines.push(cur); cur = words[i]; } else cur = test;
+    }
+    if (cur) lines.push(cur);
+    return lines.length <= maxLines ? lines : null;
+  }
+  // Largest font size (down to min) where the title fits in maxLines.
+  function fit(ctx, k, text, maxW, maxLines, start, min) {
+    for (var px = start; px >= min; px -= 4) { ctx.font = fontStr(k, px); var l = wrap(ctx, text, maxW, maxLines); if (l) return { px: px, lines: l }; }
+    ctx.font = fontStr(k, min); return { px: min, lines: wrap(ctx, text, maxW, 99) || [text] };
+  }
+  function cover(ctx, img, x, y, w, h) {
+    if (!img || !img.naturalWidth) { ctx.fillStyle = '#ccc'; ctx.fillRect(x, y, w, h); return; }
+    var r = Math.max(w / img.naturalWidth, h / img.naturalHeight), iw = img.naturalWidth * r, ih = img.naturalHeight * r;
+    ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip(); ctx.drawImage(img, x + (w - iw) / 2, y + (h - ih) / 2, iw, ih); ctx.restore();
+  }
+  function rr(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+  function chip(ctx, k, text, x, y, px, align) {
+    ctx.font = '800 ' + px + 'px Inter'; var w = ctx.measureText(text).width + px * 1.3, h = px * 1.9;
+    if (align === 'right') x -= w;
+    ctx.fillStyle = k.chip; rr(ctx, x, y, w, h, h / 2); ctx.fill();
+    ctx.fillStyle = k.chipInk; ctx.textBaseline = 'middle'; ctx.fillText(text, x + px * .65, y + h / 2 + 1); ctx.textBaseline = 'alphabetic';
+    return w;
+  }
+  function liveDot(ctx, k, x, y) {
+    ctx.font = '800 30px Inter'; var t = 'LIVE', w = ctx.measureText(t).width + 70;
+    ctx.fillStyle = 'rgba(0,0,0,.55)'; rr(ctx, x - w, y, w, 56, 28); ctx.fill();
+    ctx.fillStyle = '#ff3b3b'; ctx.beginPath(); ctx.arc(x - w + 30, y + 28, 10, 0, 7); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.textBaseline = 'middle'; ctx.fillText(t, x - w + 50, y + 29); ctx.textBaseline = 'alphabetic';
+  }
+
+  var T = {
+    // A · Spotlight: full-bleed product, title on a brand-color fade.
+    A: function (ctx, k, img) {
+      cover(ctx, img, 0, 0, S, S);
+      var g = ctx.createLinearGradient(0, S * .38, 0, S);
+      g.addColorStop(0, hexA(k.dark, 0)); g.addColorStop(.55, hexA(k.dark, .82)); g.addColorStop(1, hexA(k.dark, .96));
+      ctx.fillStyle = g; ctx.fillRect(0, 0, S, S);
+      chip(ctx, k, k.shop.toUpperCase(), 64, 60, 30);
+      liveDot(ctx, k, S - 64, 60);
+      var f = fit(ctx, k, k.title, S - 128, 2, 124, 64);
+      ctx.fillStyle = '#ffffff'; ctx.font = fontStr(k, f.px);
+      var y = S - 158 - (f.lines.length - 1) * f.px * 1.02;
+      f.lines.forEach(function (l, i) { ctx.fillText(l, 64, y + i * f.px * 1.02); });
+      chip(ctx, { chip: k.chip === k.dark ? '#ffffff' : k.chip, chipInk: k.chip === k.dark ? k.dark : k.chipInk }, k.when.toUpperCase(), 64, S - 118, 32);
+    },
+    // B · Split: brand panel with the title, product on the right.
+    B: function (ctx, k, img) {
+      var px = Math.round(S * .5);
+      ctx.fillStyle = k.panel; ctx.fillRect(0, 0, px, S);
+      cover(ctx, img, px, 0, S - px, S);
+      ctx.fillStyle = k.chip; ctx.fillRect(px - 12, 0, 12, S);
+      ctx.fillStyle = k.ink; ctx.font = '700 28px Inter'; ctx.fillText(k.shop.toUpperCase(), 60, 104);
+      ctx.fillStyle = hexA(k.ink, .35); ctx.fillRect(60, 130, 70, 5);
+      var f = fit(ctx, k, k.title, px - 120, 3, 116, 56);
+      ctx.fillStyle = k.ink; ctx.font = fontStr(k, f.px);
+      f.lines.forEach(function (l, i) { ctx.fillText(l, 60, 240 + f.px * .7 + i * f.px * 1.04); });
+      var parts = k.when.split('·').map(function (s) { return s.trim(); });
+      ctx.fillStyle = k.ink; ctx.font = '800 30px Inter'; ctx.fillText('GOING LIVE', 60, S - 200);
+      chip(ctx, k, parts.join('  ·  ').toUpperCase(), 60, S - 170, 30);
+    },
+    // C · Card: product as a tilted card on the brand color, big time badge.
+    C: function (ctx, k, img) {
+      ctx.fillStyle = k.panel; ctx.fillRect(0, 0, S, S);
+      ctx.fillStyle = hexA(k.ink, .06);
+      for (var i = -S; i < S * 2; i += 54) { ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i + S, S); ctx.lineTo(i + S + 18, S); ctx.lineTo(i + 18, 0); ctx.fill(); }
+      var f = fit(ctx, k, k.title, S - 140, 2, 104, 56);
+      ctx.fillStyle = k.ink; ctx.font = fontStr(k, f.px); ctx.textAlign = 'center';
+      f.lines.forEach(function (l, i) { ctx.fillText(l, S / 2, 70 + f.px * .85 + i * f.px * 1.02); });
+      ctx.textAlign = 'left';
+      var top = 70 + f.px * 1.02 * f.lines.length + 30, cw = 620, ch = S - top - 140;
+      ctx.save(); ctx.translate(S / 2, top + ch / 2); ctx.rotate(-.045);
+      ctx.shadowColor = 'rgba(0,0,0,.28)'; ctx.shadowBlur = 40; ctx.shadowOffsetY = 18;
+      ctx.fillStyle = '#ffffff'; rr(ctx, -cw / 2 - 16, -ch / 2 - 16, cw + 32, ch + 32, 26); ctx.fill();
+      ctx.shadowColor = 'transparent';
+      rr(ctx, -cw / 2, -ch / 2, cw, ch, 16); ctx.save(); ctx.clip(); cover(ctx, img, -cw / 2, -ch / 2, cw, ch); ctx.restore();
+      ctx.restore();
+      var bx = S - 190, by = S - 210, r = 132;
+      ctx.fillStyle = k.chip; ctx.beginPath(); ctx.arc(bx, by, r, 0, 7); ctx.fill();
+      ctx.fillStyle = k.chipInk; ctx.textAlign = 'center';
+      var p = k.when.split('·').map(function (s) { return s.trim(); });
+      ctx.font = '800 30px Inter'; ctx.fillText('LIVE', bx, by - 48);
+      ctx.font = '800 40px Inter'; ctx.fillText((p[1] || '').toUpperCase(), bx, by + 4);
+      ctx.font = '700 30px Inter'; ctx.fillText((p[2] || p[0] || '').toUpperCase(), bx, by + 50);
+      ctx.textAlign = 'left';
+      chip(ctx, k, k.shop.toUpperCase(), 56, S - 112, 34);
+    }
+  };
+  function hexA(hex, a) { var h = hex.replace('#', ''); var n = parseInt(h.length === 3 ? h.replace(/./g, '$&$&') : h, 16); return 'rgba(' + (n >> 16 & 255) + ',' + (n >> 8 & 255) + ',' + (n & 255) + ',' + a + ')'; }
+  function draw(canvas, tpl, k, img) {
+    canvas.width = S; canvas.height = S; var ctx = canvas.getContext('2d');
+    ctx.clearRect(0, 0, S, S); T[tpl](ctx, k, img);
+  }
+  function el(tag, cls) { var e = document.createElement(tag); if (cls) e.className = cls; return e; }
+  function img(k) { return document.getElementById(k.photo); }
+  var NAMES = { A: 'Spotlight', B: 'Split', C: 'Card' };
+
+  function buildPage() {
+    var sys = document.getElementById('sys');
+    Object.keys(KITS).forEach(function (key) {
+      var k = KITS[key], kit = el('div', 'kit');
+      kit.innerHTML = '<p class="k1"></p><p class="k2"></p><div class="sw"><i></i><i></i><i></i></div><p class="k3"></p>';
+      kit.querySelector('.k1').textContent = k.shop;
+      kit.querySelector('.k2').textContent = k.kind;
+      var sw = kit.querySelectorAll('.sw i'); sw[0].style.background = k.panel; sw[1].style.background = k.ink; sw[2].style.background = k.chip;
+      kit.querySelector('.k3').textContent = 'Font: ' + k.font;
+      sys.appendChild(kit);
+      ['A', 'B', 'C'].forEach(function (t) {
+        var c = el('canvas', 'th'); c.setAttribute('role', 'img');
+        c.setAttribute('aria-label', 'Template ' + NAMES[t] + ' for ' + k.shop + ': ' + k.title);
+        sys.appendChild(c); draw(c, t, k, img(k));
+      });
+    });
+    var opts = document.getElementById('opts');
+    ['A', 'B', 'C'].forEach(function (t, i) {
+      var f = el('figure', 'opt' + (i === 1 ? ' on' : '')), c = el('canvas', 'th');
+      c.setAttribute('role', 'img'); c.setAttribute('aria-label', 'Option ' + (i + 1) + ', ' + NAMES[t]);
+      var a = el('p', 'act'); a.innerHTML = '<span>Option ' + (i + 1) + '</span><b>' + (i === 1 ? 'Picked' : 'Use this') + '</b>';
+      f.appendChild(c); f.appendChild(a); opts.appendChild(f); draw(c, t, KITS.camera, img(KITS.camera));
+    });
+  }
+
+  // Working prototype
+  var cur = {}, userImg = null;
+  function ids(n) { return document.getElementById(n); }
+  function loadKit(key) {
+    var k = KITS[key]; cur = Object.assign({}, k); cur.key = key; userImg = null;
+    ids('i-shop').value = k.shop; ids('i-title').value = k.title; ids('i-when').value = k.when;
+    ids('i-panel').value = k.panel; ids('i-ink').value = k.ink; ids('i-chip').value = k.chip; ids('i-font').value = k.font;
+    ids('i-photo').value = '';
+    document.querySelectorAll('#kits button').forEach(function (b) { b.classList.toggle('on', b.dataset.k === key); });
+    renderTry();
+  }
+  function readForm() {
+    cur.shop = ids('i-shop').value || ' '; cur.title = ids('i-title').value || ' '; cur.when = ids('i-when').value || ' ';
+    cur.panel = ids('i-panel').value; cur.ink = ids('i-ink').value; cur.chip = ids('i-chip').value;
+    var hex = cur.chip.replace('#', ''), n = parseInt(hex, 16), lum = (0.299 * (n >> 16 & 255) + 0.587 * (n >> 8 & 255) + 0.114 * (n & 255)) / 255;
+    cur.chipInk = lum > .6 ? '#161616' : '#ffffff';
+    var pn = parseInt(cur.panel.replace('#', ''), 16), pl = (0.299 * (pn >> 16 & 255) + 0.587 * (pn >> 8 & 255) + 0.114 * (pn & 255)) / 255;
+    cur.dark = pl < .5 ? cur.panel : cur.ink;
+    cur.font = ids('i-font').value; cur.weight = { 'Fraunces': 600, 'Space Grotesk': 700, 'Anton': 400, 'Inter': 800 }[cur.font];
+  }
+  function renderTry() {
+    readForm();
+    var im = userImg || img(cur);
+    document.querySelectorAll('#touts canvas').forEach(function (c) { draw(c, c.dataset.t, cur, im); });
+  }
+  function buildTry() {
+    var kits = ids('kits');
+    Object.keys(KITS).forEach(function (key) {
+      var b = el('button'); b.type = 'button'; b.dataset.k = key; b.textContent = KITS[key].shop;
+      b.addEventListener('click', function () { loadKit(key); }); kits.appendChild(b);
+    });
+    var outs = ids('touts');
+    ['A', 'B', 'C'].forEach(function (t) {
+      var f = el('figure'), c = el('canvas'); c.dataset.t = t; c.setAttribute('role', 'img'); c.setAttribute('aria-label', 'Template ' + NAMES[t]);
+      var cap = el('figcaption'); cap.innerHTML = '<span>' + NAMES[t] + '</span>';
+      var b = el('button'); b.type = 'button'; b.textContent = 'Download PNG';
+      b.addEventListener('click', function () {
+        try { var a = document.createElement('a'); a.download = (cur.shop + '-' + NAMES[t]).toLowerCase().replace(/[^a-z0-9]+/g, '-') + '.png'; a.href = c.toDataURL('image/png'); a.click(); }
+        catch (e) { show('Download works on the live page'); }
+      });
+      cap.appendChild(b); f.appendChild(c); f.appendChild(cap); outs.appendChild(f);
+    });
+    ['i-shop', 'i-title', 'i-when', 'i-panel', 'i-ink', 'i-chip', 'i-font'].forEach(function (n) { ids(n).addEventListener('input', renderTry); });
+    ids('i-photo').addEventListener('change', function (e) {
+      var file = e.target.files && e.target.files[0]; if (!file) return;
+      var im = new Image(); im.onload = function () { userImg = im; renderTry(); }; im.src = URL.createObjectURL(file);
+    });
+    loadKit('camera');
+  }
+
+  var t = document.getElementById('toast');
+  function show(msg) { t.textContent = msg; t.classList.add('show'); setTimeout(function () { t.classList.remove('show'); }, 2200); }
+  document.getElementById('shareBtn').addEventListener('click', function () {
+    var url = location.href.split('#')[0];
+    if (navigator.share) { navigator.share({ title: document.title, url: url }).catch(function () {}); }
+    else if (navigator.clipboard) { navigator.clipboard.writeText(url).then(function () { show('Link copied'); }, function () { show(url); }); }
+    else { show(url); }
+  });
+
+  function imgsReady() {
+    return Promise.all([].map.call(document.querySelectorAll('.src img'), function (im) {
+      return im.complete && im.naturalWidth ? 1 : new Promise(function (r) { im.onload = im.onerror = r; });
+    }));
+  }
+  var fonts = ['600 40px Fraunces', '700 40px "Space Grotesk"', '400 40px Anton', '800 40px Inter', '700 40px Inter'];
+  Promise.all([imgsReady(), Promise.all(fonts.map(function (f) { return document.fonts.load(f); }))]).then(function () {
+    buildPage(); buildTry(); document.documentElement.dataset.ready = '1';
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Squarespace Redesign Concept for Banna Tesfay</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="A Squarespace redesign concept for Banna Tesfay: the home page, a new Speaking page for keynote season, and two fixes for the live site. Prepared by Chris Hornak.">
+<meta property="og:title" content="Your site, ready for keynote season: redesign concept by Chris Hornak">
+<meta property="og:description" content="Home, a new Speaking page, and two day-one fixes. One page.">
+<meta property="og:image" content="https://chrishornak.com/docs/banna/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://chrishornak.com/docs/banna">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@62..125,800..900&family=Manrope:wght@400;500;700;800&display=swap">
+<style>
+/* One US-letter page. Chris Hornak's brand on the frame (dark band, teal, Sora/Inter, rate block).
+   Inside the mockups: Banna's own look from bannatesfay.com (black, purple, red-orange, lime, Manrope,
+   her logo, scribbles and project photos). Archivo condensed stands in for her display face. */
+:root{
+  color-scheme: light only;
+  --ch-ink:#0a0a0a; --ch-teal:#2dd4a8; --ch-teal-deep:#0f7a5f; --ch-soft:#c9c9c9;
+  --ink:#141716; --ink-2:#555b59; --faint:#8a8f8d; --line:#e4e6e5; --tint:#f5f6f5;
+  --ch-display:"Sora", "Arial Black", Arial, sans-serif;
+  --body:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* Banna */
+  --b-black:#000; --b-purple:#6538fa; --b-red:#ff3705; --b-lime:#b3ff57; --b-white:#fff;
+  --b-sans:"Manrope", Arial, sans-serif;
+  --b-disp:"Archivo", "Arial Black", sans-serif;
+}
+*{box-sizing:border-box}
+body{font-family:var(--body);line-height:1.45;color:var(--ink);margin:0;background:#e6e8e7}
+p,ul,ol,h1,h2,h3,h4,figure{margin:0}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+@page{size:letter;margin:0}
+
+.bar{width:calc(8.5in * 1.5);max-width:100%;margin:0 auto;padding:24px 16px}
+.bar > div{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--ch-ink);padding:14px 20px;border-radius:14px}
+.bar .lab{display:flex;align-items:center;gap:12px;font:600 12px var(--body);color:var(--ch-soft);letter-spacing:.06em;text-transform:uppercase}
+.bar .lab img{height:18px;width:auto}
+.bar .btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{font:600 14px var(--body);padding:10px 18px;border-radius:10px;border:1px solid #2c2c2c;background:#141414;color:#f0f0f0;cursor:pointer;text-decoration:none}
+.btn:hover{border-color:#616161}
+.btn.primary{background:var(--ch-teal);border-color:var(--ch-teal);color:var(--ch-ink)}
+.btn:focus-visible{outline:2px solid var(--ch-teal);outline-offset:2px}
+
+.wrap{display:flex;justify-content:center;padding-bottom:50px;overflow-x:auto}
+.page{background:#fff;width:8.5in;height:11in;display:flex;flex-direction:column;overflow:hidden;position:relative}
+
+.band{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px .5in;background:var(--ch-ink);color:#fff;flex-shrink:0}
+.band img{height:13px;width:auto}
+.band .r{text-align:right}
+.band .eye{font:700 6.5px var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--ch-teal)}
+.band .for{font:500 7.5px var(--body);color:var(--ch-soft);margin-top:2px}
+
+.hero{padding:16px .5in 14px;border-bottom:1px solid var(--line);flex-shrink:0}
+.hero h1{font:800 25px/1.08 var(--ch-display);letter-spacing:-.02em;color:var(--ch-ink);text-wrap:balance}
+.hero h1 em{font-style:normal;color:var(--b-purple)}
+.hero p{margin-top:7px;font-size:9.3px;line-height:1.5;color:#3f4543;max-width:6.5in}
+
+.secs{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;padding:2px .5in;min-height:0}
+.sec{display:grid;grid-template-columns:.42in minmax(0,1fr);column-gap:.14in}
+.num{font:800 30px/.9 var(--ch-display);color:var(--ch-ink)}
+.num small{display:block;font:700 6.5px/1.3 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--ch-teal-deep);margin-top:6px}
+.sh{font:700 13px/1.2 var(--ch-display);margin-bottom:7px;color:var(--ch-ink)}
+.cap{display:flex;justify-content:space-between;align-items:baseline;gap:6px;margin-bottom:5px}
+.cap b{font:700 8.5px var(--ch-display);color:var(--ch-ink)}
+.cap span{font:600 6.5px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--ch-teal-deep);white-space:nowrap}
+
+.row{display:grid;grid-template-columns:minmax(0,1fr) 1.62in;gap:.2in;align-items:start}
+.browser{border:1px solid #cfcfcf;border-radius:7px;overflow:hidden;background:var(--b-black);box-shadow:0 1px 2px rgba(0,0,0,.06),0 10px 24px rgba(0,0,0,.1)}
+.chrome{display:flex;align-items:center;gap:4px;padding:5px 7px;background:#ececec;border-bottom:1px solid #d6d6d6}
+.chrome i{width:5px;height:5px;border-radius:50%;background:#c9c9c9}
+.chrome b{flex:1;height:9px;margin-left:8px;border-radius:4px;background:#fafafa;font:500 5.4px/9px var(--body);color:#777;padding-left:6px}
+
+/* Banna home (desktop) */
+.bsite{color:#fff;font-family:var(--b-sans);padding:9px 12px 11px;position:relative;overflow:hidden}
+.bnav{display:flex;justify-content:space-between;align-items:center}
+.bnav img{height:18px;width:auto}
+.bnav ul{display:flex;gap:11px;list-style:none;padding:0;font:700 6.8px var(--b-sans);color:#d9d0ff}
+.bnav ul li.new{color:var(--b-lime)}
+.bnav .cta{font:800 6px var(--b-sans);background:var(--b-purple);color:var(--b-lime);padding:4px 7px;border-radius:4px;letter-spacing:.04em}
+.bhero{display:grid;grid-template-columns:1.2fr 1fr;gap:10px;margin-top:9px;align-items:end;position:relative}
+.bhero h3{font:900 42px/.86 var(--b-disp);font-stretch:72%;letter-spacing:-.01em;text-transform:lowercase}
+.bhero h3 span{color:var(--b-lime);display:block}
+.bhero .sub{font:500 6.2px/1.5 var(--b-sans);color:#d6d6d6;margin-top:6px;max-width:2.1in}
+.bhero .pic{position:relative;height:1.42in;border-radius:6px;overflow:hidden;background:var(--b-red)}
+.bhero .pic img{width:100%;height:100%;object-fit:cover}
+.bhero .pic img.scrib{position:absolute;height:auto;object-fit:contain;width:.5in;right:-4px;top:-8px;transform:rotate(8deg)}
+.stage{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:9px;background:var(--b-purple);border-radius:5px;padding:6px 8px}
+.stage .l{display:flex;align-items:center;gap:7px}
+.stage .tag{font:800 5.4px var(--b-sans);letter-spacing:.12em;text-transform:uppercase;background:var(--b-lime);color:#000;padding:2px 5px;border-radius:3px}
+.stage b{font:800 8.4px var(--b-sans)}
+.stage .go{font:700 6px var(--b-sans);color:var(--b-lime)}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:7px;background:var(--b-red);padding:6px;border-radius:5px}
+.tiles figure{background:#000;border-radius:3px;overflow:hidden}
+.tiles img{width:100%;height:.72in;object-fit:cover}
+.tiles figcaption{font:800 6.2px/1.2 var(--b-sans);color:var(--b-red);padding:3px 4px 4px}
+
+/* Phone: Speaking page */
+.phone{background:#1b1b1b;border-radius:20px;padding:6px;box-shadow:0 10px 24px rgba(0,0,0,.2)}
+.phone .scr{background:#000;border-radius:15px;overflow:hidden;height:3.82in;padding:12px 9px 9px;color:#fff;font-family:var(--b-sans);display:flex;flex-direction:column}
+.pn{display:flex;justify-content:space-between;align-items:center}
+.pn img{height:10px;width:auto}
+.pn span{font:700 5.6px var(--b-sans);color:#b9a8ff}
+.phone h4{font:900 25px/.85 var(--b-disp);font-stretch:72%;text-transform:lowercase;margin-top:9px}
+.phone h4 span{color:var(--b-lime)}
+.sp-pic{display:grid;grid-template-columns:.62in 1fr;gap:6px;margin-top:7px;align-items:end}
+.sp-pic img{width:100%;height:.96in;object-fit:cover;border-radius:5px}
+.sp-pic p{font:600 6.6px/1.4 var(--b-sans);color:#e6e6e6}
+.talks{margin-top:7px;border-top:1px solid #2a2a2a}
+.talks li{list-style:none;display:flex;justify-content:space-between;gap:4px;padding:4px 0;border-bottom:1px solid #2a2a2a;font:700 6.2px/1.25 var(--b-sans)}
+.talks li small{font:600 5.8px var(--b-sans);color:#c4c4c4;white-space:nowrap}
+.talks{padding:0;margin-bottom:0}
+.kitrow{display:flex;gap:4px;margin-top:6px}
+.kitrow span{flex:1;font:700 5.2px var(--b-sans);text-align:center;border:1px solid #3a3a3a;border-radius:3px;padding:3px 0;color:#ddd}
+.nextup{margin-top:7px;background:#141414;border:1px solid #2a2a2a;border-radius:5px;padding:5px 6px}
+.nextup small{display:block;font:800 5.2px var(--b-sans);letter-spacing:.12em;text-transform:uppercase;color:var(--b-lime)}
+.nextup b{display:block;font:800 7.4px/1.25 var(--b-sans);margin-top:2px}
+.nextup span{display:block;font:500 5.8px var(--b-sans);color:#bdbdbd;margin-top:1px}
+.book{margin-top:auto;font:800 6.6px var(--b-sans);background:var(--b-purple);color:var(--b-lime);text-align:center;border-radius:5px;padding:6px 0;letter-spacing:.03em}
+
+.flow{display:flex;align-items:center;gap:6px;margin-top:8px;font:600 7.3px var(--body);color:var(--ink-2);flex-wrap:wrap}
+.flow b{font:700 7.3px var(--body);color:var(--ink);background:var(--tint);border:1px solid var(--line);border-radius:99px;padding:2px 8px}
+.flow i{font-style:normal;color:var(--faint)}
+
+/* Fixes */
+.fixes{display:grid;grid-template-columns:1fr 1fr;gap:.18in}
+.fix{border:1px solid var(--line);border-radius:7px;padding:8px 10px;background:#fff}
+.fix .k{font:700 6.4px var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--ch-teal-deep)}
+.fix b{display:block;font:700 9.6px/1.25 var(--ch-display);margin-top:2px}
+.fix q{display:block;margin-top:5px;font:500 7.6px/1.45 var(--body);color:#5a5f5d;background:var(--tint);border-left:3px solid var(--b-red);padding:4px 7px;quotes:"\201C" "\201D"}
+.fix p{font-size:7.9px;line-height:1.45;color:var(--ink-2);margin-top:5px}
+.fix p s{color:#a33}
+.fix p ins{text-decoration:none;color:var(--ch-teal-deep);font-weight:700}
+
+.rules{display:grid;grid-template-columns:repeat(4,1fr);gap:.1in}
+.rule{border-top:3px solid var(--ch-ink);padding:6px 0 0}
+.rule small{display:block;font:700 6.4px var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--ch-teal-deep)}
+.rule b{display:block;font:700 9.6px var(--ch-display);margin-top:1px}
+.rule span{display:block;font-size:8.1px;line-height:1.4;color:var(--ink-2);margin-top:2px}
+
+.terms{margin:0 .5in;display:grid;grid-template-columns:1fr auto;align-items:center;gap:18px;background:var(--ch-ink);color:#fff;padding:11px 16px;flex-shrink:0;border-radius:6px}
+.terms p{font-size:8.6px;line-height:1.5;color:var(--ch-soft)}
+.terms p b{color:#fff}
+.terms p + p{margin-top:4px}
+.terms .proof{color:#9a9a9a;font-size:7.9px}
+.terms .proof b{color:var(--ch-teal)}
+.terms .proof a{color:#fff}
+.rate{font:800 23px/1 var(--ch-display);white-space:nowrap;text-align:right;color:#fff}
+.rate small{display:block;font:600 7.2px/1.3 var(--body);color:var(--ch-teal);margin-top:4px}
+.foot{margin-top:7px;padding:6px .5in 8px;display:flex;justify-content:space-between;gap:12px;flex-shrink:0}
+.foot p{font-size:6.8px;color:var(--faint)}
+.foot a{font-weight:700;color:var(--ch-ink);text-decoration:none}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ch-ink);color:#fff;font-size:13px;padding:8px 14px;border-radius:8px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+
+@media screen and (min-width:769px){
+  .page{zoom:1.5;-moz-transform:scale(1.5);-moz-transform-origin:top center;box-shadow:0 1px 3px rgba(0,0,0,.08),0 20px 60px rgba(0,0,0,.08);flex-shrink:0}
+  @supports (-moz-appearance:none){.page{margin-bottom:50% !important}}
+}
+@media print{
+  body{background:#fff !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .no-print{display:none !important}
+  .wrap{display:block;padding:0}
+  .page{zoom:1 !important;box-shadow:none !important;width:8.5in !important;height:11in !important;page-break-inside:avoid}
+}
+@media screen and (max-width:768px){
+  html,body{max-width:100%;overflow-x:hidden;background:#fff}
+  .bar{padding:1rem}
+  .bar > div{flex-direction:column;align-items:stretch}
+  .bar .btn{flex:1 1 45%;text-align:center;font-size:13px}
+  .wrap{padding:0}
+  .page{width:100%;height:auto;overflow:visible}
+  .band{padding:14px 1.25rem;flex-wrap:wrap}
+  .band img{height:18px} .band .eye{font-size:10px} .band .for{font-size:11px}
+  .hero{padding:22px 1.25rem}
+  .hero h1{font-size:clamp(26px,7.6vw,34px)}
+  .hero p{font-size:15px}
+  .secs{padding:8px 1.25rem}
+  .sec{grid-template-columns:1fr;row-gap:8px;padding:18px 0}
+  .num{display:flex;align-items:baseline;gap:10px}
+  .num small{margin-top:0;font-size:10px}
+  .sh{font-size:18px}
+  .cap b{font-size:13px} .cap span{font-size:10px}
+  .row{grid-template-columns:1fr;gap:26px}
+  .row > figure:last-child{max-width:250px;width:100%;margin:0 auto}
+  .chrome b{font-size:8px;height:14px;line-height:14px}
+  .bnav img{height:20px} .bnav ul{font-size:9px;gap:9px} .bnav .cta{font-size:8px}
+  .bhero{grid-template-columns:1fr}
+  .bhero h3{font-size:46px} .bhero .sub{font-size:11px;max-width:none}
+  .bhero .pic{height:150px}
+  .stage{flex-wrap:wrap} .stage b{font-size:12px} .stage .tag{font-size:8px} .stage .go{font-size:10px}
+  .tiles{grid-template-columns:1fr 1fr} .tiles img{height:90px} .tiles figcaption{font-size:9px}
+  .phone .scr{height:auto;min-height:480px;padding:18px 12px 12px}
+  .pn img{height:14px} .pn span{font-size:9px}
+  .phone h4{font-size:36px}
+  .sp-pic{grid-template-columns:90px 1fr} .sp-pic img{height:110px} .sp-pic p{font-size:10px}
+  .talks li{font-size:10.5px} .talks li small{font-size:9px}
+  .kitrow span{font-size:9px} .book{font-size:11px;margin-top:12px}
+  .flow,.flow b{font-size:12px}
+  .fixes{grid-template-columns:1fr;gap:12px}
+  .fix .k{font-size:10px} .fix b{font-size:15px} .fix q{font-size:13px} .fix p{font-size:14px}
+  .rules{grid-template-columns:1fr 1fr;gap:14px}
+  .rule small{font-size:10px} .rule b{font-size:15px} .rule span{font-size:14px}
+  .terms{margin:8px 1.25rem 0;grid-template-columns:1fr}
+  .terms p{font-size:14px} .terms .proof{font-size:13px}
+  .rate{text-align:left;font-size:30px} .rate small{font-size:11px}
+  .foot{padding:14px 1.25rem;flex-direction:column;gap:4px}
+  .foot p{font-size:11px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none !important}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Document controls" class="bar no-print">
+  <div>
+    <span class="lab"><img src="/docs/banna/img/ch-wordmark.png" alt="Chris Hornak" width="600" height="124">Squarespace redesign concept</span>
+    <div class="btns">
+      <a class="btn" href="https://chrishornak.com/work" target="_blank" rel="noopener">See my work</a>
+      <button type="button" class="btn" id="shareBtn">Share</button>
+      <button type="button" class="btn primary" onclick="window.print()">Print / Save PDF</button>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+  <article class="page">
+
+    <header class="band">
+      <img src="/docs/banna/img/ch-wordmark.png" alt="Chris Hornak" width="600" height="124">
+      <div class="r"><p class="eye">Squarespace portfolio redesign &middot; Concept</p><p class="for">For Banna Tesfay &middot; Prepared by Chris Hornak &middot; Dec 9, 2026</p></div>
+    </header>
+
+    <div class="hero">
+      <h1>Your site, ready for <em>your keynotes next year.</em></h1>
+      <p>You have the moodboard. I would turn it into the finished Squarespace site, with a flow for the people who look you up after a talk: event bookers, attendees and brands. Below: the home page, a new Speaking page, and two fixes for the live site. The look here comes from your current site. Your moodboard sets the final one.</p>
+    </div>
+
+    <div class="secs">
+
+      <section class="sec" aria-labelledby="s1">
+        <p class="num">1<small>Flow</small></p>
+        <div>
+          <h2 class="sh" id="s1">Home leads to the stage, then to the work</h2>
+          <div class="row">
+            <figure>
+              <figcaption class="cap"><b>Home</b><span>Desktop</span></figcaption>
+              <div class="browser">
+                <div class="chrome" aria-hidden="true"><i></i><i></i><i></i><b>bannatesfay.com</b></div>
+                <div class="bsite">
+                  <div class="bnav"><img src="/docs/banna/img/logo.png" alt="banna." width="500" height="300"><ul><li>Work</li><li class="new">Speaking</li><li>About</li></ul><span class="cta">LET&rsquo;S WORK</span></div>
+                  <div class="bhero">
+                    <div>
+                      <h3>hi, i&rsquo;m <span>banna.</span></h3>
+                      <p class="sub">Creative Director and branding lead in Los Angeles. Style guides, art direction, branding and packaging for entertainment and consumer goods.</p>
+                    </div>
+                    <div class="pic"><img src="/docs/banna/img/biggie.jpg" alt="Magazine spread from Banna's work"><img class="scrib" src="/docs/banna/img/scribble3.png" alt=""></div>
+                  </div>
+                  <div class="stage"><div class="l"><span class="tag">On stage</span><b>2027 keynotes: talks, dates, booking</b></div><span class="go">See Speaking &rarr;</span></div>
+                  <div class="tiles">
+                    <figure><img src="/docs/banna/img/bridgerton.jpg" alt=""><figcaption>Bridgerton Core Rebrand</figcaption></figure>
+                    <figure><img src="/docs/banna/img/sakamoto.jpg" alt=""><figcaption>Sakamoto Days: The Shop</figcaption></figure>
+                    <figure><img src="/docs/banna/img/stranger.jpg" alt=""><figcaption>Stranger Things: Season 5</figcaption></figure>
+                    <figure><img src="/docs/banna/img/twits.jpg" alt=""><figcaption>The Twits x gentlethrills</figcaption></figure>
+                  </div>
+                </div>
+              </div>
+            <p class="flow"><b>Hears a talk</b><i>&rarr;</i><b>Speaking</b><i>&rarr;</i><b>Work</b><i>&rarr;</i><b>Books you or hires you</b></p>
+            </figure>
+
+            <figure>
+              <figcaption class="cap"><b>Speaking</b><span>Phone</span></figcaption>
+              <div class="phone"><div class="scr">
+                <div class="pn"><img src="/docs/banna/img/logo.png" alt="banna." width="500" height="300"><span>Menu</span></div>
+                <h4>on <span>stage.</span></h4>
+                <div class="sp-pic"><img src="/docs/banna/img/portrait.jpg" alt="Portrait of Banna"><p>Fan-forward design from a decade in entertainment and consumer goods.</p></div>
+                <ul class="talks">
+                  <li>Giving the fans what they want<small>Keynote</small></li>
+                  <li>Style guides that travel<small>Talk</small></li>
+                  <li>Your next title here<small>Workshop</small></li>
+                </ul>
+                <div class="kitrow"><span>Bio</span><span>Headshots</span><span>Logos</span></div>
+                <div class="nextup"><small>Next on stage</small><b>Talk title</b><span>Event &middot; City &middot; Date</span></div>
+                <span class="book">BOOK BANNA TO SPEAK</span>
+              </div></div>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec" aria-labelledby="s2">
+        <p class="num">2<small>Fixes</small></p>
+        <div>
+          <h2 class="sh" id="s2">Two small things on the home page, easy to fix</h2>
+          <div class="fixes">
+            <div class="fix">
+              <p class="k">Kind Words</p>
+              <b>The Kind Words quote is template sample text</b>
+              <q>Channing made an extra effort to add elements that were personal to us.</q>
+              <p>It comes with Squarespace&rsquo;s Condesa template, signed &ldquo;Jaya Dixon&rdquo;. I would swap in a real line from a client or colleague, or hide the block until you have one.</p>
+            </div>
+            <div class="fix">
+              <p class="k">Home intro</p>
+              <b>One typo in the first paragraph</b>
+              <q>I&rsquo;ve build my expertise around curating fan-loved moments</q>
+              <p>&ldquo;I&rsquo;ve <s>build</s> <ins>built</ins>&rdquo;. Small, and it is the first paragraph people read. I would fix it on day one, along with the quote.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec" aria-labelledby="s3">
+        <p class="num">3<small>Plan</small></p>
+        <div>
+          <h2 class="sh" id="s3">Four weeks, and the dates bend to your schedule</h2>
+          <div class="rules">
+            <div class="rule"><small>Week 1</small><b>Moodboard to design</b><span>Home, Speaking and one project page, styled in Squarespace with your fonts.</span></div>
+            <div class="rule"><small>Week 2</small><b>Every page</b><span>Work, project pages, About and Contact, on desktop and phone.</span></div>
+            <div class="rule"><small>Week 3</small><b>Speaking</b><span>Talks, a speaker kit to download, and a booking form.</span></div>
+            <div class="rule"><small>Week 4</small><b>Launch</b><span>Final checks, launch, and a short video on how to edit it.</span></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="terms">
+      <div>
+        <p><b>Your redesign in Squarespace, built from your moodboard.</b> Home, Work, project pages, About, Contact and a new Speaking page.</p>
+        <p class="proof"><b>Squarespace Circle partner.</b> A Squarespace site I built: <a href="https://customcraftwv.com">customcraftwv.com</a></p>
+      </div>
+      <div class="rate">$1,500<small>one-time, about 4 weeks</small></div>
+    </div>
+
+    <footer class="foot">
+      <p>Prepared by Chris Hornak for Banna Tesfay, from the Contra post &ldquo;Squarespace Portfolio Website Redesign&rdquo;. Photos and logo from bannatesfay.com. Talk titles are placeholders.</p>
+      <p><a href="https://chrishornak.com/hire">chrishornak.com/hire</a></p>
+    </footer>
+  </article>
+</main>
+
+<div class="toast no-print" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function () {
+  var t = document.getElementById('toast');
+  function show(msg) { t.textContent = msg; t.classList.add('show'); setTimeout(function () { t.classList.remove('show'); }, 2200); }
+  document.getElementById('shareBtn').addEventListener('click', function () {
+    var url = location.href;
+    if (navigator.share) { navigator.share({ title: document.title, url: url }).catch(function () {}); }
+    else if (navigator.clipboard) { navigator.clipboard.writeText(url).then(function () { show('Link copied'); }, function () { show(url); }); }
+    else { show(url); }
+  });
+})();
+</script>
+</body>
+</html>
