@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SEO, AEO and GEO Audit Plan: The First Two Weeks</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="How Chris Hornak would run a two-week SEO, AEO and GEO audit for a B2B IT services company: day-by-day checks, AI search KPIs and a sample handoff ticket. One page.">
+<meta property="og:title" content="Your first two weeks: an SEO and AI search audit plan">
+<meta property="og:description" content="Day-by-day audit, AI search KPIs and a sample handoff ticket, by Chris Hornak. One page.">
+<meta property="og:image" content="https://chrishornak.com/docs/seo-plan/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://chrishornak.com/docs/seo-plan">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* One US-letter page. Chris Hornak's brand only: the client is not named in the post. */
+:root{
+  color-scheme: light only;
+  --ch-ink:#0a0a0a; --ch-teal:#2dd4a8; --ch-teal-deep:#0f7a5f; --ch-soft:#c9c9c9;
+  --ink:#141716; --ink-2:#555b59; --faint:#8a8f8d; --line:#e4e6e5;
+  --ch-display:"Sora", "Arial Black", Arial, sans-serif;
+  --body:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+*{box-sizing:border-box}
+body{font-family:var(--body);line-height:1.45;color:var(--ink);margin:0;background:#e6e8e7}
+p,ul,ol,h1,h2,h3,figure{margin:0}
+ol,ul{padding:0;list-style:none}
+img,svg{display:block;max-width:100%;height:auto}
+a{color:inherit}
+@page{size:letter;margin:0}
+
+.bar{width:calc(8.5in * 1.5);max-width:100%;margin:0 auto;padding:24px 16px}
+.bar > div{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--ch-ink);padding:14px 20px;border-radius:14px}
+.bar .lab{display:flex;align-items:center;gap:12px;font:600 12px var(--body);color:var(--ch-soft);letter-spacing:.06em;text-transform:uppercase}
+.bar .lab img{height:18px;width:auto}
+.bar .btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{font:600 14px var(--body);padding:10px 18px;border-radius:10px;border:1px solid #2c2c2c;background:#141414;color:#f0f0f0;cursor:pointer;text-decoration:none}
+.btn:hover{border-color:#616161}
+.btn.primary{background:var(--ch-teal);border-color:var(--ch-teal);color:var(--ch-ink)}
+.btn:focus-visible{outline:2px solid var(--ch-teal);outline-offset:2px}
+
+.wrap{display:flex;justify-content:center;padding-bottom:50px;overflow-x:auto}
+.page{background:#fff;width:8.5in;height:11in;display:flex;flex-direction:column;overflow:hidden;position:relative}
+
+.band{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px .5in;background:var(--ch-ink);color:#fff;flex-shrink:0}
+.band img{height:13px;width:auto}
+.band .r{text-align:right}
+.band .eye{font:700 6.5px var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--ch-teal)}
+.band .for{font:500 7.5px var(--body);color:var(--ch-soft);margin-top:2px}
+
+.hero{padding:15px .5in 6px;flex-shrink:0}
+.hero h1{font:700 25px/1.1 var(--ch-display);letter-spacing:-.02em;color:var(--ch-ink);text-wrap:balance;max-width:6.9in}
+.hero h1 span{color:var(--ch-teal-deep)}
+.hero p{margin-top:8px;font-size:10.2px;line-height:1.5;color:var(--ink-2);max-width:7in}
+
+.secs{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;padding:2px .5in 4px;min-height:0}
+.sec{display:grid;grid-template-columns:.42in minmax(0,1fr);column-gap:.14in}
+.num{font:800 32px/.9 var(--ch-display);color:var(--ch-ink)}
+.num small{display:block;font:700 6.5px/1.3 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--ch-teal-deep);margin-top:6px}
+.sh{font:700 14px/1.2 var(--ch-display);margin-bottom:8px;color:var(--ch-ink)}
+
+/* ---------- days ---------- */
+.days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.day{background:#f4f6f5;border:1px solid var(--line);border-radius:8px;padding:10px 10px 11px;position:relative}
+.day::before{content:"";position:absolute;left:0;top:0;height:3px;width:100%;border-radius:8px 8px 0 0;background:var(--ch-teal)}
+.day small{display:block;font:700 6.4px var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--ch-teal-deep)}
+.day b{display:block;font:700 11px/1.2 var(--ch-display);margin:2px 0 4px}
+.day ul{display:grid;gap:2px}
+.day li{font-size:8.2px;line-height:1.4;color:var(--ink-2);padding-left:8px;position:relative}
+.day li::before{content:"";position:absolute;left:0;top:4px;width:3px;height:3px;border-radius:50%;background:var(--faint)}
+.pri{margin-top:8px;font-size:8.8px;line-height:1.5;color:var(--ink-2);background:#fff;border:1px dashed #cfd4d2;border-radius:8px;padding:7px 10px}
+.pri b{color:var(--ink)}
+
+/* ---------- ai tracking ---------- */
+.ai{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:10px}
+.dark{background:var(--ch-ink);color:#e9e9e9;border-radius:10px;padding:12px 14px}
+.dark h3{font:700 11px var(--ch-display);color:#fff;margin-bottom:6px;display:flex;justify-content:space-between;align-items:baseline}
+.dark h3 small{font:600 6.2px var(--body);letter-spacing:.14em;text-transform:uppercase;color:#8f8f8f}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:5px 4px;border-bottom:1px solid #262626;font-size:8px;line-height:1.35;vertical-align:top}
+th{font:600 6px var(--body);letter-spacing:.1em;text-transform:uppercase;color:#8f8f8f}
+td.n{text-align:right;font-variant-numeric:tabular-nums;color:#fff;font-weight:600;white-space:nowrap}
+td i{font-style:normal;color:var(--ch-teal)}
+.kp{display:grid;gap:7px;align-content:start}
+.kp p{font-size:8.6px;line-height:1.45;color:#cfcfcf}
+.kp p b{color:#fff}
+.kp p span{color:var(--ch-teal);font-weight:700}
+
+/* ---------- ticket + proof ---------- */
+.tp{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:10px}
+.tk{border:1px solid var(--line);border-radius:10px;padding:12px 13px;background:#fff}
+.tk .h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;border-bottom:1px solid var(--line);padding-bottom:5px;margin-bottom:5px}
+.tk .h b{font:700 11px/1.25 var(--ch-display)}
+.tk .h span{font:600 6.2px var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--ch-teal-deep);white-space:nowrap}
+.tk dl{display:grid;grid-template-columns:.62in minmax(0,1fr);gap:6px 8px;margin:0}
+.tk dt{font:700 6.4px/1.6 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+.tk dd{margin:0;font-size:8.6px;line-height:1.45;color:var(--ink-2)}
+.tk dd b{color:var(--ink)}
+.pf{background:#f4f6f5;border-radius:10px;padding:12px 13px;display:grid;gap:8px;align-content:start}
+.pf h3{font:700 11px var(--ch-display)}
+.st{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.st div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 8px}
+.st b{display:block;font:800 19px/1 var(--ch-display);color:var(--ch-ink)}
+.st b em{font-style:normal;color:var(--ch-teal-deep)}
+.st span{display:block;font-size:7.6px;line-height:1.35;color:var(--ink-2);margin-top:3px}
+.pf p{font-size:8.4px;line-height:1.45;color:var(--ink-2)}
+.pf p b{color:var(--ink)}
+
+@media screen and (max-width:768px){
+  .days{grid-template-columns:1fr;gap:10px}
+  .day small{font-size:10px} .day b{font-size:15px} .day li{font-size:13px}
+  .pri{font-size:13px}
+  .ai,.tp{grid-template-columns:1fr}
+  .dark h3,.pf h3{font-size:15px} .dark h3 small{font-size:9px}
+  th{font-size:9px} th,td{font-size:11.5px}
+  .kp p,.tk dd,.pf p{font-size:13px}
+  .tk .h b{font-size:15px} .tk .h span{font-size:9px}
+  .tk dl{grid-template-columns:80px 1fr} .tk dt{font-size:9px}
+  .st b{font-size:19px;white-space:nowrap} .st span{font-size:11px}
+  .table-wrap{overflow-x:auto}
+}
+/* ---------- plan ---------- */
+.rules{display:grid;grid-template-columns:repeat(4,1fr);gap:.1in}
+.rule{border-top:3px solid var(--ch-ink);padding:6px 0 0}
+.rule b{display:block;font:700 10.4px var(--ch-display)}
+.rule b small{display:block;font:700 6.6px var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--ch-teal-deep);margin-bottom:2px}
+.rule span{display:block;font-size:8.8px;line-height:1.45;color:var(--ink-2);margin-top:2px}
+
+.terms{margin:0 .5in;display:grid;grid-template-columns:1fr auto;align-items:center;gap:18px;background:var(--ch-ink);color:#fff;padding:11px 16px;flex-shrink:0;border-radius:6px}
+.terms p{font-size:8.5px;line-height:1.5;color:var(--ch-soft)}
+.terms p b{color:#fff}
+.terms p + p{margin-top:4px}
+.terms .proof{color:#9a9a9a;font-size:7.8px}
+.terms .proof b{color:var(--ch-teal)}
+.rate{font:800 23px/1 var(--ch-display);white-space:nowrap;text-align:right;color:#fff}
+.rate small{display:block;font:600 7.2px/1.3 var(--body);color:var(--ch-teal);margin-top:4px}
+.foot{margin-top:7px;padding:6px .5in 8px;display:flex;justify-content:space-between;gap:12px;flex-shrink:0}
+.foot p{font-size:6.6px;color:var(--faint)}
+.foot a{font-weight:700;color:var(--ch-ink);text-decoration:none}
+.foot .cr a{font-weight:500;color:var(--faint);text-decoration:underline}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ch-ink);color:#fff;font-size:13px;padding:8px 14px;border-radius:8px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+
+@media screen and (min-width:769px){
+  .page{zoom:1.5;-moz-transform:scale(1.5);-moz-transform-origin:top center;box-shadow:0 1px 3px rgba(0,0,0,.08),0 20px 60px rgba(0,0,0,.08);flex-shrink:0}
+  @supports (-moz-appearance:none){.page{margin-bottom:50% !important}}
+}
+@media print{
+  body{background:#fff !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .no-print{display:none !important}
+  .wrap{display:block;padding:0}
+  .page{zoom:1 !important;box-shadow:none !important;width:8.5in !important;height:11in !important;page-break-inside:avoid}
+}
+@media screen and (max-width:768px){
+  html,body{max-width:100%;overflow-x:hidden;background:#fff}
+  .bar{padding:1rem}
+  .bar > div{flex-direction:column;align-items:stretch}
+  .bar .btn{flex:1 1 45%;text-align:center;font-size:13px}
+  .wrap{padding:0}
+  .page{width:100%;height:auto;overflow:visible}
+  .band{padding:14px 1.25rem;flex-wrap:wrap}
+  .band img{height:18px} .band .eye{font-size:10px} .band .for{font-size:11px}
+  .hero{padding:22px 1.25rem}
+  .hero h1{font-size:clamp(24px,7vw,30px)}
+  .hero p{font-size:15px}
+  .secs{padding:8px 1.25rem}
+  .sec{grid-template-columns:1fr;row-gap:8px;padding:18px 0}
+  .num{display:flex;align-items:baseline;gap:10px}
+  .num small{margin-top:0;font-size:10px}
+  .sh{font-size:18px}
+  .dirs{grid-template-columns:1fr;gap:18px}
+  .dir .ph{height:220px}
+  .dir .ph p{font-size:10px} .dir .ph p b{font-size:28px}
+  .dir .in{padding:14px 16px 16px;gap:12px}
+  .src{font-size:13px}
+  .mk{grid-template-columns:80px 1fr} .mk svg{width:80px;height:80px}
+  .mk .ty b{font-size:22px} .mk .ty span{font-size:12px}
+  .sw i{height:28px} .sw p{font-size:10px}
+  .tg{font-size:20px} .vo{font-size:13px} .vo::before{font-size:10px}
+  .rules{grid-template-columns:1fr 1fr;gap:14px}
+  .rule b{font-size:15px} .rule b small{font-size:10px} .rule span{font-size:14px}
+  .terms{margin:8px 1.25rem 0;grid-template-columns:1fr}
+  .terms p{font-size:14px} .terms .proof{font-size:13px}
+  .rate{text-align:left;font-size:30px} .rate small{font-size:11px}
+  .foot{padding:14px 1.25rem;flex-direction:column;gap:4px}
+  .foot p{font-size:11px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none !important}}
+/*LIGHT*/.day li{font-size:9px}.day b{font-size:12px}.day{padding:12px 12px 13px}.pri{font-size:9.4px;padding:9px 12px}.kp p{font-size:9.6px}td,th{padding:7px 5px}td{font-size:8.8px}.tk dd{font-size:9.2px}.pf p{font-size:9.2px}.st b{font-size:19px;white-space:nowrap}.st span{font-size:8.4px}.kp{gap:10px}
+/*LIGHT-THEME 2026-12-08*/.dark{background:#f4f6f5;color:#141716;border:1px solid var(--line)}.dark h3{color:#141716}.dark h3 small,th{color:#6b716f}th,td{border-bottom-color:#e1e4e2}td.n{color:#141716}td i{color:var(--ch-teal-deep);font-weight:600}.kp p{color:#454b49}.kp p b{color:#141716}.kp p span{color:var(--ch-teal-deep)}
+</style>
+</head>
+<body>
+
+<nav aria-label="Document controls" class="bar no-print">
+  <div>
+    <span class="lab"><img src="/docs/seo-plan/img/ch-wordmark.png" alt="Chris Hornak" width="600" height="124">SEO, AEO and GEO audit plan</span>
+    <div class="btns">
+      <a class="btn" href="https://chrishornak.com/work" target="_blank" rel="noopener">See my work</a>
+      <button type="button" class="btn" id="shareBtn">Share</button>
+      <button type="button" class="btn primary" onclick="window.print()">Print / Save PDF</button>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+  <article class="page">
+
+    <header class="band">
+      <img src="/docs/seo-plan/img/ch-wordmark.png" alt="Chris Hornak" width="600" height="124">
+      <div class="r"><p class="eye">SEO &middot; AEO &middot; GEO &middot; Audit plan</p><p class="for">For a B2B IT services company &middot; Prepared by Chris Hornak &middot; Dec 8, 2026</p></div>
+    </header>
+
+    <div class="hero">
+      <h1>Your first two weeks with me. <span>What I check, in what order, and what your team gets.</span></h1>
+      <p>Your post doesn&rsquo;t name your company, so this isn&rsquo;t an audit of your site. It&rsquo;s the plan I&rsquo;d run on it, how I&rsquo;d measure AI search, and the format your team would build from. It also answers screening questions 2, 3 and 4.</p>
+    </div>
+
+    <div class="secs">
+
+      <section class="sec" aria-labelledby="s1">
+        <p class="num">1<small>Two weeks</small></p>
+        <div>
+          <h2 class="sh" id="s1">The audit, day by day</h2>
+          <ol class="days">
+            <li class="day"><small>Day 1</small><b>Baseline</b><ul><li>Read access to your Search Console and GA4</li><li>Missing one? I set it up first</li><li>Your 30 buyer prompts agreed</li></ul></li>
+            <li class="day"><small>Days 2 to 3</small><b>Can Google read you?</b><ul><li>Crawl and indexing</li><li>Core Web Vitals from real visitors</li></ul></li>
+            <li class="day"><small>Days 4 to 5</small><b>Pages that sell</b><ul><li>Service pages vs. what MSP buyers search</li><li>Gaps vs. 3 rivals</li></ul></li>
+            <li class="day"><small>Days 6 to 7</small><b>Authority</b><ul><li>Backlinks and reviews</li><li>Mentions AI tools trust</li></ul></li>
+            <li class="day"><small>Days 8 to 10</small><b>AI baseline + plan</b><ul><li>Prompts run in 4 AI tools</li><li>Ranked 90-day plan, then a walkthrough</li></ul></li>
+          </ol>
+          <p class="pri"><b>What gets fixed first:</b> anything that stops Google indexing a page. Then sales pages already at positions 5 to 15, where a small fix moves them most.</p>
+        </div>
+      </section>
+
+      <section class="sec" aria-labelledby="s2">
+        <p class="num">2<small>AI search</small></p>
+        <div>
+          <h2 class="sh" id="s2">How I measure visibility in AI answers</h2>
+          <div class="ai">
+            <div class="dark">
+              <h3>Monthly prompt check <small>Sample format, not real data</small></h3>
+              <div class="table-wrap"><table>
+                <thead><tr><th>Buyer prompt</th><th>Tool</th><th>Named you?</th><th style="text-align:right">Rank</th></tr></thead>
+                <tbody>
+                  <tr><td>Best managed IT provider for a 50-person firm near me</td><td>ChatGPT</td><td><i>Yes, linked</i></td><td class="n">2 of 5</td></tr>
+                  <tr><td>Co-managed IT vs. fully managed: which is cheaper?</td><td>AI Overview</td><td>No</td><td class="n">&ndash;</td></tr>
+                  <tr><td>Who can help a small business pass a SOC 2 audit?</td><td>Perplexity</td><td><i>Yes, cited</i></td><td class="n">1 of 4</td></tr>
+                  
+                </tbody>
+              </table></div>
+            </div>
+            <div class="dark kp">
+              <h3>The KPIs I report <small>Every month</small></h3>
+              <p><span>Mention rate:</span> <b>share of the 30 prompts that name you</b></p>
+              <p><span>Citation rate:</span> <b>share that link to your site</b></p>
+              <p><span>AI visits:</span> GA4 sessions from AI tools, and whether they convert</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec" aria-labelledby="s3">
+        <p class="num">3<small>Handoff</small></p>
+        <div>
+          <h2 class="sh" id="s3">A fix your team can ship without me</h2>
+          <div class="tp">
+            <div class="tk">
+              <div class="h"><b>Answer the pricing question on the Managed IT page</b><span>Sample ticket</span></div>
+              <dl>
+                <dt>Why</dt><dd>Buyers ask AI tools what managed IT costs. A plain answer on your page is what gets quoted.</dd>
+                <dt>Do this</dt><dd><b>1.</b> Add a short &ldquo;What does it cost?&rdquo; section with your real range. <b>2.</b> Add it to the page&rsquo;s FAQ markup. <b>3.</b> Link to it from the home page.</dd>
+                <dt>Done when</dt><dd>The Schema Markup Validator shows the FAQ with no errors, and Search Console shows the page re-indexed.</dd>
+                
+              </dl>
+            </div>
+            <div class="pf">
+              <h3>Recent B2B result</h3>
+              <div class="st">
+                <div><b>4.1% <em>&rarr; 6.1%</em></b><span>Search click rate, Aug to Oct 2026</span></div>
+                <div><b>199 <em>&rarr; 216</em></b><span>Times shown in Google&rsquo;s AI answers, Sep to Oct</span></div>
+              </div>
+              <p><b>A B2B franchise investment firm</b> on my monthly plan. Total search views fell as one article dropped, and I report that too.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="terms">
+      <div>
+        <p><b>Deliverables: audit report, 90-day roadmap with KPIs, and a walkthrough with your team.</b> Your team builds. I can start Dec 9.</p>
+        <p class="proof"><b>Before I quote:</b> your post says ongoing, over 3 months. Is $300 a month, for the whole project, or open to a quote? I&rsquo;ll price it to match.</p>
+      </div>
+    </div>
+
+    <footer class="foot">
+      <p>Prepared by Chris Hornak, from the Upwork post &ldquo;SEO, AEO &amp; GEO Consultant: Website Audit and 90-Day Growth Strategy&rdquo;.</p>
+      <p><a href="https://chrishornak.com/hire">chrishornak.com/hire</a></p>
+    </footer>
+  </article>
+</main>
+
+<div class="toast no-print" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function () {
+  var t = document.getElementById('toast');
+  function show(msg) { t.textContent = msg; t.classList.add('show'); setTimeout(function () { t.classList.remove('show'); }, 2200); }
+  document.getElementById('shareBtn').addEventListener('click', function () {
+    var url = location.href;
+    if (navigator.share) { navigator.share({ title: document.title, url: url }).catch(function () {}); }
+    else if (navigator.clipboard) { navigator.clipboard.writeText(url).then(function () { show('Link copied'); }, function () { show(url); }); }
+    else { show(url); }
+  });
+})();
+</script>
+</body>
+</html>
