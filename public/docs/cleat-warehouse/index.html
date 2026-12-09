@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cleat Warehouse Website Review</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="A website review for Cleat Warehouse before Shopping ads start: what to fix, why it matters and what it brings in. By Chris Hornak. One page.">
+<meta property="og:title" content="Cleat Warehouse already has the prices store buyers want. The store hides them.">
+<meta property="og:description" content="A website review of cleatwarehouse.com, by Chris Hornak. One page.">
+<meta property="og:image" content="https://chrishornak.com/docs/cleat-warehouse/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://chrishornak.com/docs/cleat-warehouse">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Epilogue:ital,wght@0,600;0,700;0,800;1,800&display=swap">
+<style>
+/* One US-letter page. Chris Hornak's brand on the frame (dark band, teal, Sora/Inter, rate block).
+   Cleat Warehouse brand inside the review: navy #2B407D, yellow #F0E04C, grey #E7E9E7,
+   Epilogue headings (read from cleatwarehouse.com, Dec 8 2026). Light theme, their colors as accents only. */
+:root{
+  color-scheme: light only;
+  --ch-ink:#0a0a0a; --ch-teal:#2dd4a8; --ch-teal-deep:#0f7a5f; --ch-soft:#c9c9c9;
+  --ink:#141716; --ink-2:#555b59; --faint:#8a8f8d; --line:#e4e6e5;
+  --ch-display:"Sora", "Arial Black", Arial, sans-serif;
+  --body:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* 8Figure */
+  --f-ink:#111111; --f-surface:#1b1b1b; --f-line:#2a2a2a; --f-line2:#3a3a3a;
+  --f-cobalt:#F0E04C; --f-peri:#F0E04C; --f-paper:#f7f7f7; --f-mist:#d6d6d6; --f-slate:#979797;
+  --f-red:#ff6b6b; --f-amber:#ffc35a; --f-green:#3ddc97;
+  --f-head:"Epilogue", Arial, sans-serif;
+}
+*{box-sizing:border-box}
+body{font-family:var(--body);line-height:1.45;color:var(--ink);margin:0;background:#e6e8e7}
+p,ul,ol,h1,h2,h3,figure{margin:0}
+ol,ul{padding:0;list-style:none}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+@page{size:letter;margin:0}
+
+.bar{width:calc(8.5in * 1.5);max-width:100%;margin:0 auto;padding:24px 16px}
+.bar > div{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--ch-ink);padding:14px 20px;border-radius:14px}
+.bar .lab{display:flex;align-items:center;gap:12px;font:600 12px var(--body);color:var(--ch-soft);letter-spacing:.06em;text-transform:uppercase}
+.bar .lab img{height:18px;width:auto}
+.bar .btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{font:600 14px var(--body);padding:10px 18px;border-radius:10px;border:1px solid #2c2c2c;background:#141414;color:#f0f0f0;cursor:pointer;text-decoration:none}
+.btn:hover{border-color:#616161}
+.btn.primary{background:var(--ch-teal);border-color:var(--ch-teal);color:var(--ch-ink)}
+.btn:focus-visible{outline:2px solid var(--ch-teal);outline-offset:2px}
+
+.wrap{display:flex;justify-content:center;padding-bottom:50px;overflow-x:auto}
+.page{background:#fff;width:8.5in;height:11in;display:flex;flex-direction:column;overflow:hidden;position:relative}
+
+.band{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px .5in;background:var(--ch-ink);color:#fff;flex-shrink:0}
+.band img{height:13px;width:auto}
+.band .r{text-align:right}
+.band .eye{font:700 6.5px var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--ch-teal)}
+.band .for{font:500 7.5px var(--body);color:var(--ch-soft);margin-top:2px}
+
+.hero{padding:15px .5in 8px;flex-shrink:0}
+.hero h1{font:700 26px/1.1 var(--ch-display);letter-spacing:-.02em;color:var(--ch-ink);text-wrap:balance;max-width:6.6in}
+.hero h1 span{color:var(--ch-teal-deep)}
+.hero p{margin-top:8px;font-size:10px;line-height:1.5;color:var(--ink-2);max-width:6.7in}
+
+.secs{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;padding:2px .5in 4px;min-height:0}
+.sec{display:grid;grid-template-columns:.42in minmax(0,1fr);column-gap:.14in}
+.num{font:800 32px/.9 var(--ch-display);color:var(--ch-ink)}
+.num small{display:block;font:700 6.5px/1.3 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--ch-teal-deep);margin-top:6px}
+.sh{font:700 14px/1.2 var(--ch-display);margin-bottom:8px;color:var(--ch-ink)}
+
+/* ---------- the audit, in 8Figure's world ---------- */
+.rep{background:var(--f-ink);border-radius:12px;color:var(--f-paper);padding:18px 18px 16px;display:grid;grid-template-columns:1.85in minmax(0,1fr);gap:18px;position:relative;overflow:hidden;box-shadow:0 10px 26px -14px rgba(7,10,20,.6)}
+.rep::before{content:"";position:absolute;left:-30%;top:-40%;width:90%;height:90%;background:radial-gradient(closest-side,rgba(255,215,0,.10),transparent);pointer-events:none}
+.rep > *{position:relative}
+.side{display:flex;flex-direction:column;gap:12px}
+.rep-logo{font:800 17px/1 var(--f-head);color:#9a9494;letter-spacing:-.01em}
+.rep-logo small{display:block;font:500 7px/1.3 var(--body);color:var(--f-slate);letter-spacing:0;margin-top:3px}
+.jobs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+.job{background:#05070f;border:1px solid var(--f-line);border-radius:7px;overflow:hidden}
+.job img{aspect-ratio:2/1;object-fit:cover;width:100%}
+.job p{font-size:6.6px;line-height:1.4;color:var(--f-mist);padding:5px 6px}
+.job p b{display:block;color:var(--f-paper);font:700 7.4px/1.25 var(--f-head)}
+.score{background:var(--f-surface);border:1px solid var(--f-line);border-radius:10px;padding:10px 10px 9px}
+.score .top{display:flex;align-items:center;gap:9px}
+.ring{width:46px;height:46px;flex:none;border-radius:50%;background:conic-gradient(var(--f-amber) 0 54%, var(--f-line2) 54% 100%);display:grid;place-items:center}
+.ring b{width:36px;height:36px;border-radius:50%;background:var(--f-surface);display:grid;place-items:center;font:600 15px var(--f-head);color:var(--f-paper)}
+.score .lbl{font:600 9.4px/1.25 var(--f-head);color:var(--f-paper)}
+.score .lbl small{display:block;font:500 6.8px/1.4 var(--body);color:var(--f-slate);margin-top:2px}
+.cats{margin-top:10px;display:grid;gap:5px}
+.cat{display:grid;grid-template-columns:.5in 1fr 26px;align-items:center;gap:5px;font:500 7.2px var(--body);color:var(--f-mist)}
+.cat i{height:4px;border-radius:9px;background:var(--f-line2);position:relative;overflow:hidden}
+.cat i::after{content:"";position:absolute;inset:0;width:var(--v);border-radius:9px;background:var(--c,var(--f-peri))}
+.cat em{font-style:normal;text-align:right;color:var(--f-paper);font-weight:600}
+.tally{display:flex;gap:8px;margin-top:8px;padding-top:7px;border-top:1px solid var(--f-line);font:600 6.4px var(--body);color:var(--f-mist)}
+.tally span::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;margin-right:3px;background:var(--d);vertical-align:1px}
+.phone{background:#000;border-radius:16px;padding:4px;border:1px solid var(--f-line2);width:1.5in;align-self:center}
+.phone img{border-radius:12px;aspect-ratio:390/560;object-fit:cover;object-position:top}
+.phone + .cap2{font:500 6.8px/1.35 var(--body);color:var(--f-slate);text-align:center;margin-top:-4px}
+
+.list-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:9px}
+.list-h b{font:600 13px var(--f-head);letter-spacing:-.01em}
+.list-h b span{color:var(--f-peri)}
+.list-h small{font:600 6.6px var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--f-slate)}
+.wins{display:grid;gap:5px;counter-reset:w}
+.win{counter-increment:w;background:var(--f-surface);border:1px solid var(--f-line);border-radius:8px;padding:6px 10px 6px 31px;position:relative}
+.win::before{content:counter(w);color:#2B407D !important;position:absolute;left:9px;top:7px;width:15px;height:15px;border-radius:50%;background:var(--f-cobalt);color:#111;font:800 7.8px/15px var(--f-head);text-align:center}
+.win .t{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.win h3{font:600 9.8px/1.25 var(--f-head);color:var(--f-paper);letter-spacing:-.005em}
+.tags{display:flex;gap:3px;flex:none}
+.tag{font:600 6px/1 var(--body);letter-spacing:.06em;text-transform:uppercase;padding:2.5px 5px;border-radius:99px;border:1px solid var(--f-line2);color:var(--f-mist);white-space:nowrap}
+.tag.red{border-color:rgba(255,107,107,.45);color:var(--f-red)}
+.tag.amb{border-color:rgba(255,195,90,.4);color:var(--f-amber)}
+.win p{font-size:7.4px;line-height:1.45;color:var(--f-mist);margin-top:3px}
+.win p b{color:var(--f-paper);font-weight:600}
+.win code{font:500 7px ui-monospace,Consolas,monospace;color:var(--f-peri)}
+.keep{margin-top:8px;border:1px dashed var(--f-line2);border-radius:8px;padding:8px 10px;font-size:7.7px;line-height:1.45;color:var(--f-mist)}
+.keep b{color:var(--f-green);font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:6.6px;margin-right:4px}
+
+.paste{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:10px;border-top:1px solid var(--f-line);padding-top:12px}
+.paste .ph{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline}
+.paste .ph b{font:600 11px var(--f-head)}
+.paste .ph b span{color:var(--f-peri)}
+.paste .ph small{font:600 6.6px var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--f-slate)}
+.pc{background:#05070f;border:1px solid var(--f-line);border-radius:8px;padding:8px 10px;min-width:0}
+.pc .k{display:flex;justify-content:space-between;font:600 6.4px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--f-slate);margin-bottom:5px}
+.pc .k em{font-style:normal;color:var(--f-peri);letter-spacing:.04em}
+.pc .was{font-size:7.2px;line-height:1.45;color:var(--f-slate);text-decoration:line-through;text-decoration-color:rgba(255,107,107,.7)}
+.pc .now{font-size:8.4px;line-height:1.5;color:var(--f-paper)}
+.pc .cut{font-size:6.8px;line-height:1.45;color:var(--f-slate);margin-top:6px;padding-top:6px;border-top:1px dashed var(--f-line2)}
+.pc pre{margin:0;font:500 6.7px/1.5 ui-monospace,Consolas,monospace;color:var(--f-mist);white-space:pre-wrap;word-break:break-word}
+.pc pre i{font-style:normal;color:var(--f-peri)}
+.pc pre u{text-decoration:none;color:#9be7c4}
+
+/* ---------- 2 how ---------- */
+.rules{display:grid;grid-template-columns:repeat(4,1fr);gap:.1in}
+.rule{border-top:3px solid var(--ch-ink);padding:6px 0 0}
+.rule b{display:block;font:700 10.6px var(--ch-display)}
+.rule b small{display:block;font:700 6.6px var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--ch-teal-deep);margin-bottom:2px}
+.rule span{display:block;font-size:8.8px;line-height:1.45;color:var(--ink-2);margin-top:2px}
+
+.terms{margin:0 .5in;display:grid;grid-template-columns:1fr auto;align-items:center;gap:18px;background:var(--ch-ink);color:#fff;padding:11px 16px;flex-shrink:0;border-radius:6px}
+.terms p{font-size:8.6px;line-height:1.5;color:var(--ch-soft)}
+.terms p b{color:#fff}
+.terms p + p{margin-top:4px}
+.terms .proof{color:#9a9a9a;font-size:7.8px}
+.terms .proof b{color:var(--ch-teal)}
+.rate{font:800 23px/1 var(--ch-display);white-space:nowrap;text-align:right;color:#fff}
+.rate small{display:block;font:600 7.2px/1.3 var(--body);color:var(--ch-teal);margin-top:4px}
+.foot{margin-top:8px;padding:7px .5in 9px;display:flex;justify-content:space-between;gap:12px;flex-shrink:0}
+.foot p{font-size:7px;color:var(--faint)}
+.foot a{font-weight:700;color:var(--ch-ink);text-decoration:none}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ch-ink);color:#fff;font-size:13px;padding:8px 14px;border-radius:8px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+
+@media screen and (min-width:769px){
+  .page{zoom:1.5;-moz-transform:scale(1.5);-moz-transform-origin:top center;box-shadow:0 1px 3px rgba(0,0,0,.08),0 20px 60px rgba(0,0,0,.08);flex-shrink:0}
+  @supports (-moz-appearance:none){.page{margin-bottom:50% !important}}
+}
+@media print{
+  body{background:#fff !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .no-print{display:none !important}
+  .wrap{display:block;padding:0}
+  .page{zoom:1 !important;box-shadow:none !important;width:8.5in !important;height:11in !important;page-break-inside:avoid}
+}
+@media screen and (max-width:768px){
+  html,body{max-width:100%;overflow-x:hidden;background:#fff}
+  .bar{padding:1rem}
+  .bar > div{flex-direction:column;align-items:stretch}
+  .bar .btn{flex:1 1 45%;text-align:center;font-size:13px}
+  .wrap{padding:0}
+  .page{width:100%;height:auto;overflow:visible}
+  .band{padding:14px 1.25rem;flex-wrap:wrap}
+  .band img{height:18px} .band .eye{font-size:10px} .band .for{font-size:11px}
+  .hero{padding:22px 1.25rem}
+  .hero h1{font-size:clamp(24px,7vw,30px)}
+  .hero p{font-size:15px}
+  .secs{padding:8px 1.25rem}
+  .sec{grid-template-columns:1fr;row-gap:8px;padding:18px 0}
+  .num{display:flex;align-items:baseline;gap:10px}
+  .num small{margin-top:0;font-size:10px}
+  .sh{font-size:18px}
+  .rep{grid-template-columns:1fr;padding:16px;gap:16px}
+  .rep-logo{width:130px}
+  .score{padding:14px}
+  .ring{width:64px;height:64px} .ring b{width:50px;height:50px;font-size:21px}
+  .score .lbl{font-size:14px} .score .lbl small{font-size:11px}
+  .cat{grid-template-columns:80px 1fr 40px;font-size:11px;gap:8px} .cat i{height:6px}
+  .tally{font-size:11px}
+  .phone{width:200px}
+  .phone + .cap2{font-size:11px}
+  .rep-logo{font-size:24px} .rep-logo small{font-size:11px}
+  .jobs{grid-template-columns:1fr} .job p{font-size:12px} .job p b{font-size:13px}
+  .list-h{flex-direction:column;gap:2px} .list-h b{font-size:18px} .list-h small{font-size:10px}
+  .win{padding:10px 12px 10px 40px}
+  .win::before{left:11px;top:10px;width:20px;height:20px;font-size:11px;line-height:20px}
+  .win .t{flex-direction:column;gap:5px}
+  .win h3{font-size:14px} .tag{font-size:9px;padding:4px 7px}
+  .win p{font-size:12.5px} .win code{font-size:11.5px}
+  .keep{font-size:12.5px} .keep b{font-size:10px}
+  .paste{grid-template-columns:1fr} .paste .ph{flex-direction:column;gap:2px} .paste .ph b{font-size:17px} .paste .ph small{font-size:10px}
+  .pc .cut{font-size:11.5px} .pc .k{font-size:10px} .pc .was{font-size:12px} .pc .now{font-size:13px} .pc pre{font-size:11px}
+  .rules{grid-template-columns:1fr 1fr;gap:14px}
+  .rule b{font-size:15px} .rule b small{font-size:10px} .rule span{font-size:14px}
+  .terms{margin:8px 1.25rem 0;grid-template-columns:1fr}
+  .terms p{font-size:14px} .terms .proof{font-size:13px}
+  .rate{text-align:left;font-size:30px} .rate small{font-size:11px}
+  .foot{padding:14px 1.25rem;flex-direction:column;gap:4px}
+  .foot p{font-size:11px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none !important}}
+.have{background:var(--f-surface);border:1px solid var(--f-line);border-radius:10px;padding:10px 11px;display:grid;gap:7px}
+.have h4{margin:0;font:700 9.6px var(--f-head);color:var(--f-paper)}
+.have p{font-size:7.3px;line-height:1.4;color:var(--f-mist);display:grid;grid-template-columns:auto 1fr;gap:7px;align-items:baseline}
+.have p b{font:800 13px/1 var(--f-head);color:var(--f-cobalt);min-width:.42in}
+.have .brands{font:700 8.2px/1.35 var(--f-head);color:var(--f-paper)}
+.win p i{font-style:normal;color:var(--f-cobalt);font-weight:600}
+@media screen and (max-width:768px){.have h4{font-size:15px}.have p{font-size:12.5px}.have p b{font-size:20px}.have .brands{font-size:13px}}
+.wins{gap:9px}.win{padding:10px 14px 10px 38px}.win::before{left:11px;top:11px;width:18px;height:18px;font-size:9px;line-height:18px}.win h3{font-size:12px}.win p{font-size:8.6px;line-height:1.5;margin-top:4px}.keep{margin-top:10px;font-size:8.4px}.keep b{display:block;margin-bottom:2px}.paste{grid-template-columns:1fr 1fr;gap:12px}.pc{padding:12px 14px}.pc .now{font-size:10px}.pc .was{font-size:8px}
+@media screen and (max-width:768px){.win h3{font-size:15px}.win p{font-size:13px}.pc .now{font-size:14px}.paste{grid-template-columns:1fr}}
+/*LIGHT-THEME: every deliverable light; Cleat navy = text accent, Cleat yellow = fills and bars only*/
+.rep{--f-ink:#f5f5f1;--f-surface:#ffffff;--f-line:#e3e3dd;--f-line2:#d2d2cb;--f-paper:#141414;--f-mist:#454545;--f-slate:#6e6e68;--f-peri:#2B407D;background:#f5f5f1;color:#141414;border:1px solid #e3e3dd;box-shadow:none}
+.rep::before{display:none}
+.rep-logo{color:#141414}
+.have p b{color:#141414}
+.have p b::after{content:"";display:block;width:16px;height:3px;background:#F0E04C;margin-top:3px;border-radius:2px}
+.win p i{color:#141414;font-weight:700}
+.win p b{color:#141414}
+.pc{background:#fff}
+.pc .now{color:#141414}
+.keep{background:#fff}
+.keep b{color:#2B407D}
+.list-h b span,.paste .ph b span{color:#2B407D}
+.rep-logo{font-style:italic;text-transform:uppercase;color:#2B407D !important;letter-spacing:-.02em}
+.rep-logo small{font-style:normal;text-transform:none}
+.pc .now b{color:#2B407D;font-weight:700}
+.have p b{font-size:12px}
+</style>
+<body>
+
+<nav aria-label="Document controls" class="bar no-print">
+  <div>
+    <span class="lab"><img src="/docs/cleat-warehouse/img/ch-wordmark.png" alt="Chris Hornak" width="600" height="124">Website review for Cleat Warehouse</span>
+    <div class="btns">
+      <a class="btn" href="https://chrishornak.com/work" target="_blank" rel="noopener">See my work</a>
+      <button type="button" class="btn" id="shareBtn">Share</button>
+      <button type="button" class="btn primary" onclick="window.print()">Print / Save PDF</button>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+  <article class="page">
+
+    <header class="band">
+      <img src="/docs/cleat-warehouse/img/ch-wordmark.png" alt="Chris Hornak" width="600" height="124">
+      <div class="r"><p class="eye">Squarespace store + Google &middot; Site review</p><p class="for">For Cleat Warehouse &middot; Prepared by Chris Hornak &middot; Dec 8, 2026</p></div>
+    </header>
+
+    <div class="hero">
+      <h1>You already have the prices store buyers want. <span>The store makes them dig.</span></h1>
+      <p>I went through cleatwarehouse.com the way a sporting goods buyer would: Google, your homepage on a phone, the Baseball page, then one cleat box. Your per-pair prices and full size runs sell boxes, but buyers find them only one product at a time.</p>
+    </div>
+
+    <div class="secs">
+
+      <section class="sec" aria-labelledby="s1">
+        <p class="num">1<small>The review</small></p>
+        <div>
+          <h2 class="sh" id="s1">What I&rsquo;d fix, and what each fix brings in</h2>
+
+          <div class="rep">
+            <div class="side">
+              <p class="rep-logo">Cleat Warehouse<small>Louisville, KY &middot; wholesale prepacks</small></p>
+              <div class="have">
+                <h4>What you already have</h4>
+                <p><b>6</b><span class="brands">Nike, Adidas, Under Armour, New Balance, Puma, Mizuno</span></p>
+                <p><b>$28</b><span>a pair, in a 40-pair New Balance baseball box</span></p>
+                <p><b>5&ndash;16</b><span>full size runs, shown on each product page</span></p>
+                <p><b>2</b><span>languages, with bilingual staff</span></p>
+              </div>
+              <figure class="phone"><img src="/docs/cleat-warehouse/img/phone-fold.jpg" alt="cleatwarehouse.com on a phone: the logo, then the headline Eliminate the retail markup over a warehouse photo and a yellow Explore inventory now button" width="560" height="1212"></figure>
+              <p class="cap2">Your first screen on a phone today.</p>
+            </div>
+
+            <div>
+              <div class="list-h"><b>Three fixes <span>&middot; most payoff first</span></b><small>Before Shopping ads</small></div>
+              <ol class="wins">
+                <li class="win">
+                  <div class="t"><h3>Put cost per pair and sizes on every cleat card</h3></div>
+                  <p><b>Found:</b> on Baseball, the first 4 of 7 items are a batting tee, elbow guards, bags and mitts. Cleat cards show only the box price. The only filter is by category.</p>
+                  <p><i>Why it pays:</i> a store buyer compares cost per pair and sizes. Put both on the card, add brand, size and adult or youth filters, and buyers fill a cart without opening every box.</p>
+                </li>
+                <li class="win">
+                  <div class="t"><h3>Give Google a real page for each sport</h3></div>
+                  <p><b>Found:</b> Baseball, Football, Softball and Soccer each tell Google they are a copy of your main store page. Same headline, no Google description. I found no Spanish web address for Google either.</p>
+                  <p><i>Why it pays:</i> &ldquo;wholesale baseball cleats&rdquo; is what a buyer types. Your homepage already has the text for each sport. As real pages, in English and Spanish, they can rank.</p>
+                </li>
+                <li class="win">
+                  <div class="t"><h3>Add the Google Ads tag before Shopping ads start</h3></div>
+                  <p><b>Found:</b> GA4 is on and counts product views. There is no Google Ads tag and no Tag Manager yet.</p>
+                  <p><i>Why it pays:</i> Shopping ads learn from orders. With the tag in place on day one, Google spends on the boxes that sell, and you see the cost of each order.</p>
+                </li>
+              </ol>
+              <p class="keep"><b>Also on my list</b>Phone speed (your main picture takes 6 seconds in Google&rsquo;s test), Google snippets that open with a shipping note, product addresses like /p/hoi7hecg41rt6bt9niaiwzn0qjwdqw, and pair counts on the homepage that differ from the boxes on sale.</p>
+            </div>
+            <div class="paste">
+              <p class="ph"><b>Ready to use <span>&middot; fixes 1 and 2</span></b><small>Written from your own pages</small></p>
+              <div class="pc">
+                <p class="k">Cleat card</p>
+                <p class="was">$1,120.00</p>
+                <p class="now">$28 a pair &middot; 40 pairs &middot; sizes 5&ndash;16 &middot; $1,120 a box</p>
+                <p class="cut">Filters on every sport page: Brand &middot; Size &middot; Adult or youth &middot; In stock</p>
+              </div>
+              <div class="pc">
+                <p class="k">Baseball page in Google</p>
+                <p class="now"><b>Wholesale Baseball Cleats by the Box | Cleat Warehouse</b><br>Adult and youth baseball cleat prepacks with full size runs, priced per box. New Balance and more, shipped from Louisville.</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <section class="sec" aria-labelledby="s2">
+        <p class="num">2<small>The plan</small></p>
+        <div>
+          <h2 class="sh" id="s2">How I&rsquo;d spend the first month</h2>
+          <div class="rules">
+            <div class="rule"><b><small>Week 1</small>Tracking first</b><span>Tag Manager, GA4 checked, Google Ads conversions on orders and new accounts.</span></div>
+            <div class="rule"><b><small>Weeks 1 to 2</small>Store fixes</b><span>Cards, filters and these fixes in Squarespace, with custom code where it falls short.</span></div>
+            <div class="rule"><b><small>Weeks 2 to 3</small>Found on Google</b><span>Sport pages, titles, descriptions, Spanish pages and Search Console.</span></div>
+            <div class="rule"><b><small>Week 4</small>Shopping goes live</b><span>Merchant Center feed and a first Search and Shopping campaign. You set the spend.</span></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="terms">
+      <div>
+        <p><b>Part-time, about 20 hours a week.</b> The work in your post is about $2,700 to $3,600 over the first month, then ongoing as you need it. Ad spend is paid by you, straight to Google. I&rsquo;m on Eastern time.</p>
+        <p class="proof"><b>Proof:</b> for VidaRich I set up GA4, Tag Manager, Clarity and Search Console, with sales and form events. I build and fix Squarespace sites and add custom code to live ones.</p>
+      </div>
+      <div class="rate">$45/hr<small>about 20 hrs a week</small></div>
+    </div>
+
+    <footer class="foot">
+      <p>Prepared by Chris Hornak for Cleat Warehouse, from the Upwork post &ldquo;B2B Squarespace Developer + Marketing Setup&rdquo;.</p>
+      <p><a href="https://chrishornak.com/hire">chrishornak.com/hire</a></p>
+    </footer>
+  </article>
+</main>
+
+<div class="toast no-print" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function () {
+  var t = document.getElementById('toast');
+  function show(msg) { t.textContent = msg; t.classList.add('show'); setTimeout(function () { t.classList.remove('show'); }, 2200); }
+  document.getElementById('shareBtn').addEventListener('click', function () {
+    var url = location.href;
+    if (navigator.share) { navigator.share({ title: document.title, url: url }).catch(function () {}); }
+    else if (navigator.clipboard) { navigator.clipboard.writeText(url).then(function () { show('Link copied'); }, function () { show(url); }); }
+    else { show(url); }
+  });
+})();
+</script>
+</body>
+</html>
