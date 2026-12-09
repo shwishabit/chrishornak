@@ -1125,3 +1125,85 @@ a.tile { display: block; }
 .rvx .cp-photos figcaption { padding: 8px 10px; font-size: 13.5px; color: var(--x-muted); }
 .rvx .cp-photos figcaption b { color: #0B7FBB; display: block; }
 @media (max-width: 700px) { .rvx .cp-photos, .rvx .cp-plans { grid-template-columns: minmax(0, 1fr); } }
+
+/* ── InLight round 3 (2026-12-09): her note, then the new words in her site's navy/ivory/gold, then Chris's reply ── */
+.rvx .r3 { --r3-gold: #C9A85C; --r3-ink: #142240; --r3-ivory: #FAF7F0; gap: 16px; }
+.rvx .r3 > * { max-width: 860px; width: 100%; }
+.rvx .r3 > .r3-did { max-width: 72ch; }
+.rvx .r3-plain h3.display { font-size: 24px; }
+.rvx .r3-lbl { display: block; font-size: 14px; font-weight: 700; color: var(--x-ink); margin-bottom: 6px; }
+.rvx .r3-note q { display: block; background: #EEF6FB; border-left: 3px solid var(--x-accent); border-radius: 0 8px 8px 0; padding: 10px 14px; margin: 0 0 8px; color: var(--x-ink); font-size: 16px; quotes: "“" "”"; }
+.rvx .r3-did { font-size: 15.5px; color: var(--x-muted); max-width: 72ch; text-wrap: pretty; }
+.rvx .r3-did b { color: var(--x-ink); }
+.rvx .r3-url { font-size: 13px; color: #9FB0CF; margin: 0 0 14px; }
+.rvx .r3-site { background: var(--r3-ink); color: #E7EBF3; border-radius: 14px; padding: clamp(20px, 3.6vw, 40px); display: flex; flex-direction: column; gap: 12px; }
+.rvx .r3-site h3.display, .rvx .r3-site h4 { color: #FFFFFF; }
+.rvx .r3-site h4 { font-family: var(--x-display); font-size: clamp(22px, 2.4vw, 26px); font-weight: 500; line-height: 1.15; margin-top: 10px; }
+.rvx .r3-site p { max-width: 68ch; text-wrap: pretty; }
+.rvx .r3-eyebrow { color: var(--r3-gold); font-size: 14px; font-weight: 700; margin: 0; }
+.rvx .r3-btn { align-self: flex-start; background: var(--r3-gold); color: var(--r3-ink); border-radius: 6px; padding: 10px 18px; font-size: 15px; font-weight: 700; }
+.rvx .r3-zoom { display: block; cursor: zoom-in; }
+.rvx .r3-zoom img { display: block; width: 100%; }
+.rvx .r3-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.rvx .r3-tile { background: var(--r3-ivory); color: var(--r3-ink); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; }
+.rvx .r3-tile img { aspect-ratio: 4 / 3; object-fit: cover; object-position: center 35%; background: #FFFFFF; }
+.rvx .r3-tile .dia img { object-fit: contain; object-position: center; padding: 10px; }
+.rvx .r3-tile .t { padding: 12px 14px; flex: 1; }
+.rvx .r3-tile b { display: block; font-family: var(--x-display); font-weight: 500; font-size: 18px; line-height: 1.2; text-wrap: balance; }
+.rvx .r3-tile span { display: block; font-size: 14px; line-height: 1.35; margin-top: 4px; color: #55607A; text-wrap: balance; }
+.rvx .r3-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 16px; margin-top: 4px; }
+.rvx .r3-cards > div { background: var(--r3-ivory); color: var(--r3-ink); border-radius: 10px; padding: 20px 22px; display: grid; grid-template-rows: subgrid; grid-row: span 5; row-gap: 0; align-content: start; }
+.rvx .r3-cards .r3-eyebrow { color: #8A6D2C; }
+.rvx .r3-cards h4 { color: var(--r3-ink); margin: 2px 0 8px; }
+.rvx .r3-cards p { color: var(--r3-ink); margin: 0 0 6px; }
+.rvx .r3-cards .r3-btn { background: var(--r3-ink); color: #FFFFFF; align-self: end; justify-self: start; margin-top: 8px; }
+.rvx .r3 ul.r3-checks { list-style: none; padding-left: 0; margin: 8px 0 12px; gap: 6px; }
+.rvx .r3 ul.r3-checks li { padding-left: 1.5em; position: relative; }
+.rvx .r3 ul.r3-checks li::before { content: "✔"; position: absolute; left: 0; color: var(--x-accent); }
+.rvx .r3-plain { background: #FFFFFF; border: 1px solid var(--x-line); border-radius: 12px; padding: clamp(18px, 2.4vw, 28px); display: flex; flex-direction: column; gap: 10px; }
+.rvx .r3-plain p { margin: 0; }
+.rvx .r3-phone { display: grid; grid-template-columns: minmax(0, 1fr) 200px; gap: 36px; align-items: center; }
+.rvx .r3-phone p + p { margin-top: 12px; }
+.rvx .r3-frame { border: 10px solid #0B1328; border-radius: 28px; overflow: hidden; background: #EEF3F8; }
+.rvx .r3-mj { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 300px); gap: 32px; align-items: stretch; }
+.rvx .r3-mj > div { display: flex; flex-direction: column; gap: 12px; }
+.rvx .r3-big { font-size: clamp(30px, 4vw, 40px) !important; border-bottom: 2px solid var(--r3-gold); padding-bottom: 12px; }
+.rvx .r3-portrait { height: 100%; }
+.rvx .r3-portrait img { height: 100%; object-fit: cover; object-position: center 20%; border-radius: 10px; }
+.rvx .r3-n { color: var(--r3-gold); font-weight: 700; font-size: .7em; margin-left: 2px; }
+.rvx .r3-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 10px 0; }
+.rvx .r3-stats div { background: rgba(255, 255, 255, .07); border-radius: 10px; padding: 14px 16px; font-size: 15px; }
+.rvx .r3-stats b { display: block; font-family: var(--x-display); font-size: 30px; font-weight: 500; color: var(--r3-gold); line-height: 1.1; }
+.rvx .r3-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.rvx .r3-two img { height: 340px; object-fit: contain; padding: 12px; background: #FFFFFF; border-radius: 8px; }
+.rvx .r3-certs { display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; justify-content: center; background: #FFFFFF; border-radius: 10px; padding: 14px; margin-top: 8px; }
+.rvx .r3-certs img { height: 64px; width: auto; }
+.rvx .r3-vid { display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: 22px; align-items: center; }
+.rvx .r3-vid p { font-family: var(--x-display); font-style: italic; font-size: 18px; line-height: 1.45; }
+.rvx .r3-play { position: relative; }
+.rvx .r3-play img { aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; }
+.rvx .r3-play::after { content: ""; position: absolute; left: 50%; top: 50%; width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%; background: #C9A85C url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 7l8 5-8 5z' fill='%23142240'/%3E%3C/svg%3E") center / 28px no-repeat; box-shadow: 0 4px 14px rgba(0, 0, 0, .3); pointer-events: none; }
+.rvx .r3-close { background: rgba(201, 168, 92, .14); border-top: 2px solid var(--r3-gold); border-radius: 10px; padding: 22px; display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+.rvx .r3-close h4 { margin: 0; }
+.rvx .r3-mail { background: #FFFFFF; border: 1px solid var(--x-line); border-top: 4px solid var(--x-accent); border-radius: 12px; padding: clamp(18px, 2.4vw, 28px); display: flex; flex-direction: column; gap: 12px; }
+.rvx .r3-mail .r3-url { color: var(--x-muted); border-bottom: 1px solid var(--x-line); padding-bottom: 10px; }
+.rvx .r3-mail p { margin: 0; }
+.rvx .r3-mail blockquote { margin: 0; padding-left: 14px; border-left: 3px solid var(--r3-gold); }
+.rvx .r3-mail cite { display: block; font-style: normal; font-size: 14px; color: var(--x-muted); }
+.rvx .r3-miss { display: inline-block; min-width: 46px; border-bottom: 2px dashed var(--r3-gold); }
+.rvx .r3-pics { flex-direction: row; flex-wrap: wrap; gap: 14px; }
+.rvx .r3-pics figure { margin: 0; flex: 1 1 220px; max-width: 340px; }
+.rvx .r3-pics img { border-radius: 8px; border: 1px solid var(--x-line); }
+.rvx .r3-pics figcaption { font-size: 14px; color: var(--x-muted); margin-top: 6px; }
+.rvx .r3 ol.r3-facts { list-style: none; padding-left: 0; gap: 6px; }
+.rvx .r3-facts sup { color: #8A6D2C; font-weight: 700; margin-right: 6px; }
+@media (max-width: 900px) { .rvx .r3-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } .rvx .r3-mj { grid-template-columns: minmax(0, 1fr); } .rvx .r3-portrait { max-width: 320px; } }
+@media (max-width: 700px) {
+  .rvx.t-inlight.rv-page { padding-bottom: 88px; }
+  .rvx .r3-site { padding: 20px 16px; }
+  .rvx .r3-btn { align-self: stretch; text-align: center; }
+  .rvx .r3-cards .r3-btn { justify-self: stretch; }
+  .rvx .r3-stats { gap: 8px; } .rvx .r3-stats div { padding: 10px; font-size: 12px; } .rvx .r3-stats b { font-size: 22px; }
+  .rvx .r3-two, .rvx .r3-phone, .rvx .r3-vid { grid-template-columns: minmax(0, 1fr); }
+  .rvx .r3-two img { height: auto; } .rvx .r3-frame { max-width: 260px; }
+}
