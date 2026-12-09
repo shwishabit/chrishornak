@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>From campaign to content: a sample plan by Chris Hornak</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="A one-page sample of B2B content operations: a funnel map, an 8-week production calendar with approval gates, one creative brief and content library rules. Prepared by Chris Hornak.">
+<meta property="og:title" content="From campaign to content: a sample plan by Chris Hornak">
+<meta property="og:description" content="Funnel map, 8-week calendar, one creative brief and library rules. One page.">
+<meta property="og:image" content="https://chrishornak.com/docs/content-plan/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://chrishornak.com/docs/content-plan">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* One US-letter page. Chris Hornak's brand on the frame (dark band, teal, Sora/Inter, rate block).
+   Inside: a content operator's working sheet for one sample campaign (made up: anti-slip matting sold
+   through distributors into food plants). Map, calendar, brief, library rules. Safety-yellow as the one accent. */
+:root{
+  color-scheme: light only;
+  --ch-ink:#0a0a0a; --ch-teal:#2dd4a8; --ch-teal-deep:#0f7a5f; --ch-soft:#c9c9c9;
+  --ink:#141716; --ink-2:#4f5553; --faint:#62676a; --line:#e2e4e3; --tint:#f5f6f5;
+  --safe:#f4c20d; --safe-soft:#fdf3cc;
+  --ch-display:"Sora", "Arial Black", Arial, sans-serif;
+  --body:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+*{box-sizing:border-box}
+body{font-family:var(--body);line-height:1.45;color:var(--ink);margin:0;background:#e6e8e7}
+p,ul,ol,h1,h2,h3,figure,table{margin:0}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+@page{size:letter;margin:0}
+
+.bar{width:calc(8.5in * 1.5);max-width:100%;margin:0 auto;padding:24px 16px}
+.bar > div{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--ch-ink);padding:14px 20px;border-radius:14px}
+.bar .lab{display:flex;align-items:center;gap:12px;font:600 12px var(--body);color:var(--ch-soft);letter-spacing:.06em;text-transform:uppercase}
+.bar .lab img{height:18px;width:auto}
+.bar .btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{font:600 14px var(--body);padding:10px 18px;border-radius:10px;border:1px solid #2c2c2c;background:#141414;color:#f0f0f0;cursor:pointer;text-decoration:none}
+.btn:hover{border-color:#616161}
+.btn.primary{background:var(--ch-teal);border-color:var(--ch-teal);color:var(--ch-ink)}
+.btn:focus-visible{outline:2px solid var(--ch-teal);outline-offset:2px}
+
+.wrap{display:flex;justify-content:center;padding-bottom:50px;overflow-x:auto}
+.page{background:#fff;width:8.5in;height:11in;display:flex;flex-direction:column;overflow:hidden;position:relative}
+
+.band{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px .5in;background:var(--ch-ink);color:#fff;flex-shrink:0}
+.band img{height:13px;width:auto}
+.band .r{text-align:right}
+.band .eye{font:700 6.5px var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--ch-teal)}
+.band .for{font:500 7.5px var(--body);color:var(--ch-soft);margin-top:2px}
+
+.hero{padding:15px .5in 12px;border-bottom:1px solid var(--line);flex-shrink:0}
+.hero h1{font:800 23px/1.1 var(--ch-display);letter-spacing:-.02em;color:var(--ch-ink);text-wrap:balance}
+.hero h1 em{font-style:normal;color:var(--ch-teal-deep)}
+.hero p{margin-top:6px;font-size:9.4px;line-height:1.5;color:#3f4543;max-width:6.6in}
+.camp{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
+.camp span{font:600 7.2px var(--body);background:var(--tint);border:1px solid var(--line);border-radius:99px;padding:2px 8px;color:var(--ink-2)}
+.camp span b{color:var(--ink)}
+.camp .tag{background:var(--safe-soft);border-color:#ecd77a;color:#6b5400}
+
+.secs{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;padding:2px .5in;min-height:0}
+.sec{display:grid;grid-template-columns:.62in minmax(0,1fr);column-gap:.1in}
+.num{font:800 28px/.9 var(--ch-display);color:var(--ch-ink)}
+.num small{display:block;font:700 7px/1.3 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--ch-teal-deep);margin-top:6px}
+.sh{font:700 12.5px/1.2 var(--ch-display);margin-bottom:6px;color:var(--ch-ink)}
+
+/* 1 · funnel map */
+.map{width:100%;border-collapse:collapse;font-size:9.2px;line-height:1.35}
+.map th{font:700 7px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--faint);text-align:left;padding:0 6px 4px;border-bottom:2px solid var(--ch-ink)}
+.map td{padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink-2)}
+.map td:first-child{font:700 9px var(--ch-display);color:var(--ink);white-space:nowrap}
+.map td:first-child small{display:block;font:500 6.4px var(--body);color:var(--faint);margin-top:1px}
+.map td b{color:var(--ink);font-weight:600}
+.map td.q{font-style:italic;color:var(--ink)}
+.chip{display:inline-block;font:600 7.4px var(--body);border-radius:3px;padding:1px 4px;margin:1px 2px 1px 0;background:var(--tint);border:1px solid var(--line);color:var(--ink-2);white-space:nowrap}
+
+/* 2 · calendar */
+.cal{display:grid;grid-template-columns:1.32in repeat(8,minmax(0,1fr));font-size:7px;border-top:2px solid var(--ch-ink)}
+.cal .h{font:700 7px var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--faint);padding:3px 0 3px;text-align:center;border-bottom:1px solid var(--line)}
+.cal .h:first-child{text-align:left}
+.cal .n{font:600 8.8px var(--body);color:var(--ink);padding:3px 6px 3px 0;border-bottom:1px solid var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cal .c{border-bottom:1px solid var(--line);background:repeating-linear-gradient(90deg,transparent 0 calc(12.5% - 1px),#eceeed 0 12.5%);position:relative;height:24px}
+.bar2{position:absolute;top:3px;bottom:3px;border-radius:3px;background:#cfe9e1;display:flex;align-items:center;padding:0 4px;font:600 7.4px var(--body);color:#134d3e;white-space:nowrap;overflow:hidden}
+.bar2.draft{background:#cfe9e1}
+.bar2.gate{background:var(--safe);color:#3d3000}
+.bar2.live{background:var(--ch-ink);color:#fff}
+.legend{display:flex;gap:12px;margin-top:5px;font:500 7.4px var(--body);color:var(--faint)}
+.legend i{border:1px solid #b9d9cf;display:inline-block;width:9px;height:7px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+
+/* 3 · brief + library */
+.two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:.18in;align-items:stretch}
+.brief{border:1px solid var(--line);border-radius:7px;overflow:hidden}
+.brief .bh{display:flex;justify-content:space-between;align-items:baseline;background:var(--ch-ink);color:#fff;padding:5px 9px}
+.brief .bh b{font:700 8.6px var(--ch-display)}
+.brief .bh span{font:600 6.2px var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--ch-teal)}
+.brief dl{margin:0;display:grid;grid-template-columns:.86in minmax(0,1fr);font-size:8.5px;line-height:1.38}
+.brief dt{font:700 7px var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--faint);padding:4px 8px;border-top:1px solid var(--line);background:var(--tint)}
+.brief dd{margin:0;padding:4px 8px;border-top:1px solid var(--line);color:var(--ink-2)}
+.brief dd b{color:var(--ink)}
+.brief dd ol{padding-left:12px}
+.lib{display:flex;flex-direction:column;gap:5px}
+.rule{border-top:3px solid var(--ch-ink);padding:5px 0 0}
+.rule b{display:block;font:700 9.6px var(--ch-display)}
+.rule span{display:block;font-size:8.7px;line-height:1.38;color:var(--ink-2);margin-top:1px}
+
+.terms{margin:0 .5in;display:grid;grid-template-columns:1fr auto;align-items:center;gap:18px;background:var(--ch-ink);color:#fff;padding:10px 16px;flex-shrink:0;border-radius:6px}
+.terms p{font-size:9px;line-height:1.5;color:var(--ch-soft)}
+.terms p b{color:#fff}
+.terms p + p{margin-top:4px}
+.terms .proof{color:#9a9a9a;font-size:7.8px}
+.terms .proof b{color:var(--ch-teal)}
+.terms .proof a{color:#fff}
+.rate{font:800 23px/1 var(--ch-display);white-space:nowrap;text-align:right;color:#fff}
+.rate small{display:block;font:600 7.2px/1.3 var(--body);color:var(--ch-teal);margin-top:4px}
+.foot{margin-top:6px;padding:6px .5in 8px;display:flex;justify-content:space-between;gap:12px;flex-shrink:0}
+.foot p{font-size:7.3px;color:var(--faint)}
+.foot a{font-weight:700;color:var(--ch-ink);text-decoration:none}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ch-ink);color:#fff;font-size:13px;padding:8px 14px;border-radius:8px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+
+@media screen and (min-width:769px){
+  .page{zoom:1.5;-moz-transform:scale(1.5);-moz-transform-origin:top center;box-shadow:0 1px 3px rgba(0,0,0,.08),0 20px 60px rgba(0,0,0,.08);flex-shrink:0}
+  @supports (-moz-appearance:none){.page{margin-bottom:50% !important}}
+}
+@media print{
+  body{background:#fff !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .no-print{display:none !important}
+  .wrap{display:block;padding:0}
+  .page{zoom:1 !important;box-shadow:none !important;width:8.5in !important;height:11in !important;page-break-inside:avoid}
+}
+@media screen and (max-width:768px){
+  html,body{max-width:100%;overflow-x:hidden;background:#fff}
+  .bar{padding:1rem}
+  .bar > div{flex-direction:column;align-items:stretch}
+  .bar .btn{flex:1 1 45%;text-align:center;font-size:13px}
+  .wrap{padding:0}
+  .page{width:100%;height:auto;overflow:visible}
+  .band{padding:14px 1.25rem;flex-wrap:wrap}
+  .band img{height:18px} .band .eye{font-size:10px} .band .for{font-size:11px}
+  .hero{padding:22px 1.25rem}
+  .hero h1{font-size:clamp(24px,7vw,32px)}
+  .hero p{font-size:15px}
+  .camp span{font-size:12px}
+  .secs{padding:8px 1.25rem}
+  .sec{grid-template-columns:1fr;row-gap:8px;padding:18px 0}
+  .num{display:flex;align-items:baseline;gap:10px}
+  .num small{margin-top:0;font-size:10px}
+  .sh{font-size:18px}
+  .map thead{display:none}
+  .map tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}
+  .map td{display:block;border:0;padding:3px 0;font-size:13px}
+  .map td:first-child{font-size:15px} .map td:first-child small{font-size:11px}
+  .map td[data-l]::before{content:attr(data-l);display:block;font:700 10px var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+  .chip{font-size:11px}
+  .calwrap{overflow-x:auto;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+  .swipe{display:block !important;font-size:12px;color:var(--faint);margin-top:6px}
+  .map td[data-l="Buyer question"]::before,.map td[data-l="Asset"]::before{display:none}
+  .cal{min-width:620px;font-size:11px}
+  .cal .h{font-size:9px} .cal .n{font-size:11px;white-space:normal;line-height:1.2;position:sticky;left:0;background:#fff;z-index:1} .cal .c{height:24px} .bar2{font-size:9px}
+  .legend{font-size:11px;flex-wrap:wrap}
+  .two{grid-template-columns:1fr;gap:16px}
+  .brief .bh b{font-size:14px} .brief .bh span{font-size:10px}
+  .brief dl{grid-template-columns:1fr;font-size:13px}
+  .brief dt{font-size:10px} .brief dd{border-top:0}
+  .rule b{font-size:15px} .rule span{font-size:14px}
+  .terms{margin:8px 1.25rem 0;grid-template-columns:1fr}
+  .terms p{font-size:14px} .terms .proof{font-size:13px}
+  .rate{text-align:left;font-size:30px} .rate small{font-size:11px}
+  .foot{padding:14px 1.25rem;flex-direction:column;gap:4px}
+  .foot p{font-size:11px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none !important}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Document controls" class="bar no-print">
+  <div>
+    <span class="lab"><img src="/docs/content-plan/img/ch-wordmark.png" alt="Chris Hornak" width="600" height="124">Sample content plan</span>
+    <div class="btns">
+      <a class="btn" href="https://chrishornak.com/work" target="_blank" rel="noopener">See my work</a>
+      <button type="button" class="btn" id="shareBtn">Share</button>
+      <button type="button" class="btn primary" onclick="window.print()">Print / Save PDF</button>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+  <article class="page">
+
+    <header class="band">
+      <img src="/docs/content-plan/img/ch-wordmark.png" alt="Chris Hornak" width="600" height="124">
+      <div class="r"><p class="eye">Content Marketing Manager &middot; Sample plan</p><p class="for">For the Upwork post &ldquo;Content Marketing Manager&rdquo; &middot; Prepared by Chris Hornak &middot; Dec 9, 2026</p></div>
+    </header>
+
+    <div class="hero">
+      <h1>From an approved campaign to content that is <em>planned, briefed, built and reused.</em></h1>
+      <p>Your post asks for a content operator who turns campaign direction into plans, briefs and finished assets. This is how I would run one campaign from week one. The campaign below is made up, set in the kind of technical B2B world your post names: a safety product sold through distributors into one vertical.</p>
+      <div class="camp"><span class="tag">Made-up sample campaign</span><span><b>Product:</b> anti-slip floor matting</span><span><b>Vertical:</b> food processing plants</span><span><b>Route:</b> sold through distributors</span><span><b>Goal:</b> qualified demo requests</span></div>
+    </div>
+
+    <div class="secs">
+
+      <section class="sec" aria-labelledby="s1">
+        <p class="num">1<small>Map</small></p>
+        <div>
+          <h2 class="sh" id="s1">Every asset answers one buyer question at one stage</h2>
+          <table class="map">
+            <thead><tr><th>Stage</th><th>Buyer question</th><th>Asset</th><th>Expert to interview</th><th>Reused as</th></tr></thead>
+            <tbody>
+              <tr><td>Aware<small>Problem</small></td><td class="q" data-l="Buyer question">Why do slips rise on wet plant floors?</td><td data-l="Asset"><b>Article</b> + 3 LinkedIn posts</td><td data-l="Expert">Safety (EHS) specialist</td><td data-l="Reused as"><span class="chip">Email 1</span><span class="chip">Distributor newsletter</span></td></tr>
+              <tr><td>Consider<small>Options</small></td><td class="q" data-l="Buyer question">Which matting works with our cleaning rules?</td><td data-l="Asset"><b>Guide</b> (gated) + 30-min webinar</td><td data-l="Expert">Product manager</td><td data-l="Reused as"><span class="chip">Landing page</span><span class="chip">Sales deck slide</span></td></tr>
+              <tr><td>Decide<small>Proof</small></td><td class="q" data-l="Buyer question">Who like us switched, and what changed?</td><td data-l="Asset"><b>Case study</b> + cost one-pager</td><td data-l="Expert">Customer + sales rep</td><td data-l="Reused as"><span class="chip">Email 3</span><span class="chip">Distributor kit</span></td></tr>
+              <tr><td>Sell<small>Channel</small></td><td class="q" data-l="Buyer question">How does a distributor rep explain it in 2 minutes?</td><td data-l="Asset"><b>Sales sheet</b> + email template</td><td data-l="Expert">Channel manager</td><td data-l="Reused as"><span class="chip">Next vertical: swap the vertical lines</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="sec" aria-labelledby="s2">
+        <p class="num">2<small>Calendar</small></p>
+        <div>
+          <h2 class="sh" id="s2">Eight weeks, with the approvals built in</h2>
+          <div class="calwrap">
+          <div class="cal" role="table" aria-label="Eight-week production calendar">
+            <div class="h" role="columnheader">Asset</div><div class="h">Wk 1</div><div class="h">Wk 2</div><div class="h">Wk 3</div><div class="h">Wk 4</div><div class="h">Wk 5</div><div class="h">Wk 6</div><div class="h">Wk 7</div><div class="h">Wk 8</div>
+            <div class="n">Briefs + expert interviews</div><div class="c" style="grid-column:span 8"><span class="bar2 draft" style="left:0;width:24%">All 4 briefs, 4 interviews</span></div>
+            <div class="n">Article + posts</div><div class="c" style="grid-column:span 8"><span class="bar2 draft" style="left:12.5%;width:12%">Draft</span><span class="bar2 gate" style="left:25.5%;width:11%">Review</span><span class="bar2 live" style="left:37.5%;width:12%">Live</span></div>
+            <div class="n">Guide + landing page</div><div class="c" style="grid-column:span 8"><span class="bar2 draft" style="left:12.5%;width:24%">Draft + design</span><span class="bar2 gate" style="left:37.5%;width:12%">Review</span><span class="bar2 live" style="left:50%;width:12%">Live</span></div>
+            <div class="n">Webinar</div><div class="c" style="grid-column:span 8"><span class="bar2 draft" style="left:37.5%;width:12%">Slides</span><span class="bar2 gate" style="left:50%;width:11%">Dry run</span><span class="bar2 live" style="left:62.5%;width:12%">Live</span></div>
+            <div class="n">Case study + one-pager</div><div class="c" style="grid-column:span 8"><span class="bar2 draft" style="left:25%;width:24%">Interview + draft</span><span class="bar2 gate" style="left:50%;width:24%">Customer + legal sign-off</span><span class="bar2 live" style="left:75%;width:12%">Live</span></div>
+            <div class="n">Distributor kit</div><div class="c" style="grid-column:span 8"><span class="bar2 draft" style="left:62.5%;width:12%">Build</span><span class="bar2 gate" style="left:75%;width:11%">Channel</span><span class="bar2 live" style="left:87.5%;width:12%">Ship</span></div>
+          </div>
+          </div>
+          <p class="swipe" style="display:none">Swipe for weeks 5 to 8.</p>
+          <p class="legend"><span><i style="background:#cfe9e1"></i>Writing and design</span><span><i style="background:var(--safe)"></i>Approval gate</span><span><i style="background:var(--ch-ink)"></i>Live or shipped</span></p>
+        </div>
+      </section>
+
+      <section class="sec" aria-labelledby="s3">
+        <p class="num">3<small>Brief</small></p>
+        <div>
+          <h2 class="sh" id="s3">One full brief, and the rules that keep content reusable</h2>
+          <div class="two">
+            <div class="brief">
+              <div class="bh"><b>Creative brief: case study</b><span>Decide stage</span></div>
+              <dl>
+                <dt>Reader</dt><dd>Plant safety manager at a mid-size food processor, comparing two or three options.</dd>
+                <dt>One message</dt><dd><b>Fewer slips, and the mats survive daily washdowns.</b></dd>
+                <dt>Proof needed</dt><dd>Incident count before and after, the cleaning routine, time to install. Real numbers, signed off by the customer.</dd>
+                <dt>Interview</dt><dd><ol><li>What made you look for a change?</li><li>What else did you try?</li><li>What happened in the first 90 days?</li><li>What would you tell a peer?</li></ol></dd>
+                <dt>Format</dt><dd>1-page PDF, a 600-word web version, one pull quote for sales.</dd>
+                <dt>Approvals</dt><dd>Expert &rarr; customer &rarr; legal &rarr; channel. 2 rounds each, dates on the calendar.</dd>
+              </dl>
+            </div>
+            <div class="lib">
+              <div class="rule"><b>Templates first</b><span>One template per format (brief, case study, sales sheet), so writers and designers start from the same page.</span></div>
+              <div class="rule"><b>Tag everything</b><span>Every asset in the library gets vertical, stage, product and a review date.</span></div>
+              <div class="rule"><b>Refresh on a date</b><span>Each asset is reviewed on its date: refresh it, reuse it in a new vertical, or retire it.</span></div>
+              <div class="rule"><b>Read the numbers monthly</b><span>Views, downloads, demo requests from your CRM, and which kit pieces distributors use. Then adjust the next plan.</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="terms">
+      <div>
+        <p><b>Planning, briefs, expert interviews, writing and editing, production and the content library.</b> I also build landing pages myself.</p>
+        <p class="proof"><b>A content service I run:</b> <a href="https://bloghands.com">bloghands.com</a> &middot; every piece starts from a brief, is checked against its sources and graded before it ships.</p>
+      </div>
+      <div class="rate">$40/hr<small>part-time, 3 to 6 months</small></div>
+    </div>
+
+    <footer class="foot">
+      <p>Prepared by Chris Hornak for the Upwork post &ldquo;Content Marketing Manager&rdquo;. The campaign, product and vertical are made up to show the method.</p>
+      <p><a href="https://chrishornak.com/hire">chrishornak.com/hire</a></p>
+    </footer>
+  </article>
+</main>
+
+<div class="toast no-print" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function () {
+  var t = document.getElementById('toast');
+  function show(msg) { t.textContent = msg; t.classList.add('show'); setTimeout(function () { t.classList.remove('show'); }, 2200); }
+  document.getElementById('shareBtn').addEventListener('click', function () {
+    var url = location.href;
+    if (navigator.share) { navigator.share({ title: document.title, url: url }).catch(function () {}); }
+    else if (navigator.clipboard) { navigator.clipboard.writeText(url).then(function () { show('Link copied'); }, function () { show(url); }); }
+    else { show(url); }
+  });
+})();
+</script>
+</body>
+</html>
