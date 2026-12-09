@@ -76,8 +76,11 @@ export function ReviewShell({ token, content, initial }: { token: string; conten
     if (await save()) setConfirming(false)
   }
 
-  const total = content.options.reduce((n, o) => n + allSections(o).length + 1, 0) + 1
-  const done = Object.values(comments).filter((c) => c.reaction || c.note.trim()).length
+  // Count only the keys this content shows: a reopened review keeps older rounds'
+  // notes in the store, and those must not count toward this round.
+  const keys = new Set(['general', ...content.options.flatMap((o) => [`${o.key}0`, ...allSections(o).map((s) => s.key)])])
+  const total = keys.size
+  const done = Object.entries(comments).filter(([k, c]) => keys.has(k) && (c.reaction || c.note.trim())).length
   const anySaving = Object.values(saveState).includes('saving')
   const anyError = Object.values(saveState).includes('error')
   const idx = tabs.indexOf(tab)
