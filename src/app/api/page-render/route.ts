@@ -22,6 +22,8 @@ const VISIT_MS = 15_000
 const GOTO_MS = 9_000
 /** Time for scripts and Tag Manager to add their boxes after the page loads. */
 const SETTLE_MS = 5_000
+/** Part of SETTLE_MS spent after the one mouse move + scroll, for scripts that load on the first move. */
+const WAKE_WAIT_MS = 3_000
 const MAX_CLICKS = 300
 const MAX_URLS = 400
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/153.0.0.0 Safari/537.36 (compatible; SiteCheck/1.0; +https://chrishornak.com/audit)'
@@ -82,8 +84,22 @@ async function render(target: string): Promise<RenderedRead & { url: string; ms:
       if (urls.size < MAX_URLS && /^https?:/.test(u)) urls.add(u.slice(0, 300))
     })
     await page.goto(target, { waitUntil: 'domcontentloaded', timeout: GOTO_MS })
-    const left = VISIT_MS - (Date.now() - started) - 1_500
-    await new Promise((r) => setTimeout(r, Math.max(0, Math.min(SETTLE_MS, left))))
+    const wait = (ms: number) => new Promise((r) => setTimeout(r, Math.max(0, Math.min(ms, VISIT_MS - (Date.now() - started) - 1_500))))
+    await wait(SETTLE_MS - WAKE_WAIT_MS)
+    // Many sites load analytics, ad pixels and chat on the visitor's first move (Speranza: GA4 + Clarity on the first
+    // scroll / mouse move / tap / key, 2026-12-09), so a still browser saw "no analytics". Act like a visitor: move the
+    // mouse and scroll a little (never a click or key), twice in case the page's listeners were not ready the first
+    // time, then back to the top so the links and boxes are read from the same spot as before. Same total wait as before.
+    const nudge = async (x: number, y: number, down: number) => {
+      await page.mouse.move(x, y, { steps: 4 }).catch(() => {})
+      await page.evaluate((d) => window.scrollBy(0, d), down).catch(() => {})
+    }
+    await nudge(683, 450, 600)
+    await wait(WAKE_WAIT_MS / 2)
+    await nudge(500, 300, 400)
+    await wait(WAKE_WAIT_MS / 2)
+    await page.evaluate(() => window.scrollTo(0, 0)).catch(() => {})
+    await wait(300)
     const seen = await page.evaluate(collect, MAX_CLICKS)
     for (const u of seen.frames) if (urls.size < MAX_URLS) urls.add(u.slice(0, 300))
     return { url: page.url(), clicks: seen.clicks, urls: [...urls], ms: Date.now() - started }
