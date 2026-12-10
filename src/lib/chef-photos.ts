@@ -2,7 +2,7 @@
 export interface ChefPhoto { by: string; user: string; id: string }
 
 export const CHEF_PHOTOS: Record<string, ChefPhoto> = {
-  "chicken-broccoli-bbq": { by: "Fernando Aguilar", user: "feraguilar", id: "ZhX8gMtQjwc" },
+  "chicken-broccoli-bbq": { by: "Fernando Aguilar", user: "feraguilar", id: "-zdOjihEJLY" },
   "mexican-bowl": { by: "Krisna Putra Pratama", user: "krisnapepe", id: "BQ7q5csi3wU" },
   "turkey-potato-bowl": { by: "Marlom Veloso", user: "marlomveloso", id: "Y8e1EVwu3lA" },
   "ahi-rice-asparagus": { by: "Tim Bish", user: "tjsocoz", id: "VsO1gbqgeok" },
@@ -10,7 +10,7 @@ export const CHEF_PHOTOS: Record<string, ChefPhoto> = {
   "tikka-masala": { by: "Abdelrahman Muhammed", user: "abdo_muhammed", id: "nMMbu34xFiM" },
   "smash-burger": { by: "amirali mirhashemian", user: "amir_v_ali", id: "sc5sTPMrVfk" },
   "ramen-spinach-egg": { by: "Bimo Agmi", user: "bybimoagmi", id: "cjClCG-gEh4" },
-  "tilapia-mash-green-beans": { by: "Madeline Liu", user: "madeline_sd", id: "uZjNyZUAdPw" },
+  "tilapia-mash-green-beans": { by: "David B Townsend", user: "dbtownsend", id: "AnC569NdAJc" },
   "turkey-gyro": { by: "Bruna Santos", user: "brunafisantos", id: "TlJMk-f73lw" },
   "tuna-salmon-sardine-sandwich": { by: "Youjeen Cho", user: "youjeencho", id: "sBKLiRiunK0" },
   "shaved-steak-sandwich": { by: "Yoad Shejtman", user: "yoadsh", id: "7QArL0IMyBM" },
