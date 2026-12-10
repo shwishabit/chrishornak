@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LMS Visual Refresh, a Sample by Chris Hornak</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="A sample LMS visual refresh: a style tile adapting a sister brand and four key screens. Made-up brands, prepared by Chris Hornak.">
+<meta property="og:title" content="Sister brand look, its own colors: an LMS visual refresh sample by Chris Hornak">
+<meta property="og:description" content="A style tile and four key screens. One page.">
+<meta property="og:image" content="https://chrishornak.com/docs/lms-refresh/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://chrishornak.com/docs/lms-refresh">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Figtree:wght@500;600;700;800&display=swap">
+<style>
+/* One US-letter page. Chris Hornak's brand on the frame (dark band, teal, Sora/Inter, rate block).
+   Inside the mockups: Beacon CE and Halyard Imaging are made-up brands with stand-in palettes. */
+
+:root{
+  color-scheme: light only;
+  --ch-ink:#0a0a0a; --ch-teal:#2dd4a8; --ch-teal-deep:#0f7a5f; --ch-soft:#c9c9c9;
+  --ink:#141716; --ink-2:#555b59; --faint:#8a8f8d; --line:#e4e6e5;
+  --ch-display:"Sora", "Arial Black", Arial, sans-serif;
+  --body:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+*{box-sizing:border-box}
+body{font-family:var(--body);line-height:1.45;color:var(--ink);margin:0;background:#e6e8e7}
+p,ul,ol,h1,h2,h3,h4,figure,q{margin:0}
+ol,ul{padding:0;list-style:none}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+@page{size:letter;margin:0}
+.bar{width:calc(8.5in * 1.5);max-width:100%;margin:0 auto;padding:24px 16px}
+.bar > div{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--ch-ink);padding:14px 20px;border-radius:14px}
+.bar .lab{display:flex;align-items:center;gap:12px;font:600 12px var(--body);color:var(--ch-soft);letter-spacing:.06em;text-transform:uppercase}
+.bar .lab img{height:18px;width:auto}
+.bar .btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{font:600 14px var(--body);padding:10px 18px;border-radius:10px;border:1px solid #2c2c2c;background:#141414;color:#f0f0f0;cursor:pointer;text-decoration:none}
+.btn:hover{border-color:#616161}
+.btn.primary{background:var(--ch-teal);border-color:var(--ch-teal);color:var(--ch-ink)}
+.btn:focus-visible{outline:2px solid var(--ch-teal);outline-offset:2px}
+.wrap{display:flex;justify-content:center;padding-bottom:50px;overflow-x:auto}
+.page{background:#fff;width:8.5in;height:11in;display:flex;flex-direction:column;overflow:hidden;position:relative}
+.band{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px .5in;background:var(--ch-ink);color:#fff;flex-shrink:0}
+.band img{height:13px;width:auto}
+.band .r{text-align:right}
+.band .eye{font:700 6.5px var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--ch-teal)}
+.band .for{font:500 7.5px var(--body);color:var(--ch-soft);margin-top:2px}
+.hero{padding:15px .5in 9px;flex-shrink:0}
+.hero h1{font:700 25px/1.1 var(--ch-display);letter-spacing:-.02em;color:var(--ch-ink);text-wrap:balance;max-width:6.9in}
+.hero h1 span{color:var(--ch-teal-deep)}
+.hero p{margin-top:7px;font-size:9.4px;line-height:1.5;color:var(--ink-2);max-width:6.7in}
+.secs{flex:1;display:flex;flex-direction:column;justify-content:space-between;padding:2px .5in 6px;min-height:0}
+.sec{display:grid;grid-template-columns:.42in minmax(0,1fr);column-gap:.14in}
+.num{font:800 30px/.9 var(--ch-display);color:var(--ch-ink)}
+.num small{display:block;font:700 6.5px/1.3 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--ch-teal-deep);margin-top:6px}
+.sh{font:700 12.5px/1.2 var(--ch-display);margin-bottom:6px;color:var(--ch-ink)}
+.terms{margin:0 .5in;display:grid;grid-template-columns:1fr auto;align-items:center;gap:18px;background:var(--ch-ink);color:#fff;padding:10px 16px;flex-shrink:0;border-radius:6px}
+.terms p{font-size:8.4px;line-height:1.5;color:var(--ch-soft)}
+.terms p b{color:#fff}
+.terms p + p{margin-top:3px}
+.terms .proof{color:#9a9a9a;font-size:7.7px}
+.terms .proof b{color:var(--ch-teal)}
+.rate{font:800 22px/1 var(--ch-display);white-space:nowrap;text-align:right;color:#fff}
+.rate small{display:block;font:600 7.2px/1.3 var(--body);color:var(--ch-teal);margin-top:4px}
+.foot{margin-top:6px;padding:5px .5in 8px;display:flex;justify-content:space-between;gap:12px;flex-shrink:0}
+.foot p{font-size:6.8px;color:var(--faint)}
+.foot a{font-weight:700;color:var(--ch-ink);text-decoration:none}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ch-ink);color:#fff;font-size:13px;padding:8px 14px;border-radius:8px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+@media screen and (min-width:769px){
+  .page{zoom:1.5;-moz-transform:scale(1.5);-moz-transform-origin:top center;box-shadow:0 1px 3px rgba(0,0,0,.08),0 20px 60px rgba(0,0,0,.08);flex-shrink:0}
+}
+@media print{
+  body{background:#fff !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .no-print{display:none !important}
+  .wrap{display:block;padding:0}
+  .page{zoom:1 !important;box-shadow:none !important;width:8.5in !important;height:11in !important;page-break-inside:avoid}
+}
+
+/* Sample: Beacon CE (made-up CE platform) adapting Halyard Imaging (made-up sister brand). Shared: Figtree, 12px radius, 1.5px lines, pill buttons. Own: teal + gold palette. */
+:root{--hp:#3a2c4f;--hc:#e9705a;--hm:#efeaf5;--bt:#135a52;--bg:#e3a93c;--bpaper:#f6f2ea;--bink:#1b2b28;--bmut:#5d6b67;--bline:#d9d3c5;--fg:"Figtree",system-ui,sans-serif}
+.lbl{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px}
+.lbl b{font:700 8px var(--ch-display);color:var(--ch-ink)}
+.lbl span{font:600 6.2px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--ch-teal-deep)}
+.tile{display:grid;grid-template-columns:minmax(0,1fr) .95in minmax(0,1fr);gap:8px;align-items:stretch}
+.tl{border-radius:10px;padding:9px 11px 10px;font-family:var(--fg)}
+.tl.s{background:var(--hm);border:1.5px solid #cfc4e0;color:var(--hp)}
+.tl.o{background:var(--bpaper);border:1.5px solid var(--bline);color:var(--bink)}
+.tl h4{font:800 6.2px var(--fg);letter-spacing:.14em;text-transform:uppercase;opacity:.75;margin-bottom:5px}
+.tl .row{display:flex;gap:4px;margin-bottom:6px}
+.tl .row i{flex:1;height:.26in;border-radius:6px;display:block}
+.tl .t1{font:800 13px/1.05 var(--fg);letter-spacing:-.01em}
+.tl .t2{font:500 7.4px/1.4 var(--fg);margin-top:3px;opacity:.85}
+.tl .ctl{display:flex;gap:5px;align-items:center;margin-top:7px}
+.tl .ctl span{font:700 7px var(--fg);padding:5px 11px;border-radius:999px}
+.tl .ctl em{font:500 7px var(--fg);font-style:normal;padding:4px 9px;border-radius:12px;border-width:1.5px;border-style:solid;flex:1;opacity:.8}
+.s .ctl span{background:var(--hp);color:#fff} .s .ctl em{border-color:#bfb2d6;background:#fff}
+.o .ctl span{background:var(--bt);color:#fff} .o .ctl em{border-color:var(--bline);background:#fff}
+.keepnote{display:flex;flex-direction:column;justify-content:center;gap:5px;font:500 7px/1.35 var(--body);color:var(--ink-2)}
+.keepnote b{display:block;font:700 6.2px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--ch-teal-deep)}
+.keepnote div + div b{color:#b9781a}
+.tm{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}
+.tm div{border-top:3px solid var(--ch-ink);padding-top:4px;font-size:7.3px;line-height:1.42;color:var(--ink-2)}
+.tm div:first-child{border-top-color:var(--ch-teal)}
+.tm b{display:block;font:700 7.6px var(--ch-display);color:var(--ch-ink)}
+.tm b small{font:700 6px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--ch-teal-deep);margin-right:4px}
+/* screens */
+.grid4{display:grid;grid-template-columns:1fr 1fr;gap:9px 14px}
+.cell > p{display:flex;justify-content:space-between;align-items:baseline;gap:6px;margin-bottom:3px}
+.cell > p b{font:700 7.6px var(--ch-display);color:var(--ch-ink)}
+.cell > p span{font:500 6.4px var(--body);color:var(--ink-2)}
+.fr{border:1px solid #cfcfcf;border-radius:7px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.06),0 8px 18px rgba(0,0,0,.08);background:#fff}
+.sc{zoom:.678;width:520px;height:374px;background:var(--bpaper);font-family:var(--fg);color:var(--bink);overflow:hidden;position:relative}
+.top{display:flex;align-items:center;gap:14px;background:#fff;border-bottom:1.5px solid var(--bline);padding:9px 16px}
+.lg{display:flex;align-items:center;gap:6px;font:800 14px var(--fg);color:var(--bt)}
+.lg i{width:15px;height:15px;border-radius:50%;background:var(--bt);position:relative;display:block}
+.lg i::after{content:"";position:absolute;right:-2px;top:-2px;width:7px;height:7px;border-radius:50%;background:var(--bg)}
+.top ul{display:flex;gap:14px;font:600 11px var(--fg);color:var(--bmut);flex:1}
+.top ul li.on{color:var(--bt);border-bottom:2px solid var(--bt);padding-bottom:2px}
+.av{width:22px;height:22px;border-radius:50%;background:var(--bg);color:var(--bink);font:800 10px/22px var(--fg);text-align:center}
+.pill{display:inline-block;font:700 11px var(--fg);padding:8px 16px;border-radius:999px;background:var(--bt);color:#fff}
+.pill.g{background:var(--bg);color:var(--bink)}
+.pill.o{background:#fff;color:var(--bt);border:1.5px solid var(--bt)}
+.card{background:#fff;border:1.5px solid var(--bline);border-radius:12px}
+.chip{display:inline-block;font:700 9px var(--fg);padding:3px 8px;border-radius:999px;background:#e5efec;color:var(--bt)}
+.chip.y{background:#fbefd3;color:#8a5b07} .chip.r{background:#f7ddd5;color:#a23c22}
+.bar2{height:6px;border-radius:3px;background:#e7e2d6;overflow:hidden}
+.bar2 i{display:block;height:100%;background:var(--bt)}
+/* 1 course */
+.c1{display:grid;grid-template-columns:1fr 160px;gap:14px;padding:14px 16px}
+.crumb{font:600 9px var(--fg);color:var(--bmut)}
+.c1 h5{margin:5px 0 6px;font:800 20px/1.1 var(--fg);letter-spacing:-.01em}
+.c1 .meta{display:flex;gap:5px;margin-bottom:8px}
+.c1 p.d{font:500 10.5px/1.5 var(--fg);color:var(--bmut)}
+.mods{margin-top:10px}
+.mods li{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1.5px solid var(--bline);font:600 10.5px var(--fg)}
+.mods li i{flex:0 0 18px;height:18px;border-radius:50%;background:#e5efec;color:var(--bt);font:800 9px/18px var(--fg);text-align:center;font-style:normal}
+.mods li span{margin-left:auto;font:500 9.5px var(--fg);color:var(--bmut)}
+.enr{padding:12px;align-self:start}
+.enr b{display:block;font:800 13px var(--fg)} .enr .pill{display:block;text-align:center;margin:8px 0}
+.enr li{font:500 9.5px/1.4 var(--fg);color:var(--bmut);padding:3px 0 3px 12px;position:relative}
+.enr li::before{content:"";position:absolute;left:0;top:8px;width:6px;height:6px;border-radius:50%;background:var(--bg)}
+/* 2 player */
+.c2{display:grid;grid-template-columns:1fr 150px;gap:12px;padding:12px 16px}
+.vid{height:150px;border-radius:12px;background:linear-gradient(135deg,#1f3a35,#2c534b);position:relative;overflow:hidden}
+.vid .pl{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:var(--bg)}
+.vid .pl::after{content:"";position:absolute;left:18px;top:13px;border-left:15px solid var(--bink);border-top:10px solid transparent;border-bottom:10px solid transparent}
+.vid .ctl2{position:absolute;left:12px;right:12px;bottom:10px;height:5px;border-radius:3px;background:rgba(255,255,255,.3)}
+.vid .ctl2 i{display:block;width:38%;height:100%;border-radius:3px;background:var(--bg)}
+.c2 h5{margin:9px 0 4px;font:800 14px var(--fg)}
+.tabs{display:flex;gap:12px;border-bottom:1.5px solid var(--bline);font:700 10px var(--fg);color:var(--bmut);padding-bottom:4px}
+.tabs .on{color:var(--bt);border-bottom:2px solid var(--bt);margin-bottom:-6px;padding-bottom:4px}
+.c2 p.d{margin-top:7px;font:500 10px/1.5 var(--fg);color:var(--bmut)}
+.ls{padding:10px}
+.ls b{font:800 10px var(--fg);letter-spacing:.06em;text-transform:uppercase;color:var(--bmut)}
+.ls li{display:flex;gap:6px;align-items:center;padding:5px 0;font:600 9.5px/1.25 var(--fg);color:var(--bink)}
+.ls li i{flex:0 0 12px;height:12px;border-radius:50%;border:1.5px solid var(--bline);display:block}
+.ls li.d i{background:var(--bt);border-color:var(--bt)}
+.ls li.now{color:var(--bt)} .ls li.now i{border-color:var(--bg);background:var(--bg)}
+.ls .pill{display:block;text-align:center;margin-top:8px}
+/* 3 dashboard */
+.c3{padding:12px 16px}
+.c3 h5{font:800 17px var(--fg)} .c3 h5 + p{font:500 10px var(--fg);color:var(--bmut);margin:1px 0 9px}
+.r3{display:grid;grid-template-columns:185px 1fr;gap:10px}
+.ring{padding:10px;display:flex;gap:10px;align-items:center}
+.ring .rg{flex:0 0 58px;height:58px;border-radius:50%;background:conic-gradient(var(--bt) 0 58%,#e7e2d6 58% 100%);position:relative}
+.ring .rg::after{content:"14";position:absolute;inset:9px;border-radius:50%;background:#fff;font:800 17px/44px var(--fg);text-align:center}
+.ring b{display:block;font:800 11px/1.2 var(--fg)} .ring span{display:block;font:500 9px/1.35 var(--fg);color:var(--bmut);margin-top:2px}
+.cont{padding:10px 12px;display:flex;flex-direction:column;justify-content:space-between}
+.cont .chip{align-self:flex-start}
+.cont b{font:800 13px/1.15 var(--fg);margin:5px 0}
+.cont .row2{display:flex;align-items:center;gap:8px}
+.cont .row2 .bar2{flex:1}
+.ip{margin-top:10px}
+.ip h6{margin:0 0 4px;font:800 10px var(--fg);letter-spacing:.06em;text-transform:uppercase;color:var(--bmut)}
+.ip li{display:grid;grid-template-columns:1fr 130px 34px;gap:10px;align-items:center;padding:6px 0;border-top:1.5px solid var(--bline);font:600 10.5px var(--fg)}
+.ip li span{font:700 9.5px var(--fg);color:var(--bmut);text-align:right}
+/* 4 manager */
+.c4{padding:12px 16px}
+.c4 .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px}
+.c4 h5{font:800 16px var(--fg)} .c4 h5 small{display:block;font:500 9.5px var(--fg);color:var(--bmut);margin-top:1px}
+.kp{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:9px}
+.kp div{padding:7px 9px} .kp b{display:block;font:800 19px/1 var(--fg)} .kp span{font:600 9px var(--fg);color:var(--bmut)}
+.kp div:nth-child(2) b{color:var(--bt)} .kp div:nth-child(3) b{color:#a8730f} .kp div:nth-child(4) b{color:#b4472b}
+.tb{width:100%;border-collapse:collapse;background:#fff;border:1.5px solid var(--bline);border-radius:12px;overflow:hidden;font:600 10px var(--fg)}
+.tb th{text-align:left;font:800 8.5px var(--fg);letter-spacing:.08em;text-transform:uppercase;color:var(--bmut);padding:6px 10px;background:#faf7f0}
+.tb td{padding:6px 10px;border-top:1.5px solid var(--bline)}
+.tb td .bar2{width:90px}
+.tb td:last-child{text-align:right}
+
+@media screen and (max-width:768px){
+  html,body{max-width:100%;overflow-x:hidden;background:#fff}
+  .bar{padding:1rem}
+  .bar > div{flex-direction:column;align-items:stretch}
+  .bar .btn{flex:1 1 45%;text-align:center;font-size:13px}
+  .wrap{padding:0}
+  .page{width:100%;height:auto;overflow:visible}
+  .band{padding:14px 1.25rem;flex-wrap:wrap}
+  .band img{height:18px} .band .eye{font-size:10px} .band .for{font-size:11px}
+  .hero{padding:22px 1.25rem 10px}
+  .hero h1{font-size:clamp(22px,6.6vw,28px)}
+  .hero p{font-size:15px}
+  .secs{padding:8px 1.25rem;gap:14px}
+  .sec{grid-template-columns:1fr;row-gap:8px;padding:14px 0}
+  .num{display:flex;align-items:baseline;gap:10px}
+  .num small{margin-top:0;font-size:10px}
+  .sh{font-size:18px}
+  .terms{margin:8px 1.25rem 0;grid-template-columns:1fr;padding:14px}
+  .terms p{font-size:14px} .terms .proof{font-size:13px}
+  .rate{text-align:left;font-size:30px} .rate small{font-size:11px}
+  .foot{padding:14px 1.25rem;flex-direction:column;gap:4px}
+  .foot p{font-size:11px}
+
+  .lbl b{font-size:14px} .lbl span{font-size:10px}
+  .tile{grid-template-columns:1fr}
+  .tl h4{font-size:10px} .tl .t1{font-size:20px} .tl .t2{font-size:13px} .tl .ctl span,.tl .ctl em{font-size:12px} .tl .row i{height:30px}
+  .keepnote{font-size:13px} .keepnote b{font-size:10px}
+  .tm{grid-template-columns:1fr} .tm div{font-size:13px} .tm b{font-size:14px} .tm b small{font-size:10px}
+  .grid4{grid-template-columns:1fr}
+  .cell > p b{font-size:14px} .cell > p span{font-size:11px}
+  .sc{zoom:.66}
+
+}
+
+</style>
+</head>
+<body>
+<nav aria-label="Document controls" class="bar no-print">
+  <div>
+    <span class="lab"><img src="/docs/lms-refresh/img/ch-wordmark.png" alt="Chris Hornak" width="600" height="124">LMS visual refresh, a sample</span>
+    <div class="btns">
+      <a class="btn" href="https://chrishornak.com/work" target="_blank" rel="noopener">See my work</a>
+      <button type="button" class="btn" id="shareBtn">Share</button>
+      <button type="button" class="btn primary" onclick="window.print()">Print / Save PDF</button>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+  <article class="page">
+    <header class="band">
+      <img src="/docs/lms-refresh/img/ch-wordmark.png" alt="Chris Hornak" width="600" height="124">
+      <div class="r"><p class="eye">LMS visual refresh &middot; Sample</p><p class="for">For the Contra post &ldquo;LMS Visual Refresh: Adapt an Existing Design System&rdquo; &middot; Prepared by Chris Hornak &middot; Dec 9, 2026</p></div>
+    </header>
+
+    <div class="hero">
+      <h1>Your sister brand&rsquo;s look, <span>with its own colors</span>: a style tile and four key screens.</h1>
+      <p>A sample for Beacon CE, a made-up continuing-education platform for radiologic technologists, adapting its sister brand, Halyard Imaging (also made up). The shapes, lines and buttons carry over. Only the palette is new. Your real brand files set the final version.</p>
+    </div>
+    <div class="secs">
+      <section aria-label="Style tile">
+        <div class="lbl"><b>Phase 1, part one: the style tile</b><span>Shared system, new palette</span></div>
+        <div class="tile">
+          <div class="tl s"><h4>Sister brand &middot; Halyard Imaging</h4><div class="row"><i style="background:#3a2c4f"></i><i style="background:#e9705a"></i><i style="background:#efeaf5;border:1px solid #cfc4e0"></i></div><p class="t1">Clear images, clear care.</p><p class="t2">Figtree, 12 px corners, 1.5 px lines.</p><div class="ctl"><span>Book a demo</span><em>Email</em></div></div>
+          <div class="keepnote"><div><b>Kept</b>Figtree type, 12 px corners, 1.5 px lines, pill buttons, 8 px spacing</div><div><b>New</b>Palette: teal, gold and paper</div></div>
+          <div class="tl o"><h4>Learning platform &middot; Beacon CE</h4><div class="row"><i style="background:#135a52"></i><i style="background:#e3a93c"></i><i style="background:#f6f2ea;border:1px solid #d9d3c5"></i></div><p class="t1">Learn what you read daily.</p><p class="t2">Figtree, 12 px corners, 1.5 px lines.</p><div class="ctl"><span>Start course</span><em>Email</em></div></div>
+        </div>
+      </section>
+
+      <section aria-label="Four key screens">
+        <div class="lbl"><b>Phase 1, part two: the four key screens</b><span>Sample content, built from the tile</span></div>
+        <div class="grid4">
+          <div class="cell"><p><b>1 &middot; Course page</b><span>Where a learner decides</span></p><div class="fr"><div class="sc">
+            <div class="top"><div class="lg"><i></i>Beacon CE</div><ul><li>Dashboard</li><li class="on">Courses</li><li>Transcript</li></ul><span class="av">DR</span></div>
+            <div class="c1"><div><p class="crumb">Courses / CT</p><h5>Cross-Sectional Anatomy for CT Technologists</h5><div class="meta"><span class="chip">6.0 CE credits</span><span class="chip y">4 hr 20 min</span><span class="chip">Intermediate</span></div><p class="d">Read axial, coronal and sagittal slices with confidence, one body region at a time.</p>
+              <ul class="mods"><li><i>1</i>Head and neck<span>42 min</span></li><li><i>2</i>Chest and mediastinum<span>55 min</span></li><li><i>3</i>Abdomen and pelvis<span>61 min</span></li><li><i>4</i>Spine and extremities<span>48 min</span></li></ul></div>
+              <div class="card enr"><b>Ready when you are</b><span class="pill">Start course</span><ul><li>6.0 CE credits</li><li>Certificate on completion</li><li>A short quiz after each module</li></ul></div></div>
+          </div></div></div>
+          <div class="cell"><p><b>2 &middot; Module player</b><span>Where the learning happens</span></p><div class="fr"><div class="sc">
+            <div class="top"><div class="lg"><i></i>Beacon CE</div><ul><li>Dashboard</li><li class="on">Courses</li><li>Transcript</li></ul><span class="av">DR</span></div>
+            <div class="c2"><div><div class="vid"><span class="pl"></span><span class="ctl2"><i></i></span></div><h5>Module 3 &middot; Reading axial slices</h5><div class="tabs"><span class="on">Notes</span><span>Transcript</span><span>Resources</span></div><p class="d">Follow the slice from the diaphragm down. Pause on each landmark and note what changes between levels.</p></div>
+              <div class="card ls"><b>Lessons</b><ul><li class="d"><i></i>Landmarks</li><li class="d"><i></i>The liver and spleen</li><li class="now"><i></i>Axial slices</li><li><i></i>The kidneys</li><li><i></i>Module quiz</li></ul><span class="pill">Mark complete</span></div></div>
+          </div></div></div>
+          <div class="cell"><p><b>3 &middot; Learner dashboard</b><span>Where they come back to</span></p><div class="fr"><div class="sc">
+            <div class="top"><div class="lg"><i></i>Beacon CE</div><ul><li class="on">Dashboard</li><li>Courses</li><li>Transcript</li></ul><span class="av">DR</span></div>
+            <div class="c3"><h5>Welcome back, Dana</h5><p>You are on track for this renewal cycle.</p>
+              <div class="r3"><div class="card ring"><div class="rg"></div><div><b>of 24 credits earned</b><span>Renew by Mar 31</span></div></div>
+                <div class="card cont"><span class="chip y">Continue where you left off</span><b>Cross-Sectional Anatomy, Module 3</b><div class="row2"><div class="bar2"><i style="width:38%"></i></div><span class="pill">Continue</span></div></div></div>
+              <div class="ip"><h6>In progress</h6><ul><li>MRI Safety Basics<div class="bar2"><i style="width:72%"></i></div><span>72%</span></li><li>Radiation Dose Essentials<div class="bar2"><i style="width:30%"></i></div><span>30%</span></li><li>Patient Care Communication<div class="bar2"><i style="width:8%"></i></div><span>8%</span></li></ul></div></div>
+          </div></div></div>
+          <div class="cell"><p><b>4 &middot; Manager view</b><span>Where a director checks the team</span></p><div class="fr"><div class="sc">
+            <div class="top"><div class="lg"><i></i>Beacon CE</div><ul><li class="on">Team</li><li>Courses</li><li>Reports</li></ul><span class="av">MK</span></div>
+            <div class="c4"><div class="hd"><h5>Radiology team<small>Mercy General, sample data</small></h5><span class="pill o">Export report</span></div>
+              <div class="kp"><div class="card"><b>12</b><span>Staff</span></div><div class="card"><b>9</b><span>On track</span></div><div class="card"><b>2</b><span>Due soon</span></div><div class="card"><b>1</b><span>Behind</span></div></div>
+              <table class="tb"><thead><tr><th>Name</th><th>Credits</th><th>Status</th></tr></thead><tbody>
+                <tr><td>Dana Reyes</td><td><div class="bar2"><i style="width:58%"></i></div></td><td><span class="chip">On track</span></td></tr>
+                <tr><td>Marcus Lee</td><td><div class="bar2"><i style="width:84%"></i></div></td><td><span class="chip">On track</span></td></tr>
+                <tr><td>Priya Nair</td><td><div class="bar2"><i style="width:33%;background:#c98a12"></i></div></td><td><span class="chip y">Due soon</span></td></tr>
+                <tr><td>Tom Okafor</td><td><div class="bar2"><i style="width:12%;background:#c4573a"></i></div></td><td><span class="chip r">Behind</span></td></tr>
+              </tbody></table></div>
+          </div></div></div>
+        </div>
+      </section>
+
+      <section aria-label="Plan">
+        <div class="lbl"><b>Phase 1 in two weeks</b><span>One revision round</span></div>
+        <div class="tm">
+          <div><b><small>Days 1-3</small>Style tile</b>I read your sister brand&rsquo;s files and build the tile: what carries over, what the new palette changes.</div>
+          <div><b><small>Days 4-9</small>Four screens</b>Course page, module player, learner dashboard and manager view, in Figma.</div>
+          <div><b><small>Days 10-14</small>Revise and hand over</b>One round of changes from you, then the final Figma file.</div>
+        </div>
+      </section>
+    </div>
+    <div class="terms">
+      <div>
+        <p><b>Phase 1:</b> the style tile, four key screens, one revision round, delivered as a Figma file. Design only, for your developers to build in Rails. Phase 2 later: the component library and dev handoff specs.</p>
+        <p class="proof"><b>Web apps I shipped:</b> Blog Hands (a SaaS with logins and dashboards, Next.js and Tailwind) and Tao Toad (a mobile-first app).</p>
+      </div>
+      <div class="rate">$1,500<small>fixed, 2 weeks</small></div>
+    </div>
+    <footer class="foot">
+      <p>Prepared by Chris Hornak. Beacon CE and Halyard Imaging are made-up brands, and their names, colors and copy are samples. Your sister brand&rsquo;s real files set the final version.</p>
+      <p><a href="https://chrishornak.com/hire">chrishornak.com/hire</a></p>
+    </footer>
+  </article>
+</main>
+<div class="toast no-print" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function () {
+  var t = document.getElementById('toast');
+  function show(msg) { t.textContent = msg; t.classList.add('show'); setTimeout(function () { t.classList.remove('show'); }, 2200); }
+  document.getElementById('shareBtn').addEventListener('click', function () {
+    var url = location.href;
+    if (navigator.share) { navigator.share({ title: document.title, url: url }).catch(function () {}); }
+    else if (navigator.clipboard) { navigator.clipboard.writeText(url).then(function () { show('Link copied'); }, function () { show(url); }); }
+    else { show(url); }
+  });
+})();
+</script>
+</body>
+</html>

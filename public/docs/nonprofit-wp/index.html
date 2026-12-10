@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Two Nonprofit WordPress Sites, One Plan: Chris Hornak</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="An audit-first plan for two nonprofit WordPress sites: a shared theme and block patterns, accessibility, donate and volunteer paths, and a phased 2027 schedule. Prepared by Chris Hornak.">
+<meta property="og:title" content="Two nonprofit WordPress sites, one plan: Chris Hornak">
+<meta property="og:description" content="Audit first, one shared kit, a 2027 schedule. One page.">
+<meta property="og:image" content="https://chrishornak.com/docs/nonprofit-wp/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://chrishornak.com/docs/nonprofit-wp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* One US-letter page. Chris Hornak's brand on the frame (dark band, teal, Sora/Inter, rate block). */
+:root{
+  color-scheme: light only;
+  --ch-ink:#0a0a0a; --ch-teal:#2dd4a8; --ch-teal-deep:#0f7a5f; --ch-soft:#c9c9c9;
+  --ink:#141716; --ink-2:#555b59; --faint:#8a8f8d; --line:#e4e6e5; --tint:#f5f6f5;
+  --ch-display:"Sora", "Arial Black", Arial, sans-serif;
+  --body:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --a-char:#1b1b1d; --a-card:#242427; --a-off:#f4f2ee; --a-red:#d23b31; --a-grey:#a9a6a0;
+  --a-disp:"Big Shoulders Display", "Arial Narrow", Impact, sans-serif;
+}
+*{box-sizing:border-box}
+body{font-family:var(--body);line-height:1.45;color:var(--ink);margin:0;background:#e6e8e7}
+p,ul,ol,h1,h2,h3,h4,figure{margin:0}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+@page{size:letter;margin:0}
+
+.bar{width:calc(8.5in * 1.5);max-width:100%;margin:0 auto;padding:24px 16px}
+.bar > div{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--ch-ink);padding:14px 20px;border-radius:14px}
+.bar .lab{display:flex;align-items:center;gap:12px;font:600 12px var(--body);color:var(--ch-soft);letter-spacing:.06em;text-transform:uppercase}
+.bar .lab img{height:18px;width:auto}
+.bar .btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{font:600 14px var(--body);padding:10px 18px;border-radius:10px;border:1px solid #2c2c2c;background:#141414;color:#f0f0f0;cursor:pointer;text-decoration:none}
+.btn:hover{border-color:#616161}
+.btn.primary{background:var(--ch-teal);border-color:var(--ch-teal);color:var(--ch-ink)}
+.btn:focus-visible{outline:2px solid var(--ch-teal);outline-offset:2px}
+
+.wrap{display:flex;justify-content:center;padding-bottom:50px;overflow-x:auto}
+.page{background:#fff;width:8.5in;height:11in;display:flex;flex-direction:column;overflow:hidden;position:relative}
+
+.band{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px .5in;background:var(--ch-ink);color:#fff;flex-shrink:0}
+.band img{height:13px;width:auto}
+.band .r{text-align:right}
+.band .eye{font:700 6.5px var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--ch-teal)}
+.band .for{font:500 7.5px var(--body);color:var(--ch-soft);margin-top:2px}
+
+.hero{padding:16px .5in 14px;border-bottom:1px solid var(--line);flex-shrink:0}
+.hero h1{font:800 25px/1.08 var(--ch-display);letter-spacing:-.02em;color:var(--ch-ink);text-wrap:balance}
+.hero h1 em{font-style:normal;color:#b8322a}
+.hero p{margin-top:7px;font-size:9.3px;line-height:1.5;color:#3f4543;max-width:6.5in}
+
+.secs{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;padding:2px .5in;min-height:0}
+.sec{display:grid;grid-template-columns:.42in minmax(0,1fr);column-gap:.14in}
+.num{font:800 30px/.9 var(--ch-display);color:var(--ch-ink)}
+.num small{display:block;font:700 6.5px/1.3 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--ch-teal-deep);margin-top:6px}
+.sh{font:700 14px/1.2 var(--ch-display);margin-bottom:7px;color:var(--ch-ink)}
+.cap{display:flex;justify-content:space-between;align-items:baseline;gap:6px;margin-bottom:5px}
+.cap b{font:700 8.5px var(--ch-display);color:var(--ch-ink)}
+.cap span{font:600 6.5px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--ch-teal-deep);white-space:nowrap}
+
+.row{display:grid;grid-template-columns:minmax(0,1fr) 1.62in;gap:.2in;align-items:start}
+.browser{border:1px solid #cfcfcf;border-radius:7px;overflow:hidden;background:var(--a-char);box-shadow:0 1px 2px rgba(0,0,0,.06),0 10px 24px rgba(0,0,0,.1)}
+.chrome{display:flex;align-items:center;gap:4px;padding:5px 7px;background:#ececec;border-bottom:1px solid #d6d6d6}
+.chrome i{width:5px;height:5px;border-radius:50%;background:#c9c9c9}
+.chrome b{flex:1;height:9px;margin-left:8px;border-radius:4px;background:#fafafa;font:500 5.4px/9px var(--body);color:#777;padding-left:6px}
+
+
+
+.sites{display:grid;grid-template-columns:1fr 1fr;gap:.18in;align-items:start}
+.sb{border:1px solid #cfcfcf;border-radius:7px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.06),0 10px 24px rgba(0,0,0,.08);background:#fff}
+.sb .nv{display:flex;align-items:center;justify-content:space-between;padding:6px 9px;background:var(--c1);color:#fff}
+.sb .nv strong{font:800 8px var(--ch-display)}
+.sb .nv ul{display:flex;gap:7px;list-style:none;padding:0;font:500 6px var(--body)}
+.sb .nv .dn{font:700 5.8px var(--body);background:var(--c2);color:var(--c1);border-radius:3px;padding:3px 7px}
+.sb .hr{padding:13px 11px 12px;background:var(--c3)}
+.sb .hr h5{font:800 17px/1.05 var(--ch-display);color:var(--c1)}
+.sb .hr p{font:500 7.2px/1.5 var(--body);color:#333;margin-top:5px;max-width:2.2in}
+.sb .hr .bt{display:flex;gap:5px;margin-top:8px}
+.sb .hr .bt span{font:700 6.6px var(--body);padding:5px 9px;border-radius:3px}
+.sb .hr .p1{background:var(--c1);color:#fff} .sb .hr .p2{border:1.5px solid var(--c1);color:var(--c1)}
+.sb .pat{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:8px 11px 0}
+.sb .pat div{border:1px solid #e3e3e3;border-radius:3px;padding:5px 6px}
+.sb .pat b{display:block;font:700 7.2px var(--ch-display);color:var(--c1)}
+.sb .pat span{display:block;font:500 6.4px/1.35 var(--body);color:#555;margin-top:1px}
+.sb .dband{margin:8px 11px 11px;background:var(--c2);color:var(--c1);border-radius:3px;padding:6px 8px;display:flex;justify-content:space-between;align-items:center;font:700 7.2px var(--body)}
+.sb .dband i{font-style:normal;background:var(--c1);color:#fff;border-radius:3px;padding:3px 8px;font-size:6.4px}
+.sa{--c1:#1d3557;--c2:#f4a259;--c3:#eef3f8}
+.sbb{--c1:#4a2c5a;--c2:#f0c75e;--c3:#f6f0f8}
+.shared{margin-top:8px;display:flex;align-items:center;gap:8px;background:var(--tint);border:1px solid var(--line);border-radius:6px;padding:6px 9px}
+.shared b{font:700 8.4px var(--ch-display);color:var(--ch-ink);white-space:nowrap}
+.shared span{font:500 7.8px/1.4 var(--body);color:var(--ink-2)}
+.s-tag{display:inline-block;font:700 6px var(--body);letter-spacing:.12em;text-transform:uppercase;background:#fff3cf;color:#7a5600;border-radius:3px;padding:2px 5px;margin-left:6px;vertical-align:middle}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:.2in}
+.box{border:1px solid var(--line);border-radius:7px;padding:8px 10px;background:#fff}
+.box h3{font:700 9.8px/1.25 var(--ch-display);color:var(--ch-ink);margin-bottom:5px}
+.ck{list-style:none;padding:0}
+.ck li{display:grid;grid-template-columns:11px 1fr;gap:6px;padding:3px 0;font:500 8.1px/1.42 var(--body);color:#33383a}
+.ck li::before{content:"";width:8px;height:8px;margin-top:2.5px;border:1.4px solid var(--ch-teal-deep);border-radius:2px}
+.ck li b{color:var(--ink)}
+.tl{display:grid;grid-template-columns:repeat(4,1fr);gap:.09in}
+.ph{border-top:3px solid var(--ch-ink);padding:6px 0 0}
+.ph small{display:block;font:700 6.6px var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--ch-teal-deep)}
+.ph b{display:block;font:700 10px/1.2 var(--ch-display);margin-top:2px}
+.ph span{display:block;font:500 8.2px/1.45 var(--body);color:var(--ink-2);margin-top:3px}
+.note{font:500 7.6px/1.45 var(--body);color:var(--ink-2);margin-top:6px}
+
+.terms{margin:0 .5in;display:grid;grid-template-columns:1fr auto;align-items:center;gap:18px;background:var(--ch-ink);color:#fff;padding:11px 16px;flex-shrink:0;border-radius:6px}
+.terms p{font-size:8.6px;line-height:1.5;color:var(--ch-soft)}
+.terms p b{color:#fff}
+.terms p + p{margin-top:4px}
+.terms .proof{color:#9a9a9a;font-size:7.9px}
+.terms .proof b{color:var(--ch-teal)}
+.terms .proof a{color:#fff}
+.rate{font:800 21px/1.05 var(--ch-display);white-space:nowrap;text-align:right;color:#fff}
+.rate small{display:block;font:600 7.2px/1.3 var(--body);color:var(--ch-teal);margin-top:3px}
+.foot{margin-top:7px;padding:6px .5in 8px;display:flex;justify-content:space-between;gap:12px;flex-shrink:0}
+.foot p{font-size:6.8px;color:var(--faint)}
+.foot a{font-weight:700;color:var(--ch-ink);text-decoration:none}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ch-ink);color:#fff;font-size:13px;padding:8px 14px;border-radius:8px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+
+@media screen and (min-width:769px){
+  .page{zoom:1.5;-moz-transform:scale(1.5);-moz-transform-origin:top center;box-shadow:0 1px 3px rgba(0,0,0,.08),0 20px 60px rgba(0,0,0,.08);flex-shrink:0}
+  @supports (-moz-appearance:none){.page{margin-bottom:50% !important}}
+}
+@media print{
+  body{background:#fff !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .no-print{display:none !important}
+  .wrap{display:block;padding:0}
+  .page{zoom:1 !important;box-shadow:none !important;width:8.5in !important;height:11in !important;page-break-inside:avoid}
+}
+@media screen and (max-width:768px){
+  html,body{max-width:100%;overflow-x:hidden;background:#fff}
+  .bar{padding:1rem}
+  .bar > div{flex-direction:column;align-items:stretch}
+  .bar .btn{flex:1 1 45%;text-align:center;font-size:13px}
+  .wrap{padding:0}
+  .page{width:100%;height:auto;overflow:visible}
+  .band{padding:14px 1.25rem;flex-wrap:wrap}
+  .band img{height:18px} .band .eye{font-size:10px} .band .for{font-size:11px}
+  .hero{padding:22px 1.25rem}
+  .hero h1{font-size:clamp(26px,7.6vw,34px)}
+  .hero p{font-size:15px}
+  .secs{padding:8px 1.25rem}
+  .sec{grid-template-columns:1fr;row-gap:8px;padding:18px 0}
+  .num{display:flex;align-items:baseline;gap:10px}
+  .num small{margin-top:0;font-size:10px}
+  .sh{font-size:18px}
+  .cap b{font-size:13px} .cap span{font-size:10px}
+  .chrome b{font-size:8px;height:14px;line-height:14px}
+  .rule small{font-size:10px} .rule b{font-size:15px} .rule span{font-size:14px}
+  .terms{margin:8px 1.25rem 0;grid-template-columns:1fr}
+  .terms p{font-size:14px} .terms .proof{font-size:13px}
+  .rate{text-align:left;font-size:26px} .rate small{font-size:11px}
+  .foot{padding:14px 1.25rem;flex-direction:column;gap:4px}
+  .foot p{font-size:11px}
+  .sites{grid-template-columns:1fr;gap:20px}
+  .sb .nv strong{font-size:12px} .sb .nv ul{display:none} .sb .nv .dn{font-size:9px}
+  .sb .hr h5{font-size:26px} .sb .hr p{font-size:13px;max-width:none} .sb .hr .bt span{font-size:11px}
+  .sb .pat b{font-size:12px} .sb .pat span{font-size:11px} .sb .dband{font-size:12px} .sb .dband i{font-size:11px}
+  .shared{flex-direction:column;align-items:flex-start;gap:3px} .shared b{font-size:14px} .shared span{font-size:13px}
+  .s-tag{font-size:9px}
+  .two{grid-template-columns:1fr;gap:12px} .box h3{font-size:15px} .ck li{font-size:14px;grid-template-columns:14px 1fr} .ck li::before{width:10px;height:10px;margin-top:4px}
+  .tl{grid-template-columns:1fr 1fr;gap:14px} .ph small{font-size:10px} .ph b{font-size:15px} .ph span{font-size:14px} .note{font-size:12.5px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none !important}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Document controls" class="bar no-print">
+  <div>
+    <span class="lab"><img src="/docs/nonprofit-wp/img/ch-wordmark.png" alt="Chris Hornak" width="600" height="124">WordPress plan for two nonprofit sites</span>
+    <div class="btns">
+      <a class="btn" href="https://chrishornak.com/work" target="_blank" rel="noopener">See my work</a>
+      <button type="button" class="btn" id="shareBtn">Share</button>
+      <button type="button" class="btn primary" onclick="window.print()">Print / Save PDF</button>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+  <article class="page">
+
+    <header class="band">
+      <img src="/docs/nonprofit-wp/img/ch-wordmark.png" alt="Chris Hornak" width="600" height="124">
+      <div class="r"><p class="eye">Two WordPress sites &middot; One plan</p><p class="for">Prepared by Chris Hornak &middot; Dec 9, 2026</p></div>
+    </header>
+
+    <div class="hero">
+      <h1>Two nonprofit sites, <em>one plan</em>, and one kit you can edit.</h1>
+      <p>I would audit both sites first, then build them from one shared theme and one set of block patterns, so what you learn editing one works on the other. Below: the two sites from the same kit, how donate and volunteer paths and accessibility get handled, and a phased 2027 schedule. Both sites in the sample are made up.</p>
+    </div>
+
+    <div class="secs">
+
+      <section class="sec" aria-labelledby="s1">
+        <p class="num">1<small>Kit</small></p>
+        <div>
+          <h2 class="sh" id="s1">Same WordPress kit, two looks <span class="s-tag">Samples</span></h2>
+          <div class="sites">
+            <figure class="sa">
+              <figcaption class="cap"><b>Nonprofit A</b><span>Sample</span></figcaption>
+              <div class="sb">
+                <div class="chrome" aria-hidden="true"><i></i><i></i><i></i><b>nonprofit-a.example</b></div>
+                <div class="nv"><strong>Nonprofit A</strong><ul><li>Programs</li><li>Events</li><li>About</li></ul><span class="dn">Donate</span></div>
+                <div class="hr"><h5>Clean water for every classroom.</h5><p>A sample homepage built from the shared pattern kit.</p><div class="bt"><span class="p1">Give</span><span class="p2">Volunteer</span></div></div>
+                <div class="pat"><div><b>Event card</b><span>Date, place, sign-up button</span></div><div><b>Story card</b><span>Photo, quote, link</span></div></div>
+                <div class="dband"><span>Monthly giving</span><i>Give</i></div>
+              </div>
+            </figure>
+            <figure class="sbb">
+              <figcaption class="cap"><b>Nonprofit B</b><span>Sample</span></figcaption>
+              <div class="sb">
+                <div class="chrome" aria-hidden="true"><i></i><i></i><i></i><b>nonprofit-b.example</b></div>
+                <div class="nv"><strong>Nonprofit B</strong><ul><li>Classes</li><li>Shows</li><li>About</li></ul><span class="dn">Donate</span></div>
+                <div class="hr"><h5>Free art classes after school.</h5><p>Same patterns, a different color and voice.</p><div class="bt"><span class="p1">Volunteer</span><span class="p2">Give</span></div></div>
+                <div class="pat"><div><b>Event card</b><span>Date, place, sign-up button</span></div><div><b>Story card</b><span>Photo, quote, link</span></div></div>
+                <div class="dband"><span>One-time gift</span><i>Give</i></div>
+              </div>
+            </figure>
+          </div>
+          <p class="shared"><b>Shared kit</b><span>One theme, one set of block patterns (header, hero, event card, story card, donate band, footer). Colors and fonts are set once per site. Editing a pattern works the same way on both.</span></p>
+        </div>
+      </section>
+
+      <section class="sec" aria-labelledby="s2">
+        <p class="num">2<small>Paths</small></p>
+        <div>
+          <h2 class="sh" id="s2">Donate and volunteer paths, and accessibility</h2>
+          <div class="two">
+            <div class="box">
+              <h3>Two paths, every page</h3>
+              <ul class="ck">
+                <li><span><b>Donate.</b> One button in the header and one band near the bottom of each page, to a single donate page that uses your current donation tool.</span></li>
+                <li><span><b>Volunteer.</b> One sign-up form that emails the right person and sends a confirmation.</span></li>
+                <li><span><b>Thank-you page</b> after each, so you can count them.</span></li>
+              </ul>
+            </div>
+            <div class="box">
+              <h3>Accessibility, checked on both</h3>
+              <ul class="ck">
+                <li><span><b>WCAG 2.2 AA</b> is the target: color contrast, headings in order, a visible keyboard focus.</span></li>
+                <li><span><b>Alt text and captions</b> written for every image and video.</span></li>
+                <li><span><b>Forms</b> with real labels, and tested with the keyboard alone and on a phone.</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec" aria-labelledby="s3">
+        <p class="num">3<small>2027</small></p>
+        <div>
+          <h2 class="sh" id="s3">A phased 2027 schedule</h2>
+          <div class="tl">
+            <div class="ph"><small>Phase 1</small><b>Audit both sites</b><span>What to keep, fix and drop. A short written plan for each.</span></div>
+            <div class="ph"><small>Phase 2</small><b>Build the kit and Site 1</b><span>Theme, patterns, then the first site end to end.</span></div>
+            <div class="ph"><small>Phase 3</small><b>Site 2 from the same kit</b><span>Faster, since the patterns already exist.</span></div>
+            <div class="ph"><small>Phase 4</small><b>Handoff</b><span>Training on editing, and a short video for each site.</span></div>
+          </div>
+          <p class="note">The dates are open. We pick the months that fit your year, and each phase gets your sign-off before the next starts.</p>
+        </div>
+      </section>
+    </div>
+
+    <div class="terms">
+      <div>
+        <p><b>An audit, then a shared build for both sites.</b> The price per site is set after the audit, so nothing surprises you.</p>
+        <p class="proof"><b>WordPress.</b> Sites built on it with my agency partner include SkillsTX and Rehab Essentials. I can walk you through either.</p>
+      </div>
+      <div class="rate">From $2,000<small>per site, after the audit</small></div>
+    </div>
+
+    <footer class="foot">
+      <p>Prepared by Chris Hornak in reply to a post on Bluesky. Nonprofit A and Nonprofit B are made-up samples. Colors, names and copy are placeholders.</p>
+      <p><a href="https://chrishornak.com/hire">chrishornak.com/hire</a></p>
+    </footer>
+  </article>
+</main>
+
+<div class="toast no-print" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function () {
+  var t = document.getElementById('toast');
+  function show(msg) { t.textContent = msg; t.classList.add('show'); setTimeout(function () { t.classList.remove('show'); }, 2200); }
+  document.getElementById('shareBtn').addEventListener('click', function () {
+    var url = location.href;
+    if (navigator.share) { navigator.share({ title: document.title, url: url }).catch(function () {}); }
+    else if (navigator.clipboard) { navigator.clipboard.writeText(url).then(function () { show('Link copied'); }, function () { show(url); }); }
+    else { show(url); }
+  });
+})();
+</script>
+</body>
+</html>

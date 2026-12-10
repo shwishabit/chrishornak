@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Squarespace Refresh in One Week: Chris Hornak</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="A day-by-day plan for a one-week Squarespace refresh, a before and after sample of a nonprofit home section, and answers to three questions. Prepared by Chris Hornak.">
+<meta property="og:title" content="Your week with me: a Squarespace refresh plan by Chris Hornak">
+<meta property="og:description" content="Five days, a before and after sample, and your three answers. One page.">
+<meta property="og:image" content="https://chrishornak.com/docs/nonprofit-refresh/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://chrishornak.com/docs/nonprofit-refresh">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* One US-letter page. Chris Hornak's brand on the frame (dark band, teal, Sora/Inter, rate block). */
+:root{
+  color-scheme: light only;
+  --ch-ink:#0a0a0a; --ch-teal:#2dd4a8; --ch-teal-deep:#0f7a5f; --ch-soft:#c9c9c9;
+  --ink:#141716; --ink-2:#555b59; --faint:#8a8f8d; --line:#e4e6e5; --tint:#f5f6f5;
+  --ch-display:"Sora", "Arial Black", Arial, sans-serif;
+  --body:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --a-char:#1b1b1d; --a-card:#242427; --a-off:#f4f2ee; --a-red:#d23b31; --a-grey:#a9a6a0;
+  --a-disp:"Big Shoulders Display", "Arial Narrow", Impact, sans-serif;
+}
+*{box-sizing:border-box}
+body{font-family:var(--body);line-height:1.45;color:var(--ink);margin:0;background:#e6e8e7}
+p,ul,ol,h1,h2,h3,h4,figure{margin:0}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+@page{size:letter;margin:0}
+
+.bar{width:calc(8.5in * 1.5);max-width:100%;margin:0 auto;padding:24px 16px}
+.bar > div{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--ch-ink);padding:14px 20px;border-radius:14px}
+.bar .lab{display:flex;align-items:center;gap:12px;font:600 12px var(--body);color:var(--ch-soft);letter-spacing:.06em;text-transform:uppercase}
+.bar .lab img{height:18px;width:auto}
+.bar .btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{font:600 14px var(--body);padding:10px 18px;border-radius:10px;border:1px solid #2c2c2c;background:#141414;color:#f0f0f0;cursor:pointer;text-decoration:none}
+.btn:hover{border-color:#616161}
+.btn.primary{background:var(--ch-teal);border-color:var(--ch-teal);color:var(--ch-ink)}
+.btn:focus-visible{outline:2px solid var(--ch-teal);outline-offset:2px}
+
+.wrap{display:flex;justify-content:center;padding-bottom:50px;overflow-x:auto}
+.page{background:#fff;width:8.5in;height:11in;display:flex;flex-direction:column;overflow:hidden;position:relative}
+
+.band{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px .5in;background:var(--ch-ink);color:#fff;flex-shrink:0}
+.band img{height:13px;width:auto}
+.band .r{text-align:right}
+.band .eye{font:700 6.5px var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--ch-teal)}
+.band .for{font:500 7.5px var(--body);color:var(--ch-soft);margin-top:2px}
+
+.hero{padding:16px .5in 14px;border-bottom:1px solid var(--line);flex-shrink:0}
+.hero h1{font:800 25px/1.08 var(--ch-display);letter-spacing:-.02em;color:var(--ch-ink);text-wrap:balance}
+.hero h1 em{font-style:normal;color:#b8322a}
+.hero p{margin-top:7px;font-size:9.3px;line-height:1.5;color:#3f4543;max-width:6.5in}
+
+.secs{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;padding:2px .5in;min-height:0}
+.sec{display:grid;grid-template-columns:.42in minmax(0,1fr);column-gap:.14in}
+.num{font:800 30px/.9 var(--ch-display);color:var(--ch-ink)}
+.num small{display:block;font:700 6.5px/1.3 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--ch-teal-deep);margin-top:6px}
+.sh{font:700 14px/1.2 var(--ch-display);margin-bottom:7px;color:var(--ch-ink)}
+.cap{display:flex;justify-content:space-between;align-items:baseline;gap:6px;margin-bottom:5px}
+.cap b{font:700 8.5px var(--ch-display);color:var(--ch-ink)}
+.cap span{font:600 6.5px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--ch-teal-deep);white-space:nowrap}
+
+.row{display:grid;grid-template-columns:minmax(0,1fr) 1.62in;gap:.2in;align-items:start}
+.browser{border:1px solid #cfcfcf;border-radius:7px;overflow:hidden;background:var(--a-char);box-shadow:0 1px 2px rgba(0,0,0,.06),0 10px 24px rgba(0,0,0,.1)}
+.chrome{display:flex;align-items:center;gap:4px;padding:5px 7px;background:#ececec;border-bottom:1px solid #d6d6d6}
+.chrome i{width:5px;height:5px;border-radius:50%;background:#c9c9c9}
+.chrome b{flex:1;height:9px;margin-left:8px;border-radius:4px;background:#fafafa;font:500 5.4px/9px var(--body);color:#777;padding-left:6px}
+
+
+.week{display:grid;grid-template-columns:repeat(5,1fr);gap:.09in}
+.day{border:1px solid var(--line);border-top:3px solid var(--ch-ink);border-radius:5px;padding:8px 8px 9px;background:#fff}
+.day small{display:block;font:700 7px var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--ch-teal-deep)}
+.day b{display:block;font:700 10.4px/1.2 var(--ch-display);margin-top:2px;color:var(--ch-ink)}
+.day p{font:500 8.1px/1.45 var(--body);color:var(--ink-2);margin-top:4px}
+.day .done{border-top:1px dashed var(--line);padding-top:4px;color:var(--ch-teal-deep);font-weight:600}
+.day p i{font-style:normal;font-weight:700;color:var(--ink)}
+.s-tag{display:inline-block;font:700 6px var(--body);letter-spacing:.12em;text-transform:uppercase;background:#fff3cf;color:#7a5600;border-radius:3px;padding:2px 5px;margin-left:6px;vertical-align:middle}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:.2in;align-items:start}
+.sbrowser{border:1px solid #cfcfcf;border-radius:7px;overflow:hidden;background:#f7f1e6;box-shadow:0 1px 2px rgba(0,0,0,.06),0 10px 24px rgba(0,0,0,.08)}
+.snav{display:flex;align-items:center;justify-content:space-between;padding:6px 9px;background:#fff;border-bottom:1px solid #e6dfd0}
+.snav strong{font:800 8.4px var(--ch-display);color:#1f5c4a}
+.snav ul{display:flex;gap:8px;list-style:none;padding:0;font:500 6.4px var(--body);color:#3a3a3a}
+.snav .don{font:700 5.6px var(--body);background:#e0a526;color:#2a1f00;border-radius:3px;padding:3px 7px}
+.sbody{padding:16px 14px 16px;color:#243029}
+.old h5{font:600 14px/1.2 Georgia,serif;color:#444}
+.old p{font:400 7.6px/1.5 var(--body);color:#555;margin-top:5px}
+.old .photo{height:.75in;background:#d9d6cf;border-radius:2px;margin-top:6px}
+.old .links{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:7px}
+.old .links span{font:500 6.8px var(--body);text-align:center;border:1px solid #cfc9bb;padding:4px 0;border-radius:2px;color:#555;background:#fff}
+.new h5{font:800 22px/1.05 var(--ch-display);color:#1f5c4a;letter-spacing:-.01em}
+.new p{font:500 7.8px/1.5 var(--body);color:#33423a;margin-top:5px}
+.new .btns2{display:flex;gap:5px;margin-top:7px}
+.new .btns2 span{font:700 7.2px var(--body);padding:5px 9px;border-radius:3px}
+.new .b1{background:#1f5c4a;color:#fff}
+.new .b2{border:1.5px solid #1f5c4a;color:#1f5c4a}
+.new .three{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:8px}
+.new .three div{background:#fff;border:1px solid #e6dfd0;border-radius:3px;padding:5px 5px 6px}
+.new .three b{display:block;font:700 8px var(--ch-display);color:#1f5c4a}
+.new .three span{display:block;font:500 6.6px/1.35 var(--body);color:#555;margin-top:1px}
+.new .ethos{margin-top:9px;font:italic 500 7.2px/1.4 Georgia,serif;color:#5a4a1a;border-left:3px solid #e0a526;padding-left:6px}
+.changed{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.changed b{font:600 7.8px var(--body);color:var(--ink);background:var(--tint);border:1px solid var(--line);border-radius:99px;padding:2px 8px}
+.qa{display:grid;grid-template-columns:repeat(3,1fr);gap:.12in}
+.qa .box{padding:9px 11px}
+.qa .box h3{font-size:9.6px}
+.qa .box p{font:500 8.2px/1.5 var(--body);color:#33383a;margin-top:2px}
+.qa .box p + p{margin-top:3px}
+
+.terms{margin:0 .5in;display:grid;grid-template-columns:1fr auto;align-items:center;gap:18px;background:var(--ch-ink);color:#fff;padding:11px 16px;flex-shrink:0;border-radius:6px}
+.terms p{font-size:8.6px;line-height:1.5;color:var(--ch-soft)}
+.terms p b{color:#fff}
+.terms p + p{margin-top:4px}
+.terms .proof{color:#9a9a9a;font-size:7.9px}
+.terms .proof b{color:var(--ch-teal)}
+.terms .proof a{color:#fff}
+.rate{font:800 21px/1.05 var(--ch-display);white-space:nowrap;text-align:right;color:#fff}
+.rate small{display:block;font:600 7.2px/1.3 var(--body);color:var(--ch-teal);margin-top:3px}
+.foot{margin-top:7px;padding:6px .5in 8px;display:flex;justify-content:space-between;gap:12px;flex-shrink:0}
+.foot p{font-size:6.8px;color:var(--faint)}
+.foot a{font-weight:700;color:var(--ch-ink);text-decoration:none}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ch-ink);color:#fff;font-size:13px;padding:8px 14px;border-radius:8px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+
+@media screen and (min-width:769px){
+  .page{zoom:1.5;-moz-transform:scale(1.5);-moz-transform-origin:top center;box-shadow:0 1px 3px rgba(0,0,0,.08),0 20px 60px rgba(0,0,0,.08);flex-shrink:0}
+  @supports (-moz-appearance:none){.page{margin-bottom:50% !important}}
+}
+@media print{
+  body{background:#fff !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .no-print{display:none !important}
+  .wrap{display:block;padding:0}
+  .page{zoom:1 !important;box-shadow:none !important;width:8.5in !important;height:11in !important;page-break-inside:avoid}
+}
+@media screen and (max-width:768px){
+  html,body{max-width:100%;overflow-x:hidden;background:#fff}
+  .bar{padding:1rem}
+  .bar > div{flex-direction:column;align-items:stretch}
+  .bar .btn{flex:1 1 45%;text-align:center;font-size:13px}
+  .wrap{padding:0}
+  .page{width:100%;height:auto;overflow:visible}
+  .band{padding:14px 1.25rem;flex-wrap:wrap}
+  .band img{height:18px} .band .eye{font-size:10px} .band .for{font-size:11px}
+  .hero{padding:22px 1.25rem}
+  .hero h1{font-size:clamp(26px,7.6vw,34px)}
+  .hero p{font-size:15px}
+  .secs{padding:8px 1.25rem}
+  .sec{grid-template-columns:1fr;row-gap:8px;padding:18px 0}
+  .num{display:flex;align-items:baseline;gap:10px}
+  .num small{margin-top:0;font-size:10px}
+  .sh{font-size:18px}
+  .cap b{font-size:13px} .cap span{font-size:10px}
+  .chrome b{font-size:8px;height:14px;line-height:14px}
+  .rule small{font-size:10px} .rule b{font-size:15px} .rule span{font-size:14px}
+  .terms{margin:8px 1.25rem 0;grid-template-columns:1fr}
+  .terms p{font-size:14px} .terms .proof{font-size:13px}
+  .rate{text-align:left;font-size:26px} .rate small{font-size:11px}
+  .foot{padding:14px 1.25rem;flex-direction:column;gap:4px}
+  .foot p{font-size:11px}
+  .week{grid-template-columns:1fr;gap:10px}
+  .day small{font-size:10px} .day b{font-size:15px} .day p{font-size:14px}
+  .ba{grid-template-columns:1fr;gap:20px}
+  .snav strong{font-size:12px} .snav ul{display:none} .snav .don{font-size:9px;padding:4px 9px}
+  .old h5{font-size:17px} .old p{font-size:12px} .old .photo{height:60px} .old .links span{font-size:10px;padding:6px 0}
+  .new h5{font-size:28px} .new p{font-size:13px} .new .btns2 span{font-size:11px;padding:7px 12px}
+  .new .three{grid-template-columns:1fr} .new .three b{font-size:13px} .new .three span{font-size:12px}
+  .new .ethos{font-size:12px} .changed b{font-size:11px} .s-tag{font-size:9px}
+  .qa{grid-template-columns:1fr;gap:12px} .qa .box h3{font-size:15px} .qa .box p{font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none !important}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Document controls" class="bar no-print">
+  <div>
+    <span class="lab"><img src="/docs/nonprofit-refresh/img/ch-wordmark.png" alt="Chris Hornak" width="600" height="124">Squarespace refresh plan</span>
+    <div class="btns">
+      <a class="btn" href="https://chrishornak.com/work" target="_blank" rel="noopener">See my work</a>
+      <button type="button" class="btn" id="shareBtn">Share</button>
+      <button type="button" class="btn primary" onclick="window.print()">Print / Save PDF</button>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+  <article class="page">
+
+    <header class="band">
+      <img src="/docs/nonprofit-refresh/img/ch-wordmark.png" alt="Chris Hornak" width="600" height="124">
+      <div class="r"><p class="eye">Squarespace nonprofit refresh &middot; Sample</p><p class="for">Prepared by Chris Hornak &middot; Dec 9, 2026</p></div>
+    </header>
+
+    <div class="hero">
+      <h1>Your Squarespace site, refreshed <em>inside one week.</em></h1>
+      <p>You send the new material and the priorities. I build on the site you already have, so nothing starts from zero. Below: the five days, a sample of what a home section looks like before and after, and your three form answers. The nonprofit in the sample is made up.</p>
+    </div>
+
+    <div class="secs">
+
+      <section class="sec" aria-labelledby="s1">
+        <p class="num">1<small>Week</small></p>
+        <div>
+          <h2 class="sh" id="s1">Your week with me, day by day</h2>
+          <div class="week">
+            <div class="day"><small>Day 1</small><b>Material in, page map out</b><p><i>You:</i> send the new text, photos and priorities.</p><p><i>I:</i> read the current site and draft a page map for your OK.</p><p class="done">Done: A page map you have approved.</p></div>
+            <div class="day"><small>Day 2</small><b>Home page and priorities</b><p><i>I:</i> rebuild the home page so your top priorities come first, in your ethos.</p><p><i>You:</i> see it live on a private link.</p><p class="done">Done: A home page you can click through.</p></div>
+            <div class="day"><small>Day 3</small><b>Inner pages and forms</b><p><i>I:</i> update the other pages, the contact and donate or sign-up forms, and the menu.</p><p class="done">Done: Every page and form works.</p></div>
+            <div class="day"><small>Day 4</small><b>Phone, speed, access</b><p><i>I:</i> check every page on a phone, contrast, headings, alt text, image sizes, page titles.</p><p class="done">Done: A clean pass on a phone.</p></div>
+            <div class="day"><small>Day 5</small><b>Checks and handoff</b><p><i>I:</i> final read for typos and broken links, publish, and a short video on editing it yourself.</p><p class="done">Done: Live, with a how-to video.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec" aria-labelledby="s2">
+        <p class="num">2<small>Sample</small></p>
+        <div>
+          <h2 class="sh" id="s2">One home section, before and after <span class="s-tag">Sample nonprofit</span></h2>
+          <div class="ba">
+            <figure>
+              <figcaption class="cap"><b>Before: says who they are</b><span>Made-up site</span></figcaption>
+              <div class="sbrowser">
+                <div class="chrome" aria-hidden="true"><i></i><i></i><i></i><b>riverbend-neighbors.example</b></div>
+                <div class="snav"><strong>Riverbend Neighbors</strong><ul><li>About</li><li>Programs</li><li>Events</li><li>Contact</li></ul></div>
+                <div class="sbody old">
+                  <h5>Welcome to Riverbend Neighbors</h5>
+                  <p>We are a nonprofit organization dedicated to serving our community through a variety of programs and services since our founding.</p>
+                  <div class="photo"></div>
+                  <div class="links"><span>Programs</span><span>Events</span><span>News</span><span>About</span><span>Donate</span><span>Contact</span></div>
+                </div>
+              </div>
+            </figure>
+            <figure>
+              <figcaption class="cap"><b>After: says what to do next</b><span>Same Squarespace site</span></figcaption>
+              <div class="sbrowser">
+                <div class="chrome" aria-hidden="true"><i></i><i></i><i></i><b>riverbend-neighbors.example</b></div>
+                <div class="snav"><strong>Riverbend Neighbors</strong><ul><li>Get help</li><li>Volunteer</li><li>About</li></ul><span class="don">Donate</span></div>
+                <div class="sbody new">
+                  <h5>Groceries and a hot meal, every week.</h5>
+                  <p>Neighbors helping neighbors. Come as you are.</p>
+                  <div class="btns2"><span class="b1">Get help</span><span class="b2">Volunteer</span></div>
+                  <div class="three"><div><b>Get help</b><span>Hours, what to bring</span></div><div><b>Give time</b><span>Sign up for a shift</span></div><div><b>Give</b><span>One-time or monthly</span></div></div>
+                  <p class="ethos">Your ethos line goes here, in your own words.</p>
+                </div>
+              </div>
+            </figure>
+          </div>
+          <p class="changed"><b>One headline for the top priority</b><b>Two buttons, not six links</b><b>Priorities in the order you set them</b><b>Ethos in your words</b></p>
+        </div>
+      </section>
+
+      <section class="sec" aria-labelledby="s3">
+        <p class="num">3<small>Answers</small></p>
+        <div>
+          <h2 class="sh" id="s3">Your three questions</h2>
+          <div class="qa">
+            <div class="box"><h3>1. Websites, forms and features</h3><p>I design and build sites with contact, donate and sign-up forms, and check each one on a phone. I run Blog Hands, a content service, so I edit the words too.</p></div>
+            <div class="box"><h3>2. Squarespace, and a fast turn</h3><p>Yes. I'm a Squarespace Circle partner. A site I built: customcraftwv.com. I have added custom code to live Squarespace sites. A week works if your material arrives on day one.</p></div>
+            <div class="box"><h3>3. Similar projects</h3><p>I built interactive sections inside a live Squarespace site for a coaching client without breaking what was already there. I also moved a franchise-consulting site off WordPress, every old page matched one to one.</p></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="terms">
+      <div>
+        <p><b>Your refresh in a week, built on your existing Squarespace site.</b> Part-time work after that if you are happy with it.</p>
+        <p class="proof"><b>Squarespace Circle partner.</b> A Squarespace site I built: <a href="https://customcraftwv.com">customcraftwv.com</a></p>
+      </div>
+      <div class="rate">$40/hr<small>one-week refresh</small></div>
+    </div>
+
+    <footer class="foot">
+      <p>Prepared by Chris Hornak from the Upwork post &ldquo;Upgrade our existing web site&rdquo;. Riverbend Neighbors is a made-up nonprofit used only for this sample.</p>
+      <p><a href="https://chrishornak.com/hire">chrishornak.com/hire</a></p>
+    </footer>
+  </article>
+</main>
+
+<div class="toast no-print" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function () {
+  var t = document.getElementById('toast');
+  function show(msg) { t.textContent = msg; t.classList.add('show'); setTimeout(function () { t.classList.remove('show'); }, 2200); }
+  document.getElementById('shareBtn').addEventListener('click', function () {
+    var url = location.href;
+    if (navigator.share) { navigator.share({ title: document.title, url: url }).catch(function () {}); }
+    else if (navigator.clipboard) { navigator.clipboard.writeText(url).then(function () { show('Link copied'); }, function () { show(url); }); }
+    else { show(url); }
+  });
+})();
+</script>
+</body>
+</html>

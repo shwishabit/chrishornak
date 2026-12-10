@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI visibility and authority audit: a sample roadmap by Chris Hornak</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="A one-page sample of an AI visibility and authority audit: baseline across five AI engines, trust signals, a competitor benchmark, a 30/60/90 roadmap, guest post rules and a monthly report outline. Prepared by Chris Hornak.">
+<meta property="og:title" content="AI visibility and authority audit: a sample roadmap by Chris Hornak">
+<meta property="og:description" content="Baseline, trust signals, benchmark, 30/60/90 roadmap, guest post rules and report outline. One page.">
+<meta property="og:image" content="https://chrishornak.com/docs/seo-aeo-lead/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://chrishornak.com/docs/seo-aeo-lead">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* One US-letter page. Chris Hornak's brand on the frame (dark band, teal, Sora/Inter, rate block).
+   Inside: a content operator's working sheet for one sample campaign (made up: anti-slip matting sold
+   through distributors into food plants). Map, calendar, brief, library rules. Safety-yellow as the one accent. */
+:root{
+  color-scheme: light only;
+  --ch-ink:#0a0a0a; --ch-teal:#2dd4a8; --ch-teal-deep:#0f7a5f; --ch-soft:#c9c9c9;
+  --ink:#141716; --ink-2:#4f5553; --faint:#62676a; --line:#e2e4e3; --tint:#f5f6f5;
+  --safe:#f4c20d; --safe-soft:#fdf3cc;
+  --ch-display:"Sora", "Arial Black", Arial, sans-serif;
+  --body:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+*{box-sizing:border-box}
+body{font-family:var(--body);line-height:1.45;color:var(--ink);margin:0;background:#e6e8e7}
+p,ul,ol,h1,h2,h3,figure,table{margin:0}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+@page{size:letter;margin:0}
+
+.bar{width:calc(8.5in * 1.5);max-width:100%;margin:0 auto;padding:24px 16px}
+.bar > div{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--ch-ink);padding:14px 20px;border-radius:14px}
+.bar .lab{display:flex;align-items:center;gap:12px;font:600 12px var(--body);color:var(--ch-soft);letter-spacing:.06em;text-transform:uppercase}
+.bar .lab img{height:18px;width:auto}
+.bar .btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{font:600 14px var(--body);padding:10px 18px;border-radius:10px;border:1px solid #2c2c2c;background:#141414;color:#f0f0f0;cursor:pointer;text-decoration:none}
+.btn:hover{border-color:#616161}
+.btn.primary{background:var(--ch-teal);border-color:var(--ch-teal);color:var(--ch-ink)}
+.btn:focus-visible{outline:2px solid var(--ch-teal);outline-offset:2px}
+
+.wrap{display:flex;justify-content:center;padding-bottom:50px;overflow-x:auto}
+.page{background:#fff;width:8.5in;height:11in;display:flex;flex-direction:column;overflow:hidden;position:relative}
+
+.band{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px .5in;background:var(--ch-ink);color:#fff;flex-shrink:0}
+.band img{height:13px;width:auto}
+.band .r{text-align:right}
+.band .eye{font:700 6.5px var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--ch-teal)}
+.band .for{font:500 7.5px var(--body);color:var(--ch-soft);margin-top:2px}
+
+.hero{padding:15px .5in 12px;border-bottom:1px solid var(--line);flex-shrink:0}
+.hero h1{font:800 23px/1.1 var(--ch-display);letter-spacing:-.02em;color:var(--ch-ink);text-wrap:balance}
+.hero h1 em{font-style:normal;color:var(--ch-teal-deep)}
+.hero p{margin-top:6px;font-size:9.4px;line-height:1.5;color:#3f4543;max-width:6.6in}
+.camp{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
+.camp span{font:600 7.2px var(--body);background:var(--tint);border:1px solid var(--line);border-radius:99px;padding:2px 8px;color:var(--ink-2)}
+.camp span b{color:var(--ink)}
+.camp .tag{background:var(--safe-soft);border-color:#ecd77a;color:#6b5400}
+
+.secs{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;padding:2px .5in;min-height:0}
+.sec{display:grid;grid-template-columns:.62in minmax(0,1fr);column-gap:.1in}
+.num{font:800 28px/.9 var(--ch-display);color:var(--ch-ink)}
+.num small{display:block;font:700 7px/1.3 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--ch-teal-deep);margin-top:6px}
+.sh{font:700 12.5px/1.2 var(--ch-display);margin-bottom:6px;color:var(--ch-ink)}
+
+/* 1 · funnel map */
+.map{width:100%;border-collapse:collapse;font-size:9.2px;line-height:1.35}
+.map th{font:700 7px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--faint);text-align:left;padding:0 6px 4px;border-bottom:2px solid var(--ch-ink)}
+.map td{padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink-2)}
+.map td:first-child{font:700 9px var(--ch-display);color:var(--ink);white-space:nowrap}
+.map td:first-child small{display:block;font:500 6.4px var(--body);color:var(--faint);margin-top:1px}
+.map td b{color:var(--ink);font-weight:600}
+.map td.q{font-style:italic;color:var(--ink)}
+.chip{display:inline-block;font:600 7.4px var(--body);border-radius:3px;padding:1px 4px;margin:1px 2px 1px 0;background:var(--tint);border:1px solid var(--line);color:var(--ink-2);white-space:nowrap}
+
+/* 2 · calendar */
+.cal{display:grid;grid-template-columns:1.32in repeat(8,minmax(0,1fr));font-size:7px;border-top:2px solid var(--ch-ink)}
+.cal .h{font:700 7px var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--faint);padding:3px 0 3px;text-align:center;border-bottom:1px solid var(--line)}
+.cal .h:first-child{text-align:left}
+.cal .n{font:600 8.8px var(--body);color:var(--ink);padding:3px 6px 3px 0;border-bottom:1px solid var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cal .c{border-bottom:1px solid var(--line);background:repeating-linear-gradient(90deg,transparent 0 calc(12.5% - 1px),#eceeed 0 12.5%);position:relative;height:24px}
+.bar2{position:absolute;top:3px;bottom:3px;border-radius:3px;background:#cfe9e1;display:flex;align-items:center;padding:0 4px;font:600 7.4px var(--body);color:#134d3e;white-space:nowrap;overflow:hidden}
+.bar2.draft{background:#cfe9e1}
+.bar2.gate{background:var(--safe);color:#3d3000}
+.bar2.live{background:var(--ch-ink);color:#fff}
+.legend{display:flex;gap:12px;margin-top:5px;font:500 7.4px var(--body);color:var(--faint)}
+.legend i{border:1px solid #b9d9cf;display:inline-block;width:9px;height:7px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+
+/* 3 · brief + library */
+.two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:.18in;align-items:stretch}
+.brief{border:1px solid var(--line);border-radius:7px;overflow:hidden}
+.brief .bh{display:flex;justify-content:space-between;align-items:baseline;background:var(--ch-ink);color:#fff;padding:5px 9px}
+.brief .bh b{font:700 8.6px var(--ch-display)}
+.brief .bh span{font:600 6.2px var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--ch-teal)}
+.brief dl{margin:0;display:grid;grid-template-columns:.86in minmax(0,1fr);font-size:8.5px;line-height:1.38}
+.brief dt{font:700 7px var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--faint);padding:4px 8px;border-top:1px solid var(--line);background:var(--tint)}
+.brief dd{margin:0;padding:4px 8px;border-top:1px solid var(--line);color:var(--ink-2)}
+.brief dd b{color:var(--ink)}
+.brief dd ol{padding-left:12px}
+.lib{display:flex;flex-direction:column;gap:5px}
+.rule{border-top:3px solid var(--ch-ink);padding:5px 0 0}
+.rule b{display:block;font:700 9.6px var(--ch-display)}
+.rule span{display:block;font-size:8.7px;line-height:1.38;color:var(--ink-2);margin-top:1px}
+
+.terms{margin:0 .5in;display:grid;grid-template-columns:1fr auto;align-items:center;gap:18px;background:var(--ch-ink);color:#fff;padding:10px 16px;flex-shrink:0;border-radius:6px}
+.terms p{font-size:9px;line-height:1.5;color:var(--ch-soft)}
+.terms p b{color:#fff}
+.terms p + p{margin-top:4px}
+.terms .proof{color:#9a9a9a;font-size:7.8px}
+.terms .proof b{color:var(--ch-teal)}
+.terms .proof a{color:#fff}
+.rate{font:800 23px/1 var(--ch-display);white-space:nowrap;text-align:right;color:#fff}
+.rate small{display:block;font:600 7.2px/1.3 var(--body);color:var(--ch-teal);margin-top:4px}
+.foot{margin-top:6px;padding:6px .5in 8px;display:flex;justify-content:space-between;gap:12px;flex-shrink:0}
+.foot p{font-size:7.3px;color:var(--faint)}
+.foot a{font-weight:700;color:var(--ch-ink);text-decoration:none}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ch-ink);color:#fff;font-size:13px;padding:8px 14px;border-radius:8px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+
+@media screen and (min-width:769px){
+  .page{zoom:1.5;-moz-transform:scale(1.5);-moz-transform-origin:top center;box-shadow:0 1px 3px rgba(0,0,0,.08),0 20px 60px rgba(0,0,0,.08);flex-shrink:0}
+  @supports (-moz-appearance:none){.page{margin-bottom:50% !important}}
+}
+@media print{
+  body{background:#fff !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .no-print{display:none !important}
+  .wrap{display:block;padding:0}
+  .page{zoom:1 !important;box-shadow:none !important;width:8.5in !important;height:11in !important;page-break-inside:avoid}
+}
+@media screen and (max-width:768px){
+  html,body{max-width:100%;overflow-x:hidden;background:#fff}
+  .bar{padding:1rem}
+  .bar > div{flex-direction:column;align-items:stretch}
+  .bar .btn{flex:1 1 45%;text-align:center;font-size:13px}
+  .wrap{padding:0}
+  .page{width:100%;height:auto;overflow:visible}
+  .band{padding:14px 1.25rem;flex-wrap:wrap}
+  .band img{height:18px} .band .eye{font-size:10px} .band .for{font-size:11px}
+  .hero{padding:22px 1.25rem}
+  .hero h1{font-size:clamp(24px,7vw,32px)}
+  .hero p{font-size:15px}
+  .camp span{font-size:12px}
+  .secs{padding:8px 1.25rem}
+  .sec{grid-template-columns:1fr;row-gap:8px;padding:18px 0}
+  .num{display:flex;align-items:baseline;gap:10px}
+  .num small{margin-top:0;font-size:10px}
+  .sh{font-size:18px}
+  .map thead{display:none}
+  .map tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}
+  .map td{display:block;border:0;padding:3px 0;font-size:13px}
+  .map td:first-child{font-size:15px} .map td:first-child small{font-size:11px}
+  .map td[data-l]::before{content:attr(data-l);display:block;font:700 10px var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+  .chip{font-size:11px}
+  .calwrap{overflow-x:auto;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+  .swipe{display:block !important;font-size:12px;color:var(--faint);margin-top:6px}
+  .map td[data-l="Buyer question"]::before,.map td[data-l="Asset"]::before{display:none}
+  .cal{min-width:620px;font-size:11px}
+  .cal .h{font-size:9px} .cal .n{font-size:11px;white-space:normal;line-height:1.2;position:sticky;left:0;background:#fff;z-index:1} .cal .c{height:24px} .bar2{font-size:9px}
+  .legend{font-size:11px;flex-wrap:wrap}
+  .two{grid-template-columns:1fr;gap:16px}
+  .brief .bh b{font-size:14px} .brief .bh span{font-size:10px}
+  .brief dl{grid-template-columns:1fr;font-size:13px}
+  .brief dt{font-size:10px} .brief dd{border-top:0}
+  .rule b{font-size:15px} .rule span{font-size:14px}
+  .terms{margin:8px 1.25rem 0;grid-template-columns:1fr}
+  .terms p{font-size:14px} .terms .proof{font-size:13px}
+  .rate{text-align:left;font-size:30px} .rate small{font-size:11px}
+  .foot{padding:14px 1.25rem;flex-direction:column;gap:4px}
+  .foot p{font-size:11px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none !important}}
+/* B: SEO + AEO lead. Sample audit for a made-up enterprise energy-procurement client. Amber = the one warning accent. */
+:root{--amb:#b4690e;--amb-soft:#fbeed8}
+.hero h1{font-size:23px}
+.sh{font-size:12.6px;margin-bottom:5px}
+.pg{display:grid;grid-template-columns:2.7in repeat(5,minmax(0,1fr));font-size:9.4px;border-top:2px solid var(--ch-ink)}
+.pg .h{font:700 7px var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--faint);padding:3px 2px;text-align:center;border-bottom:1px solid var(--line)}
+.pg .h:first-child{text-align:left;padding-left:0}
+.pg .p{padding:4px 6px 4px 0;border-bottom:1px solid var(--line);color:var(--ink);font-style:italic}
+.pg .v{padding:5px 2px;border-bottom:1px solid var(--line);text-align:center;font:600 9px var(--body);color:var(--ink-2)}
+.pg .v.c{color:var(--ch-teal-deep)} .pg .v.a{color:var(--amb)}
+.pg .v::before{display:none}
+.note{font:500 8px var(--body);color:var(--faint);margin-top:4px}
+.note b{color:var(--ink)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.18in;align-items:start}
+.chk{list-style:none;padding:0;font-size:9.4px;line-height:1.35;color:var(--ink-2)}
+.chk li{display:grid;grid-template-columns:11px minmax(0,1fr);gap:5px;padding:3px 0;border-bottom:1px solid var(--line)}
+.chk li::before{content:"";width:8px;height:8px;border:1.3px solid var(--ch-ink);border-radius:2px;margin-top:2px}
+.chk b{color:var(--ink);font-weight:600}
+.bm{width:100%;border-collapse:collapse;font-size:9.4px}
+.bm th{font:700 7px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--faint);text-align:right;padding:0 4px 3px;border-bottom:2px solid var(--ch-ink)}
+.bm th:first-child{text-align:left;padding-left:0}
+.bm td{padding:4px;border-bottom:1px solid var(--line);text-align:right;color:var(--ink-2)}
+.bm td:first-child{text-align:left;padding-left:0;color:var(--ink)}
+.bm td.me{font-weight:700;color:var(--amb)}
+.road{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.12in}
+.ph{border-top:3px solid var(--ch-ink);padding-top:4px}
+.ph small{display:block;font:700 7px var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--ch-teal-deep)}
+.ph b{display:block;font:700 10.4px var(--ch-display);margin:1px 0 2px}
+.ph ul{padding-left:10px;font-size:9.2px;line-height:1.35;color:var(--ink-2)}
+.ar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.18in}
+.ar h3{font:700 9.8px var(--ch-display);margin-bottom:3px}
+.ar ul{padding-left:10px;font-size:9.2px;line-height:1.35;color:var(--ink-2)}
+.ar li b{color:var(--ink);font-weight:600}
+.ar .no h3{color:var(--amb)} .ar .ok h3{color:var(--ch-teal-deep)}
+.rep{margin-top:4px;padding:5px 8px;background:var(--tint);border-left:3px solid var(--ch-teal);font-size:9.2px;line-height:1.4;color:var(--ink-2);border-radius:0 4px 4px 0}
+.rep b{color:var(--ink)}
+@media screen and (max-width:768px){
+  .pg{grid-template-columns:repeat(5,minmax(0,1fr));font-size:12px}
+  .pg .h{display:none}
+  .pg .p{grid-column:1/-1;font-size:14px;padding:12px 0 4px;border-bottom:0}
+  .pg .v{font-size:12px;padding:4px 0 8px;border-bottom:0}
+  .pg .v::before{display:block;content:attr(data-e);font:600 9px var(--body);color:var(--faint);letter-spacing:.02em;margin-bottom:2px}
+  .note{font-size:12px}
+  .two{grid-template-columns:1fr;gap:16px}
+  .chk{font-size:14px} .chk li::before{margin-top:4px}
+  .bm{font-size:13px} .bm th{font-size:10px}
+  .road{grid-template-columns:1fr;gap:16px}
+  .ph small{font-size:10px} .ph b{font-size:16px} .ph ul{font-size:14px}
+  .ar{grid-template-columns:1fr;gap:16px}
+  .ar h3{font-size:15px} .ar ul{font-size:14px}
+  .rep{font-size:14px}
+}
+</style>
+</head>
+<body>
+
+<nav aria-label="Document controls" class="bar no-print">
+  <div>
+    <span class="lab"><img src="/docs/seo-aeo-lead/img/ch-wordmark.png" alt="Chris Hornak" width="600" height="124">Sample audit roadmap</span>
+    <div class="btns">
+      <a class="btn" href="https://chrishornak.com/work" target="_blank" rel="noopener">See my work</a>
+      <button type="button" class="btn" id="shareBtn">Share</button>
+      <button type="button" class="btn primary" onclick="window.print()">Print / Save PDF</button>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+  <article class="page">
+
+    <header class="band">
+      <img src="/docs/seo-aeo-lead/img/ch-wordmark.png" alt="Chris Hornak" width="600" height="124">
+      <div class="r"><p class="eye">SEO &middot; AEO &middot; Authority &middot; Sample audit</p><p class="for">For the Upwork post &ldquo;SEO &amp; AEO Manager&rdquo; &middot; Prepared by Chris Hornak &middot; Dec 9, 2026</p></div>
+    </header>
+
+    <div class="hero">
+      <h1>The paid first assignment, <em>sketched before you hire me.</em></h1>
+      <p>Your post starts me with an AI visibility and authority audit for one client. This is what that deliverable looks like: the baseline, the trust signals, the benchmark, the roadmap, and the standards I would hold vendors to. The client below is made up, so every number is a placeholder.</p>
+      <div class="camp"><span class="tag">Made-up sample client</span><span><b>Client:</b> enterprise energy procurement advisor</span><span><b>Buyer:</b> CFO or facilities VP, 6-month research</span><span><b>Goal:</b> named in AI answers, then qualified calls</span></div>
+    </div>
+
+    <div class="secs">
+
+      <section class="sec" aria-labelledby="s1">
+        <p class="num">1<small>Baseline</small></p>
+        <div>
+          <h2 class="sh" id="s1">Do the five AI engines name this client for the questions its buyers ask?</h2>
+          <div class="pg" role="table" aria-label="Sample AI visibility baseline">
+            <div class="h">Buyer prompt (4 of 30)</div><div class="h">ChatGPT</div><div class="h">AI Overviews</div><div class="h">Gemini</div><div class="h">Perplexity</div><div class="h">Copilot</div>
+            <div class="p">How do I buy electricity for 40 sites in deregulated states?</div><div class="v a" data-e="ChatGPT">Absent</div><div class="v" data-e="AI Overviews">Named</div><div class="v a" data-e="Gemini">Absent</div><div class="v c" data-e="Perplexity">Cited</div><div class="v a" data-e="Copilot">Absent</div>
+            <div class="p">Fixed or index pricing for a manufacturer&rsquo;s power contract?</div><div class="v a" data-e="ChatGPT">Absent</div><div class="v a" data-e="AI Overviews">Absent</div><div class="v" data-e="Gemini">Named</div><div class="v a" data-e="Perplexity">Absent</div><div class="v a" data-e="Copilot">Absent</div>
+            <div class="p">Best energy procurement consultants for multi-site operators</div><div class="v" data-e="ChatGPT">Named</div><div class="v c" data-e="AI Overviews">Cited</div><div class="v a" data-e="Gemini">Absent</div><div class="v" data-e="Perplexity">Named</div><div class="v a" data-e="Copilot">Absent</div>
+            <div class="p">What does an energy broker fee actually cover?</div><div class="v a" data-e="ChatGPT">Absent</div><div class="v a" data-e="AI Overviews">Absent</div><div class="v a" data-e="Gemini">Absent</div><div class="v a" data-e="Perplexity">Absent</div><div class="v a" data-e="Copilot">Absent</div>
+          </div>
+          <p class="note"><b>Cited</b> = links to the client&rsquo;s page. <b>Named</b> = mentioned, no link. <b>Absent</b> = not there. Sample data. The real run uses 30 prompts, repeated three times, because AI answers change by day.</p>
+        </div>
+      </section>
+
+      <section class="sec" aria-labelledby="s2">
+        <p class="num">2<small>Authority</small></p>
+        <div>
+          <h2 class="sh" id="s2">Why they are absent: trust signals, and who is ahead</h2>
+          <div class="two">
+            <ul class="chk" aria-label="Entity and trust checklist">
+              <li><span><b>One entity, everywhere.</b> Same name, address and profile links on the site, schema and every listing.</span></li>
+              <li><span><b>Named experts.</b> Real authors with bios and credentials on every advice page.</span></li>
+              <li><span><b>Third-party proof.</b> Reviews, trade press, association pages that mention the firm.</span></li>
+              <li><span><b>Answers on the page.</b> Fee and contract questions answered in plain text, not behind a form.</span></li>
+              <li><span><b>Crawl access.</b> AI crawlers allowed, key pages in the sitemap, nothing blocked by accident.</span></li>
+            </ul>
+            <div>
+              <table class="bm" aria-label="Sample competitor benchmark">
+                <thead><tr><th>Sample benchmark</th><th>Client</th><th>Rival A</th><th>Rival B</th></tr></thead>
+                <tbody>
+                  <tr><td>Prompts naming them (of 30)</td><td class="me">4</td><td>13</td><td>8</td></tr>
+                  <tr><td>Prompts linking them</td><td class="me">1</td><td>7</td><td>3</td></tr>
+                  <tr><td>Named experts on site</td><td class="me">2</td><td>9</td><td>4</td></tr>
+                  <tr><td>Trade-press mentions</td><td class="me">3</td><td>22</td><td>11</td></tr>
+                </tbody>
+              </table>
+              <p class="note">The gap is trust, not content volume. The roadmap goes after that.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec" aria-labelledby="s3">
+        <p class="num">3<small>Roadmap</small></p>
+        <div>
+          <h2 class="sh" id="s3">30 / 60 / 90 days, in the order that pays back</h2>
+          <div class="road">
+            <div class="ph"><small>Days 1 to 30</small><b>Fix the base</b><ul><li>Baseline run in all five engines</li><li>Entity and schema fixes, one name everywhere</li><li>Unblock any key page that cannot be crawled</li><li>Reporting live: Search Console, GA4, rank tracker</li></ul></div>
+            <div class="ph"><small>Days 31 to 60</small><b>Build authority</b><ul><li>Briefs for the 4 prompts where rivals win</li><li>Expert bylines added to advice pages</li><li>Guest post and citation vendors vetted against the rules below</li><li>First 2 editorial placements</li></ul></div>
+            <div class="ph"><small>Days 61 to 90</small><b>Prove it</b><ul><li>Re-run the baseline, compare to day 1</li><li>Keep what moved, drop what did not</li><li>Month 3 report to the client</li><li>Next quarter&rsquo;s plan, ranked</li></ul></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec" aria-labelledby="s4">
+        <p class="num">4<small>Standards</small></p>
+        <div>
+          <h2 class="sh" id="s4">What I accept from vendors, and what the monthly report holds</h2>
+          <div class="ar">
+            <div>
+              <div class="ok"><h3>Accept a guest post when</h3><ul><li>The site has a real editor and <b>organic traffic I can check</b></li><li>The topic fits the client&rsquo;s buyers</li><li>The link sits in a useful paragraph, with a named author</li></ul></div>
+              <div class="no" style="margin-top:5px"><h3>Reject it when</h3><ul><li>It takes any topic, or has a &ldquo;write for us&rdquo; price list</li><li>The page has dozens of outbound links</li><li>Traffic is thin, or from countries the client does not sell in</li></ul></div>
+            </div>
+            <div>
+              <h3>Monthly report, built in Looker Studio</h3>
+              <ul><li><b>Page 1:</b> three numbers and one plain sentence</li><li><b>AI visibility:</b> named and cited by engine, vs. last month</li><li><b>Search and leads:</b> clicks, CTR, calls and forms</li><li><b>Work and vendors:</b> done vs. plan, what each vendor delivered</li><li><b>Next month:</b> three priorities, with a reason each</li></ul>
+              <p class="rep"><b>Review rule:</b> I read AI-made output before it ships and spot-check every citation by hand.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="terms">
+      <div>
+        <p><b>About 15 hours a week to start, from this week.</b> Strategy, standards, vendor direction, reporting and client calls. Not writing blog posts.</p>
+        <p class="proof"><b>What I have built:</b> a free Findability check (54 checks, one category for AI search) &middot; GA4, Tag Manager, Clarity and Search Console for a Shopify store &middot; <a href="https://bloghands.com">bloghands.com</a>, a content service with a professional writer behind its human-written posts.</p>
+      </div>
+      <div class="rate">$45/hr<small>fractional, 15 hrs/wk</small></div>
+    </div>
+
+    <footer class="foot">
+      <p>Prepared by Chris Hornak for the Upwork post &ldquo;SEO &amp; AEO Manager&rdquo;. The client and every number above are made up to show the format.</p>
+      <p><a href="https://chrishornak.com/hire">chrishornak.com/hire</a></p>
+    </footer>
+  </article>
+</main>
+
+<div class="toast no-print" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function () {
+  var t = document.getElementById('toast');
+  function show(msg) { t.textContent = msg; t.classList.add('show'); setTimeout(function () { t.classList.remove('show'); }, 2200); }
+  document.getElementById('shareBtn').addEventListener('click', function () {
+    var url = location.href;
+    if (navigator.share) { navigator.share({ title: document.title, url: url }).catch(function () {}); }
+    else if (navigator.clipboard) { navigator.clipboard.writeText(url).then(function () { show('Link copied'); }, function () { show(url); }); }
+    else { show(url); }
+  });
+})();
+</script>
+</body>
+</html>

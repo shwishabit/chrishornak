@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agency One-Page Site, a Sample by Chris Hornak</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="A sample one-page website design for a paid social creative agency: desktop, phone and design system. Made-up agency, prepared by Chris Hornak.">
+<meta property="og:title" content="A one-page agency site, designed: a sample by Chris Hornak">
+<meta property="og:description" content="Desktop, phone and the design system under it. One page.">
+<meta property="og:image" content="https://chrishornak.com/docs/agency-onepager/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://chrishornak.com/docs/agency-onepager">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=DM+Mono:wght@500&display=swap">
+<style>
+/* One US-letter page. Chris Hornak's brand on the frame (dark band, teal, Sora/Inter, rate block).
+   Inside the mockups: Kiln Social is a made-up agency. Its name, work and copy are samples. */
+
+:root{
+  color-scheme: light only;
+  --ch-ink:#0a0a0a; --ch-teal:#2dd4a8; --ch-teal-deep:#0f7a5f; --ch-soft:#c9c9c9;
+  --ink:#141716; --ink-2:#555b59; --faint:#8a8f8d; --line:#e4e6e5;
+  --ch-display:"Sora", "Arial Black", Arial, sans-serif;
+  --body:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+*{box-sizing:border-box}
+body{font-family:var(--body);line-height:1.45;color:var(--ink);margin:0;background:#e6e8e7}
+p,ul,ol,h1,h2,h3,h4,figure,q{margin:0}
+ol,ul{padding:0;list-style:none}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+@page{size:letter;margin:0}
+.bar{width:calc(8.5in * 1.5);max-width:100%;margin:0 auto;padding:24px 16px}
+.bar > div{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--ch-ink);padding:14px 20px;border-radius:14px}
+.bar .lab{display:flex;align-items:center;gap:12px;font:600 12px var(--body);color:var(--ch-soft);letter-spacing:.06em;text-transform:uppercase}
+.bar .lab img{height:18px;width:auto}
+.bar .btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{font:600 14px var(--body);padding:10px 18px;border-radius:10px;border:1px solid #2c2c2c;background:#141414;color:#f0f0f0;cursor:pointer;text-decoration:none}
+.btn:hover{border-color:#616161}
+.btn.primary{background:var(--ch-teal);border-color:var(--ch-teal);color:var(--ch-ink)}
+.btn:focus-visible{outline:2px solid var(--ch-teal);outline-offset:2px}
+.wrap{display:flex;justify-content:center;padding-bottom:50px;overflow-x:auto}
+.page{background:#fff;width:8.5in;height:11in;display:flex;flex-direction:column;overflow:hidden;position:relative}
+.band{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px .5in;background:var(--ch-ink);color:#fff;flex-shrink:0}
+.band img{height:13px;width:auto}
+.band .r{text-align:right}
+.band .eye{font:700 6.5px var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--ch-teal)}
+.band .for{font:500 7.5px var(--body);color:var(--ch-soft);margin-top:2px}
+.hero{padding:15px .5in 9px;flex-shrink:0}
+.hero h1{font:700 25px/1.1 var(--ch-display);letter-spacing:-.02em;color:var(--ch-ink);text-wrap:balance;max-width:6.9in}
+.hero h1 span{color:var(--ch-teal-deep)}
+.hero p{margin-top:7px;font-size:9.4px;line-height:1.5;color:var(--ink-2);max-width:6.7in}
+.secs{flex:1;display:flex;flex-direction:column;justify-content:space-between;padding:2px .5in 6px;min-height:0}
+.sec{display:grid;grid-template-columns:.42in minmax(0,1fr);column-gap:.14in}
+.num{font:800 30px/.9 var(--ch-display);color:var(--ch-ink)}
+.num small{display:block;font:700 6.5px/1.3 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--ch-teal-deep);margin-top:6px}
+.sh{font:700 12.5px/1.2 var(--ch-display);margin-bottom:6px;color:var(--ch-ink)}
+.terms{margin:0 .5in;display:grid;grid-template-columns:1fr auto;align-items:center;gap:18px;background:var(--ch-ink);color:#fff;padding:10px 16px;flex-shrink:0;border-radius:6px}
+.terms p{font-size:8.4px;line-height:1.5;color:var(--ch-soft)}
+.terms p b{color:#fff}
+.terms p + p{margin-top:3px}
+.terms .proof{color:#9a9a9a;font-size:7.7px}
+.terms .proof b{color:var(--ch-teal)}
+.rate{font:800 22px/1 var(--ch-display);white-space:nowrap;text-align:right;color:#fff}
+.rate small{display:block;font:600 7.2px/1.3 var(--body);color:var(--ch-teal);margin-top:4px}
+.foot{margin-top:6px;padding:5px .5in 8px;display:flex;justify-content:space-between;gap:12px;flex-shrink:0}
+.foot p{font-size:6.8px;color:var(--faint)}
+.foot a{font-weight:700;color:var(--ch-ink);text-decoration:none}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ch-ink);color:#fff;font-size:13px;padding:8px 14px;border-radius:8px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+@media screen and (min-width:769px){
+  .page{zoom:1.5;-moz-transform:scale(1.5);-moz-transform-origin:top center;box-shadow:0 1px 3px rgba(0,0,0,.08),0 20px 60px rgba(0,0,0,.08);flex-shrink:0}
+}
+@media print{
+  body{background:#fff !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .no-print{display:none !important}
+  .wrap{display:block;padding:0}
+  .page{zoom:1 !important;box-shadow:none !important;width:8.5in !important;height:11in !important;page-break-inside:avoid}
+}
+
+/* Sample agency: Kiln Social (made up). Own stand-in palette: paper, ink, vermilion, pine. */
+:root{--paper:#f6f1ea;--kink:#1d1b18;--verm:#e8452c;--pine:#1f3d36;--stone:#d9d0c2;--mut:#6b655c;--kd:"Bricolage Grotesque","Arial Black",sans-serif;--km:"DM Mono",ui-monospace,monospace}
+.cols{display:grid;grid-template-columns:4.2in minmax(0,1fr);gap:.2in;align-items:start}
+.lbl{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px}
+.lbl b{font:700 8px var(--ch-display);color:var(--ch-ink)}
+.lbl span{font:600 6.2px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--ch-teal-deep)}
+.br{border:1px solid #cfcfcf;border-radius:7px;overflow:hidden;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.06),0 10px 24px rgba(0,0,0,.09)}
+.chrome{display:flex;align-items:center;gap:4px;padding:5px 7px;background:#ececec;border-bottom:1px solid #d6d6d6}
+.chrome i{width:5px;height:5px;border-radius:50%;background:#c9c9c9}
+.chrome b{flex:1;height:9px;margin-left:8px;border-radius:4px;background:#fafafa;font:500 5.4px/9px var(--body);color:#777;padding-left:6px}
+/* desktop site, designed at 1000px, zoomed */
+.dk{zoom:.4;width:1000px;background:var(--paper);color:var(--kink);font-family:var(--body);height:auto;overflow:hidden;padding-bottom:36px}
+.d-nav{display:flex;align-items:center;justify-content:space-between;padding:20px 48px}
+.d-logo{display:flex;align-items:center;gap:10px;font:800 22px var(--kd);letter-spacing:-.02em}
+.d-logo i{width:22px;height:22px;background:var(--verm);border-radius:6px 6px 6px 2px;display:block}
+.d-nav ul{display:flex;gap:34px;font:500 15px var(--body);color:#4a443c}
+.d-btn{display:inline-block;font:700 15px var(--body);padding:13px 24px;border-radius:999px;background:var(--kink);color:var(--paper)}
+.d-btn.v{background:var(--verm);color:#fff}
+.d-btn.o{background:transparent;color:var(--kink);border:1.5px solid var(--kink)}
+.d-hero{display:grid;grid-template-columns:1.15fr 1fr;gap:24px;padding:30px 48px 36px;align-items:center}
+.d-tag{font:500 12px var(--km);letter-spacing:.1em;text-transform:uppercase;color:var(--verm)}
+.d-hero h2{margin-top:16px;font:800 74px/.94 var(--kd);letter-spacing:-.035em}
+.d-hero p{margin-top:20px;font:400 18px/1.5 var(--body);color:#4a443c;max-width:430px}
+.d-cta{display:flex;gap:12px;margin-top:26px}
+.d-ads{position:relative;height:300px}
+.ad{position:absolute;border-radius:16px;padding:20px;box-shadow:0 18px 30px -16px rgba(29,27,24,.45)}
+.ad b{display:block;font:800 24px/1.02 var(--kd);letter-spacing:-.02em}
+.ad small{display:block;margin-top:12px;font:500 11px var(--km);letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+.ad.a1{left:0;top:30px;width:210px;height:250px;background:var(--verm);color:#fff;transform:rotate(-5deg)}
+.ad.a2{left:150px;top:0;width:210px;height:270px;background:var(--pine);color:#f6f1ea;transform:rotate(3deg)}
+.ad.a3{left:60px;top:130px;width:240px;height:160px;background:#fff;color:var(--kink);transform:rotate(-1deg);border:1.5px solid var(--kink)}
+.ad.a3 i{position:absolute;right:18px;bottom:16px;width:56px;height:56px;border-radius:50%;background:var(--verm)}
+.d-hero p.d-tag,.pv p.d-tag{font:500 12px var(--km);letter-spacing:.1em;text-transform:uppercase;color:var(--verm);max-width:none}
+.d-built{display:flex;gap:10px;align-items:center;padding:0 48px 36px;font:500 12px var(--km);letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.d-built span{border:1px solid var(--stone);border-radius:999px;padding:7px 14px;color:var(--kink)}
+.d-sec{padding:0 48px 34px}
+.d-sec h3{font:800 34px/1 var(--kd);letter-spacing:-.03em;margin-bottom:22px}
+.d-sec h3 em{font-style:normal;font:500 12px var(--km);letter-spacing:.1em;text-transform:uppercase;color:var(--verm);display:block;margin-bottom:10px}
+.d-sv{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--kink)}
+.d-sv div{padding:20px 20px 0 0}
+.d-sv i{font:500 13px var(--km);font-style:normal;color:var(--verm)}
+.d-sv b{display:block;margin-top:10px;font:800 24px/1.05 var(--kd);letter-spacing:-.02em}
+.d-sv span{display:block;margin-top:10px;font:400 15px/1.5 var(--body);color:#4a443c}
+.d-wk{display:grid;grid-template-columns:1fr .62fr 1fr 1fr;gap:14px;align-items:end}
+.wk{border-radius:14px;padding:16px;height:170px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.wk.t{height:220px}
+.wk b{font:800 20px/1.02 var(--kd);letter-spacing:-.02em}
+.wk small{font:500 11px var(--km);letter-spacing:.06em;text-transform:uppercase;opacity:.8}
+.wk.w1{background:var(--verm);color:#fff}
+.wk.w2{background:var(--pine);color:#f6f1ea}
+.wk.w3{background:var(--stone)}
+.wk.w4{background:#fff;border:1.5px solid var(--kink)}
+.wk .play{width:44px;height:44px;border-radius:50%;background:#f6f1ea;position:relative}
+.wk .play::after{content:"";position:absolute;left:17px;top:13px;border-left:15px solid var(--pine);border-top:9px solid transparent;border-bottom:9px solid transparent}
+.wk .dots{display:flex;gap:6px}
+.wk .dots i{width:40px;height:56px;border-radius:7px;background:var(--kink);opacity:.85}
+.wk .dots i:nth-child(2){background:var(--verm)}
+.wk .dots i:nth-child(3){background:var(--pine)}
+.cap{font:500 12px var(--body);color:var(--mut);margin-top:8px}
+.d-pov{margin:0 48px 34px;background:var(--pine);color:var(--paper);border-radius:22px;padding:30px 40px}
+.d-pov em{font:500 12px var(--km);letter-spacing:.1em;text-transform:uppercase;color:#f0b29f;font-style:normal}
+.d-pov p{margin-top:12px;font:800 32px/1.05 var(--kd);letter-spacing:-.03em;max-width:780px}
+.d-pov p u{text-decoration:none;color:#f0b29f}
+.d-pov .st{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:26px;font:400 14px/1.45 var(--body);color:#d3dcd7}
+.d-pov .st b{display:block;color:#fff;font:700 15px var(--body);margin-bottom:4px}
+.d-contact{margin:0 48px;border-top:2px solid var(--kink);padding:30px 0 0;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.d-contact h3{font:800 38px/1 var(--kd);letter-spacing:-.03em}
+.d-contact .f{display:flex;gap:10px}
+.d-contact .f i{display:block;width:240px;border:1.5px solid var(--kink);border-radius:999px;padding:13px 20px;font:400 15px var(--body);font-style:normal;color:#8a8378;background:#fff}
+/* phone design 390px, zoomed */
+.ph{width:1.72in;background:#1d1b18;border-radius:20px;padding:5px;margin:0 auto;box-shadow:0 12px 24px -10px rgba(0,0,0,.35)}
+.ph .scr{border-radius:16px;overflow:hidden;height:3.9in;background:var(--paper)}
+.pv{zoom:.39;width:390px;font-family:var(--body);color:var(--kink);padding:0 0 20px}
+.p-nav{display:flex;justify-content:space-between;align-items:center;padding:18px 22px}
+.p-nav .d-logo{font-size:22px}
+.p-nav s{display:block;width:26px;height:14px;border-top:3px solid var(--kink);border-bottom:3px solid var(--kink);position:relative}
+.p-nav s::after{content:"";position:absolute;left:0;right:0;top:3px;border-top:3px solid var(--kink)}
+.pv .d-tag{padding:12px 22px 0}
+.pv h2{padding:12px 22px 0;font:800 56px/.95 var(--kd);letter-spacing:-.035em}
+.pv p{padding:14px 22px 0;font:400 17px/1.5 var(--body);color:#4a443c}
+.pv .d-cta{padding:20px 22px 0;flex-direction:column}
+.pv .d-btn{text-align:center}
+.p-ad{display:flex;gap:12px;padding:28px 22px 0;overflow:hidden}
+.p-ad .ad{position:static;transform:none;flex:0 0 200px;height:250px}
+.p-sv{padding:30px 22px 0}
+.p-sv div{border-top:2px solid var(--kink);padding:14px 0 16px}
+.p-sv b{font:800 24px var(--kd);letter-spacing:-.02em;display:flex;justify-content:space-between}
+.p-sv span{display:block;margin-top:6px;font:400 15px/1.45 var(--body);color:#4a443c}
+.ph-note{margin-top:8px;text-align:center;font:600 6.6px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--ch-teal-deep)}
+/* AI steps */
+.ai{margin-top:9px}
+.ai h4{font:700 8px var(--ch-display);color:var(--ch-ink);margin-bottom:5px}
+.ai li{display:grid;grid-template-columns:14px minmax(0,1fr);gap:5px;margin-bottom:5px;font-size:7.1px;line-height:1.42;color:var(--ink-2)}
+.ai li i{font:700 6.8px/14px var(--body);font-style:normal;width:14px;height:14px;border-radius:50%;background:var(--ch-ink);color:#fff;text-align:center}
+.ai li b{color:var(--ink)}
+/* design system */
+.ds{display:grid;grid-template-columns:1.05fr 1fr 1fr 1.05fr;gap:10px;align-items:stretch}
+.ds > div{border:1px solid var(--line);border-radius:7px;padding:7px 9px 8px;background:#fff}
+.ds h4{font:700 6.2px var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--ch-teal-deep);margin-bottom:5px}
+.ty{font-family:var(--kd);color:var(--kink);line-height:1.02;letter-spacing:-.03em}
+.ty p{display:flex;justify-content:space-between;align-items:baseline;gap:6px;margin-bottom:3px}
+.ty small{font:500 5.8px var(--km);color:var(--faint);letter-spacing:0;white-space:nowrap}
+.sw{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.sw i{display:block;height:.38in;border-radius:5px;border:1px solid rgba(0,0,0,.08)}
+.swl{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:3px;font:500 5.4px var(--km);color:var(--ink-2);text-align:center}
+.bt{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.bt span{font:700 7px var(--body);padding:6px 11px;border-radius:999px}
+.bt .p{background:var(--kink);color:var(--paper)} .bt .v{background:var(--verm);color:#fff} .bt .o{border:1.2px solid var(--kink);color:var(--kink)}
+.bt .l{padding:6px 0;color:var(--kink);border-bottom:1.5px solid var(--verm);border-radius:0}
+.bt-n{margin-top:6px;font-size:6.2px;line-height:1.4;color:var(--ink-2)}
+.cd{background:var(--paper);border-radius:7px;padding:7px 8px;border:1px solid var(--stone)}
+.cd small{font:500 5.4px var(--km);letter-spacing:.08em;text-transform:uppercase;color:var(--verm)}
+.cd b{display:block;margin:3px 0 2px;font:800 10px/1.05 var(--kd);letter-spacing:-.02em}
+.cd span{display:block;font-size:6.2px;line-height:1.4;color:var(--ink-2)}
+
+@media screen and (max-width:768px){
+  html,body{max-width:100%;overflow-x:hidden;background:#fff}
+  .bar{padding:1rem}
+  .bar > div{flex-direction:column;align-items:stretch}
+  .bar .btn{flex:1 1 45%;text-align:center;font-size:13px}
+  .wrap{padding:0}
+  .page{width:100%;height:auto;overflow:visible}
+  .band{padding:14px 1.25rem;flex-wrap:wrap}
+  .band img{height:18px} .band .eye{font-size:10px} .band .for{font-size:11px}
+  .hero{padding:22px 1.25rem 10px}
+  .hero h1{font-size:clamp(22px,6.6vw,28px)}
+  .hero p{font-size:15px}
+  .secs{padding:8px 1.25rem;gap:14px}
+  .sec{grid-template-columns:1fr;row-gap:8px;padding:14px 0}
+  .num{display:flex;align-items:baseline;gap:10px}
+  .num small{margin-top:0;font-size:10px}
+  .sh{font-size:18px}
+  .terms{margin:8px 1.25rem 0;grid-template-columns:1fr;padding:14px}
+  .terms p{font-size:14px} .terms .proof{font-size:13px}
+  .rate{text-align:left;font-size:30px} .rate small{font-size:11px}
+  .foot{padding:14px 1.25rem;flex-direction:column;gap:4px}
+  .foot p{font-size:11px}
+
+  .cols{grid-template-columns:1fr}
+  .lbl b{font-size:14px} .lbl span{font-size:10px}
+  .dk{zoom:.345}
+  .ph{width:240px;padding:7px;border-radius:28px} .ph .scr{height:520px;border-radius:22px} .pv{zoom:.57}
+  .ph-note{font-size:10px}
+  .ai h4{font-size:15px} .ai li{font-size:14px;grid-template-columns:22px 1fr} .ai li i{width:22px;height:22px;line-height:22px;font-size:11px}
+  .ds{grid-template-columns:1fr 1fr;gap:10px} .ds h4{font-size:10px}
+  .ty small{font-size:10px} .swl{font-size:9px} .sw i{height:40px}
+  .bt span{font-size:12px;padding:8px 14px} .bt-n,.cd span{font-size:12px} .cd small{font-size:10px} .cd b{font-size:16px}
+
+}
+
+</style>
+</head>
+<body>
+<nav aria-label="Document controls" class="bar no-print">
+  <div>
+    <span class="lab"><img src="/docs/agency-onepager/img/ch-wordmark.png" alt="Chris Hornak" width="600" height="124">Agency one-page site, a sample</span>
+    <div class="btns">
+      <a class="btn" href="https://chrishornak.com/work" target="_blank" rel="noopener">See my work</a>
+      <button type="button" class="btn" id="shareBtn">Share</button>
+      <button type="button" class="btn primary" onclick="window.print()">Print / Save PDF</button>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+  <article class="page">
+    <header class="band">
+      <img src="/docs/agency-onepager/img/ch-wordmark.png" alt="Chris Hornak" width="600" height="124">
+      <div class="r"><p class="eye">Agency one-page site &middot; Sample</p><p class="for">For the Contra post &ldquo;Creative Agency Website Designer&rdquo; &middot; Prepared by Chris Hornak &middot; Dec 9, 2026</p></div>
+    </header>
+
+    <div class="hero">
+      <h1>A one-page agency site, <span>designed</span>: desktop, phone and the system under it.</h1>
+      <p>A sample for Kiln Social, a made-up paid social creative agency. It shows what you would get: the page structure, the visual direction, both screen sizes and the components a developer needs. Your real brief sets the final version.</p>
+    </div>
+    <div class="secs">
+      <section class="cols" aria-label="Page designs">
+        <div>
+          <div class="lbl"><b>Desktop</b><span>One page, six sections</span></div>
+          <div class="br"><div class="chrome"><i></i><i></i><i></i><b>kilnsocial.example</b></div>
+          <div class="dk">
+            <div class="d-nav"><div class="d-logo"><i></i>Kiln Social</div><ul><li>Work</li><li>Services</li><li>Approach</li><li>Contact</li></ul><span class="d-btn">Book a call</span></div>
+            <div class="d-hero">
+              <div><p class="d-tag" style="margin:0;padding:0">Paid social creative for B2B</p><h2>Ads people don&rsquo;t scroll past.</h2><p>We make the static, carousel and video ads for B2B brands that sell to people, not org charts.</p><div class="d-cta"><span class="d-btn v">Book a call</span><span class="d-btn o">See the work</span></div></div>
+              <div class="d-ads">
+                <div class="ad a1"><b>Still emailing spreadsheets?</b><small>Static &middot; 1:1</small></div>
+                <div class="ad a2"><b>Meet the dashboard your team will open.</b><small>Video &middot; 9:16</small></div>
+                <div class="ad a3"><b>Your CFO called. It&rsquo;s about the invoice.</b><i></i></div>
+              </div>
+            </div>
+            <div class="d-built"><span>Software</span><span>Fintech</span><span>Security</span><span>Data</span><span>Built for B2B teams that sell to people</span></div>
+            <div class="d-sec"><h3><em>What we make</em>Three kinds of ad, one point of view.</h3>
+              <div class="d-sv">
+                <div><i>01</i><b>Static and carousel</b><span>Thumb-stopping single images and swipe stories, sized for every feed.</span></div>
+                <div><i>02</i><b>Short video</b><span>Fifteen-second cuts with the hook in the first second.</span></div>
+                <div><i>03</i><b>Creative testing</b><span>Three angles at a time, so you learn what to make more of.</span></div>
+              </div></div>
+            <div class="d-sec"><h3><em>Selected work (samples)</em>Made to look like the post you would save.</h3>
+              <div class="d-wk">
+                <div><div class="wk w1"><small>Northwind Data</small><b>Stop exporting to Excel.</b></div><p class="cap">Static ad</p></div>
+                <div><div class="wk w2 t"><small>Fieldstone Pay</small><div class="play"></div><b>Net 30, in 3 clicks.</b></div><p class="cap">Video, 9:16</p></div>
+                <div><div class="wk w3"><small>Lockbox Security</small><div class="dots"><i></i><i></i><i></i></div><b>Five phishing tells.</b></div><p class="cap">Carousel</p></div>
+                <div><div class="wk w4"><small>Tallyhouse</small><b>The month-end close, minus the pizza.</b></div><p class="cap">Static ad</p></div>
+              </div></div>
+            <div class="d-pov"><em>Our point of view</em><p>B2B buyers are people. Make the ad for the person, <u>not the org chart.</u></p>
+              <div class="st"><div><b>1. Brief</b>One page on the buyer and the offer.</div><div><b>2. Make</b>Three angles, each in three formats.</div><div><b>3. Learn</b>Keep what wins. Make more of it.</div></div></div>
+            <div class="d-contact"><h3>Tell us what you&rsquo;re running.</h3><div class="f"><i>Work email</i><span class="d-btn v">Get in touch</span></div></div>
+          </div></div>
+        </div>
+        <div>
+          <div class="lbl"><b>Phone</b><span>Same page, one column</span></div>
+          <div class="ph"><div class="scr"><div class="pv">
+            <div class="p-nav"><div class="d-logo"><i></i>Kiln Social</div><s></s></div>
+            <p class="d-tag">Paid social creative for B2B</p>
+            <h2>Ads people don&rsquo;t scroll past.</h2>
+            <p>Static, carousel and video ads for B2B brands that sell to people, not org charts.</p>
+            <div class="d-cta"><span class="d-btn v">Book a call</span><span class="d-btn o">See the work</span></div>
+            <div class="p-ad"><div class="ad a1"><b>Still emailing spreadsheets?</b><small>Static &middot; 1:1</small></div><div class="ad a2"><b>Meet the dashboard your team will open.</b><small>Video &middot; 9:16</small></div></div>
+            <div class="p-sv"><div><b>Static and carousel <span>+</span></b><span>Thumb-stopping images and swipe stories.</span></div><div><b>Short video <span>+</span></b></div><div><b>Creative testing <span>+</span></b></div></div>
+          </div></div></div>
+          <p class="ph-note">390 px wide, same system</p>
+          <div class="ai">
+            <h4>How I use AI to go faster</h4>
+            <ol>
+              <li><i>1</i><span><b>Brief to outline.</b> Your notes become a page structure and a few headline options. I cut to one.</span></li>
+              <li><i>2</i><span><b>Many directions, fast.</b> I draft layouts and ad looks with AI, check each at phone and desktop size, and drop most.</span></li>
+              <li><i>3</i><span><b>Taste by hand.</b> I tune type, spacing and components myself, so it looks designed, not generated.</span></li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <section aria-label="Design system">
+        <div class="lbl"><b>The system under the page</b><span>Delivered as reusable Figma components</span></div>
+        <div class="ds">
+          <div><h4>Type</h4><div class="ty"><p style="font-size:19px">Display <small>Bricolage 800, 74/70</small></p><p style="font-size:12.5px">Section head <small>800, 38/38</small></p><p style="font-family:var(--body);font-size:8.4px;letter-spacing:0;font-weight:400">Body copy reads easily at 16 px <small>Inter 400, 16/24</small></p><p style="font-family:var(--km);font-size:7px;letter-spacing:.08em;text-transform:uppercase;color:var(--verm)">Mono label <small>DM Mono 500, 12</small></p></div></div>
+          <div><h4>Color</h4><div class="sw"><i style="background:#f6f1ea"></i><i style="background:#1d1b18"></i><i style="background:#e8452c"></i><i style="background:#1f3d36"></i><i style="background:#d9d0c2"></i></div><div class="swl"><span>Paper</span><span>Ink</span><span>Vermilion</span><span>Pine</span><span>Stone</span></div><p class="bt-n">Vermilion is for one action per screen. Ink on paper passes AA contrast.</p></div>
+          <div><h4>Buttons</h4><div class="bt"><span class="v">Book a call</span><span class="p">Primary</span><span class="o">Secondary</span><span class="l">Text link</span></div><p class="bt-n">Pill shape, 48 px tall on phone, one primary per screen.</p></div>
+          <div><h4>Work card</h4><div class="cd"><small>Static &middot; 1:1</small><b>Stop exporting to Excel.</b><span>Brand, format and a one-line hook. Used in the grid and the case pages.</span></div></div>
+        </div>
+      </section>
+    </div>
+    <div class="terms">
+      <div>
+        <p><b>What you get:</b> the one-page structure and visual direction, desktop and phone designs in Figma, reusable components with a basic design system, and files ready for a developer. Development is not included.</p>
+        <p class="proof"><b>Sites I designed and built:</b> Pontiva Advisory (B2B advisory), Blog Hands (my own SaaS) and chrishornak.com.</p>
+      </div>
+      <div class="rate">$2,000<small>flat, 1 month</small></div>
+    </div>
+    <footer class="foot">
+      <p>Prepared by Chris Hornak. Kiln Social is a made-up agency, and its name, work and copy are samples. This page is the live look; the delivery is Figma files.</p>
+      <p><a href="https://chrishornak.com/hire">chrishornak.com/hire</a></p>
+    </footer>
+  </article>
+</main>
+<div class="toast no-print" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function () {
+  var t = document.getElementById('toast');
+  function show(msg) { t.textContent = msg; t.classList.add('show'); setTimeout(function () { t.classList.remove('show'); }, 2200); }
+  document.getElementById('shareBtn').addEventListener('click', function () {
+    var url = location.href;
+    if (navigator.share) { navigator.share({ title: document.title, url: url }).catch(function () {}); }
+    else if (navigator.clipboard) { navigator.clipboard.writeText(url).then(function () { show('Link copied'); }, function () { show(url); }); }
+    else { show(url); }
+  });
+})();
+</script>
+</body>
+</html>
