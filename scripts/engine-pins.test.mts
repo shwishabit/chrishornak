@@ -317,6 +317,14 @@ test('the first line is never cut mid-word', () => {
   assert.ok(sub.length <= 181 && /\b(?:governments,|economic)$/.test(sub), sub)
 })
 
+test('two audience nouns side by side name who it is for (speranzaconsulting.com)', () => {
+  const html = '<h1>Driving Growth in Investments, Real Estate, and Consulting</h1><p>At Speranza Consulting and Investments (SCI), we understand the aspirations and challenges business leaders and investors face.</p>'
+  assert.equal(readB2bSignals(html, 'https://example.com/').firstScreen.audience, 'business leaders and investors')
+  // One noun with no lead word is still not an audience.
+  const one = '<h1>Driving Growth</h1><p>We understand the challenges leaders face.</p>'
+  assert.equal(readB2bSignals(one, 'https://example.com/').firstScreen.audience, null)
+})
+
 test('nonprofit: Donate + 501(c)(3) reads as a nonprofit with its own ask and proof', () => {
   const html = `<title>Hope Pantry</title><nav><a href="/about">About</a><a href="https://hopepantry.org/donate">Donate</a><a href="/volunteer">Volunteer</a><a href="/annual-report">Annual Report</a></nav>
     <h1>No neighbor goes hungry</h1><p>Hope Pantry is a 501(c)(3) nonprofit. Gifts are tax-deductible.</p><p>Last year 12,000 meals served and 1,500 families helped.</p>

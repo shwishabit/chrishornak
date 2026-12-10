@@ -486,6 +486,11 @@ const AUDIENCE_RE = new RegExp(
 // (Chris 2026-10-07, t1dtips.com: it's for parents) and "founder-to-founder", "business-to-business".
 const AUDIENCE_WORD_RE =
   /\b(?:b2b|b2c|saas|small[- ]business(?:es)?|mid-?market|enterprise (?:teams|companies|brands)|(parent|founder|owner|business|teacher|nurse|doctor|caregiver|veteran|mom|dad|family|patient|leader|marketer|seller|buyer|creator|peer)-to-\1)\b/i
+// Two audience nouns side by side name the audience with no lead word: "the challenges business
+// leaders and investors face" (speranzaconsulting.com, 2026-12-09: missed, so the report quoted
+// "to help businesses" from lower on the page instead).
+const AUDIENCE_PAIR_RE = new RegExp(`\\b(?:[a-z-]+ )?(?:${AUDIENCE_NOUNS}),? (?:and|&) (?:[a-z-]+ )?(?:${AUDIENCE_NOUNS})\\b`, 'i')
+const audienceIn = (text: string) => text.match(AUDIENCE_RE)?.[0] ?? text.match(AUDIENCE_WORD_RE)?.[0] ?? text.match(AUDIENCE_PAIR_RE)?.[0] ?? null
 // A concrete reason: a count, a date, a credential or a promise ("20 years", "since 2006", "Google Partner", "guaranteed").
 // "The only … in/to" keeps up to 6 words after, to the sentence's end, so the quote is whole
 // (bareskin-laser.com: "The only aesthetic practice in southwestern PA to carry NOON");
@@ -540,11 +545,11 @@ export function readFirstScreen(html: string): FirstScreen {
   const title = html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1]
   const above = h1 ? textAboveHeadline(html, h1.index!) : ''
   const screen = h1 ? `${above} ${headline} ${near}` : `${title ? words(title) : ''} ${extractText(html).slice(0, FIRST_SCREEN_CHARS)}`
-  const audience = screen.match(AUDIENCE_RE)?.[0] ?? screen.match(AUDIENCE_WORD_RE)?.[0] ?? null
+  const audience = audienceIn(screen)
   const reason = screen.match(REASON_RE)?.[0] ?? null
   // The rest of the page, for what the first screen is missing.
   const rest = h1 ? after.slice(FIRST_SCREEN_CHARS) : extractText(html).slice(FIRST_SCREEN_CHARS)
-  const laterAudience = audience ? null : (rest.match(AUDIENCE_RE)?.[0] ?? rest.match(AUDIENCE_WORD_RE)?.[0] ?? null)
+  const laterAudience = audience ? null : audienceIn(rest)
   const reasons: string[] = []
   if (!reason) {
     for (const m of rest.matchAll(new RegExp(REASON_RE.source, 'gi'))) {
