@@ -8,7 +8,7 @@ export const CHEF_PHOTOS: Record<string, ChefPhoto> = {
   "ahi-rice-asparagus": { by: "Tim Bish", user: "tjsocoz", id: "VsO1gbqgeok" },
   "poke-bowl": { by: "Sergio Mena Ferreira", user: "sergiomenamx", id: "ounjBTyK6VY" },
   "tikka-masala": { by: "Abdelrahman Muhammed", user: "abdo_muhammed", id: "nMMbu34xFiM" },
-  "smash-burger": { by: "amirali mirhashemian", user: "amir_v_ali", id: "sc5sTPMrVfk" },
+  "smash-burger": { by: "Bilal Rana", user: "billa029rana", id: "rety0WWquRE" },
   "ramen-spinach-egg": { by: "Bimo Agmi", user: "bybimoagmi", id: "cjClCG-gEh4" },
   "tilapia-mash-green-beans": { by: "David B Townsend", user: "dbtownsend", id: "AnC569NdAJc" },
   "turkey-gyro": { by: "Bruna Santos", user: "brunafisantos", id: "TlJMk-f73lw" },
