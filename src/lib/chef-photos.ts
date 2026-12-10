@@ -1,0 +1,30 @@
+/* Chef meal photos: public/chef/<recipe slug>.webp, 720px squares from Unsplash (free licence, credit shown on the recipe). */
+export interface ChefPhoto { by: string; user: string; id: string }
+
+export const CHEF_PHOTOS: Record<string, ChefPhoto> = {
+  "chicken-broccoli-bbq": { by: "Fernando Aguilar", user: "feraguilar", id: "ZhX8gMtQjwc" },
+  "mexican-bowl": { by: "Krisna Putra Pratama", user: "krisnapepe", id: "BQ7q5csi3wU" },
+  "turkey-potato-bowl": { by: "Marlom Veloso", user: "marlomveloso", id: "Y8e1EVwu3lA" },
+  "ahi-rice-asparagus": { by: "Tim Bish", user: "tjsocoz", id: "VsO1gbqgeok" },
+  "poke-bowl": { by: "Sergio Mena Ferreira", user: "sergiomenamx", id: "ounjBTyK6VY" },
+  "tikka-masala": { by: "Abdelrahman Muhammed", user: "abdo_muhammed", id: "nMMbu34xFiM" },
+  "smash-burger": { by: "amirali mirhashemian", user: "amir_v_ali", id: "sc5sTPMrVfk" },
+  "ramen-spinach-egg": { by: "Bimo Agmi", user: "bybimoagmi", id: "cjClCG-gEh4" },
+  "tilapia-mash-green-beans": { by: "Madeline Liu", user: "madeline_sd", id: "uZjNyZUAdPw" },
+  "turkey-gyro": { by: "Bruna Santos", user: "brunafisantos", id: "TlJMk-f73lw" },
+  "tuna-salmon-sardine-sandwich": { by: "Youjeen Cho", user: "youjeencho", id: "sBKLiRiunK0" },
+  "shaved-steak-sandwich": { by: "Yoad Shejtman", user: "yoadsh", id: "7QArL0IMyBM" },
+  "chickpea-penne-meat-sauce": { by: "Orkun Orcan", user: "orkunorcan", id: "w0GyGNyGo6Y" },
+  "pot-roast": { by: "ThermoPro", user: "thermopro", id: "Fpq12Oc2wM4" },
+  "peanut-ramen": { by: "Riccardo Bergamini", user: "deram31", id: "Xe14NrSK9io" },
+  "chickpea-mac-turkey": { by: "Aditya Sethia", user: "aditya_sethia_97", id: "t31bJoDR3ec" },
+  "steak-eggs-potatoes": { by: "Hybrid Storytellers", user: "hybridstorytellers", id: "DRf5fhBCAhM" },
+  "eggs-cottage-cheese-toast": { by: "Nick Kimel", user: "nickkimel", id: "uTT5PK3mXc4" },
+  "meatball-snack-bowls": { by: "Kris Tian", user: "kris_tian", id: "ESwjkyuY-Sg" },
+}
+
+export const photoSrc = (slug: string) => (CHEF_PHOTOS[slug] ? `/chef/${slug}.webp` : null)
+export const photoCredit = (slug: string) => {
+  const p = CHEF_PHOTOS[slug]
+  return p ? { name: p.by, profile: `https://unsplash.com/@${p.user}?utm_source=chrishornak&utm_medium=referral`, unsplash: `https://unsplash.com/?utm_source=chrishornak&utm_medium=referral` } : null
+}

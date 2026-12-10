@@ -1,189 +1,116 @@
 'use client'
 
-import { useActionState, useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useActionState, useCallback, useEffect, useMemo, useState } from 'react'
 import { useRouter } from 'next/navigation'
-import { saveWeighIn, tripGet, tripSync } from '@/app/audit/admin/chef/actions'
-import { buildStore, fmtQty, relTime, scaleAmount, sectionLabel, type ChefBlob, type ChefMeal, type ChefRecipe, type ChefTrip, type ChefWeigh, type StoreItem, isStapleId, stapleId, stapleLabel } from '@/lib/chef-lib'
+import { saveWeighIn } from '@/app/audit/admin/chef/actions'
+import { fmtQty, relTime, scaleAmount, sectionLabel, type ChefBlob, type ChefMeal, type ChefRecipe, type ChefWeigh } from '@/lib/chef-lib'
+import { photoCredit, photoSrc } from '@/lib/chef-photos'
 import { Md } from './ChefMd'
 
-type Tab = 'meals' | 'store' | 'recipes' | 'goals'
-const TABS: Tab[] = ['meals', 'store', 'recipes', 'goals']
+// Sketch D (round 2, 2026-12-10): one photo grid for meals + recipes, no store tab. Chris shops from the ALDI app.
+type Tab = 'meals' | 'goals'
+const TABS: Tab[] = ['meals', 'goals']
 
 interface Props {
   chef: { blob: ChefBlob; updatedAt: string } | null
   status: 'ok' | 'setup' | 'empty' | 'error'
-  trip: ChefTrip | null
-  tripSetup: boolean
   pending: { weight: number; note: string; at: string }[]
   initialTab?: string
 }
 
-// ── Trip state: picks + ticks, saved on the phone first, uploaded when there is signal ──
-type Op = { k: 'pick' | 'tick'; id: string; on: boolean } | { k: 'new'; startedAt: string }
-interface Persist { base: ChefTrip; queue: Op[] }
-const LS = 'chef-trip-v1'
-const EPOCH = new Date(0).toISOString()
+/** One tile on the grid: a meal (with its recipe), or a recipe no meal points at (snacks). */
+interface Dish { id: string; name: string; section: string; carbs: string | null; meal: ChefMeal | null; recipe: ChefRecipe | null; slug: string | null }
 
-function replay(base: ChefTrip, queue: Op[]): ChefTrip {
-  let picks = new Set(base.picks), ticks = new Set(base.ticks), startedAt = base.startedAt
-  for (const op of queue) {
-    if (op.k === 'new') { picks = new Set(); ticks = new Set(); startedAt = op.startedAt }
-    else {
-      const s = op.k === 'pick' ? picks : ticks
-      if (op.on) s.add(op.id); else s.delete(op.id)
-    }
-  }
-  return { picks: [...picks], ticks: [...ticks], startedAt }
+const shortName = (s: string) => s.replace(/\s*\([^)]*\)/g, '').replace(/\s+[—–]\s+.*$/, '').trim()
+const carbText = (m: ChefMeal) => (m.carbs != null ? `~${m.carbs}${m.carbsMax ? '–' + m.carbsMax : ''}` : null)
+
+function perServing(r: ChefRecipe): string {
+  const row = r.nutrition?.find((x) => x.total) ?? null
+  return row ? row.text.replace(/\*\*/g, '').replace(/\s*g\s*$/, '').trim() : ''
 }
 
-/** Ops since the last "new trip", as add/remove deltas (last write per id wins). */
-function deltas(base: ChefTrip, queue: Op[]) {
-  let startedAt = base.startedAt
-  let from = 0
-  queue.forEach((op, i) => { if (op.k === 'new') { startedAt = op.startedAt; from = i + 1 } })
-  const pk = new Map<string, boolean>(), tk = new Map<string, boolean>()
-  for (const op of queue.slice(from)) if (op.k !== 'new') (op.k === 'pick' ? pk : tk).set(op.id, op.on)
-  const list = (m: Map<string, boolean>, on: boolean) => [...m].filter(([, v]) => v === on).map(([k]) => k)
-  return { startedAt, picksAdd: list(pk, true), picksRemove: list(pk, false), ticksAdd: list(tk, true), ticksRemove: list(tk, false) }
-}
-
-function useTrip(server: ChefTrip | null, serverSetup: boolean) {
-  const [p, setP] = useState<Persist>({ base: server ?? { picks: [], ticks: [], startedAt: EPOCH }, queue: [] })
-  const ref = useRef(p)
-  const busy = useRef(false)
-  const [dbSetup, setDbSetup] = useState(serverSetup)
-  const commit = useCallback((np: Persist) => {
-    ref.current = np
-    setP(np)
-    try { localStorage.setItem(LS, JSON.stringify(np)) } catch { /* private mode: still works in memory */ }
-  }, [])
-
-  const flush = useCallback(async () => {
-    if (busy.current || ref.current.queue.length === 0) return
-    if (typeof navigator !== 'undefined' && !navigator.onLine) return
-    busy.current = true
-    const sent = ref.current.queue.length
-    try {
-      const r = await tripSync(deltas(ref.current.base, ref.current.queue))
-      if (r.ok) {
-        setDbSetup(false)
-        commit({ base: r.trip, queue: ref.current.queue.slice(sent) })
-      } else if (r.setup) setDbSetup(true)
-    } catch { /* offline or server unreachable: the queue stays, we retry */ }
-    busy.current = false
-    if (ref.current.queue.length > 0 && !dbSetupRef.current) setTimeout(flush, 400)
-  }, [commit])
-  const dbSetupRef = useRef(dbSetup)
-  useEffect(() => { dbSetupRef.current = dbSetup }, [dbSetup])
-
-  useEffect(() => {
-    try {
-      const raw = localStorage.getItem(LS)
-      if (raw) {
-        const ls = JSON.parse(raw) as Persist
-        if (ls?.base && Array.isArray(ls.queue) && (ls.queue.length > 0 || !server)) commit({ base: ls.base, queue: ls.queue })
-      }
-    } catch { /* ignore a bad saved copy */ }
-    flush()
-    const onOnline = () => flush()
-    window.addEventListener('online', onOnline)
-    const refresh = async () => {
-      if (document.visibilityState !== 'visible' || ref.current.queue.length > 0) return flush()
-      try {
-        const r = await tripGet()
-        if (r.ok && ref.current.queue.length === 0) commit({ base: r.trip, queue: [] })
-      } catch { /* offline */ }
-    }
-    window.addEventListener('focus', refresh)
-    document.addEventListener('visibilitychange', refresh)
-    const t = setInterval(refresh, 30000)
-    return () => { window.removeEventListener('online', onOnline); window.removeEventListener('focus', refresh); document.removeEventListener('visibilitychange', refresh); clearInterval(t) }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
-
-  const push = useCallback((op: Op) => {
-    commit({ base: ref.current.base, queue: [...ref.current.queue, op] })
-    setTimeout(flush, 250)
-  }, [commit, flush])
-
-  const trip = useMemo(() => replay(p.base, p.queue), [p])
-  const pendingTicks = useMemo(() => {
-    const d = deltas(p.base, p.queue)
-    return d.ticksAdd.length + d.ticksRemove.length
-  }, [p])
-  const pendingAll = useMemo(() => {
-    const d = deltas(p.base, p.queue)
-    return d.ticksAdd.length + d.ticksRemove.length + d.picksAdd.length + d.picksRemove.length + (p.queue.some((o) => o.k === 'new') ? 1 : 0)
-  }, [p])
-  return {
-    trip,
-    pendingTicks,
-    pendingAll,
-    dbSetup,
-    togglePick: (id: string) => push({ k: 'pick', id, on: !trip.picks.includes(id) }),
-    toggleTick: (key: string) => push({ k: 'tick', id: key, on: !trip.ticks.includes(key) }),
-    newTrip: () => push({ k: 'new', startedAt: new Date(Math.max(Date.now(), new Date(trip.startedAt).getTime() + 1)).toISOString() }),
+function dishes(blob: ChefBlob): Dish[] {
+  const out: Dish[] = blob.meals.map((m) => {
+    const r = blob.recipes.find((x) => x.slug === m.recipe) ?? null
+    return { id: m.id, name: shortName(m.name), section: sectionLabel(m.section), carbs: carbText(m), meal: m, recipe: r, slug: r?.slug ?? null }
+  })
+  const used = new Set(blob.meals.map((m) => m.recipe))
+  for (const r of blob.recipes) {
+    if (used.has(r.slug)) continue
+    out.push({ id: `r:${r.slug}`, name: shortName(r.title), section: 'Snacks', carbs: perServing(r) || null, meal: null, recipe: r, slug: r.slug })
   }
+  return out
 }
 
 // ── Icons ─────────────────────────────────────────────────────────────────
 const ICON = { width: 22, height: 22, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2, 'aria-hidden': true } as const
 const ICONS: Record<Tab, React.ReactNode> = {
   meals: <svg {...ICON}><circle cx="12" cy="13" r="7" /><path d="M3 13h18" /></svg>,
-  store: <svg {...ICON}><path d="M3 4h2l2.5 11h11L21 7H6.5" /><circle cx="9" cy="20" r="1.5" /><circle cx="17" cy="20" r="1.5" /></svg>,
-  recipes: <svg {...ICON}><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z" /><path d="M9 9h6M9 13h6" /></svg>,
   goals: <svg {...ICON}><path d="M4 19l5-6 4 3 7-9" /></svg>,
 }
-const LABEL: Record<Tab, string> = { meals: 'Meals', store: 'Store', recipes: 'Recipes', goals: 'Goals' }
+const LABEL: Record<Tab, string> = { meals: 'Meals', goals: 'Goals' }
 
 // ── App ───────────────────────────────────────────────────────────────────
-export function ChefApp({ chef, status, trip: serverTrip, tripSetup, pending, initialTab }: Props) {
-  const [tab, setTab] = useState<Tab>(TABS.includes(initialTab as Tab) ? (initialTab as Tab) : 'meals')
-  const [recipe, setRecipe] = useState<string | null>(null) // never in the URL: the page's analytics tag reads URLs
-  const t = useTrip(serverTrip, tripSetup)
+export function ChefApp({ chef, status, pending, initialTab }: Props) {
+  const [tab, setTab] = useState<Tab>(initialTab === 'goals' ? 'goals' : 'meals')
+  const [open, setOpen] = useState<string | null>(null) // never in the URL: the page's analytics tag reads URLs
   const [now, setNow] = useState<number | null>(null)
   useEffect(() => { setNow(Date.now()); const i = setInterval(() => setNow(Date.now()), 60000); return () => clearInterval(i) }, [])
 
-  const go = useCallback((next: Tab, r: string | null = null) => {
-    setTab(next); setRecipe(r)
-    const q = new URLSearchParams()
-    if (next !== 'meals') q.set('tab', next)
-    window.history.replaceState(null, '', q.size ? `?${q}` : window.location.pathname)
+  // The phone's back button closes an open dish: push a history entry with the SAME url, pop it on back.
+  useEffect(() => {
+    const onPop = () => setOpen(null)
+    window.addEventListener('popstate', onPop)
+    return () => window.removeEventListener('popstate', onPop)
+  }, [])
+  const openDish = useCallback((id: string) => {
+    window.history.pushState({ chefDish: id }, '', window.location.href)
+    setOpen(id); window.scrollTo({ top: 0 })
+  }, [])
+  const closeDish = useCallback(() => {
+    if (window.history.state?.chefDish) window.history.back(); else setOpen(null)
+  }, [])
+
+  const go = useCallback((next: Tab) => {
+    setTab(next); setOpen(null)
+    window.history.replaceState(null, '', next === 'goals' ? '?tab=goals' : window.location.pathname)
     window.scrollTo({ top: 0 })
   }, [])
 
   const blob = chef?.blob ?? null
+  const all = useMemo(() => (blob ? dishes(blob) : []), [blob])
+  const dish = tab === 'meals' && open ? all.find((d) => d.id === open) ?? null : null
+  const aldi = blob?.aldiListUrl?.startsWith('https://www.aldi.us/') ? blob.aldiListUrl : null
+
   return (
     <div className="chef-root">
-      <div className="chef-wrap">
-        <div className="chef-top">
-          <h1 className="chef-h1">{blob ? (tab === 'meals' ? 'What sounds good?' : tab === 'store' ? 'Store run' : tab === 'recipes' ? 'Recipes' : 'Goals') : 'Chef'}</h1>
-          {chef && (
-            <div className="chef-toprow">
-              <span className="chef-synced">Synced {now ? relTime(chef.updatedAt, now) : '…'}</span>
-              {blob?.aldiListUrl?.startsWith('https://www.aldi.us/') && (
-                <a className="chef-aldi" href={blob.aldiListUrl} target="_blank" rel="noopener noreferrer">ALDI Go tos ↗</a>
-              )}
-            </div>
-          )}
+      {!dish && (
+        <div className="chef-wrap">
+          <div className="chef-head">
+            <h1 className="chef-h1">{blob ? LABEL[tab] : 'Chef'}</h1>
+            {aldi && <a className="chef-aldi" href={aldi} target="_blank" rel="noopener noreferrer">ALDI Go tos ↗</a>}
+          </div>
         </div>
-      </div>
+      )}
       {blob ? (
         <>
           <nav className="chef-tabs" aria-label="Chef sections">
             {TABS.map((k) => (
               <button key={k} className="chef-tab" aria-current={tab === k ? 'page' : undefined} onClick={() => go(k)}>
-                {ICONS[k]}
-                {LABEL[k]}{k === 'store' && t.trip.picks.filter((x) => !isStapleId(x)).length > 0 ? ` · ${t.trip.picks.filter((x) => !isStapleId(x)).length}` : ''}
+                {ICONS[k]}{LABEL[k]}
               </button>
             ))}
           </nav>
+          {dish ? (
+            <DishView d={dish} back={closeDish} />
+          ) : (
+            <div className="chef-wrap">
+              {tab === 'meals' && <MealsGrid all={all} open={openDish} />}
+              {tab === 'goals' && <GoalsTab blob={blob} pending={pending} />}
+            </div>
+          )}
           <div className="chef-wrap">
-            {tab === 'meals' && <MealsTab blob={blob} picks={t.trip.picks} toggle={t.togglePick} openRecipe={(s) => go('recipes', s)} />}
-            {tab === 'store' && <StoreTab blob={blob} t={t} />}
-            {tab === 'recipes' && <RecipesTab blob={blob} slug={recipe} open={(s) => go('recipes', s)} />}
-            {tab === 'goals' && <GoalsTab blob={blob} pending={pending} />}
-            <p className="chef-synced" style={{ marginTop: 8 }}>All food numbers are estimates from Chef&apos;s files. Check labels.</p>
+            <p className="chef-foot">{chef && `Synced ${now ? relTime(chef.updatedAt, now) : '…'} · `}All food numbers are estimates from Chef&apos;s files. Check labels.</p>
           </div>
         </>
       ) : (
@@ -199,261 +126,135 @@ export function ChefApp({ chef, status, trip: serverTrip, tripSetup, pending, in
   )
 }
 
-// ── Meals ─────────────────────────────────────────────────────────────────
-function MealsTab({ blob, picks, toggle, openRecipe }: { blob: ChefBlob; picks: string[]; toggle: (id: string) => void; openRecipe: (slug: string) => void }) {
-  const [q, setQ] = useState('')
-  const [open, setOpen] = useState<string | null>(null)
-  const list = blob.meals.filter((m) => m.name.toLowerCase().includes(q.trim().toLowerCase()))
-  const groups: { section: string; meals: ChefMeal[] }[] = []
-  for (const m of list) {
+// ── Meals: the photo grid ─────────────────────────────────────────────────
+function MealsGrid({ all, open }: { all: Dish[]; open: (id: string) => void }) {
+  const groups: { section: string; items: Dish[] }[] = []
+  for (const d of all) {
     const last = groups[groups.length - 1]
-    if (last && last.section === m.section) last.meals.push(m); else groups.push({ section: m.section, meals: [m] })
+    if (last && last.section === d.section) last.items.push(d); else groups.push({ section: d.section, items: [d] })
   }
   return (
-    <>
-      <div className="chef-top" style={{ paddingTop: 0 }}>
-        <p className="chef-sub">Every meal fits your day. Tap the ones for this store run.</p>
-        <label className="chef-search" htmlFor="chef-search">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#999999" strokeWidth="2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-4-4" /></svg>
-          <input id="chef-search" placeholder="Search meals" value={q} onChange={(e) => setQ(e.target.value)} autoComplete="off" />
-        </label>
-      </div>
-      <div className="chef-grid">
-        {groups.map((g) => (
-          <MealGroup key={g.section} g={g} q={q} picks={picks} toggle={toggle} open={open} setOpen={setOpen} openRecipe={openRecipe} blob={blob} />
-        ))}
-        {list.length === 0 && <p className="chef-empty" style={{ gridColumn: '1 / -1' }}>No meal matches that.</p>}
-      </div>
-    </>
-  )
-}
-
-function MealGroup({ g, q, picks, toggle, open, setOpen, openRecipe, blob }: { g: { section: string; meals: ChefMeal[] }; q: string; picks: string[]; toggle: (id: string) => void; open: string | null; setOpen: (id: string | null) => void; openRecipe: (slug: string) => void; blob: ChefBlob }) {
-  return (
-    <>
-      {!q && g.section && <h2 className="chef-sec">{g.section}</h2>}
-      {g.meals.map((m) => {
-        const on = picks.includes(m.id)
-        const isOpen = open === m.id
-        const rec = blob.recipes.find((r) => r.slug === m.recipe)
-        const check = /check/i.test(m.carbsNote)
-        return (
-          <div key={m.id} className={`chef-card${isOpen ? ' open' : ''}`}>
-            <button className="chef-cardhead" aria-expanded={isOpen} onClick={() => setOpen(isOpen ? null : m.id)}>
-              <span className="chef-carbs">{m.carbs != null ? `~${m.carbs}${m.carbsMax ? '–' + m.carbsMax : ''}` : '?'}<small> g carbs</small></span>
-              <span className="chef-mname">{m.name}</span>
-              <span className="chef-meta">{[m.kcal && `~${m.kcal} kcal`, m.protein && `~${m.protein} g protein`, rec && rec.servings > 1 && `makes ${rec.servings}`].filter(Boolean).join(' · ')}</span>
-              {check && <span className="chef-check">check the label</span>}
-            </button>
-            {isOpen && (
-              <div className="chef-detail">
-                {m.parts.length > 0 && (
-                  <ul className="chef-parts" aria-label="Carbs by part">
-                    {m.parts.map((p, i) => <li key={i}><span>{p.name}</span><b>{p.g != null ? `~${p.g} g` : '—'}</b></li>)}
-                  </ul>
-                )}
-                {m.summary && <span>{m.summary}</span>}
-                {m.flags && <span className="chef-meta">{m.flags}</span>}
-                {rec && <button className="chef-link" onClick={() => openRecipe(rec.slug)}>Open the recipe</button>}
-              </div>
-            )}
-            <button className={`chef-btn${on ? ' on' : ''}`} aria-pressed={on} onClick={() => toggle(m.id)}>{on ? '✓ On this trip' : 'Add to trip'}</button>
+    <div className="chef-pgrid">
+      {groups.map((g) => (
+        <section key={g.section} className="chef-pgroup" aria-label={g.section}>
+          {g.section && <h2 className="chef-sec">{g.section}</h2>}
+          <div className="chef-pcards">
+            {g.items.map((d) => (
+              <button key={d.id} className="chef-pcard" onClick={() => open(d.id)}>
+                <span className="chef-ph">
+                  {d.slug && photoSrc(d.slug)
+                    ? <img src={photoSrc(d.slug) as string} alt="" loading="lazy" width={360} height={360} />
+                    : <span className="chef-ph-none" aria-hidden="true">{d.name.slice(0, 1)}</span>}
+                  {d.carbs && <span className="chef-pill">{d.carbs} g</span>}
+                </span>
+                <span className="chef-pname">{d.name}</span>
+              </button>
+            ))}
           </div>
-        )
-      })}
-    </>
-  )
-}
-
-// ── Store ─────────────────────────────────────────────────────────────────
-function StoreTab({ blob, t }: { blob: ChefBlob; t: ReturnType<typeof useTrip> }) {
-  const { groups, basics } = useMemo(() => buildStore(blob, t.trip.picks), [blob, t.trip.picks])
-  const [ask, setAsk] = useState(false)
-  const [showBasics, setShowBasics] = useState(false)
-  // Usual items: open while planning (no ticks yet), folded once shopping starts, so the list leads in the aisle.
-  const [showChips, setShowChips] = useState<boolean | null>(null)
-  const chipsOpen = showChips ?? t.trip.ticks.length === 0
-  const total = groups.reduce((n, g) => n + g.items.length, 0)
-  const got = groups.reduce((n, g) => n + g.items.filter((i) => t.trip.ticks.includes(i.key)).length, 0)
-  const pct = total ? Math.round((got / total) * 100) : 0
-  const meals = t.trip.picks.filter((x) => !isStapleId(x)).length
-  const usual = t.trip.picks.length - meals
-  return (
-    <>
-      <div className="chef-top chef-sticky" style={{ paddingTop: 8 }}>
-        <div className="chef-storehead">
-          <p className="chef-sub" style={{ fontSize: 14 }}>{got} of {total} in the cart · {meals} {meals === 1 ? 'meal' : 'meals'} + {usual} usual {usual === 1 ? 'item' : 'items'}</p>
-          <button className="chef-btn" onClick={() => setAsk(true)}>New trip</button>
-        </div>
-        <div className="chef-bar" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct} aria-label="Shopping progress"><div style={{ width: `${pct}%` }} /></div>
-        {t.dbSetup ? (
-          <p className="chef-warn" role="status">Saved on this phone only: the database is not set up yet.</p>
-        ) : t.pendingAll > 0 ? (
-          <p className="chef-warn" role="status" data-testid="queue-note">
-            {t.pendingTicks === t.pendingAll ? `${t.pendingTicks} ${t.pendingTicks === 1 ? 'tick' : 'ticks'}` : `${t.pendingAll} ${t.pendingAll === 1 ? 'change' : 'changes'}`} saved on this phone. They upload when you get signal.
-          </p>
-        ) : null}
-        {ask && (
-          <div className="chef-confirm" role="alertdialog" aria-label="Start a new trip">
-            <span>Clear the {meals} picked {meals === 1 ? 'meal' : 'meals'} and every tick?</span>
-            <div>
-              <button className="chef-btn on" onClick={() => { t.newTrip(); setAsk(false) }}>Start new trip</button>
-              <button className="chef-btn" onClick={() => setAsk(false)}>Keep this trip</button>
-            </div>
-          </div>
-        )}
-      </div>
-      {blob.staples.length > 0 && (
-        <section aria-label="Usual items" className="chef-usual">
-          <button className="chef-fold" aria-expanded={chipsOpen} aria-controls="chef-chips" onClick={() => setShowChips(!chipsOpen)}>
-            <span>Usual items ({usual} of {blob.staples.length} added)</span><span aria-hidden="true">{chipsOpen ? '−' : '+'}</span>
-          </button>
-          {chipsOpen && (
-            <div className="chef-chips" id="chef-chips">
-              {blob.staples.map((st) => {
-                const on = t.trip.picks.includes(stapleId(st.item))
-                return <button key={st.item} className={`chef-chip${on ? ' on' : ''}`} aria-pressed={on} onClick={() => t.togglePick(stapleId(st.item))}>{on ? '✓ ' : ''}{stapleLabel(st.item)}</button>
-              })}
-            </div>
-          )}
         </section>
-      )}
-      {total === 0 && basics.length === 0 && <p className="chef-empty">Pick meals on the Meals tab, or tap a usual item above.</p>}
-      <div className="chef-stores">
-        {groups.map((g) => (
-          <section key={g.aisle} className="chef-aisle" aria-label={g.aisle}>
-            <h3>{g.aisle}</h3>
-            {g.items.map((i) => <StoreRow key={i.key} i={i} done={t.trip.ticks.includes(i.key)} toggle={t.toggleTick} />)}
-          </section>
-        ))}
-        {basics.length > 0 && (
-          <section className="chef-aisle" aria-label="Check you have">
-            <button className="chef-fold" aria-expanded={showBasics} aria-controls="chef-basics" onClick={() => setShowBasics((v) => !v)}>
-              <span>Check you have ({basics.length})</span><span aria-hidden="true">{showBasics ? '−' : '+'}</span>
-            </button>
-            {showBasics && (
-              <div id="chef-basics">
-                {basics.map((i) => <StoreRow key={i.key} i={i} done={t.trip.ticks.includes(i.key)} toggle={t.toggleTick} />)}
-              </div>
-            )}
-          </section>
-        )}
-      </div>
-    </>
-  )
-}
-
-function StoreRow({ i, done, toggle }: { i: StoreItem; done: boolean; toggle: (key: string) => void }) {
-  return (
-    <button className="chef-row" aria-pressed={done} onClick={() => toggle(i.key)}>
-      <span className="chef-tick">{done ? '✓' : ''}</span>
-      <span>
-        <span className="chef-iname">{i.name}</span>
-        <span className="chef-for">for {i.forWhat.join(', ')}{i.haveCheck ? ' · check the cupboard' : ''}</span>
-      </span>
-      <span className="chef-qty">{i.qtyText}</span>
-    </button>
-  )
-}
-
-// ── Recipes ───────────────────────────────────────────────────────────────
-function perServing(r: ChefRecipe): string {
-  const row = r.nutrition?.find((x) => x.total) ?? null
-  return row ? row.text.replace(/\*\*/g, '') : ''
-}
-
-function RecipesTab({ blob, slug, open }: { blob: ChefBlob; slug: string | null; open: (slug: string | null) => void }) {
-  const rec = blob.recipes.find((r) => r.slug === slug)
-  if (rec) return <RecipeView r={rec} back={() => open(null)} />
-  const order = new Map(blob.meals.map((m, i) => [m.recipe, i]))
-  const list = [...blob.recipes].sort((a, b) => (order.get(a.slug) ?? 999) - (order.get(b.slug) ?? 999) || a.title.localeCompare(b.title))
-  return (
-    <div className="chef-rlist">
-      {list.map((r) => (
-        <button key={r.slug} className="chef-rcard" onClick={() => open(r.slug)}>
-          <b>{r.title.replace(/\s+[—–]\s+.*$/, '')}</b>
-          <span className="chef-meta">{[`makes ${r.servings}`, perServing(r) && `${perServing(r)} carbs a serving`].filter(Boolean).join(' · ')}</span>
-        </button>
       ))}
     </div>
   )
 }
 
+// ── One dish: photo, carbs, then ingredients or steps ─────────────────────
 const G_ONLY = /^~?\s*(\d+(?:\.\d+)?)(?:\s*[–-]\s*(\d+(?:\.\d+)?))?\s*g$/
 
-function RecipeView({ r, back }: { r: ChefRecipe; back: () => void }) {
+function DishView({ d, back }: { d: Dish; back: () => void }) {
+  const r = d.recipe, m = d.meal
+  const [part, setPart] = useState<'ing' | 'steps'>('ing')
   const [mult, setMult] = useState(1)
-  const serves = r.servings * mult
+  const serves = (r?.servings ?? 1) * mult
+  const src = d.slug ? photoSrc(d.slug) : null
+  const credit = d.slug ? photoCredit(d.slug) : null
+  const tagline = r ? (/\s[—–]\s(.*)$/.exec(r.title)?.[1] ?? '') : ''
+  const chips = [r && r.servings > 1 && `Makes ${r.servings}`, m?.kcal && `~${m.kcal} kcal`, m?.protein && `~${m.protein} g protein`].filter(Boolean) as string[]
+  const check = m ? /check/i.test(m.carbsNote) : false
   return (
-    <>
-      <div className="chef-top" style={{ paddingTop: 0 }}>
-        <button className="chef-link" onClick={back}>All recipes</button>
-        <h2 className="chef-h1" style={{ fontSize: 24 }}>{r.title.replace(/\s+[—–]\s+.*$/, '')}</h2>
-        {r.intro && <p className="chef-sub">{r.intro}</p>}
-        <div className="chef-scaler" role="group" aria-label="Scale the recipe">
-          <span className="chef-sub">Batch</span>
-          {[1, 2, 4].map((n) => <button key={n} className="chef-btn" aria-pressed={mult === n} onClick={() => setMult(n)}>{n === 1 ? '1' : `×${n}`}</button>)}
-          <span className="chef-sub" data-testid="serves">Makes {serves} {serves === 1 ? 'serving' : 'servings'}</span>
-        </div>
+    <article className="chef-dish">
+      <div className="chef-hero">
+        {src ? <img src={src} alt={d.name} width={720} height={720} /> : <span className="chef-ph-none" aria-hidden="true">{d.name.slice(0, 1)}</span>}
+        <button className="chef-back" onClick={back}>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>Meals
+        </button>
       </div>
-      <div className="chef-rbody">
-        <div style={{ display: 'grid', gap: 16 }}>
-          {r.ingredients.length > 0 && (
-            <section className="chef-panel">
-              <h2>Ingredients</h2>
-              <ul className="chef-ing">
-                {r.ingredients.map((i, k) => {
-                  const scaled = mult === 1 ? i.amount : i.qty != null ? scaleAmount(i.amount, mult) : null
-                  return (
-                    <li key={k}>
-                      <span>{i.name}</span>
-                      <span>{scaled ?? i.amount}{mult !== 1 && scaled == null && i.amount && <span className="chef-x">as written ×{mult}</span>}</span>
-                    </li>
-                  )
-                })}
-              </ul>
-            </section>
-          )}
-          {r.nutrition && (
-            <section className="chef-panel">
-              <h2>{r.nutritionTitle?.replace(/\s*[—–].*$/, '') || 'Per serving'}</h2>
-              <table className="chef-ntable">
-                <thead><tr><th>Part</th><th>Carbs, each</th>{serves > 1 && <th>All {serves}</th>}</tr></thead>
-                <tbody>
-                  {r.nutrition.map((n, k) => {
-                    const t = n.text.replace(/\*\*/g, '').trim()
-                    const m = G_ONLY.exec(t)
-                    const all = m ? `~${fmtQty(+m[1] * serves)}${m[2] ? '–' + fmtQty(+m[2] * serves) : ''} g` : null
+      <div className="chef-wrap chef-dbody">
+        <h1 className="chef-h1">{d.name}</h1>
+        {tagline && <p className="chef-sub">{tagline}</p>}
+        <div className="chef-carbrow">
+          {d.carbs && <p className="chef-big"><b>{d.carbs}</b><span>g carbs a serving</span></p>}
+          {chips.length > 0 && <div className="chef-chips">{chips.map((c) => <span key={c} className="chef-chip">{c}</span>)}</div>}
+        </div>
+        {m && m.parts.length > 0 && <p className="chef-partsline">{m.parts.map((p) => `${p.name} ${p.g != null ? `~${p.g} g` : '?'}`).join(' · ')}</p>}
+        {check && <p className="chef-warn">Check the label on this one before you count it.</p>}
+        {m?.flags && <p className="chef-sub">{m.flags}</p>}
+
+        {r && (
+          <>
+            <div className="chef-seg" role="tablist" aria-label="Recipe parts">
+              <button role="tab" aria-selected={part === 'ing'} onClick={() => setPart('ing')}>Ingredients</button>
+              <button role="tab" aria-selected={part === 'steps'} onClick={() => setPart('steps')}>Steps</button>
+            </div>
+            {part === 'ing' ? (
+              <section aria-label="Ingredients">
+                <div className="chef-scaler" role="group" aria-label="Scale the recipe">
+                  {[1, 2, 4].map((n) => <button key={n} className="chef-btn" aria-pressed={mult === n} onClick={() => setMult(n)}>{n === 1 ? '1 batch' : `×${n}`}</button>)}
+                  <span className="chef-sub" data-testid="serves">Makes {serves} {serves === 1 ? 'serving' : 'servings'}</span>
+                </div>
+                <ul className="chef-ing">
+                  {r.ingredients.map((i, k) => {
+                    const scaled = mult === 1 ? i.amount : i.qty != null ? scaleAmount(i.amount, mult) : null
                     return (
-                      <tr key={k} className={n.total ? 'tot' : undefined}>
-                        <td>{n.part.replace(/\*\*/g, '')}</td><td>{t}</td>{serves > 1 && <td>{all ?? `${t} ×${serves}`}</td>}
-                      </tr>
+                      <li key={k}>
+                        <span>{i.name}</span>
+                        <span>{scaled ?? i.amount}{mult !== 1 && scaled == null && i.amount && <span className="chef-x">as written ×{mult}</span>}</span>
+                      </li>
                     )
                   })}
-                </tbody>
-              </table>
-              {r.nutritionNote && <div style={{ marginTop: 10 }}><Md text={r.nutritionNote} /></div>}
-            </section>
-          )}
-        </div>
-        <div style={{ display: 'grid', gap: 16 }}>
-          {r.method.length > 0 && (
-            <section className="chef-panel">
-              <h2>Method</h2>
-              <ol className="chef-steps">
+                </ul>
+              </section>
+            ) : (
+              <ol className="chef-steps" aria-label="Steps">
                 {r.method.map((s, k) => <li key={k}>{s.text}{s.why && <span className="chef-why">Why: {s.why}</span>}</li>)}
               </ol>
-            </section>
-          )}
-          {r.sections.map((s, k) => (
-            <section key={k} className="chef-panel">
-              <h2>{s.title}</h2>
-              <Md text={s.md} />
-            </section>
-          ))}
-        </div>
+            )}
+            {(r.nutrition || r.sections.length > 0) && (
+              <div className="chef-more">
+                {r.nutrition && (
+                  <details>
+                    <summary>{r.nutritionTitle?.replace(/\s*[—–].*$/, '') || 'Carbs by part'}</summary>
+                    <div className="chef-tablewrap">
+                      <table className="chef-ntable">
+                        <thead><tr><th>Part</th><th>Each</th>{serves > 1 && <th>All {serves}</th>}</tr></thead>
+                        <tbody>
+                          {r.nutrition.map((n, k) => {
+                            const t = n.text.replace(/\*\*/g, '').trim()
+                            const g = G_ONLY.exec(t)
+                            const tot = g ? `~${fmtQty(+g[1] * serves)}${g[2] ? '–' + fmtQty(+g[2] * serves) : ''} g` : null
+                            return <tr key={k} className={n.total ? 'tot' : undefined}><td>{n.part.replace(/\*\*/g, '')}</td><td>{t}</td>{serves > 1 && <td>{tot ?? `${t} ×${serves}`}</td>}</tr>
+                          })}
+                        </tbody>
+                      </table>
+                    </div>
+                    {r.nutritionNote && <div style={{ marginTop: 10 }}><Md text={r.nutritionNote} /></div>}
+                  </details>
+                )}
+                {r.sections.map((s, k) => (
+                  <details key={k}>
+                    <summary>{s.title}</summary>
+                    <Md text={s.md} />
+                  </details>
+                ))}
+              </div>
+            )}
+          </>
+        )}
+        {!r && m?.summary && <p>{m.summary}</p>}
+        {credit && (
+          <p className="chef-credit">Photo by <a href={credit.profile} target="_blank" rel="noopener noreferrer">{credit.name}</a> on <a href={credit.unsplash} target="_blank" rel="noopener noreferrer">Unsplash</a></p>
+        )}
       </div>
-    </>
+    </article>
   )
 }
 
