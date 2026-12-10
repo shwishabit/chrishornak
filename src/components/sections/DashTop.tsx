@@ -280,6 +280,9 @@ export function DashHeader({ brief, refreshed, requested }: { brief: React.React
         <p className="m-0 text-[13px] leading-snug tracking-[0.02em] text-muted-foreground">{brief}</p>
       </div>
       <div className="flex items-center gap-3.5">
+        <a href="/audit/admin/chef" className="nx-lab inline-flex min-h-[44px] items-center !text-[#a8f2c8] underline-offset-4 hover:underline">
+          Chef
+        </a>
         <span className={`nx-lab ${stale ? '!text-warning' : ''}`} title="The hourly pull from your PC">
           Sync <span className={stale ? '' : 'text-[#d9d6cf]'}>{ago(refreshed)}</span>
         </span>
