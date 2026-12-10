@@ -24,6 +24,7 @@ export interface ChefBlob {
   recipes: ChefRecipe[]
   profile: { title: string; sections: { title: string; md: string }[] }
   aldi: { section: string; header: string[]; rows: string[][] }[]
+  aldiListUrl?: string
   staples: { item: string; amount: string; aisle: string }[]
   weighIns: ChefWeigh[]
 }

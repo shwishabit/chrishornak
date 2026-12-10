@@ -158,7 +158,14 @@ export function ChefApp({ chef, status, trip: serverTrip, tripSetup, pending, in
       <div className="chef-wrap">
         <div className="chef-top">
           <h1 className="chef-h1">{blob ? (tab === 'meals' ? 'What sounds good?' : tab === 'store' ? 'Store run' : tab === 'recipes' ? 'Recipes' : 'Goals') : 'Chef'}</h1>
-          {chef && <span className="chef-synced">Synced {now ? relTime(chef.updatedAt, now) : '…'}</span>}
+          {chef && (
+            <div className="chef-toprow">
+              <span className="chef-synced">Synced {now ? relTime(chef.updatedAt, now) : '…'}</span>
+              {blob?.aldiListUrl?.startsWith('https://www.aldi.us/') && (
+                <a className="chef-aldi" href={blob.aldiListUrl} target="_blank" rel="noopener noreferrer">ALDI Go tos ↗</a>
+              )}
+            </div>
+          )}
         </div>
       </div>
       {blob ? (
