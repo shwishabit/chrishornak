@@ -5,7 +5,8 @@ import { login, type LoginState } from '@/app/audit/admin/actions'
 
 const initial: LoginState = {}
 
-export function AdminLogin() {
+/** `next`: where to land after a good passphrase (must start with /audit/admin). */
+export function AdminLogin({ next }: { next?: string } = {}) {
   const [state, formAction, pending] = useActionState(login, initial)
 
   return (
@@ -21,6 +22,7 @@ export function AdminLogin() {
       </p>
 
       <form action={formAction} className="mt-8 space-y-4">
+        {next && <input type="hidden" name="next" value={next} />}
         <input
           type="password"
           name="passphrase"

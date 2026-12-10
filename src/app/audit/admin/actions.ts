@@ -19,7 +19,9 @@ export async function login(_prev: LoginState, formData: FormData): Promise<Logi
   }
 
   await setAdminCookie()
-  redirect('/audit/admin')
+  // Back to the page the login was shown on, but only inside the admin area.
+  const next = String(formData.get('next') ?? '')
+  redirect(/^\/audit\/admin(\/[a-z0-9-]+)*$/.test(next) ? next : '/audit/admin')
 }
 
 export async function logout(): Promise<void> {
