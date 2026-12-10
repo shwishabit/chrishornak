@@ -263,6 +263,9 @@ function StoreTab({ blob, t }: { blob: ChefBlob; t: ReturnType<typeof useTrip> }
   const { groups, basics } = useMemo(() => buildStore(blob, t.trip.picks), [blob, t.trip.picks])
   const [ask, setAsk] = useState(false)
   const [showBasics, setShowBasics] = useState(false)
+  // Usual items: open while planning (no ticks yet), folded once shopping starts, so the list leads in the aisle.
+  const [showChips, setShowChips] = useState<boolean | null>(null)
+  const chipsOpen = showChips ?? t.trip.ticks.length === 0
   const total = groups.reduce((n, g) => n + g.items.length, 0)
   const got = groups.reduce((n, g) => n + g.items.filter((i) => t.trip.ticks.includes(i.key)).length, 0)
   const pct = total ? Math.round((got / total) * 100) : 0
@@ -295,13 +298,17 @@ function StoreTab({ blob, t }: { blob: ChefBlob; t: ReturnType<typeof useTrip> }
       </div>
       {blob.staples.length > 0 && (
         <section aria-label="Usual items" className="chef-usual">
-          <h3 className="chef-h4">Usual items</h3>
-          <div className="chef-chips">
-            {blob.staples.map((st) => {
-              const on = t.trip.picks.includes(stapleId(st.item))
-              return <button key={st.item} className={`chef-chip${on ? ' on' : ''}`} aria-pressed={on} onClick={() => t.togglePick(stapleId(st.item))}>{on ? '✓ ' : ''}{stapleLabel(st.item)}</button>
-            })}
-          </div>
+          <button className="chef-fold" aria-expanded={chipsOpen} aria-controls="chef-chips" onClick={() => setShowChips(!chipsOpen)}>
+            <span>Usual items ({usual} of {blob.staples.length} added)</span><span aria-hidden="true">{chipsOpen ? '−' : '+'}</span>
+          </button>
+          {chipsOpen && (
+            <div className="chef-chips" id="chef-chips">
+              {blob.staples.map((st) => {
+                const on = t.trip.picks.includes(stapleId(st.item))
+                return <button key={st.item} className={`chef-chip${on ? ' on' : ''}`} aria-pressed={on} onClick={() => t.togglePick(stapleId(st.item))}>{on ? '✓ ' : ''}{stapleLabel(st.item)}</button>
+              })}
+            </div>
+          )}
         </section>
       )}
       {total === 0 && basics.length === 0 && <p className="chef-empty">Pick meals on the Meals tab, or tap a usual item above.</p>}
