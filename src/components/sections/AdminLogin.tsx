@@ -18,7 +18,7 @@ export function AdminLogin({ next }: { next?: string } = {}) {
         Admin access
       </h1>
       <p className="mt-2 text-sm text-muted-foreground">
-        Usage log for the findability audit. Enter the passphrase to continue.
+        {next && next !== '/audit/admin' ? 'Private page.' : 'Usage log for the findability audit.'} Enter the passphrase to continue.
       </p>
 
       <form action={formAction} className="mt-8 space-y-4">

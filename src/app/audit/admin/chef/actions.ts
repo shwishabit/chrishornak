@@ -18,9 +18,11 @@ export async function tripGet(): Promise<TripResult> {
 export async function tripSync(input: { startedAt: string; picksAdd: string[]; picksRemove: string[]; ticksAdd: string[]; ticksRemove: string[] }): Promise<TripResult> {
   if (!(await isAdmin())) return { ok: false, setup: false }
   const a = ids(input?.picksAdd), b = ids(input?.picksRemove), c = ids(input?.ticksAdd), d = ids(input?.ticksRemove)
-  const t = new Date(input?.startedAt)
-  if (!a || !b || !c || !d || isNaN(t.getTime())) return { ok: false, setup: false }
-  return setTrip({ startedAt: t.toISOString(), picksAdd: a, picksRemove: b, ticksAdd: c, ticksRemove: d })
+  const s = typeof input?.startedAt === 'string' && input.startedAt.length <= 40 ? input.startedAt : ''
+  if (!a || !b || !c || !d || !s || isNaN(new Date(s).getTime())) return { ok: false, setup: false }
+  // Send the time back exactly as the database gave it. Postgres keeps microseconds; a JS Date
+  // keeps milliseconds, so toISOString() made every trip look "older" and the database dropped the taps.
+  return setTrip({ startedAt: s, picksAdd: a, picksRemove: b, ticksAdd: c, ticksRemove: d })
 }
 
 export interface WeighState { ok?: boolean; error?: string }
