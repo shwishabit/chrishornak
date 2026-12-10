@@ -74,7 +74,7 @@ export function scaleAmount(amount: string, mult: number): string | null {
 export const AISLES = ['Produce', 'Bakery', 'Meat and fish', 'Dairy and eggs', 'Pantry', 'Frozen', 'Other'] as const
 export type Aisle = (typeof AISLES)[number]
 
-const BRANDS = ['burman', 'season', 'seasons choice', 'simply nature', 'friendly farms', 'kirkwood', 'happy harvest', 'park street deli', 'park street', 'northern catch', 'earthly grains', "l'oven fresh", 'happy farms', 'cheese club', 'casa mamita', 'fremont', 'maruchan', 'huy fong', 'little yellows', 'season brand', 'goldhen', 'little salad bar', 'southern grove', 'usda', 'aldi']
+const BRANDS = ["season's choice", 'burman', 'season', 'seasons choice', 'simply nature', 'friendly farms', 'kirkwood', 'happy harvest', 'park street deli', 'park street', 'northern catch', 'earthly grains', "l'oven fresh", 'happy farms', 'cheese club', 'casa mamita', 'fremont', 'maruchan', 'huy fong', 'little yellows', 'season brand', 'goldhen', 'little salad bar', 'southern grove', 'usda', 'aldi']
 const DROP = new Set(['nonfat', 'lowfat', 'plain', 'wild', 'caught', 'thai', 'steamed', 'frozen', 'fresh', 'raw', 'dry', 'reduced', 'sodium', 'small', 'curd', 'organic', 'grass', 'fed', 'diced', 'sliced', 'chopped', 'dried', 'ground', 'large', 'brown', 'whole', 'a', 'the', 'of', 'in', 'water', 'cut', 'spicy', 'mini', 'cup', 'cups', 'pack', 'fillets', 'fillet', 'steak', 'steaks', 'spears', 'florets', 'medium'])
 
 function singular(w: string): string {
@@ -173,6 +173,19 @@ function fmtWeight(oz: number): string {
 
 interface Acc { key: string; name: string; aisle: Aisle; forWhat: string[]; sums: Map<string, number>; texts: string[]; stapleText: string; haveCheck: boolean; fromRecipe: boolean }
 
+/** Trip-pick id for a staple (shares the picks list with meal ids). */
+export const stapleId = (item: string) => 's:' + item
+export const isStapleId = (id: string) => id.startsWith('s:')
+
+/** Chip label: brand words and filler adjectives trimmed, kept readable. */
+export function stapleLabel(item: string): string {
+  let s = item.replace(/\*\*/g, '')
+  for (const b of BRANDS) s = s.replace(new RegExp(`\\b${b}'?s?\\b`, 'gi'), ' ')
+  s = s.replace(/\b(nonfat|plain|lowfat|classic|large|brown|small curd|steamed|frozen|multi-colored|on the vine|chunk light|in water|himalayan pink salt|mini cups)\b/gi, ' ').replace(/\s+/g, ' ').trim()
+  if (!s) s = item
+  return s.length > 28 ? s.slice(0, 27).trimEnd() + '…' : s
+}
+
 export function shortMealName(n: string): string {
   return n.replace(/\([^)]*\)/g, '').split(',')[0].replace(/\s+/g, ' ').trim()
 }
@@ -219,7 +232,8 @@ export function buildStore(blob: ChefBlob, picks: string[]): Store {
       add(i.name, i.amount, i.qty, i.unit, label)
     }
   }
-  for (const s of blob.staples) add(s.item, s.amount, null, '', 'staples', stapleAisle(s.aisle, s.item), true)
+  // Staples are tap-to-add: only the ones picked (ids "s:<item>") join the list.
+  for (const s of blob.staples) if (picks.includes(stapleId(s.item))) add(s.item, s.amount, null, '', 'usual items', stapleAisle(s.aisle, s.item), true)
 
   const qtyParts = (a: Acc): string[] => {
     const parts: string[] = []

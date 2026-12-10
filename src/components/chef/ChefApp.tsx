@@ -3,7 +3,7 @@
 import { useActionState, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { saveWeighIn, tripGet, tripSync } from '@/app/audit/admin/chef/actions'
-import { buildStore, fmtQty, relTime, scaleAmount, sectionLabel, type ChefBlob, type ChefMeal, type ChefRecipe, type ChefTrip, type ChefWeigh, type StoreItem } from '@/lib/chef-lib'
+import { buildStore, fmtQty, relTime, scaleAmount, sectionLabel, type ChefBlob, type ChefMeal, type ChefRecipe, type ChefTrip, type ChefWeigh, type StoreItem, isStapleId, stapleId, stapleLabel } from '@/lib/chef-lib'
 import { Md } from './ChefMd'
 
 type Tab = 'meals' | 'store' | 'recipes' | 'goals'
@@ -167,7 +167,7 @@ export function ChefApp({ chef, status, trip: serverTrip, tripSetup, pending, in
             {TABS.map((k) => (
               <button key={k} className="chef-tab" aria-current={tab === k ? 'page' : undefined} onClick={() => go(k)}>
                 {ICONS[k]}
-                {LABEL[k]}{k === 'store' && t.trip.picks.length > 0 ? ` · ${t.trip.picks.length}` : ''}
+                {LABEL[k]}{k === 'store' && t.trip.picks.filter((x) => !isStapleId(x)).length > 0 ? ` · ${t.trip.picks.filter((x) => !isStapleId(x)).length}` : ''}
               </button>
             ))}
           </nav>
@@ -266,12 +266,13 @@ function StoreTab({ blob, t }: { blob: ChefBlob; t: ReturnType<typeof useTrip> }
   const total = groups.reduce((n, g) => n + g.items.length, 0)
   const got = groups.reduce((n, g) => n + g.items.filter((i) => t.trip.ticks.includes(i.key)).length, 0)
   const pct = total ? Math.round((got / total) * 100) : 0
-  const meals = t.trip.picks.length
+  const meals = t.trip.picks.filter((x) => !isStapleId(x)).length
+  const usual = t.trip.picks.length - meals
   return (
     <>
       <div className="chef-top chef-sticky" style={{ paddingTop: 8 }}>
         <div className="chef-storehead">
-          <p className="chef-sub" style={{ fontSize: 14 }}>{got} of {total} in the cart · {meals} {meals === 1 ? 'meal' : 'meals'} + staples</p>
+          <p className="chef-sub" style={{ fontSize: 14 }}>{got} of {total} in the cart · {meals} {meals === 1 ? 'meal' : 'meals'} + {usual} usual {usual === 1 ? 'item' : 'items'}</p>
           <button className="chef-btn" onClick={() => setAsk(true)}>New trip</button>
         </div>
         <div className="chef-bar" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct} aria-label="Shopping progress"><div style={{ width: `${pct}%` }} /></div>
@@ -292,7 +293,18 @@ function StoreTab({ blob, t }: { blob: ChefBlob; t: ReturnType<typeof useTrip> }
           </div>
         )}
       </div>
-      {meals === 0 && <p className="chef-empty" style={{ paddingTop: 0 }}>No meals picked yet. This is just your staples. Pick meals on the Meals tab.</p>}
+      {blob.staples.length > 0 && (
+        <section aria-label="Usual items" className="chef-usual">
+          <h3 className="chef-h4">Usual items</h3>
+          <div className="chef-chips">
+            {blob.staples.map((st) => {
+              const on = t.trip.picks.includes(stapleId(st.item))
+              return <button key={st.item} className={`chef-chip${on ? ' on' : ''}`} aria-pressed={on} onClick={() => t.togglePick(stapleId(st.item))}>{on ? '✓ ' : ''}{stapleLabel(st.item)}</button>
+            })}
+          </div>
+        </section>
+      )}
+      {total === 0 && basics.length === 0 && <p className="chef-empty">Pick meals on the Meals tab, or tap a usual item above.</p>}
       <div className="chef-stores">
         {groups.map((g) => (
           <section key={g.aisle} className="chef-aisle" aria-label={g.aisle}>
