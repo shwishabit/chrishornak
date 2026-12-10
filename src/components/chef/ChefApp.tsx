@@ -3,7 +3,7 @@
 import { useActionState, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { saveWeighIn, tripGet, tripSync } from '@/app/audit/admin/chef/actions'
-import { buildStore, fmtQty, relTime, scaleAmount, sectionLabel, type ChefBlob, type ChefMeal, type ChefRecipe, type ChefTrip, type ChefWeigh } from '@/lib/chef-lib'
+import { buildStore, fmtQty, relTime, scaleAmount, sectionLabel, type ChefBlob, type ChefMeal, type ChefRecipe, type ChefTrip, type ChefWeigh, type StoreItem } from '@/lib/chef-lib'
 import { Md } from './ChefMd'
 
 type Tab = 'meals' | 'store' | 'recipes' | 'goals'
@@ -260,8 +260,9 @@ function MealGroup({ g, q, picks, toggle, open, setOpen, openRecipe, blob }: { g
 
 // ── Store ─────────────────────────────────────────────────────────────────
 function StoreTab({ blob, t }: { blob: ChefBlob; t: ReturnType<typeof useTrip> }) {
-  const groups = useMemo(() => buildStore(blob, t.trip.picks), [blob, t.trip.picks])
+  const { groups, basics } = useMemo(() => buildStore(blob, t.trip.picks), [blob, t.trip.picks])
   const [ask, setAsk] = useState(false)
+  const [showBasics, setShowBasics] = useState(false)
   const total = groups.reduce((n, g) => n + g.items.length, 0)
   const got = groups.reduce((n, g) => n + g.items.filter((i) => t.trip.ticks.includes(i.key)).length, 0)
   const pct = total ? Math.round((got / total) * 100) : 0
@@ -296,23 +297,36 @@ function StoreTab({ blob, t }: { blob: ChefBlob; t: ReturnType<typeof useTrip> }
         {groups.map((g) => (
           <section key={g.aisle} className="chef-aisle" aria-label={g.aisle}>
             <h3>{g.aisle}</h3>
-            {g.items.map((i) => {
-              const done = t.trip.ticks.includes(i.key)
-              return (
-                <button key={i.key} className="chef-row" aria-pressed={done} onClick={() => t.toggleTick(i.key)}>
-                  <span className="chef-tick">{done ? '✓' : ''}</span>
-                  <span>
-                    <span className="chef-iname">{i.name}</span>
-                    <span className="chef-for">for {i.forWhat.join(', ')}{i.haveCheck ? ' · check the cupboard' : ''}</span>
-                  </span>
-                  <span className="chef-qty">{i.qtyText}</span>
-                </button>
-              )
-            })}
+            {g.items.map((i) => <StoreRow key={i.key} i={i} done={t.trip.ticks.includes(i.key)} toggle={t.toggleTick} />)}
           </section>
         ))}
+        {basics.length > 0 && (
+          <section className="chef-aisle" aria-label="Check you have">
+            <button className="chef-fold" aria-expanded={showBasics} aria-controls="chef-basics" onClick={() => setShowBasics((v) => !v)}>
+              <span>Check you have ({basics.length})</span><span aria-hidden="true">{showBasics ? '−' : '+'}</span>
+            </button>
+            {showBasics && (
+              <div id="chef-basics">
+                {basics.map((i) => <StoreRow key={i.key} i={i} done={t.trip.ticks.includes(i.key)} toggle={t.toggleTick} />)}
+              </div>
+            )}
+          </section>
+        )}
       </div>
     </>
+  )
+}
+
+function StoreRow({ i, done, toggle }: { i: StoreItem; done: boolean; toggle: (key: string) => void }) {
+  return (
+    <button className="chef-row" aria-pressed={done} onClick={() => toggle(i.key)}>
+      <span className="chef-tick">{done ? '✓' : ''}</span>
+      <span>
+        <span className="chef-iname">{i.name}</span>
+        <span className="chef-for">for {i.forWhat.join(', ')}{i.haveCheck ? ' · check the cupboard' : ''}</span>
+      </span>
+      <span className="chef-qty">{i.qtyText}</span>
+    </button>
   )
 }
 

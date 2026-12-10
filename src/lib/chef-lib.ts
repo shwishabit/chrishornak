@@ -139,8 +139,39 @@ export interface StoreItem {
   haveCheck: boolean
 }
 export interface StoreGroup { aisle: Aisle; items: StoreItem[] }
+export interface Store { groups: StoreGroup[]; basics: StoreItem[] }
 
-interface Acc { key: string; name: string; aisle: Aisle; forWhat: string[]; sums: Map<string, number>; texts: string[]; haveCheck: boolean }
+/** Pantry basics Chris keeps on hand. They fold into one "Check you have" group and are not counted in progress.
+ *  Extend by adding a word or phrase here. Matched against the cleaned ingredient name (lowercase). */
+export const PANTRY_BASICS: RegExp[] = [
+  /\boil\b/, /\bvinegar\b/, /\bsalt\b/, /\bblack pepper\b/, /^pepper$/, /\bcrushed red pepper\b/, /\bred pepper flakes\b/,
+  /\bpowder\b/, /\b(cumin|turmeric|paprika|oregano|thyme|bay leaf|bay leave|cinnamon|nutmeg|spice|seasoning|cayenne|italian seasoning)\b/,
+  /\bminced garlic\b/, /\bginger\b/, /\bsoy sauce\b/, /\bhot sauce\b/, /\bsriracha\b/, /\bchili garlic sauce\b/,
+  /\b(lemon|lime)\b.*\bjuice\b|\bjuice\b/, /\bcorn ?starch\b/, /\b(honey|syrup|sugar)\b/, /\bmustard\b/, /\bketchup\b/, /\bmayo\b/,
+  /\bbbq sauce\b/, /\b(stock|broth|bouillon)\b/,
+]
+/** Lines that never appear: water, "to taste", "at the table", "optional". */
+const NEVER_LISTED = /\b(to taste|at the table|optional)\b/i
+
+// Compatible units: volume in tsp, weight in oz.
+const VOL: Record<string, number> = { tsp: 1, tbsp: 3, cup: 48 }
+const WT: Record<string, number> = { oz: 1, lb: 16 }
+
+function fmtSmall(tsp: number): string {
+  return tsp % 3 === 0 ? `${fmtQty(tsp / 3)} Tbsp` : `${fmtQty(tsp)} tsp`
+}
+function fmtVolume(tsp: number): string {
+  if (tsp >= 12 && tsp % 12 === 0) return `${fmtQty(tsp / 48)} ${tsp > 48 ? 'cups' : 'cup'}`
+  const q = Math.floor(tsp / 12) // quarter cups
+  if (q >= 2) return `${fmtQty(q / 4)} cup${q > 4 ? 's' : ''} + ${fmtSmall(tsp - q * 12)}`
+  return fmtSmall(tsp)
+}
+function fmtWeight(oz: number): string {
+  if (oz >= 16 && oz % 4 === 0) return `${fmtQty(oz / 16)} lb`
+  return `${fmtQty(oz)} oz`
+}
+
+interface Acc { key: string; name: string; aisle: Aisle; forWhat: string[]; sums: Map<string, number>; texts: string[]; stapleText: string; haveCheck: boolean; fromRecipe: boolean }
 
 export function shortMealName(n: string): string {
   return n.replace(/\([^)]*\)/g, '').split(',')[0].replace(/\s+/g, ' ').trim()
@@ -156,25 +187,26 @@ function sameThing(a: string, b: string): boolean {
   return sw[sw.length - 1] === lw[lw.length - 1] || l.startsWith(s + ' ')
 }
 
-export function buildStore(blob: ChefBlob, picks: string[]): StoreGroup[] {
+export function buildStore(blob: ChefBlob, picks: string[]): Store {
   const accs: Acc[] = []
-  const add = (rawName: string, amount: string, qty: number | null, unit: string, forWhat: string, aisle?: Aisle) => {
+  const add = (rawName: string, amount: string, qty: number | null, unit: string, forWhat: string, aisle?: Aisle, staple = false) => {
     const name = cleanName(rawName)
     if (!name) return
     const key = normKey(rawName)
-    if (!key || key === 'water' || /^cold water$/i.test(name)) return
+    if (!key || /^(cold |hot |warm )?water$/.test(name.toLowerCase())) return
+    if (NEVER_LISTED.test(rawName) || (!staple && NEVER_LISTED.test(amount))) return
     const have = /not on go tos/i.test(rawName + ' ' + amount)
     let a = accs.find((x) => sameThing(x.key, key))
     if (!a) {
-      a = { key, name, aisle: aisle ?? guessAisle(key, rawName), forWhat: [], sums: new Map(), texts: [], haveCheck: have }
+      a = { key, name, aisle: aisle ?? guessAisle(key, rawName), forWhat: [], sums: new Map(), texts: [], stapleText: '', haveCheck: have, fromRecipe: !staple }
       accs.push(a)
     } else if (!have) a.haveCheck = false
+    if (!staple) a.fromRecipe = true
     if (!a.forWhat.includes(forWhat)) a.forWhat.push(forWhat)
-    if (qty != null) a.sums.set(unit, (a.sums.get(unit) ?? 0) + qty)
-    else {
-      const t = amount.replace(/\*\*/g, '').split(/\.\s/)[0].replace(/\.$/, '').trim()
-      if (t && !a.texts.includes(t)) a.texts.push(t)
-    }
+    const t = amount.replace(/\*\*/g, '').split(/\.\s/)[0].replace(/\.$/, '').trim()
+    if (staple) a.stapleText = t
+    else if (qty != null) a.sums.set(unit, (a.sums.get(unit) ?? 0) + qty)
+    else if (t && !a.texts.includes(t)) a.texts.push(t)
   }
   for (const id of picks) {
     const meal = blob.meals.find((m) => m.id === id)
@@ -187,15 +219,32 @@ export function buildStore(blob: ChefBlob, picks: string[]): StoreGroup[] {
       add(i.name, i.amount, i.qty, i.unit, label)
     }
   }
-  for (const s of blob.staples) add(s.item, s.amount, null, '', 'staples', stapleAisle(s.aisle, s.item))
+  for (const s of blob.staples) add(s.item, s.amount, null, '', 'staples', stapleAisle(s.aisle, s.item), true)
 
-  const items: StoreItem[] = accs.map((a) => {
+  const qtyParts = (a: Acc): string[] => {
     const parts: string[] = []
-    for (const [u, q] of a.sums) parts.push(`${fmtQty(q)}${u ? ' ' + (q > 1.001 && PLURAL[u] ? PLURAL[u] : u === 'tbsp' ? 'Tbsp' : u) : ''}`)
-    parts.push(...a.texts)
-    return { key: 'i:' + a.key, name: a.name, aisle: a.aisle, forWhat: a.forWhat, qtyText: parts.join(' + '), haveCheck: a.haveCheck }
+    let vol = 0, wt = 0, hasVol = false, hasWt = false
+    for (const [u, q] of a.sums) {
+      if (VOL[u]) { vol += q * VOL[u]; hasVol = true }
+      else if (WT[u]) { wt += q * WT[u]; hasWt = true }
+      else parts.push(`${fmtQty(q)}${u ? ' ' + (q > 1.001 && PLURAL[u] ? PLURAL[u] : u) : ''}`)
+    }
+    if (hasVol) parts.unshift(fmtVolume(Math.round(vol * 100) / 100))
+    if (hasWt) parts.unshift(fmtWeight(Math.round(wt * 100) / 100))
+    return [...parts, ...a.texts]
+  }
+  const items = accs.map((a) => {
+    const parts = qtyParts(a)
+    const qtyText = parts.length ? parts.join(' + ') + (a.stapleText ? ' + staples' : '') : a.stapleText
+    const item: StoreItem = { key: 'i:' + a.key, name: a.name, aisle: a.aisle, forWhat: a.forWhat, qtyText, haveCheck: a.haveCheck }
+    return { item, basic: a.fromRecipe && PANTRY_BASICS.some((re) => re.test(a.name.toLowerCase())) }
   })
-  return AISLES.map((aisle) => ({ aisle, items: items.filter((i) => i.aisle === aisle).sort((x, y) => x.name.localeCompare(y.name)) })).filter((g) => g.items.length)
+  const byName = (x: StoreItem, y: StoreItem) => x.name.localeCompare(y.name)
+  const main = items.filter((i) => !i.basic).map((i) => i.item)
+  return {
+    groups: AISLES.map((aisle) => ({ aisle, items: main.filter((i) => i.aisle === aisle).sort(byName) })).filter((g) => g.items.length),
+    basics: items.filter((i) => i.basic).map((i) => i.item).sort(byName),
+  }
 }
 
 // ── Misc ──────────────────────────────────────────────────────────────────
