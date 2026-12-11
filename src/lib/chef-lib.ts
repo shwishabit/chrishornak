@@ -9,6 +9,7 @@ export interface ChefMeal {
   id: string; n: number; name: string; section: string; recipe: string | null
   carbs: number | null; carbsMax: number | null; carbsNote: string
   parts: ChefMealPart[]; protein: string; kcal: string; flags?: string; summary?: string; md: string
+  tags?: string[] // from "- Tags:" in meals.md (quick/weeknight/batch, protein, craving)
 }
 export interface ChefNutRow { part: string; text: string; g: number | null; total: boolean }
 export interface ChefRecipe {

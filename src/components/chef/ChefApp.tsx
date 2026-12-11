@@ -50,10 +50,29 @@ const ICONS: Record<Tab, React.ReactNode> = {
 }
 const LABEL: Record<Tab, string> = { meals: 'Meals', goals: 'Goals' }
 
+// ── Filters (2026-12-11): tags come from the "- Tags:" line of each meal in meals.md ──
+// OR inside a group, AND across groups. Snacks have no tags, so any filter hides them.
+const FILTERS: { group: string; tags: { tag: string; label: string }[] }[] = [
+  { group: 'Time', tags: [{ tag: 'quick', label: 'Quick' }, { tag: 'weeknight', label: 'Weeknight' }, { tag: 'batch', label: 'Big batch' }, { tag: 'craving', label: 'Cravings' }] },
+  { group: 'Protein', tags: [{ tag: 'chicken', label: 'Chicken' }, { tag: 'turkey', label: 'Turkey' }, { tag: 'beef', label: 'Beef' }, { tag: 'pork', label: 'Pork' }, { tag: 'fish', label: 'Fish' }, { tag: 'eggs', label: 'Eggs' }] },
+]
+const GROUP_OF: Record<string, string> = Object.fromEntries(
+  FILTERS.flatMap((f) => f.tags.map((t) => [t.tag, t.tag === 'craving' ? 'Craving' : f.group])),
+)
+function matches(d: Dish, on: string[]): boolean {
+  if (!on.length) return true
+  const tags = d.meal?.tags ?? []
+  const groups = new Map<string, string[]>()
+  for (const t of on) groups.set(GROUP_OF[t] ?? t, [...(groups.get(GROUP_OF[t] ?? t) ?? []), t])
+  for (const want of groups.values()) if (!want.some((t) => tags.includes(t))) return false
+  return true
+}
+
 // ── App ───────────────────────────────────────────────────────────────────
 export function ChefApp({ chef, status, pending, initialTab }: Props) {
   const [tab, setTab] = useState<Tab>(initialTab === 'goals' ? 'goals' : 'meals')
   const [open, setOpen] = useState<string | null>(null) // never in the URL: the page's analytics tag reads URLs
+  const [filters, setFilters] = useState<string[]>([]) // lives here so it survives opening a dish and coming back
   const [now, setNow] = useState<number | null>(null)
   useEffect(() => { setNow(Date.now()); const i = setInterval(() => setNow(Date.now()), 60000); return () => clearInterval(i) }, [])
 
@@ -105,7 +124,7 @@ export function ChefApp({ chef, status, pending, initialTab }: Props) {
             <DishView d={dish} back={closeDish} />
           ) : (
             <div className="chef-wrap">
-              {tab === 'meals' && <MealsGrid all={all} open={openDish} />}
+              {tab === 'meals' && <MealsGrid all={all} open={openDish} filters={filters} setFilters={setFilters} />}
               {tab === 'goals' && <GoalsTab blob={blob} pending={pending} />}
             </div>
           )}
@@ -127,14 +146,34 @@ export function ChefApp({ chef, status, pending, initialTab }: Props) {
 }
 
 // ── Meals: the photo grid ─────────────────────────────────────────────────
-function MealsGrid({ all, open }: { all: Dish[]; open: (id: string) => void }) {
+function MealsGrid({ all, open, filters, setFilters }: { all: Dish[]; open: (id: string) => void; filters: string[]; setFilters: React.Dispatch<React.SetStateAction<string[]>> }) {
+  const shown = all.filter((d) => matches(d, filters))
   const groups: { section: string; items: Dish[] }[] = []
-  for (const d of all) {
+  for (const d of shown) {
     const last = groups[groups.length - 1]
     if (last && last.section === d.section) last.items.push(d); else groups.push({ section: d.section, items: [d] })
   }
+  const toggle = (t: string) => setFilters((f) => (f.includes(t) ? f.filter((x) => x !== t) : [...f, t])) // updater form: fast taps never drop one
   return (
     <div className="chef-pgrid">
+      <div className="chef-filters" role="group" aria-label="Filter meals">
+        {FILTERS.map((f) => (
+          <div key={f.group} className="chef-frow" role="group" aria-label={f.group}>
+            {f.tags.map((t) => (
+              <button key={t.tag} type="button" className="chef-fchip" aria-pressed={filters.includes(t.tag)} onClick={() => toggle(t.tag)}>
+                {t.label}
+              </button>
+            ))}
+          </div>
+        ))}
+        {filters.length > 0 && (
+          <p className="chef-fcount" role="status">
+            {shown.length} {shown.length === 1 ? 'meal' : 'meals'}
+            <button type="button" className="chef-fclear" onClick={() => setFilters([])}>Clear</button>
+          </p>
+        )}
+      </div>
+      {filters.length > 0 && shown.length === 0 && <p className="chef-sub">No meal fits all of these. Turn one off.</p>}
       {groups.map((g) => (
         <section key={g.section} className="chef-pgroup" aria-label={g.section}>
           {g.section && <h2 className="chef-sec">{g.section}</h2>}

@@ -36,6 +36,14 @@
 /* meals: photo grid */
 .chef-pgrid { display: grid; gap: 22px; padding: 2px 0 8px; }
 .chef-pgroup { display: grid; gap: 10px; }
+/* filters: two rows of toggle chips; they wrap on a phone so no chip hides off the edge */
+.chef-filters { display: grid; gap: 8px; }
+.chef-frow { display: flex; flex-wrap: wrap; gap: 8px; }
+.chef-fchip { flex: none; min-height: 40px; padding: 0 14px; border: 1px solid var(--c-btn); border-radius: 999px; background: transparent; color: var(--c-text); font-size: 14px; white-space: nowrap; cursor: pointer; }
+.chef-fchip[aria-pressed="true"] { background: var(--c-teal); border-color: var(--c-teal); color: #0e1211; font-weight: 600; }
+.chef-fchip:focus-visible, .chef-fclear:focus-visible { outline: 2px solid var(--c-teal); outline-offset: 2px; }
+.chef-fcount { margin: 0; display: flex; align-items: center; gap: 12px; color: var(--c-muted); font-size: 13px; }
+.chef-fclear { min-height: 40px; padding: 0 4px; border: 0; background: transparent; color: var(--c-teal); font-size: 13px; text-decoration: underline; cursor: pointer; }
 .chef-sec { font-weight: 500; font-size: 14px; color: var(--c-muted); }
 .chef-pcards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; }
 @media (min-width: 760px) { .chef-pcards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 16px; } }
