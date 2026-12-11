@@ -4,7 +4,7 @@ import { useActionState, useCallback, useEffect, useMemo, useState } from 'react
 import { useRouter } from 'next/navigation'
 import { saveWeighIn } from '@/app/audit/admin/chef/actions'
 import { fmtQty, relTime, scaleAmount, sectionLabel, type ChefBlob, type ChefMeal, type ChefRecipe, type ChefWeigh } from '@/lib/chef-lib'
-import { photoCredit, photoSrc } from '@/lib/chef-photos'
+import { photoSrc } from '@/lib/chef-photos' // credit lines removed on Chris's pick (2026-12-11): private page, Unsplash license needs no credit
 import { Md } from './ChefMd'
 
 // Sketch D (round 2, 2026-12-10): one photo grid for meals + recipes, no store tab. Chris shops from the ALDI app.
@@ -219,7 +219,6 @@ function DishView({ d, back, quick }: { d: Dish; back: () => void; quick: boolea
   const parts = m ? m.parts.map((p, i) => (rv && i === m.rice?.partIndex ? { name: rv.partText, g: rv.partG } : p)) : []
   const serves = (r?.servings ?? 1) * mult
   const src = d.slug ? photoSrc(d.slug) : null
-  const credit = d.slug ? photoCredit(d.slug) : null
   const tagline = r ? (/\s[—–]\s(.*)$/.exec(r.title)?.[1] ?? '') : ''
   const chips = [r && r.servings > 1 && `Makes ${r.servings}`, kcalShown && `~${kcalShown} kcal`, m?.protein && `~${m.protein} g protein`, timeShown].filter(Boolean) as string[]
   const check = m ? /check/i.test(m.carbsNote) : false
@@ -312,9 +311,6 @@ function DishView({ d, back, quick }: { d: Dish; back: () => void; quick: boolea
           </>
         )}
         {!r && m?.summary && <p>{m.summary}</p>}
-        {credit && (
-          <p className="chef-credit">Photo by <a href={credit.profile} target="_blank" rel="noopener noreferrer">{credit.name}</a> on <a href={credit.unsplash} target="_blank" rel="noopener noreferrer">Unsplash</a></p>
-        )}
       </div>
     </article>
   )
