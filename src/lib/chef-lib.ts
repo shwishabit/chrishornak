@@ -13,7 +13,7 @@ export interface ChefMeal {
   rice?: ChefRice | null // from "- Rice swap:" in meals.md
 }
 export interface ChefRiceVersion { key: 'rice' | 'half' | 'cauli'; label: string; carbs: number; kcal: number | null; time: string; partText: string; partG: number }
-export interface ChefRice { cups: number; amount: string; partIndex: number; versions: ChefRiceVersion[] }
+export interface ChefRice { cups: number; amount: string; partIndex: number; leftover?: string; versions: ChefRiceVersion[] }
 export interface ChefNutRow { part: string; text: string; g: number | null; total: boolean }
 export interface ChefRecipe {
   slug: string; title: string; servings: number; intro: string

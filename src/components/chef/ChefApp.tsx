@@ -122,7 +122,7 @@ export function ChefApp({ chef, status, pending, initialTab }: Props) {
             ))}
           </nav>
           {dish ? (
-            <DishView d={dish} back={closeDish} />
+            <DishView d={dish} back={closeDish} quick={filters.includes('10min') || filters.includes('20min')} />
           ) : (
             <div className="chef-wrap">
               {tab === 'meals' && <MealsGrid all={all} open={openDish} filters={filters} setFilters={setFilters} />}
@@ -200,15 +200,22 @@ function MealsGrid({ all, open, filters, setFilters }: { all: Dish[]; open: (id:
 // ── One dish: photo, carbs, then ingredients or steps ─────────────────────
 const G_ONLY = /^~?\s*(\d+(?:\.\d+)?)(?:\s*[–-]\s*(\d+(?:\.\d+)?))?\s*g$/
 
-function DishView({ d, back }: { d: Dish; back: () => void }) {
+function DishView({ d, back, quick }: { d: Dish; back: () => void; quick: boolean }) {
   const r = d.recipe, m = d.meal
   const [part, setPart] = useState<'ing' | 'steps'>('ing')
   const [mult, setMult] = useState(1)
-  const [riceKey, setRiceKey] = useState<'rice' | 'half' | 'cauli'>('rice')
+  // A 10 or 20 min filter means no time for the rice maker: start on cauli rice (5 min in the microwave).
+  const [riceKey, setRiceKey] = useState<'rice' | 'half' | 'cauli'>(quick ? 'cauli' : 'rice')
   const rv = m?.rice?.versions.find((v) => v.key === riceKey) ?? null
   const carbsShown = rv ? `~${rv.carbs}` : d.carbs
   const kcalShown = rv?.kcal != null ? String(rv.kcal) : m?.kcal
-  const timeShown = rv ? (rv.time === '30min' ? '30+ min (rice maker)' : `About ${rv.time.replace('min', '')} min`) : null
+  const mins = (t: string) => `${t.replace('min', '')} min`
+  const left = m?.rice?.leftover
+  const timeShown = rv
+    ? rv.time === '30min'
+      ? `30+ min (rice maker)${left ? ` · ${mins(left)} with leftover rice` : ''}`
+      : `About ${mins(rv.time)}`
+    : null
   const parts = m ? m.parts.map((p, i) => (rv && i === m.rice?.partIndex ? { name: rv.partText, g: rv.partG } : p)) : []
   const serves = (r?.servings ?? 1) * mult
   const src = d.slug ? photoSrc(d.slug) : null
