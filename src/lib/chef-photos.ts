@@ -36,6 +36,7 @@ export const CHEF_PHOTOS: Record<string, ChefPhoto> = {
   "deli-sandwich": { by: "Chris", user: "", id: "", own: true },
   "avocado-toast": { by: "Chris", user: "", id: "", own: true },
   "avocado-toast-snack": { by: "Chris", user: "", id: "", own: true },
+  "peanut-butter-toast-half-a-pb-sandwich": { by: "Chris", user: "", id: "", own: true },
 }
 
 export const photoSrc = (slug: string) => (CHEF_PHOTOS[slug] ? `/chef/${slug}.webp` : null)
