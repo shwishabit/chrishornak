@@ -54,11 +54,11 @@ const LABEL: Record<Tab, string> = { meals: 'Meals', goals: 'Goals' }
 // OR inside a group, AND across groups. Snacks have no tags, so any filter hides them.
 const FILTERS: { group: string; tags: { tag: string; label: string }[] }[] = [
   // Time on the day. Batch meals carry two tags: 30+ for the cook day, 10 or 20 for a leftover day.
-  { group: 'Time', tags: [{ tag: '10min', label: '10 min' }, { tag: '20min', label: '20 min' }, { tag: '30min', label: '30+ min' }, { tag: 'craving', label: 'Cravings' }] },
+  { group: 'Time', tags: [{ tag: '10min', label: '10 min' }, { tag: '20min', label: '20 min' }, { tag: '30min', label: '30+ min' }, { tag: 'craving', label: 'Cravings' }, { tag: 'snack', label: 'Snacks' }] },
   { group: 'Protein', tags: [{ tag: 'chicken', label: 'Chicken' }, { tag: 'turkey', label: 'Turkey' }, { tag: 'beef', label: 'Beef' }, { tag: 'pork', label: 'Pork' }, { tag: 'fish', label: 'Fish' }, { tag: 'eggs', label: 'Eggs' }] },
 ]
 const GROUP_OF: Record<string, string> = Object.fromEntries(
-  FILTERS.flatMap((f) => f.tags.map((t) => [t.tag, t.tag === 'craving' ? 'Craving' : f.group])),
+  FILTERS.flatMap((f) => f.tags.map((t) => [t.tag, t.tag === 'craving' ? 'Craving' : t.tag === 'snack' ? 'Snack' : f.group])),
 )
 function matches(d: Dish, on: string[]): boolean {
   if (!on.length) return true
@@ -204,11 +204,17 @@ function DishView({ d, back }: { d: Dish; back: () => void }) {
   const r = d.recipe, m = d.meal
   const [part, setPart] = useState<'ing' | 'steps'>('ing')
   const [mult, setMult] = useState(1)
+  const [riceKey, setRiceKey] = useState<'rice' | 'half' | 'cauli'>('rice')
+  const rv = m?.rice?.versions.find((v) => v.key === riceKey) ?? null
+  const carbsShown = rv ? `~${rv.carbs}` : d.carbs
+  const kcalShown = rv?.kcal != null ? String(rv.kcal) : m?.kcal
+  const timeShown = rv ? (rv.time === '30min' ? '30+ min (rice maker)' : `About ${rv.time.replace('min', '')} min`) : null
+  const parts = m ? m.parts.map((p, i) => (rv && i === m.rice?.partIndex ? { name: rv.partText, g: rv.partG } : p)) : []
   const serves = (r?.servings ?? 1) * mult
   const src = d.slug ? photoSrc(d.slug) : null
   const credit = d.slug ? photoCredit(d.slug) : null
   const tagline = r ? (/\s[—–]\s(.*)$/.exec(r.title)?.[1] ?? '') : ''
-  const chips = [r && r.servings > 1 && `Makes ${r.servings}`, m?.kcal && `~${m.kcal} kcal`, m?.protein && `~${m.protein} g protein`].filter(Boolean) as string[]
+  const chips = [r && r.servings > 1 && `Makes ${r.servings}`, kcalShown && `~${kcalShown} kcal`, m?.protein && `~${m.protein} g protein`, timeShown].filter(Boolean) as string[]
   const check = m ? /check/i.test(m.carbsNote) : false
   return (
     <article className="chef-dish">
@@ -221,11 +227,20 @@ function DishView({ d, back }: { d: Dish; back: () => void }) {
       <div className="chef-wrap chef-dbody">
         <h1 className="chef-h1">{d.name}</h1>
         {tagline && <p className="chef-sub">{tagline}</p>}
+        {m?.rice && (
+          <div className="chef-seg chef-seg3" role="radiogroup" aria-label="Rice">
+            {m.rice.versions.map((v) => (
+              <button key={v.key} role="radio" aria-checked={riceKey === v.key} onClick={() => setRiceKey(v.key)}>{v.label}</button>
+            ))}
+          </div>
+        )}
         <div className="chef-carbrow">
-          {d.carbs && <p className="chef-big"><b>{d.carbs}</b><span>g carbs a serving</span></p>}
+          {carbsShown && <p className="chef-big"><b>{carbsShown}</b><span>g carbs a serving</span></p>}
           {chips.length > 0 && <div className="chef-chips">{chips.map((c) => <span key={c} className="chef-chip">{c}</span>)}</div>}
         </div>
-        {m && m.parts.length > 0 && <p className="chef-partsline">{m.parts.map((p) => `${p.name} ${p.g != null ? `~${p.g} g` : '?'}`).join(' · ')}</p>}
+        {parts.length > 0 && <p className="chef-partsline">{parts.map((p) => `${p.name} ${p.g != null ? `~${p.g} g` : '?'}`).join(' · ')}</p>}
+        {rv && rv.key !== 'rice' && <p className="chef-warn">Fewer carbs than the rice version. Count the number shown here.</p>}
+        {!r && m?.summary && <p className="chef-sub">{m.summary}</p>}
         {check && <p className="chef-warn">Check the label on this one before you count it.</p>}
         {m?.flags && <p className="chef-sub">{m.flags}</p>}
 

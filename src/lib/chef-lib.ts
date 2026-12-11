@@ -9,8 +9,11 @@ export interface ChefMeal {
   id: string; n: number; name: string; section: string; recipe: string | null
   carbs: number | null; carbsMax: number | null; carbsNote: string
   parts: ChefMealPart[]; protein: string; kcal: string; flags?: string; summary?: string; md: string
-  tags?: string[] // from "- Tags:" in meals.md (quick/weeknight/batch, protein, craving)
+  tags?: string[] // from "- Tags:" in meals.md (10min/20min/30min, protein, craving, snack)
+  rice?: ChefRice | null // from "- Rice swap:" in meals.md
 }
+export interface ChefRiceVersion { key: 'rice' | 'half' | 'cauli'; label: string; carbs: number; kcal: number | null; time: string; partText: string; partG: number }
+export interface ChefRice { cups: number; amount: string; partIndex: number; versions: ChefRiceVersion[] }
 export interface ChefNutRow { part: string; text: string; g: number | null; total: boolean }
 export interface ChefRecipe {
   slug: string; title: string; servings: number; intro: string

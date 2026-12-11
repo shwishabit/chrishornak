@@ -75,6 +75,9 @@
 .chef-seg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; padding: 4px; background: var(--c-panel); border-radius: 12px; }
 .chef-seg button { min-height: 44px; border: 0; border-radius: 9px; background: transparent; font-size: 14px; }
 .chef-seg button[aria-selected="true"] { background: var(--c-teal); color: #0e1211; font-weight: 600; }
+.chef-seg3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.chef-seg button[aria-checked="true"] { background: var(--c-teal); color: #0e1211; font-weight: 600; }
+.chef-seg button:focus-visible { outline: 2px solid var(--c-teal); outline-offset: 2px; }
 .chef-btn { min-height: 44px; border-radius: 10px; border: 1px solid var(--c-btn); background: transparent; color: var(--c-text); font-size: 14px; padding: 0 14px; }
 .chef-btn.on { background: var(--c-teal); border-color: var(--c-teal); color: #0e1211; font-weight: 500; }
 .chef-scaler { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin-bottom: 6px; }
