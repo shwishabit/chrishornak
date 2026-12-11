@@ -1,5 +1,5 @@
 /* Chef meal photos: public/chef/<recipe slug>.webp, 720px squares from Unsplash (free licence, credit shown on the recipe). */
-export interface ChefPhoto { by: string; user: string; id: string }
+export interface ChefPhoto { by: string; user: string; id: string; own?: boolean } // own = Chris's own photo, no Unsplash credit
 
 export const CHEF_PHOTOS: Record<string, ChefPhoto> = {
   "chicken-broccoli-bbq": { by: "Fernando Aguilar", user: "feraguilar", id: "-zdOjihEJLY" },
@@ -25,10 +25,17 @@ export const CHEF_PHOTOS: Record<string, ChefPhoto> = {
   "sausage-egg-muffin": { by: "Wright Brand Bacon", user: "wrightbrand", id: "Vs7xQTZG-Bk" },
   "blt": { by: "Seriously Low Carb", user: "seriouslylowcarb", id: "FZ4y_IDUJ6w" },
   "mexican-night-3-ways": { by: "Federico Ramirez", user: "peryco", id: "Zggo6DP_P88" },
+  // 2026-12-11, snack tiles + shrimp roll, Chris picked them on the Chef picks page
+  "greek-yogurt-bowl": { by: "Julian Hochgesang", user: "julianhochgesang", id: "1YsJ-d45ud0" },
+  "roasted-edamame": { by: "Alimentos Fotogénicos", user: "alimentosfotogenicos", id: "l4Q5G_9sBQI" },
+  "evening-sweet-greek-yogurt-light-syrup": { by: "Lee Milo", user: "miloleetw", id: "9WXjgDoKl3c" },
+  "hummus-celery-or-cucumber": { by: "cleo stracuzza", user: "cleostra", id: "ofmA7DNpBys" },
+  "shrimp-roll": { by: "Jonathan Cooper", user: "theshuttervision", id: "mrErGYCWiZk" },
+  "cottage-cheese-plain": { by: "Chris", user: "", id: "", own: true },
 }
 
 export const photoSrc = (slug: string) => (CHEF_PHOTOS[slug] ? `/chef/${slug}.webp` : null)
 export const photoCredit = (slug: string) => {
   const p = CHEF_PHOTOS[slug]
-  return p ? { name: p.by, profile: `https://unsplash.com/@${p.user}?utm_source=chrishornak&utm_medium=referral`, unsplash: `https://unsplash.com/?utm_source=chrishornak&utm_medium=referral` } : null
+  return p && !p.own ? { name: p.by, profile: `https://unsplash.com/@${p.user}?utm_source=chrishornak&utm_medium=referral`, unsplash: `https://unsplash.com/?utm_source=chrishornak&utm_medium=referral` } : null
 }

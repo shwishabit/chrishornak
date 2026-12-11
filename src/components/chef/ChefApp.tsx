@@ -32,7 +32,7 @@ function perServing(r: ChefRecipe): string {
 function dishes(blob: ChefBlob): Dish[] {
   const out: Dish[] = blob.meals.map((m) => {
     const r = blob.recipes.find((x) => x.slug === m.recipe) ?? null
-    return { id: m.id, name: shortName(m.name), section: sectionLabel(m.section), carbs: carbText(m), meal: m, recipe: r, slug: r?.slug ?? null }
+    return { id: m.id, name: shortName(m.name), section: sectionLabel(m.section), carbs: carbText(m), meal: m, recipe: r, slug: r?.slug ?? (m.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || null) }
   })
   const used = new Set(blob.meals.map((m) => m.recipe))
   for (const r of blob.recipes) {
