@@ -53,7 +53,8 @@ const LABEL: Record<Tab, string> = { meals: 'Meals', goals: 'Goals' }
 // ── Filters (2026-12-11): tags come from the "- Tags:" line of each meal in meals.md ──
 // OR inside a group, AND across groups. Snacks have no tags, so any filter hides them.
 const FILTERS: { group: string; tags: { tag: string; label: string }[] }[] = [
-  { group: 'Time', tags: [{ tag: 'quick', label: 'Quick' }, { tag: 'weeknight', label: 'Weeknight' }, { tag: 'batch', label: 'Big batch' }, { tag: 'craving', label: 'Cravings' }] },
+  // Time on the day. Batch meals carry two tags: 30+ for the cook day, 10 or 20 for a leftover day.
+  { group: 'Time', tags: [{ tag: '10min', label: '10 min' }, { tag: '20min', label: '20 min' }, { tag: '30min', label: '30+ min' }, { tag: 'craving', label: 'Cravings' }] },
   { group: 'Protein', tags: [{ tag: 'chicken', label: 'Chicken' }, { tag: 'turkey', label: 'Turkey' }, { tag: 'beef', label: 'Beef' }, { tag: 'pork', label: 'Pork' }, { tag: 'fish', label: 'Fish' }, { tag: 'eggs', label: 'Eggs' }] },
 ]
 const GROUP_OF: Record<string, string> = Object.fromEntries(
