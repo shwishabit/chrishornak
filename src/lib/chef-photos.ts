@@ -21,6 +21,10 @@ export const CHEF_PHOTOS: Record<string, ChefPhoto> = {
   "steak-eggs-potatoes": { by: "Hybrid Storytellers", user: "hybridstorytellers", id: "DRf5fhBCAhM" },
   "eggs-cottage-cheese-toast": { by: "Nick Kimel", user: "nickkimel", id: "uTT5PK3mXc4" },
   "meatball-snack-bowls": { by: "Kris Tian", user: "kris_tian", id: "ESwjkyuY-Sg" },
+  // 2026-12-11, Chris picked B, B, A
+  "sausage-egg-muffin": { by: "Wright Brand Bacon", user: "wrightbrand", id: "Vs7xQTZG-Bk" },
+  "blt": { by: "Seriously Low Carb", user: "seriouslylowcarb", id: "FZ4y_IDUJ6w" },
+  "mexican-night-3-ways": { by: "Federico Ramirez", user: "peryco", id: "Zggo6DP_P88" },
 }
 
 export const photoSrc = (slug: string) => (CHEF_PHOTOS[slug] ? `/chef/${slug}.webp` : null)
