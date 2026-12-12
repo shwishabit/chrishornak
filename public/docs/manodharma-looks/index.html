@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
+<meta name="robots" content="noindex, nofollow">
+<title>Manodharma: four looks for your homepage</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;1,400;1,500&family=Palanquin:wght@400;500;600;700&family=Yatra+One&family=Work+Sans:wght@400;500;600;700&family=Outfit:wght@500;600;700&family=Source+Sans+3:wght@400;500;600&family=Montserrat:wght@700;800&family=Mulish:ital,wght@0,400;0,500;0,700;1,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light only}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#F2EEE7}
+body{font-family:'Palanquin',system-ui,sans-serif;color:#3A332C;background:#F2EEE7;line-height:1.55;-webkit-font-smoothing:antialiased}
+.page{max-width:1240px;margin:0 auto;padding:56px 24px 48px}
+header.top{max-width:760px;margin-bottom:36px}
+header.top h1{font-family:'Spectral',serif;font-weight:600;font-size:40px;line-height:1.15;color:#2E2822;margin-bottom:6px}
+header.top .cap{font-size:15px;font-weight:600;color:#800000;margin-bottom:14px}
+header.top p{font-size:18px;color:#5A5047}
+
+.board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.card{position:relative;min-height:820px;border-radius:18px;padding:34px 36px 30px;display:flex;flex-direction:column;overflow:hidden}
+.head{display:flex;align-items:center;justify-content:space-between;gap:12px;position:relative;z-index:2}
+.head img{height:30px;width:auto;display:block}
+.tag{font-size:12.5px;font-weight:600;padding:7px 15px;border-radius:99px;white-space:nowrap;letter-spacing:.01em}
+.joy{margin-top:22px;position:relative;z-index:2}
+.pic{width:100%;display:block}
+.rows{margin-top:20px;position:relative;z-index:2}
+.row{display:block;padding:12px 0}
+.row>div{display:grid;grid-template-columns:104px minmax(0,1fr);gap:14px;align-items:baseline}
+.cta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px;position:relative;z-index:2}
+.cta .ct{display:flex;flex-direction:column;gap:6px}
+.cta .btn{min-width:0;white-space:normal;line-height:1.2;padding:8px 10px;font-size:13.5px}
+.cta .ct>span{font-size:12px;text-align:center;opacity:.85}
+.row b{display:block;font-size:15px;line-height:1.2;margin-bottom:3px}
+.row span{display:block;font-size:13.5px;line-height:1.42}
+.btn{display:flex;align-items:center;justify-content:center;min-height:44px;text-decoration:none;font-size:13.5px;font-weight:600;padding:10px 16px;min-width:156px;border-radius:99px;white-space:nowrap;border:1.5px solid transparent;text-align:center}
+.sw{margin-top:auto;padding-top:22px;position:relative;z-index:2}
+.chips{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.chips i{display:block;height:34px;border-radius:7px;border:1px solid rgba(0,0,0,.1)}
+.chips em{display:block;font-style:normal;font-family:ui-monospace,Consolas,monospace;font-size:11px;margin-top:5px}
+.fonts{font-size:12.5px;margin-top:12px}
+
+/* A: sand, full photo, quote */
+.A{background:#F6E9D7;color:#3B2A21}
+.A .tag{background:#2A5C5A;color:#fff}
+.picw{position:relative}
+.A .pic{height:262px;object-fit:cover;object-position:50% 40%;border-radius:14px}
+.A .v{font-family:'Spectral',serif;font-weight:600;font-size:34px;line-height:1.12;margin-top:20px;color:#3B2A21}
+.A .vq{font-size:12.5px;font-weight:700;color:#2A5C5A;margin-top:10px;padding-top:8px;border-top:1px solid rgba(59,42,33,.3);display:inline-block;min-width:150px}
+.A .q{font-family:'Spectral',serif;font-style:italic;font-weight:500;font-size:18px;line-height:1.35;margin-top:14px;padding-left:12px;border-left:3px solid #E4A02F}
+.A .who{display:block;font-size:12.5px;font-weight:700;color:#2A5C5A;margin-top:4px;padding-left:15px}
+.A .line{font-size:14px;margin-top:10px;color:#5B463A}
+.A .row{border-top:1px solid rgba(59,42,33,.18)}
+.A .row b{font-family:'Spectral',serif;font-size:17px;font-weight:600}
+.A .row span{color:#5B463A}
+.A .row span i{font-family:'Spectral',serif}
+.A .btn{font-family:'Spectral',serif;font-size:15px;font-weight:600}
+.A .btn.p{background:#2A5C5A;color:#fff}
+.A .btn.s{border-color:#3B2A21;color:#3B2A21;background:rgba(255,255,255,.35)}
+.A .chips em,.A .fonts{color:#6B5545}
+
+/* B: cream menu card, full-bleed top band */
+.B{background:#FBF3DC;color:#24331F;padding:0}
+.B .band{position:relative;height:336px;background:#F5DCA6}
+.B .band canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.B .head{position:absolute;left:0;right:0;top:0;padding:30px 36px}
+.B .tag{background:#C0552A;color:#fff}
+.B .logo-pill{background:#FFF8E6;border-radius:99px;padding:7px 16px;display:flex;box-shadow:0 1px 0 rgba(0,0,0,.08)}
+.B .logo-pill img{height:24px}
+.B .inner{flex:1;display:flex;flex-direction:column;padding:24px 36px 30px}
+.B h2{font-family:'Yatra One',serif;font-weight:400;font-size:33px;line-height:1.17;color:#24331F}
+.B .line{font-size:15px;margin-top:9px;color:#3B4F35}
+.B .rows{margin-top:20px;border:1.5px solid #24331F;border-radius:12px;padding:2px 20px;background:#FFFBEF;box-shadow:4px 4px 0 rgba(242,154,28,.45)}
+.B .row{font-family:'Work Sans',sans-serif;padding:15px 0}
+.B .row+.row{border-top:1px dotted #24331F}
+.B .row b{font-family:'Work Sans',sans-serif;font-weight:700;font-size:15px}
+.B .row span{color:#3B4F35}
+.B .btn{border-radius:4px;font-weight:700;font-size:13.5px;padding:10px 12px}
+.B .btn.p{background:#C0552A;color:#fff;border-color:#24331F;box-shadow:3px 3px 0 #F29A1C}
+.B .btn.s{background:#FFFBEF;border:2px solid #24331F;color:#24331F}
+.B .sw{margin-top:auto}
+.B .chips em,.B .fonts{color:#4A5E43}
+
+/* C: white, wash circle, big headline left, arch inset right */
+.C{background:#FFFFFF;color:#173A47;font-family:'Source Sans 3',sans-serif}
+.C .wash{position:absolute;right:-140px;top:-170px;width:520px;height:520px;border-radius:50%;background:#DCEFEA}
+.C .tag{background:#173A47;color:#fff}
+.C .joy{margin-top:26px}
+.C .hero2{display:grid;grid-template-columns:minmax(0,1fr) 206px;gap:22px;align-items:start;margin-top:18px}
+.C h2{font-family:'Outfit',sans-serif;font-weight:700;font-size:44px;line-height:1.06;letter-spacing:-.015em}
+.C h2 u{text-decoration:none;color:#D2462F}
+.C .line.big{font-size:18.5px;font-weight:600;line-height:1.35;color:#173A47}
+.C .cta{grid-template-columns:minmax(0,1fr);gap:12px;margin-top:20px}
+.C .pull{margin-top:22px;position:relative;z-index:2}
+.C .fact{font-size:14px;color:#2E5560;font-weight:600}
+.C .pq{margin-top:8px;font-size:15px;line-height:1.45;color:#173A47;border-left:3px solid #1B6B67;padding-left:12px}
+.C .pq b{display:block;font-weight:600;color:#1B6B67;margin-top:4px;font-size:13px}
+.C .arch{position:relative;width:206px;height:352px;border-radius:103px 103px 14px 14px;overflow:hidden;background:#1B6B67}
+.C .arch canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.C .rows{margin-top:26px}
+.C .row{padding:14px 0}
+.C .row span{font-size:14.5px}
+.C .row{border-top:2px solid #DCEFEA}
+.C .row b{font-family:'Outfit',sans-serif;font-weight:600;font-size:16px}
+.C .row span{color:#2E5560}
+.C .btn{border-radius:99px;min-height:44px}
+.C .btn.p{background:#1B6B67;color:#fff}
+.C .btn.s{background:transparent;border:1.5px solid #1B6B67;color:#1B6B67}
+.C .chips em,.C .fonts{color:#3F6772}
+
+/* D: sunset, honeycomb */
+.D{background:linear-gradient(172deg,#E0661A 0%,#D8421A 28%,#B82A18 58%,#8E1D14 100%);color:#fff;font-family:'Mulish',sans-serif}
+.D .logo-pill{background:#FFF4DC;border-radius:99px;padding:7px 16px;display:flex}
+.D .logo-pill img{height:24px}
+.D .tag{background:#5A0F0A;color:#FFD54A}
+.D .honey{position:relative;width:100%;aspect-ratio:100/52.5;margin-top:6px}
+.D .hx{position:absolute;width:29.3%;aspect-ratio:1/.866;background:#FFC931;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)}
+.D .hx img{position:absolute;inset:3.5%;width:93%;height:93%;object-fit:cover;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)}
+.D .hb{position:absolute;left:50%;bottom:9%;transform:translateX(-50%);display:block;padding:3px 9px;border-radius:99px;font:700 12px/1.3 Montserrat,sans-serif;white-space:nowrap;z-index:3}
+.D .hb.o{background:rgba(60,10,6,.35);border:1.5px solid #fff;color:#fff;text-shadow:0 1px 2px rgba(40,5,3,.6)}
+.D .hb.c{background:#FFC931;color:#5A0F0A;box-shadow:3px 3px 0 #8E1D14}
+.D h2{font-family:'Montserrat',sans-serif;font-weight:800;font-size:36px;line-height:1.1;margin-top:18px;text-shadow:0 2px 10px rgba(60,10,6,.35)}
+.D .sub{font-weight:700;color:#fff;font-size:15.5px;margin-top:6px}
+.D .quote{display:flex;gap:16px;align-items:center;margin-top:16px}
+.D .ring{flex:none;width:74px;height:74px;border-radius:50%;border:3px solid #FFC931;background:#5A0F0A;color:#FFD54A;font:800 62px/1 Montserrat,sans-serif;display:flex;align-items:center;justify-content:center;padding-top:20px;box-shadow:0 2px 8px rgba(60,10,6,.4)}
+.D .quote p{font-size:14px;font-weight:500;line-height:1.42}
+.D .quote p b{display:block;color:#FFE17A;font-style:italic;font-weight:700;font-size:13px;margin-top:3px}
+.D .rows{margin-top:16px}
+.D .row{border-top:1px solid rgba(255,255,255,.35);padding:11px 0}
+.D .row b{font-family:'Montserrat',sans-serif;font-weight:700;font-size:16px;color:#FFE17A}
+.D .row span{font-weight:500}
+.D .btn.p{background:#FFC931;color:#5A0F0A;font-weight:700}
+.D .btn.s{border-color:#FFE6A8;color:#FFF4DC;background:rgba(90,15,10,.18)}
+.D .chips i{border-color:rgba(255,255,255,.45)}
+.D .chips em,.D .fonts{color:#FFEBC8}
+
+/* below */
+section.after{margin-top:64px}
+section.after h2{font-family:'Spectral',serif;font-weight:600;font-size:28px;color:#2E2822;margin-bottom:16px}
+table{width:100%;border-collapse:collapse;background:#FBF9F5;border-radius:12px;overflow:hidden;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:14px 16px;border-bottom:1px solid #E3DCD0}
+th{font-size:13.5px;font-weight:700;color:#3A332C;background:#EDE5D6}
+td:first-child,th:first-child{width:150px}
+td:first-child{font-weight:700}
+.pick{background:#F3E6DA;border-left:4px solid #800000;border-radius:8px;padding:22px 26px;font-size:17px;max-width:980px}
+.pick p+p{margin-top:10px}
+.ask{background:#FBF9F5;border-radius:12px;padding:22px 28px;font-size:16.5px;max-width:980px}
+.ask ol{padding-left:22px}
+.ask li{margin:10px 0}
+.later{max-width:980px;margin-top:22px;padding:0 4px}
+.later h3{font-family:'Spectral',serif;font-size:19px;font-weight:600;color:#2E2822;margin-bottom:8px}
+.later ul{padding-left:20px;font-size:14.5px;color:#5A5047}
+.later li{margin:7px 0}
+.plan{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.plan li{background:#FBF9F5;border-radius:12px;padding:16px;font-size:15px}
+.plan li b{display:block;font-family:'Spectral',serif;font-size:18px;margin-bottom:4px;color:#800000}
+footer{margin-top:56px;padding-top:20px;border-top:1px solid #DDD5C8;font-size:14px;color:#6B5F52;max-width:760px}
+
+@media (max-width:760px){
+ .page{padding:36px 16px}
+ header.top h1{font-size:31px}
+ .board{grid-template-columns:minmax(0,1fr)}
+ .card{min-height:0;padding:26px 22px 24px}
+ .B{padding:0}
+ .B .head{padding:22px}
+ .B .logo-pill img{height:19px}
+ .B .band{height:auto;aspect-ratio:582/336}
+ 
+ .B .inner{padding:20px 22px 24px}
+ .B .rows{padding:2px 16px}
+ .head img{height:22px}
+ .D .logo-pill{padding:6px 12px}.D .logo-pill img{height:19px}
+ .tag{font-size:11.5px;padding:6px 11px}
+ .row>div{grid-template-columns:minmax(0,1fr);gap:2px}
+ .cta{grid-template-columns:minmax(0,1fr)}
+ .cta .ct{flex-direction:row-reverse;align-items:center;gap:10px}
+ .cta .ct>span{flex:0 0 88px;text-align:left}
+ .cta .ct .btn{flex:1}
+ .A .pic{height:210px}
+ .A .v{font-size:28px}
+ .B h2{font-size:27px}
+ .C .hero2{grid-template-columns:minmax(0,1fr);gap:18px}
+ .C h2{font-size:34px}
+ .C .arch{width:206px;height:352px;margin:0 auto}
+ .C .wash{width:420px;height:420px;right:-170px;top:-130px}
+ .D h2{font-size:27px}
+ .D .quote{gap:12px}
+ .D .ring{flex:none;width:74px;height:74px;border-radius:50%;border:3px solid #FFC931;background:#5A0F0A;color:#FFD54A;font:800 62px/1 Montserrat,sans-serif;display:flex;align-items:center;justify-content:center;padding-top:20px;box-shadow:0 2px 8px rgba(60,10,6,.4)}
+ table,thead,tbody,tr,td{display:block;width:100%}
+ thead{display:none}
+ table{background:none}
+ tr{background:#FBF9F5;border-radius:12px;margin-bottom:12px;padding:10px 4px}
+ td{border:0;padding:6px 14px}
+ td:first-child{width:100%;font-family:'Spectral',serif;font-size:19px;color:#800000}
+ td[data-l]::before{content:attr(data-l);display:block;font-size:12px;font-weight:700;color:#6B5F52}
+ .plan{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<header class="top">
+ <h1>Manodharma: four looks for your homepage</h1>
+ <p class="cap">They differ by color, type, picture and voice.</p>
+ <p>Raj, here are four ways your homepage could feel. Each one opens with joy, then shows the three parts of your work: Education, Immersion and Partnership. Pick the one that feels most like you by Saturday, and I will build it on your current site.</p>
+</header>
+
+<div class="board">
+
+<!-- A -->
+<article class="card A">
+ <div class="head"><img src="/docs/manodharma-looks/img/logo-maroon.png" alt="Manodharma"><span class="tag">A · In their words</span></div>
+ <div class="joy">
+  <div class="picw"><img class="pic" src="/docs/manodharma-looks/img/kids-fixed.jpg" alt="Smiling schoolchildren, some making peace signs"></div>
+  <h2 class="v">&ldquo;One sees clearly only with the heart.&rdquo;</h2>
+  <p class="vq">Antoine de Saint-Exupery</p>
+  <p class="line">Students learning, friends traveling to India, partners working with us. Four schools in India, 150 students, all using the Learning Upgrade app.</p>
+  <div class="cta"><div class="ct"><a class="btn s" href="#">Give to the labs</a><span>Education</span></div><div class="ct"><a class="btn p" href="#">Apply to join a trip</a><span>Immersion</span></div><div class="ct"><a class="btn s" href="#">Partner with us</a><span>Partnership</span></div></div>
+ </div>
+ <div class="rows">
+  <div class="row"><div><b>Education</b><span><i>&ldquo;My children now look forward to learning every day, and their reading skills have made me incredibly proud.&rdquo;</i> A proud parent</span></div></div>
+  <div class="row"><div><b>Immersion</b><span>Travel to India with us and feel it for yourself.</span></div></div>
+  <div class="row"><div><b>Partnership</b><span>Schools, nonprofits, colleges and employers who want to work with us.</span></div></div>
+ </div>
+ <div class="sw">
+  <div class="chips">
+   <div><i style="background:#F6E9D7"></i><em>#F6E9D7</em></div>
+   <div><i style="background:#3B2A21"></i><em>#3B2A21</em></div>
+   <div><i style="background:#2A5C5A"></i><em>#2A5C5A</em></div>
+   <div><i style="background:#E4A02F"></i><em>#E4A02F</em></div>
+   <div><i style="background:#800000"></i><em>#800000</em></div>
+  </div>
+  <p class="fonts">Spectral + Palanquin</p>
+ </div>
+</article>
+
+<!-- B -->
+<article class="card B">
+ <div class="band">
+  <canvas id="cvB" role="img" aria-label="Animated illustration: a banyan tree and a village house with bunting and a marigold garland, children, a traveler and a local friend holding hands, and a plane crossing the sky"></canvas>
+  <div class="head"><span class="logo-pill"><img src="/docs/manodharma-looks/img/logo-maroon.png" alt="Manodharma"></span><span class="tag">B · Come and see</span></div>
+ </div>
+ <div class="inner">
+  <h2>Where India and the US learn together.</h2>
+  <p class="line">Learn with us, travel with us, work with us. Four schools in India, 150 students.</p>
+  <div class="cta"><div class="ct"><a class="btn s" href="#">Help them learn</a><span>Education</span></div><div class="ct"><a class="btn p" href="#">Apply to travel with us</a><span>Immersion</span></div><div class="ct"><a class="btn s" href="#">Work with us</a><span>Partnership</span></div></div>
+  <div class="rows">
+   <div class="row"><div><b>Education</b><span>Children in four schools in India learn on their own on the app. Labs of 8 to 10 desktops are planned at each, paid for by donors.</span></div></div>
+   <div class="row"><div><b>Immersion</b><span>Travel to India with us.</span></div></div>
+   <div class="row"><div><b>Partnership</b><span>Bring your school, nonprofit or college and work with us.</span></div></div>
+  </div>
+  <div class="sw">
+   <div class="chips">
+    <div><i style="background:#FBF3DC"></i><em>#FBF3DC</em></div>
+    <div><i style="background:#24331F"></i><em>#24331F</em></div>
+    <div><i style="background:#2F6B3F"></i><em>#2F6B3F</em></div>
+    <div><i style="background:#C0552A"></i><em>#C0552A</em></div>
+    <div><i style="background:#F29A1C"></i><em>#F29A1C</em></div>
+   </div>
+   <p class="fonts">Yatra One + Work Sans</p>
+  </div>
+ </div>
+</article>
+
+<!-- C -->
+<article class="card C">
+ <div class="wash"></div>
+ <div class="head"><img src="/docs/manodharma-looks/img/logo-maroon.png" alt="Manodharma"><span class="tag">C · Watch them grow</span></div>
+ <div class="joy">
+  <h2>Helping learners <u>rise</u><br>past every barrier.</h2>
+  <div class="hero2">
+   <div>
+    <p class="line big">Schools in India. Trips to India. Partners who help both grow.</p>
+    <div class="cta"><div class="ct"><a class="btn p" href="#">Help fund the labs</a><span>Education</span></div><div class="ct"><a class="btn s" href="#">Join a trip</a><span>Immersion</span></div><div class="ct"><a class="btn s" href="#">Become a partner</a><span>Partnership</span></div></div>
+   </div>
+   <div class="arch">
+    <canvas id="cvC" role="img" aria-label="Animated illustration: a child and a helper at a computer screen, a plant growing out of the screen into a flower, a kite and a plane"></canvas>
+   </div>
+  </div>
+ </div>
+ <div class="rows">
+  <div class="row"><div><b>Education</b><span>Planned next: a lab of 8 to 10 desktops at each school, paid for by donors.</span></div></div>
+  <div class="row"><div><b>Immersion</b><span>Travel to India with us and see India up close.</span></div></div>
+  <div class="row"><div><b>Partnership</b><span>Schools, nonprofits, colleges, employers and foundations who want to work with us.</span></div></div>
+ </div>
+ <div class="pull">
+  <p class="fact">Four schools in India, 150 students learning on their own.</p>
+  <p class="pq">&ldquo;One of our students has secured the 1st prize in the zonal level reading comprehension competition, ahead of 52 other schools!&rdquo;<b>A school principal</b></p>
+ </div>
+ <div class="sw">
+  <div class="chips">
+   <div><i style="background:#FFFFFF"></i><em>#FFFFFF</em></div>
+   <div><i style="background:#173A47"></i><em>#173A47</em></div>
+   <div><i style="background:#1B6B67"></i><em>#1B6B67</em></div>
+   <div><i style="background:#D2462F"></i><em>#D2462F</em></div>
+   <div><i style="background:#DCEFEA"></i><em>#DCEFEA</em></div>
+  </div>
+  <p class="fonts">Outfit + Source Sans 3</p>
+ </div>
+</article>
+
+<!-- D -->
+<article class="card D">
+ <div class="head"><span class="logo-pill"><img src="/docs/manodharma-looks/img/logo-maroon.png" alt="Manodharma"></span><span class="tag">D · Celebrate together</span></div>
+ <div class="joy">
+  <div class="honey">
+   <div class="hx" style="left:0;top:25.9%"><img src="/docs/manodharma-looks/img/kids-fixed.jpg" alt="Smiling schoolchildren" style="object-position:42% 58%"><span class="hb o">Education</span></div>
+   <div class="hx" style="left:23.5%;top:0"><img src="/docs/manodharma-looks/img/dance.jpg" alt="Dancers in a hall"></div>
+   <div class="hx" style="left:23.5%;top:51.75%"><img src="/docs/manodharma-looks/img/lab1.jpg" alt="Students at desktop computers"></div>
+   <div class="hx" style="left:47%;top:25.9%"><img src="/docs/manodharma-looks/img/coconut.jpg" alt="Visitors sharing coconuts" style="object-position:55% 50%"><span class="hb c">Immersion</span></div>
+   <div class="hx" style="left:70.5%;top:0"><img src="/docs/manodharma-looks/img/partners.jpg" alt="A gathering of women in a village" style="object-position:50% 55%"><span class="hb o">Partnership</span></div>
+   <div class="hx" style="left:70.5%;top:51.75%"><img src="/docs/manodharma-looks/img/lab3.jpg" alt="Children learning on laptops" style="object-position:50% 40%"></div>
+  </div>
+  <h2>Learning, travel and friendship, together.</h2>
+  <p class="sub">Education, Immersion and Partnership.</p>
+  <div class="cta"><div class="ct"><a class="btn s" href="#">Fund the labs</a><span>Education</span></div><div class="ct"><a class="btn p" href="#">Apply to travel</a><span>Immersion</span></div><div class="ct"><a class="btn s" href="#">Join the partnership</a><span>Partnership</span></div></div>
+  <div class="quote">
+   <div class="ring" aria-hidden="true">&ldquo;</div>
+   <p>&ldquo;Your patience, energy, and encouragement made English easier and genuinely exciting to learn.&rdquo;<b>An adult learner</b></p>
+  </div>
+ </div>
+ <div class="rows">
+  <div class="row"><div><b>Education</b><span>Four schools in India, 150 students, and labs of 8 to 10 desktops planned.</span></div></div>
+  <div class="row"><div><b>Immersion</b><span>Travel to India with us, together.</span></div></div>
+  <div class="row"><div><b>Partnership</b><span>Join the USA-India partnership: schools, nonprofits, colleges, employers and foundations.</span></div></div>
+ </div>
+ <div class="sw">
+  <div class="chips">
+   <div><i style="background:#E0661A"></i><em>#E0661A</em></div>
+   <div><i style="background:#D8421A"></i><em>#D8421A</em></div>
+   <div><i style="background:#8E1D14"></i><em>#8E1D14</em></div>
+   <div><i style="background:#FFC931"></i><em>#FFC931</em></div>
+   <div><i style="background:#5A0F0A"></i><em>#5A0F0A</em></div>
+  </div>
+  <p class="fonts">Montserrat + Mulish</p>
+ </div>
+</article>
+
+</div>
+
+<section class="after">
+ <h2>How the four differ</h2>
+ <table>
+  <thead><tr><th>Look</th><th>What you see</th><th>Feel</th><th>Colors and fonts</th><th>Speaks first to</th><th>Watch out for</th></tr></thead>
+  <tbody>
+   <tr><td>A · In their words</td><td data-l="What you see">Warm sand page, one of your photos, and a Saint-Exupery line in large type.</td><td data-l="Feel">Personal, trusted, human.</td><td data-l="Colors and fonts">Sand, teal, marigold, maroon. Spectral + Palanquin.</td><td data-l="Speaks first to">Donors who want proof from real people.</td><td data-l="Watch out for">I have only four quotes from your own materials so far, so the words must stay short and rotate.</td></tr>
+   <tr><td>B · Come and see</td><td data-l="What you see">Cream menu-card page with a moving banyan and village scene: children, a traveller and a local friend hand in hand, a plane crossing the sky.</td><td data-l="Feel">Open, welcoming, like an invitation.</td><td data-l="Colors and fonts">Cream, forest, clay, marigold. Yatra One + Work Sans.</td><td data-l="Speaks first to">People who might travel to India.</td><td data-l="Watch out for">Leans on Immersion, so your trip details need to be ready. On your site, the moving picture becomes a short looping video.</td></tr>
+   <tr><td>C · Watch them grow</td><td data-l="What you see">White page with a big pale circle, a large headline and a moving picture of a child and a helper at a screen in a teal arch, with a growing plant, a kite and a plane.</td><td data-l="Feel">Proud, hopeful, moving forward.</td><td data-l="Colors and fonts">White, deep teal, coral, mint. Outfit + Source Sans 3.</td><td data-l="Speaks first to">Donors and foundations who like progress.</td><td data-l="Watch out for">Only figures you have confirmed can go in. On your site, the moving picture becomes a short looping video.</td></tr>
+   <tr><td>D · Celebrate together</td><td data-l="What you see">Saffron-to-red sunset like your Flyer 1, a honeycomb of your photos labeled by service, and a gold-ringed quote.</td><td data-l="Feel">Festive, rich, rooted in India.</td><td data-l="Colors and fonts">Saffron, red, gold, deep maroon. Montserrat + Mulish.</td><td data-l="Speaks first to">Partners, colleges and your board, who already like this flyer.</td><td data-l="Watch out for">The boldest look. Photos must be sharp, and the white text needs the darker red lower on the page.</td></tr>
+  </tbody>
+ </table>
+</section>
+
+<section class="after">
+ <h2>My pick</h2>
+ <div class="pick">
+  <p><b>D · Celebrate together.</b> It is the look your board already likes in Flyer 1, and it opens with color, faces and gold, so a visitor feels joy before reading a word. The honeycomb of your own photos says "together" at a glance. I would borrow A's parent quote as the proof section under it.</p>
+  <p><b>Safe runner-up: A · In their words.</b> Real voices from your own schools carry joy and trust together.</p>
+ </div>
+</section>
+
+<section class="after">
+ <h2>When you have time</h2>
+ <div class="later">
+  <ul>
+   <li><b>Your name.</b> What does the name &ldquo;Manodharma&rdquo; mean to you? A sentence or two in your own words is plenty. It could become the vision line on your homepage.</li>
+   <li><b>Pilot year.</b> The scope sheet calls them your 2024 pilot schools. Our Programs says the pilots began in 2026. Which is right?</li>
+   <li><b>Program 2 name.</b> Your scope sheet calls it a course, seminar, workshop or project, and you told me Immersion is travel only. What should the site call it? I am using &ldquo;Immersion&rdquo; for now.</li>
+   <li><b>Video.</b> Two to four short clips, if you have them, so the homepage can move.</li>
+   <li><b>Quotes.</b> Is it OK to use the three college leaders' quotes from the 2020 flyers?</li>
+  </ul>
+ </div>
+</section>
+
+<section class="after">
+ <h2>The plan for the week</h2>
+ <ul class="plan">
+  <li><b>Saturday</b>You pick one look, or a mix.</li>
+  <li><b>Monday, 6 pm</b>You send me your notes.</li>
+  <li><b>Tuesday</b>I make the changes.</li>
+  <li><b>Wednesday</b>Final page, ready for your board.</li>
+ </ul>
+</section>
+
+<footer>I will build whichever look you pick on your current Squarespace site. The photos in A and D come from your own materials.</footer>
+</div>
+<script>
+/* Looping spot illustrations for cards B and C. Every frame depends on t only. Loop = 8 s. */
+(function () {
+try {
+'use strict';
+var L = 8, TAU = Math.PI * 2;
+function clamp(x, a, b) { a = a === undefined ? 0 : a; b = b === undefined ? 1 : b; return Math.min(b, Math.max(a, x)); }
+function lerp(a, b, p) { return a + (b - a) * p; }
+function prog(t, a, b) { return clamp((t - a) / (b - a)); }
+var ease = {
+  out: function (p) { return 1 - Math.pow(1 - p, 3); },
+  inOut: function (p) { return p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2; }
+};
+function sw(t, per, ph) { return Math.sin(TAU * (t / per + (ph || 0))); }
+function frac(x) { return x - Math.floor(x); }
+function rng(seed) { var s = seed >>> 0; return function () { s = (Math.imul(s, 1664525) + 1013904223) >>> 0; return s / 4294967296; }; }
+
+/* ============================ B : Come and see ============================ */
+var INK = '#3A2418', CREAM = '#FBF3DC', FOR = '#2F6B3F', FORD = '#24331F', CLAY = '#C0552A', MAR = '#F29A1C', ORG = '#E0661A';
+var BW = 582, BH = 336;
+var Bd = {};
+(function () {
+  var r = rng(11), i;
+  var ell = [[70, 92, 96, 50], [188, 90, 96, 48], [130, 58, 122, 54], [18, 72, 54, 42], [252, 84, 42, 36]];
+  var tones = ['#1E4A2C', '#2F6B3F', '#468F5B', '#73B97C'];
+  Bd.leaves = [];
+  for (i = 0; i < 520; i++) {
+    var e = ell[Math.floor(r() * ell.length)], a = r() * TAU, d = Math.sqrt(r());
+    var x = e[0] + Math.cos(a) * e[2] * d, y = e[1] + Math.sin(a) * e[3] * d;
+    var lit = 1 - (x / 300) * 0.45 - (y / 150) * 0.55 + (r() - 0.5) * 0.55;
+    var ti = clamp(Math.floor(lit * 4.2), 0, 3);
+    Bd.leaves.push({ x: x, y: y, a: r() * TAU, s: 5 + r() * 4.5, ti: ti, c: tones[ti], ph: r() });
+  }
+  Bd.leaves.sort(function (p, q) { return p.ti - q.ti; });
+  Bd.roots = [];
+  for (i = 0; i < 20; i++) {
+    var rx = 18 + i * 12.4 + r() * 6, reach = r() < 0.42 && rx > 70 && rx < 215;
+    Bd.roots.push({ x: rx, y0: 96 + r() * 44, y1: reach ? 268 : 150 + r() * 82, w: reach ? 3.6 + r() * 3 : 1.6 + r() * 1.5, ph: r(), amp: reach ? 0.7 : 2.5 + r() * 3.5 });
+  }
+  Bd.grain = [];
+  for (i = 0; i < 420; i++) Bd.grain.push({ x: r() * BW, y: r() * BH, r: 0.5 + r() * 0.8, k: r() < 0.6 ? 0 : 1, a: 0.05 + r() * 0.08 });
+  Bd.hatch = [];
+  for (i = 0; i < 90; i++) Bd.hatch.push({ x: r() * BW, y: 272 + r() * 64, l: 3 + r() * 5 });
+  Bd.trunkHatch = [];
+  for (i = 0; i < 34; i++) Bd.trunkHatch.push({ x: 108 + r() * 60, y: 150 + r() * 110, l: 5 + r() * 9 });
+  Bd.petals = [];
+  for (i = 0; i < 11; i++) Bd.petals.push({ x: 20 + r() * 540, ph: r(), k: 1, s: 2.4 + r() * 1.6, o: r() * TAU, c: r() < 0.6 ? MAR : ORG });
+  Bd.blades = [];
+  for (i = 0; i < 46; i++) Bd.blades.push({ x: (i < 23 ? r() * 150 : 430 + r() * 152), h: 14 + r() * 20, ph: r(), c: r() < 0.5 ? FOR : FORD });
+})();
+
+function limb(ctx, x1, y1, x2, y2, w, col) {
+  ctx.lineCap = 'round';
+  ctx.strokeStyle = INK; ctx.lineWidth = w + 3; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+  ctx.strokeStyle = col; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+}
+function ik(sx, sy, tx, ty, L1, L2) {
+  var dx = tx - sx, dy = ty - sy, d = Math.min(Math.hypot(dx, dy), L1 + L2 - 0.3), a = Math.atan2(dy, dx);
+  var c = Math.acos(clamp((L1 * L1 + d * d - L2 * L2) / (2 * L1 * d), -1, 1)), e = a + (dx >= 0 ? c : -c);
+  return [sx + Math.cos(e) * L1, sy + Math.sin(e) * L1, sx + Math.cos(a) * d, sy + Math.sin(a) * d];
+}
+function person(ctx, t, o) {
+  var ph0 = o.ph || 0, hop = -2.4 * Math.max(0, Math.sin(TAU * (t / 2 + ph0)));
+  ctx.save(); ctx.translate(o.x, o.y + hop); ctx.scale(o.s, o.s);
+  var ph = o.ph || 0, bob = Math.sin(TAU * (t / 2 + ph)) * 1.3, side = o.side || 1;
+  ctx.fillStyle = 'rgba(58,36,24,.2)'; ctx.beginPath(); ctx.ellipse(0, 1, 21, 4.6, 0, 0, TAU); ctx.fill();
+  if (o.pack) {
+    ctx.fillStyle = o.pack; ctx.strokeStyle = INK; ctx.lineWidth = 1.8;
+    ctx.beginPath(); ctx.moveTo(-17, -64 + bob); ctx.quadraticCurveTo(-20, -48, -16, -34); ctx.lineTo(16, -34); ctx.quadraticCurveTo(20, -48, 17, -64 + bob); ctx.closePath(); ctx.fill(); ctx.stroke();
+  }
+  limb(ctx, -5, -34, -6, -3, 7.5, o.bottom); limb(ctx, 5, -34, 6, -3, 7.5, o.bottom);
+  ctx.fillStyle = INK; ctx.beginPath(); ctx.ellipse(-7, -1, 5.5, 2.6, 0, 0, TAU); ctx.ellipse(7, -1, 5.5, 2.6, 0, 0, TAU); ctx.fill();
+  ctx.fillStyle = o.top; ctx.strokeStyle = INK; ctx.lineWidth = 1.8;
+  ctx.beginPath(); ctx.moveTo(-12, -62 + bob); ctx.quadraticCurveTo(-15, -45, -11, -29); ctx.lineTo(11, -29); ctx.quadraticCurveTo(15, -45, 12, -62 + bob); ctx.closePath(); ctx.fill(); ctx.stroke();
+  if (o.trim) { ctx.strokeStyle = o.trim; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(-11, -31); ctx.lineTo(11, -31); ctx.stroke(); }
+  if (o.pack) { ctx.strokeStyle = MAR; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(-6, -60 + bob); ctx.lineTo(-6, -32); ctx.moveTo(6, -60 + bob); ctx.lineTo(6, -32); ctx.stroke(); }
+  var th1 = (150 + 18 * Math.sin(TAU * (t / 2 + ph))) * Math.PI / 180;
+  var th2 = th1 + 0.45 * Math.sin(TAU * (t / 2 + ph + 0.25));
+  var al = o.al || 1, sx = side * 11, sy = -58 + bob, L1 = 13 * al, L2 = 12 * al;
+  var ex = sx + side * L1 * Math.sin(th1), ey = sy + L1 * Math.cos(th1);
+  var hx = ex + side * L2 * Math.sin(th2), hy = ey + L2 * Math.cos(th2);
+  if (o.reach) { var rr = ik(sx, sy, (o.reach[0] - o.x) / o.s, (o.reach[1] - o.y - hop) / o.s, L1, L2); ex = rr[0]; ey = rr[1]; hx = rr[2]; hy = rr[3]; }
+  limb(ctx, sx, sy, ex, ey, 6, o.skin); limb(ctx, ex, ey, hx, hy, 5.5, o.skin);
+  ctx.fillStyle = o.skin; ctx.strokeStyle = INK; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.arc(hx, hy, 4, 0, TAU); ctx.fill(); ctx.stroke();
+  var th3 = (14 + 6 * Math.sin(TAU * (t / 4 + ph))) * Math.PI / 180;
+  var ox = -side * 11, ex2 = ox - side * 12 * Math.sin(th3), ey2 = sy + 12 * Math.cos(th3);
+  limb(ctx, ox, sy, ex2, ey2, 6, o.skin); limb(ctx, ex2, ey2, ex2 - side * 3, ey2 + 11, 5.5, o.skin);
+  if (o.book) {
+    var bkx = ex2 - side * 3, bky = ey2 + 4;
+    ctx.save(); ctx.translate(bkx, bky); ctx.rotate(0.06 * side);
+    ctx.fillStyle = CLAY; ctx.strokeStyle = INK; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.rect(-8, -6, 16, 12); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#FBF3DC'; ctx.fillRect(-6.5, -4.5, 12, 9); ctx.strokeStyle = MAR; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(0, -6); ctx.lineTo(0, 6); ctx.stroke();
+    ctx.restore();
+    var ta = 0.55 + 0.45 * Math.sin(TAU * (t / 2 + ph));
+    star4(ctx, -side * 18, -96 + bob, 6 * ta, '#FFD76A');
+  }
+  var hy0 = -73 + bob;
+  if (o.braids) {
+    ctx.strokeStyle = INK; ctx.lineWidth = 5.5; ctx.lineCap = 'round';
+    var bs = Math.sin(TAU * (t / 4 + ph)) * 2;
+    ctx.beginPath(); ctx.moveTo(-9, hy0 + 4); ctx.quadraticCurveTo(-13 + bs, hy0 + 14, -11 + bs, hy0 + 26); ctx.moveTo(9, hy0 + 4); ctx.quadraticCurveTo(13 + bs, hy0 + 14, 11 + bs, hy0 + 26); ctx.stroke();
+    ctx.strokeStyle = o.hair; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(-9, hy0 + 4); ctx.quadraticCurveTo(-13 + bs, hy0 + 14, -11 + bs, hy0 + 26); ctx.moveTo(9, hy0 + 4); ctx.quadraticCurveTo(13 + bs, hy0 + 14, 11 + bs, hy0 + 26); ctx.stroke();
+    ctx.fillStyle = CLAY; ctx.beginPath(); ctx.arc(-11 + bs, hy0 + 27, 2.4, 0, TAU); ctx.arc(11 + bs, hy0 + 27, 2.4, 0, TAU); ctx.fill();
+  }
+  ctx.fillStyle = o.skin; ctx.strokeStyle = INK; ctx.lineWidth = 1.8;
+  ctx.beginPath(); ctx.arc(0, hy0, 11.5, 0, TAU); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = o.hair; ctx.beginPath(); ctx.arc(0, hy0, 11.8, Math.PI * 1.04, Math.PI * 1.96); ctx.quadraticCurveTo(4, hy0 - 6, -11.5, hy0 - 2); ctx.closePath(); ctx.fill();
+  var bl = (t % 4) > 3.55 && (t % 4) < 3.72 && o.ph !== 0.5;
+  ctx.strokeStyle = INK; ctx.fillStyle = INK; ctx.lineWidth = 1.5;
+  if (bl) { ctx.beginPath(); ctx.moveTo(-6, hy0 + 1); ctx.lineTo(-2.5, hy0 + 1); ctx.moveTo(2.5, hy0 + 1); ctx.lineTo(6, hy0 + 1); ctx.stroke(); }
+  else { ctx.beginPath(); ctx.arc(-4.2, hy0 + 1, 1.6, 0, TAU); ctx.arc(4.2, hy0 + 1, 1.6, 0, TAU); ctx.fill(); }
+  ctx.lineWidth = 1.9; ctx.beginPath(); ctx.arc(0, hy0 + 2.6, 6, 0.16 * Math.PI, 0.84 * Math.PI); ctx.stroke();
+  ctx.fillStyle = 'rgba(200,70,40,.6)'; ctx.beginPath(); ctx.arc(-7.6, hy0 + 4.6, 2.4, 0, TAU); ctx.arc(7.6, hy0 + 4.6, 2.4, 0, TAU); ctx.fill();
+  if (o.hat) {
+    ctx.fillStyle = '#E7C77E'; ctx.strokeStyle = INK; ctx.lineWidth = 1.8;
+    ctx.beginPath(); ctx.moveTo(-10.5, hy0 - 6); ctx.quadraticCurveTo(0, hy0 - 22, 10.5, hy0 - 6); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(0, hy0 - 6, 19, 4.6, 0, 0, TAU); ctx.fill(); ctx.stroke();
+    ctx.strokeStyle = CLAY; ctx.lineWidth = 2.6; ctx.beginPath(); ctx.moveTo(-9.8, hy0 - 8.5); ctx.quadraticCurveTo(0, hy0 - 5.5, 9.8, hy0 - 8.5); ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function palm(ctx, t, x, y, h, lean, ph, col) {
+  ctx.save(); ctx.lineCap = 'round';
+  ctx.strokeStyle = '#7B5632'; ctx.lineWidth = 3.4; ctx.beginPath(); ctx.moveTo(x, y); ctx.quadraticCurveTo(x + lean * 0.1, y - h * 0.6, x + lean, y - h); ctx.stroke();
+  var tx = x + lean, ty = y - h, i;
+  for (i = 0; i < 8; i++) {
+    var a = (-170 + i * 22.5) * Math.PI / 180 + 0.07 * sw(t, 4, ph + i * 0.04);
+    var len = 26;
+    var ex = tx + Math.cos(a) * len, ey = ty + Math.sin(a) * len * 0.8 + 9;
+    ctx.strokeStyle = col; ctx.lineWidth = 3.2;
+    ctx.beginPath(); ctx.moveTo(tx, ty); ctx.quadraticCurveTo(tx + Math.cos(a) * len * 0.6, ty + Math.sin(a) * len * 0.9 - 6, ex, ey); ctx.stroke();
+  }
+  ctx.restore();
+}
+
+
+function puzzle(ctx, t, cx, cy, w, h, k, c1, c2, stroke, lw) {
+  var gap = 16 * (1 - ease.out(prog(t, 0.3, 1.7))) + 16 * ease.inOut(prog(t, 6.2, 7.9));
+  var pulse = 1 + 0.12 * Math.sin(Math.PI * prog(t, 1.7, 2.3)), rot = 0.2 * (gap / 16);
+  ctx.save(); ctx.translate(cx, cy); ctx.scale(pulse, pulse); ctx.lineWidth = lw; ctx.strokeStyle = stroke; ctx.lineJoin = 'round';
+  ctx.save(); ctx.translate(-gap / 2, 0); ctx.rotate(-rot); ctx.fillStyle = c1;
+  ctx.beginPath(); ctx.moveTo(-w, -h); ctx.lineTo(0, -h); ctx.lineTo(0, -k); ctx.arc(0, 0, k, -Math.PI / 2, Math.PI / 2, false); ctx.lineTo(0, h); ctx.lineTo(-w, h); ctx.closePath(); ctx.fill(); if (lw) ctx.stroke(); ctx.restore();
+  ctx.save(); ctx.translate(gap / 2, 0); ctx.rotate(rot); ctx.fillStyle = c2;
+  ctx.beginPath(); ctx.moveTo(0, -h); ctx.lineTo(w, -h); ctx.lineTo(w, h); ctx.lineTo(0, h); ctx.lineTo(0, k); ctx.arc(0, 0, k, Math.PI / 2, -Math.PI / 2, true); ctx.closePath(); ctx.fill(); if (lw) ctx.stroke(); ctx.restore();
+  var sp = Math.sin(Math.PI * prog(t, 1.7, 2.6));
+  if (sp > 0.02) { star4(ctx, 0, -h - 8, 7 * sp, '#FFD76A'); star4(ctx, w * 0.9, h + 5, 4.5 * sp, '#FFD76A'); }
+  ctx.restore();
+}
+function plane(ctx, x, y, s, fill, stroke, lw, trail) {
+  var i;
+  for (i = 1; i <= 7; i++) { ctx.fillStyle = trail; ctx.globalAlpha = 0.75 - i * 0.1; ctx.beginPath(); ctx.arc(x - 16 * s - i * 9 * s, y + 1, 1.8 * s, 0, TAU); ctx.fill(); }
+  ctx.globalAlpha = 1; ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.rotate(-0.12);
+  ctx.fillStyle = fill; ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.lineJoin = 'round';
+  ctx.beginPath(); ctx.moveTo(-18, -3); ctx.lineTo(-24, -12); ctx.lineTo(-19, -12); ctx.lineTo(-10, -4); ctx.closePath(); ctx.fill(); if (lw) ctx.stroke();
+  ctx.beginPath(); ctx.ellipse(0, 0, 20, 4.8, 0, 0, TAU); ctx.fill(); if (lw) ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(-4, 2); ctx.lineTo(-12, 13); ctx.lineTo(-6, 13); ctx.lineTo(7, 2); ctx.closePath(); ctx.fill(); if (lw) ctx.stroke();
+  ctx.restore();
+}
+function suitcase(ctx, x, y, s) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s || 1, s || 1); ctx.lineJoin = 'round';
+  ctx.strokeStyle = INK; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(-5, -17); ctx.lineTo(-5, -21); ctx.lineTo(5, -21); ctx.lineTo(5, -17); ctx.stroke();
+  ctx.fillStyle = CLAY; ctx.beginPath(); ctx.rect(-12, -17, 24, 17); ctx.fill(); ctx.stroke();
+  ctx.strokeStyle = MAR; ctx.lineWidth = 2.4; ctx.beginPath(); ctx.moveTo(-6, -17); ctx.lineTo(-6, 0); ctx.moveTo(6, -17); ctx.lineTo(6, 0); ctx.stroke();
+  ctx.fillStyle = '#F6EAD0'; ctx.beginPath(); ctx.arc(0, -9, 2.6, 0, TAU); ctx.fill();
+  ctx.restore();
+}
+
+function drawB(ctx, w, h, t) {
+  var s = Math.max(w / BW, h / BH);
+  ctx.save();
+  ctx.translate((w - BW * s) / 2, (h - BH * s) / 2); ctx.scale(s, s);
+  ctx.beginPath(); ctx.rect(0, 0, BW, BH); ctx.clip();
+  var i, g;
+  // sky, late-afternoon light that drifts
+  var shift = 0.5 + 0.5 * sw(t, 8, 0);
+  g = ctx.createLinearGradient(0, 0, 0, 270);
+  g.addColorStop(0, '#F2BE7C'); g.addColorStop(0.55, '#F8DCA6'); g.addColorStop(1, '#FCEFCD');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, BW, BH);
+  g = ctx.createRadialGradient(40 + shift * 40, 30, 4, 40 + shift * 40, 30, 330);
+  g.addColorStop(0, 'rgba(255,240,190,.85)'); g.addColorStop(1, 'rgba(255,240,190,0)');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, BW, BH);
+  for (i = 0; i < 3; i++) {
+    var ra = 0.3 + i * 0.22 + 0.05 * sw(t, 8, i * 0.2);
+    ctx.fillStyle = 'rgba(255,246,208,' + (0.10 + 0.04 * sw(t, 4, i * 0.3)) + ')';
+    ctx.beginPath(); ctx.moveTo(10, -10); ctx.lineTo(10 + Math.cos(ra) * 700, -10 + Math.sin(ra) * 700); ctx.lineTo(10 + Math.cos(ra + 0.1) * 700, -10 + Math.sin(ra + 0.1) * 700); ctx.closePath(); ctx.fill();
+  }
+  // far hills
+  ctx.fillStyle = '#D6D59A'; ctx.beginPath(); ctx.moveTo(0, 238); ctx.bezierCurveTo(90, 200, 170, 216, 260, 222); ctx.bezierCurveTo(360, 228, 470, 196, BW, 214); ctx.lineTo(BW, 280); ctx.lineTo(0, 280); ctx.closePath(); ctx.fill();
+  palm(ctx, t, 330, 236, 60, 8, 0.1, '#6F9A52'); palm(ctx, t, 566, 232, 70, -12, 0.7, '#6F9A52');
+  // mid ground
+  ctx.fillStyle = '#B4C985'; ctx.beginPath(); ctx.moveTo(0, 258); ctx.bezierCurveTo(140, 244, 300, 262, 430, 250); ctx.bezierCurveTo(500, 244, 550, 250, BW, 246); ctx.lineTo(BW, BH); ctx.lineTo(0, BH); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#93B46A'; ctx.beginPath(); ctx.moveTo(0, 284); ctx.bezierCurveTo(120, 270, 260, 292, 420, 280); ctx.bezierCurveTo(500, 274, 540, 280, BW, 276); ctx.lineTo(BW, BH); ctx.lineTo(0, BH); ctx.closePath(); ctx.fill();
+  // path to the door
+  ctx.fillStyle = '#F6E3B6'; ctx.strokeStyle = 'rgba(58,36,24,.35)'; ctx.lineWidth = 1.4;
+  ctx.beginPath(); ctx.moveTo(214, BH); ctx.bezierCurveTo(250, 304, 420, 300, 446, 272); ctx.lineTo(494, 272); ctx.bezierCurveTo(500, 296, 520, 316, 590, BH); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.strokeStyle = 'rgba(58,36,24,.35)'; ctx.lineWidth = 1;
+  for (i = 0; i < Bd.hatch.length; i++) { var hh = Bd.hatch[i]; ctx.beginPath(); ctx.moveTo(hh.x, hh.y); ctx.lineTo(hh.x + hh.l * 0.7, hh.y - hh.l); ctx.stroke(); }
+
+  // banyan: trunks
+  ctx.fillStyle = '#8F673A'; ctx.strokeStyle = INK; ctx.lineWidth = 2.2; ctx.lineJoin = 'round';
+  ctx.beginPath(); ctx.moveTo(96, 272); ctx.bezierCurveTo(112, 226, 120, 186, 106, 138); ctx.lineTo(164, 138); ctx.bezierCurveTo(152, 184, 166, 228, 184, 272); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#A47944';
+  ctx.beginPath(); ctx.moveTo(60, 272); ctx.bezierCurveTo(88, 250, 100, 214, 108, 160); ctx.lineTo(126, 170); ctx.bezierCurveTo(116, 216, 108, 252, 96, 272); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(214, 272); ctx.bezierCurveTo(186, 250, 170, 216, 160, 164); ctx.lineTo(144, 174); ctx.bezierCurveTo(152, 220, 166, 252, 178, 272); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = 'rgba(255,224,170,.30)'; ctx.beginPath(); ctx.moveTo(118, 262); ctx.bezierCurveTo(126, 220, 128, 190, 120, 150); ctx.lineTo(132, 150); ctx.bezierCurveTo(138, 190, 136, 224, 130, 262); ctx.closePath(); ctx.fill();
+  ctx.strokeStyle = 'rgba(58,36,24,.4)'; ctx.lineWidth = 1.2;
+  for (i = 0; i < Bd.trunkHatch.length; i++) { var th2 = Bd.trunkHatch[i]; ctx.beginPath(); ctx.moveTo(th2.x, th2.y); ctx.quadraticCurveTo(th2.x + 2, th2.y + th2.l / 2, th2.x - 1, th2.y + th2.l); ctx.stroke(); }
+  // aerial roots (sway)
+  ctx.lineCap = 'round';
+  for (i = 0; i < Bd.roots.length; i++) {
+    var rt = Bd.roots[i], dx = rt.amp * sw(t, 4, rt.ph), bx = rt.x + dx, midx = rt.x + dx * 0.35;
+    ctx.strokeStyle = INK; ctx.lineWidth = rt.w + 2;
+    ctx.beginPath(); ctx.moveTo(rt.x, rt.y0); ctx.quadraticCurveTo(midx + 3, (rt.y0 + rt.y1) / 2, bx, rt.y1); ctx.stroke();
+    ctx.strokeStyle = i % 3 ? '#7B5632' : '#8D6840'; ctx.lineWidth = rt.w;
+    ctx.beginPath(); ctx.moveTo(rt.x, rt.y0); ctx.quadraticCurveTo(midx + 3, (rt.y0 + rt.y1) / 2, bx, rt.y1); ctx.stroke();
+  }
+  // canopy leaves
+  for (i = 0; i < Bd.leaves.length; i++) {
+    var lf = Bd.leaves[i], sx = lf.x + 1.6 * sw(t, 4, lf.ph * 0.3 + lf.y / 400), sy = lf.y + 0.8 * sw(t, 2, lf.ph);
+    ctx.save(); ctx.translate(sx, sy); ctx.rotate(lf.a + 0.12 * sw(t, 4, lf.ph));
+    ctx.fillStyle = lf.c; ctx.beginPath(); ctx.ellipse(0, 0, lf.s, lf.s * 0.48, 0, 0, TAU); ctx.fill();
+    ctx.restore();
+  }
+  ctx.strokeStyle = 'rgba(30,60,38,.5)'; ctx.lineWidth = 1;
+  for (i = 0; i < 40; i++) { var lf2 = Bd.leaves[(i * 13) % Bd.leaves.length]; ctx.beginPath(); ctx.moveTo(lf2.x - 4, lf2.y); ctx.lineTo(lf2.x + 4, lf2.y); ctx.stroke(); }
+
+  // house with verandah
+  ctx.lineJoin = 'round';
+  ctx.fillStyle = '#FFF6E0'; ctx.strokeStyle = INK; ctx.lineWidth = 2.2;
+  ctx.fillRect(398, 176, 148, 96); ctx.strokeRect(398, 176, 148, 96);
+  ctx.fillStyle = CLAY; ctx.beginPath(); ctx.moveTo(380, 178); ctx.lineTo(412, 124); ctx.lineTo(532, 124); ctx.lineTo(564, 178); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.strokeStyle = 'rgba(58,36,24,.45)'; ctx.lineWidth = 1.2;
+  for (i = 1; i < 5; i++) { var ry = 124 + i * 10.5, dxr = i * 6.4; ctx.beginPath(); ctx.moveTo(412 - dxr, ry); ctx.lineTo(532 + dxr, ry); ctx.stroke(); }
+  ctx.fillStyle = 'rgba(255,200,120,.45)'; ctx.beginPath(); ctx.moveTo(412, 124); ctx.lineTo(446, 124); ctx.lineTo(430, 178); ctx.lineTo(382, 178); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#A5472A'; ctx.strokeStyle = INK; ctx.lineWidth = 1.8;
+  ctx.fillRect(402, 178, 9, 94); ctx.strokeRect(402, 178, 9, 94); ctx.fillRect(533, 178, 9, 94); ctx.strokeRect(533, 178, 9, 94);
+  var fl = 0.85 + 0.15 * sw(t, 4, 0.1);
+  ctx.fillStyle = '#6E2410'; ctx.beginPath(); ctx.moveTo(452, 272); ctx.lineTo(452, 214); ctx.quadraticCurveTo(452, 196, 470, 196); ctx.quadraticCurveTo(488, 196, 488, 214); ctx.lineTo(488, 272); ctx.closePath(); ctx.fill(); ctx.strokeStyle = INK; ctx.stroke();
+  g = ctx.createRadialGradient(470, 236, 2, 470, 236, 34); g.addColorStop(0, 'rgba(255,214,120,' + fl + ')'); g.addColorStop(1, 'rgba(255,214,120,0)');
+  ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(454, 272); ctx.lineTo(454, 214); ctx.quadraticCurveTo(454, 198, 470, 198); ctx.quadraticCurveTo(486, 198, 486, 214); ctx.lineTo(486, 272); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#F7BE3E'; ctx.strokeStyle = INK; ctx.lineWidth = 1.8;
+  ctx.fillRect(416, 206, 24, 28); ctx.strokeRect(416, 206, 24, 28); ctx.fillRect(504, 206, 24, 28); ctx.strokeRect(504, 206, 24, 28);
+  ctx.strokeStyle = CLAY; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(428, 206); ctx.lineTo(428, 234); ctx.moveTo(416, 220); ctx.lineTo(440, 220); ctx.moveTo(516, 206); ctx.lineTo(516, 234); ctx.moveTo(504, 220); ctx.lineTo(528, 220); ctx.stroke();
+  ctx.fillStyle = '#E8D9B8'; ctx.strokeStyle = INK; ctx.lineWidth = 1.8; ctx.fillRect(440, 272, 60, 6); ctx.strokeRect(440, 272, 60, 6);
+  // garland over the door (swings)
+  ctx.save(); ctx.translate(470, 197); ctx.rotate(0.05 * sw(t, 4, 0));
+  var n = 13, u, gxp, gyp;
+  ctx.strokeStyle = FORD; ctx.lineWidth = 1.4; ctx.beginPath();
+  for (i = 0; i <= 24; i++) { u = i / 24; gxp = -26 + 52 * u; gyp = 6 + 9 * Math.sin(Math.PI * u); if (i) ctx.lineTo(gxp, gyp); else ctx.moveTo(gxp, gyp); } ctx.stroke();
+  for (i = 0; i < n; i++) {
+    u = i / (n - 1); gxp = -26 + 52 * u; gyp = 6 + 9 * Math.sin(Math.PI * u);
+    ctx.fillStyle = i % 2 ? ORG : MAR; ctx.strokeStyle = INK; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(gxp, gyp, 4, 0, TAU); ctx.fill(); ctx.stroke();
+  }
+  [-1, 1].forEach(function (sd) {
+    ctx.save(); ctx.translate(sd * 26, 6); ctx.rotate(0.1 * sw(t, 4, 0.3 + (sd > 0 ? 0.25 : 0)));
+    ctx.strokeStyle = FORD; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, 30); ctx.stroke();
+    for (var k = 0; k < 4; k++) { ctx.fillStyle = k % 2 ? ORG : MAR; ctx.strokeStyle = INK; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(0, 6 + k * 7, 3.6, 0, TAU); ctx.fill(); ctx.stroke(); }
+    ctx.restore();
+  });
+  ctx.restore();
+
+  // bunting from the banyan to the roof
+  var ax = 196, ay = 92, cx = 292, cyy = 178, ex = 400, ey = 130;
+  ctx.strokeStyle = INK; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(ax, ay); ctx.quadraticCurveTo(cx, cyy, ex, ey); ctx.stroke();
+  var cols = [MAR, CLAY, CREAM, FOR, '#E7556B'];
+  for (i = 0; i < 12; i++) {
+    u = 0.06 + i * 0.078;
+    var bx = (1 - u) * (1 - u) * ax + 2 * u * (1 - u) * cx + u * u * ex, by = (1 - u) * (1 - u) * ay + 2 * u * (1 - u) * cyy + u * u * ey;
+    var tip = 3.2 * sw(t, 2, i * 0.13), tipy = 15 + 1.2 * sw(t, 1, i * 0.21);
+    ctx.fillStyle = cols[i % cols.length]; ctx.strokeStyle = INK; ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.moveTo(bx - 6.5, by - 0.5); ctx.lineTo(bx + 6.5, by + 0.5); ctx.lineTo(bx + tip, by + tipy); ctx.closePath(); ctx.fill(); ctx.stroke();
+  }
+
+  // partnership: two puzzle pieces come together; travel: a plane crosses
+  plane(ctx, -30 + 680 * frac(t / L + 0.18), 98 + 4 * sw(t, 4, 0), 0.95, '#FFF6E0', INK, 1.6, '#C0552A');
+  // rangoli at the threshold: draws itself in, then eases back to its core
+  var rx0 = 470, ry0 = 292;
+  function R(a, b) { return ease.out(prog(t, a, b)) * (1 - ease.inOut(prog(t, 7.0, 7.9))); }
+  ctx.save(); ctx.translate(rx0, ry0); ctx.scale(1, 0.27);
+  ctx.fillStyle = CLAY; for (i = 0; i < 4; i++) { ctx.save(); ctx.rotate(i * Math.PI / 4); ctx.beginPath(); ctx.moveTo(-13, 0); ctx.lineTo(0, -6); ctx.lineTo(13, 0); ctx.lineTo(0, 6); ctx.closePath(); ctx.fill(); ctx.restore(); }
+  ctx.fillStyle = MAR; ctx.beginPath(); ctx.arc(0, 0, 4.2, 0, TAU); ctx.fill();
+  var p1 = R(0.4, 1.6); ctx.fillStyle = FOR;
+  for (i = 0; i < 12; i++) { if (i / 12 > p1) break; var aa = i / 12 * TAU; ctx.beginPath(); ctx.arc(Math.cos(aa) * 18, Math.sin(aa) * 18, 2.3, 0, TAU); ctx.fill(); }
+  var p2 = R(1.3, 2.6);
+  for (i = 0; i < 12; i++) { if (i / 12 > p2) break; ctx.save(); ctx.rotate(i / 12 * TAU); ctx.fillStyle = i % 2 ? MAR : ORG; ctx.beginPath(); ctx.ellipse(28, 0, 7.5, 3.4, 0, 0, TAU); ctx.fill(); ctx.restore(); }
+  var p3 = R(2.4, 3.8); ctx.strokeStyle = CLAY; ctx.lineWidth = 2.6; ctx.beginPath(); ctx.arc(0, 0, 40, -Math.PI / 2, -Math.PI / 2 + TAU * p3); ctx.stroke();
+  var p4 = R(3.4, 4.4); ctx.fillStyle = FORD;
+  for (i = 0; i < 24; i++) { if (i / 24 > p4) break; var ab = i / 24 * TAU; ctx.beginPath(); ctx.arc(Math.cos(ab) * 46, Math.sin(ab) * 46, 1.9, 0, TAU); ctx.fill(); }
+  ctx.restore();
+
+  // people
+  suitcase(ctx, 296, 338, 1.7);
+  var jx = 196, jy = 206 + 2.5 * sw(t, 2, 0);
+  person(ctx, t, { x: 66, y: 340, s: 1.5, skin: '#B77548', hair: '#2B1B12', top: FOR, bottom: '#3F5F78', ph: 0, side: 1, trim: MAR, book: true });
+  person(ctx, t, { x: 150, y: 342, s: 1.65, al: 1.3, skin: '#9A5E3A', hair: '#2B1B12', top: '#E0553A', bottom: '#F2C15A', ph: 0.3, side: 1, braids: true, reach: [jx, jy] });
+  person(ctx, t, { x: 244, y: 346, s: 1.85, al: 1.3, skin: '#E8B08A', hair: '#6A3A20', top: '#F6EAD0', bottom: '#8A6A3E', ph: 0.6, side: -1, hat: true, pack: FOR, reach: [jx, jy] });
+  person(ctx, t, { x: 336, y: 340, s: 1.45, skin: '#A86A42', hair: '#2B1B12', top: MAR, bottom: '#2F6B3F', ph: 0.85, side: 1 });
+  ctx.fillStyle = '#E8B08A'; ctx.strokeStyle = INK; ctx.lineWidth = 1.8; ctx.beginPath(); ctx.arc(jx, jy, 8, 0, TAU); ctx.fill(); ctx.stroke();
+  star4(ctx, jx, jy - 28, 11 * (0.6 + 0.4 * sw(t, 2, 0.1)), '#FFD76A'); star4(ctx, jx - 24, jy - 16, 6.5 * (0.6 + 0.4 * sw(t, 2, 0.4)), '#FFD76A'); star4(ctx, jx + 24, jy - 16, 6.5 * (0.6 + 0.4 * sw(t, 2, 0.7)), '#FFD76A');
+
+  // foreground grass
+  for (i = 0; i < Bd.blades.length; i++) {
+    var bl = Bd.blades[i], bs = 3.2 * sw(t, 4, bl.ph);
+    ctx.strokeStyle = bl.c; ctx.lineWidth = 2.2; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(bl.x, BH + 2); ctx.quadraticCurveTo(bl.x + bs * 0.4, BH - bl.h * 0.5, bl.x + bs, BH - bl.h); ctx.stroke();
+  }
+  // drifting marigold petals
+  for (i = 0; i < Bd.petals.length; i++) {
+    var pt = Bd.petals[i], f = frac(t / L + pt.ph), px = pt.x + 14 * sw(t, 4, pt.ph) , py = -10 + f * (BH + 20);
+    ctx.save(); ctx.translate(px, py); ctx.rotate(pt.o + TAU * t / 4); ctx.fillStyle = pt.c; ctx.globalAlpha = 0.9;
+    ctx.beginPath(); ctx.ellipse(0, 0, pt.s * 1.6, pt.s, 0, 0, TAU); ctx.fill(); ctx.restore();
+  }
+  // birds
+  var bd = [[0.0, 52, 1], [0.12, 80, 0.8], [0.5, 40, 0.9], [0.62, 70, 0.7]];
+  for (i = 0; i < bd.length; i++) {
+    var bx2 = -30 + 650 * frac(t / L + bd[i][0]), by2 = bd[i][1] + 6 * sw(t, 4, bd[i][0]), wf = Math.sin(TAU * (t / 0.5 + bd[i][0])) * 5 * bd[i][2];
+    ctx.strokeStyle = '#5A3420'; ctx.lineWidth = 1.9; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(bx2 - 9 * bd[i][2], by2 + wf * 0.4); ctx.quadraticCurveTo(bx2 - 4 * bd[i][2], by2 - wf, bx2, by2); ctx.quadraticCurveTo(bx2 + 4 * bd[i][2], by2 - wf, bx2 + 9 * bd[i][2], by2 + wf * 0.4); ctx.stroke();
+  }
+  // paper grain + warm vignette
+  for (i = 0; i < Bd.grain.length; i++) { var gd = Bd.grain[i]; ctx.fillStyle = gd.k ? 'rgba(255,248,226,' + gd.a * 1.6 + ')' : 'rgba(58,36,24,' + gd.a + ')'; ctx.beginPath(); ctx.arc(gd.x, gd.y, gd.r, 0, TAU); ctx.fill(); }
+  g = ctx.createRadialGradient(BW / 2, BH / 2, 140, BW / 2, BH / 2, 400); g.addColorStop(0, 'rgba(120,50,10,0)'); g.addColorStop(1, 'rgba(120,50,10,.22)');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, BW, BH);
+  ctx.restore();
+}
+
+/* ============================ C : Watch them grow ============================ */
+var CW = 206, CH = 352;
+var C_BG1 = '#1F7A75', C_BG2 = '#173A47', MINT = '#DCEFEA', CORAL = '#E8624A', SUN = '#F4B73C';
+var Cd = {};
+(function () {
+  var r = rng(23), i;
+  Cd.dots = [];
+  for (i = 0; i < 46; i++) Cd.dots.push({ x: r() * CW, y: r() * 250, r: 0.8 + r() * 1.1, ph: r() });
+})();
+
+function leaf(ctx, x, y, ang, len, wd, col) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(ang);
+  ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(0, 0); ctx.quadraticCurveTo(len * 0.5, -wd, len, 0); ctx.quadraticCurveTo(len * 0.5, wd, 0, 0); ctx.fill();
+  ctx.strokeStyle = 'rgba(23,58,71,.45)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(2, 0); ctx.lineTo(len * 0.85, 0); ctx.stroke();
+  ctx.restore();
+}
+function star4(ctx, x, y, r, col) {
+  ctx.fillStyle = col; ctx.beginPath();
+  for (var i = 0; i < 8; i++) { var a = i * Math.PI / 4 - Math.PI / 2, rr = i % 2 ? r * 0.32 : r; ctx.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); }
+  ctx.closePath(); ctx.fill();
+}
+
+function drawC(ctx, w, h, t) {
+  var s = Math.max(w / CW, h / CH);
+  ctx.save();
+  ctx.translate((w - CW * s) / 2, h - CH * s); ctx.scale(s, s);
+  ctx.beginPath(); ctx.rect(0, 0, CW, CH); ctx.clip();
+  var i, g;
+  g = ctx.createLinearGradient(0, 0, 0, CH); g.addColorStop(0, C_BG1); g.addColorStop(1, C_BG2);
+  ctx.fillStyle = g; ctx.fillRect(0, 0, CW, CH);
+  // breathing arch lines
+  var br = 1 + 0.018 * sw(t, 8, 0);
+  ctx.lineWidth = 1.6;
+  [100, 80, 60].forEach(function (rr, k) {
+    var R = rr * br; ctx.strokeStyle = 'rgba(220,239,234,' + (0.22 - k * 0.05) + ')';
+    ctx.beginPath(); ctx.moveTo(103 - R, CH); ctx.lineTo(103 - R, 60 + R); ctx.arc(103, 60 + R, R, Math.PI, 0); ctx.lineTo(103 + R, CH); ctx.stroke();
+  });
+  for (i = 0; i < Cd.dots.length; i++) { var d = Cd.dots[i]; ctx.fillStyle = 'rgba(220,239,234,' + (0.16 + 0.1 * sw(t, 4, d.ph)) + ')'; ctx.beginPath(); ctx.arc(d.x, d.y, d.r, 0, TAU); ctx.fill(); }
+
+  // kite, rising and swaying
+  var kx = 48 + 6 * sw(t, 4, 0), ky = 84 - 16 * (0.5 - 0.5 * Math.cos(TAU * t / 8)) + 3 * sw(t, 2, 0.2);
+  ctx.strokeStyle = 'rgba(220,239,234,.85)'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(kx, ky + 30); ctx.quadraticCurveTo(kx - 22 + 8 * sw(t, 4, 0.3), (ky + 232) / 2, 12, 232); ctx.stroke();
+  ctx.lineWidth = 1.8; ctx.strokeStyle = MINT;
+  ctx.beginPath(); ctx.moveTo(kx, ky + 30);
+  for (i = 1; i <= 16; i++) { var tt = i / 16; ctx.lineTo(kx + 2 * tt * 8 * Math.sin(TAU * (t / 2 - tt * 0.7)) - 4 * tt, ky + 30 + tt * 52); }
+  ctx.stroke();
+  for (i = 1; i <= 4; i++) {
+    var tb = i / 4.4, bxk = kx + 16 * tb * Math.sin(TAU * (t / 2 - tb * 0.7)) - 4 * tb, byk = ky + 30 + tb * 52;
+    ctx.fillStyle = i % 2 ? SUN : CORAL; ctx.beginPath(); ctx.moveTo(bxk - 5, byk - 3); ctx.lineTo(bxk + 5, byk - 3); ctx.lineTo(bxk, byk + 4); ctx.closePath(); ctx.fill();
+  }
+  ctx.fillStyle = CORAL; ctx.beginPath(); ctx.moveTo(kx, ky - 28); ctx.lineTo(kx - 17, ky); ctx.lineTo(kx, ky + 30); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = SUN; ctx.beginPath(); ctx.moveTo(kx, ky - 28); ctx.lineTo(kx + 17, ky); ctx.lineTo(kx, ky + 30); ctx.closePath(); ctx.fill();
+  ctx.strokeStyle = MINT; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(kx, ky - 28); ctx.lineTo(kx, ky + 30); ctx.moveTo(kx - 17, ky); ctx.lineTo(kx + 17, ky); ctx.stroke();
+
+  // partnership and travel
+  plane(ctx, -24 + 260 * frac(t / L + 0.1), 38 + 5 * sw(t, 4, 0.2), 0.85, MINT, MINT, 0, 'rgba(220,239,234,.9)');
+  // sparks of "aha"
+  [[146, 196, 0, 7], [70, 176, 0.25, 6], [128, 128, 0.5, 5]].forEach(function (sp) {
+    var k = 0.55 + 0.45 * Math.sin(TAU * (t / 2 + sp[2])); star4(ctx, sp[0], sp[1], sp[3] * k, SUN);
+  });
+
+  // plant: sprout grows out of the screen and blooms, then settles back
+  var A = ease.out(prog(t, 0, 4.5)) * (1 - ease.inOut(prog(t, 6.6, 8)));
+  var gr = 0.22 + 0.78 * A, bloom = ease.out(prog(t, 3.2, 4.8)) * (1 - ease.inOut(prog(t, 6.4, 7.4)));
+  var H = 118 * gr, bx0 = 100, by0 = 214, sway = 5 * sw(t, 4, 0) * gr;
+  function stemAt(u) { var x = bx0 + sway * u * u + 3 * Math.sin(u * 3) * gr, y = by0 - H * u; return [x, y]; }
+  ctx.lineCap = 'round'; ctx.strokeStyle = '#7FD08F'; ctx.lineWidth = 4;
+  ctx.beginPath(); for (i = 0; i <= 16; i++) { var sp = stemAt(i / 16); if (i) ctx.lineTo(sp[0], sp[1]); else ctx.moveTo(sp[0], sp[1]); } ctx.stroke();
+  [[0.3, -1, 0.7], [0.52, 1, 0.55], [0.74, -1, 0.42]].forEach(function (lv, k) {
+    var gs = clamp((gr - (k === 0 ? 0.2 : k === 1 ? 0.45 : 0.7)) / 0.3, 0, 1); if (k === 0) gs = Math.max(gs, 0.35 + 0.65 * clamp((gr - 0.2) / 0.3, 0, 1));
+    var p = stemAt(lv[0]), ls = ease.out(gs);
+    leaf(ctx, p[0], p[1], (lv[1] < 0 ? Math.PI + 0.45 : -0.45) + 0.12 * sw(t, 4, k * 0.2), 34 * ls * (lv[2] + 0.3), 9 * ls, k % 2 ? '#5CC07A' : '#3FA566');
+  });
+  var tip = stemAt(1), fa = prog(t, 0, 0.4) * (1 - prog(t, 7.6, 8)); ctx.globalAlpha = fa;
+  if (bloom < 0.02) { ctx.fillStyle = CORAL; ctx.beginPath(); ctx.ellipse(tip[0], tip[1] - 3, 3.4, 5.4, 0, 0, TAU); ctx.fill(); }
+  else {
+    for (i = 0; i < 7; i++) { ctx.save(); ctx.translate(tip[0], tip[1]); ctx.rotate(i / 7 * TAU + 0.15 * sw(t, 8, 0)); ctx.fillStyle = i % 2 ? CORAL : '#F0866F'; ctx.beginPath(); ctx.ellipse(0, -11 * bloom - 2, 5.6 * bloom, 11 * bloom, 0, 0, TAU); ctx.fill(); ctx.restore(); }
+    ctx.fillStyle = SUN; ctx.beginPath(); ctx.arc(tip[0], tip[1], 5 * bloom + 1, 0, TAU); ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+
+  // desk and monitor
+  ctx.fillStyle = '#0F2F38'; ctx.fillRect(0, 292, CW, CH - 292);
+  ctx.strokeStyle = SUN; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(0, 292); ctx.lineTo(CW, 292); ctx.stroke();
+  var mx = 15;
+  ctx.strokeStyle = MINT; ctx.lineWidth = 2.4; ctx.fillStyle = '#143F4B';
+  ctx.beginPath(); ctx.rect(34 + mx, 214, 102, 64); ctx.fill(); ctx.stroke();
+  var glow = 0.78 + 0.22 * sw(t, 4, 0);
+  g = ctx.createLinearGradient(0, 220, 0, 272); g.addColorStop(0, 'rgba(255,255,255,' + glow + ')'); g.addColorStop(1, 'rgba(180,230,220,' + glow + ')');
+  ctx.fillStyle = g; ctx.fillRect(41 + mx, 221, 88, 50);
+  [[48, 0, '#1B6B67'], [66, 0.2, CORAL], [84, 0.4, '#1B6B67'], [102, 0.6, SUN]].forEach(function (b) { var bh = 12 + 22 * (0.5 + 0.5 * Math.sin(TAU * (t / 4 + b[1]))); ctx.fillStyle = b[2]; ctx.fillRect(b[0] + mx, 266 - bh, 12, bh); });
+  ctx.strokeStyle = MINT; ctx.lineWidth = 2.4; ctx.beginPath(); ctx.moveTo(79 + mx, 278); ctx.lineTo(79 + mx, 290); ctx.moveTo(91 + mx, 278); ctx.lineTo(91 + mx, 290); ctx.stroke();
+  ctx.fillStyle = MINT; ctx.fillRect(48 + mx, 286, 74, 5);
+  ctx.globalAlpha = 0.16 * glow; g = ctx.createRadialGradient(100, 214, 4, 100, 214, 90); g.addColorStop(0, '#FFFFFF'); g.addColorStop(1, 'rgba(255,255,255,0)'); ctx.fillStyle = g; ctx.fillRect(0, 120, CW, 170); ctx.globalAlpha = 1;
+
+  var OL = '#10252D';
+  function face(hx, hy, r, skin, hair, blink) {
+    ctx.fillStyle = skin; ctx.strokeStyle = OL; ctx.lineWidth = 1.8; ctx.beginPath(); ctx.arc(hx, hy, r, 0, TAU); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = hair; ctx.beginPath(); ctx.arc(hx, hy, r + 0.4, Math.PI * 1.04, Math.PI * 1.96); ctx.quadraticCurveTo(hx + r * 0.35, hy - r * 0.55, hx - r, hy - r * 0.15); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = OL; ctx.fillStyle = OL; ctx.lineWidth = 1.6;
+    if (blink) { ctx.beginPath(); ctx.moveTo(hx - r * 0.55, hy + 1); ctx.lineTo(hx - r * 0.2, hy + 1); ctx.moveTo(hx + r * 0.2, hy + 1); ctx.lineTo(hx + r * 0.55, hy + 1); ctx.stroke(); }
+    else { ctx.beginPath(); ctx.arc(hx - r * 0.38, hy + 1, r * 0.14, 0, TAU); ctx.arc(hx + r * 0.38, hy + 1, r * 0.14, 0, TAU); ctx.fill(); }
+    ctx.beginPath(); ctx.arc(hx, hy + r * 0.28, r * 0.42, 0.18 * Math.PI, 0.82 * Math.PI); ctx.stroke();
+    ctx.fillStyle = 'rgba(232,98,74,.4)'; ctx.beginPath(); ctx.arc(hx - r * 0.66, hy + r * 0.38, r * 0.2, 0, TAU); ctx.arc(hx + r * 0.66, hy + r * 0.38, r * 0.2, 0, TAU); ctx.fill();
+  }
+  var bl = (t % 4) > 3.5 && (t % 4) < 3.68, hb = 1.6 * sw(t, 4, 0), tap = 1.6 * sw(t, 1, 0);
+  // helper (left) points at the screen and holds the kite string
+  var hlx = 24, hly = 236 + 1.2 * sw(t, 4, 0.3);
+  ctx.fillStyle = SUN; ctx.strokeStyle = OL; ctx.lineWidth = 1.8; ctx.beginPath(); ctx.moveTo(-6, 300); ctx.quadraticCurveTo(-4, 264, 12, 258); ctx.lineTo(40, 258); ctx.quadraticCurveTo(52, 266, 52, 300); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.lineCap = 'round'; ctx.strokeStyle = OL; ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(42, 268); ctx.quadraticCurveTo(54, 262, 66, 250 + 2 * sw(t, 2, 0)); ctx.stroke();
+  ctx.strokeStyle = '#9A5E3A'; ctx.lineWidth = 5.4; ctx.beginPath(); ctx.moveTo(42, 268); ctx.quadraticCurveTo(54, 262, 66, 250 + 2 * sw(t, 2, 0)); ctx.stroke();
+  ctx.fillStyle = '#9A5E3A'; ctx.strokeStyle = OL; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(67, 250 + 2 * sw(t, 2, 0), 4, 0, TAU); ctx.fill(); ctx.stroke();
+  ctx.strokeStyle = OL; ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(8, 266); ctx.quadraticCurveTo(2, 252, 10, 236); ctx.stroke();
+  ctx.strokeStyle = '#9A5E3A'; ctx.lineWidth = 5.4; ctx.beginPath(); ctx.moveTo(8, 266); ctx.quadraticCurveTo(2, 252, 10, 236); ctx.stroke();
+  face(hlx, hly, 19, '#9A5E3A', '#2B1B12', bl);
+  // child (right) at the keyboard
+  var hx = 176, hy = 236 + hb;
+  ctx.fillStyle = CORAL; ctx.strokeStyle = OL; ctx.lineWidth = 1.8; ctx.beginPath(); ctx.moveTo(154, 300); ctx.quadraticCurveTo(150, 268, 162, 258 + hb * 0.4); ctx.lineTo(192, 258 + hb * 0.4); ctx.quadraticCurveTo(206, 268, 204, 300); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.strokeStyle = OL; ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(162, 268 + hb * 0.4); ctx.quadraticCurveTo(148, 286, 132, 286 + tap); ctx.stroke();
+  ctx.strokeStyle = '#B77548'; ctx.lineWidth = 5.4; ctx.beginPath(); ctx.moveTo(162, 268 + hb * 0.4); ctx.quadraticCurveTo(148, 286, 132, 286 + tap); ctx.stroke();
+  ctx.fillStyle = '#B77548'; ctx.strokeStyle = OL; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(131, 286 + tap, 4, 0, TAU); ctx.fill(); ctx.stroke();
+  face(hx, hy, 20, '#B77548', '#2B1B12', bl);
+  // the desk edge over both bodies
+  ctx.fillStyle = '#0F2F38'; ctx.fillRect(0, 292, CW, CH - 292);
+  ctx.strokeStyle = SUN; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(0, 292); ctx.lineTo(CW, 292); ctx.stroke();
+  ctx.restore();
+}
+
+/* ============================ engine ============================ */
+var cvB = document.getElementById('cvB'), cvC = document.getElementById('cvC');
+var specs = [];
+if (cvB) specs.push({ c: cvB, draw: drawB, vis: true, w: 0, h: 0, dpr: 1 });
+if (cvC) specs.push({ c: cvC, draw: drawC, vis: true, w: 0, h: 0, dpr: 1 });
+var qs = new URLSearchParams(location.search), frozen = qs.has('t') ? (parseFloat(qs.get('t')) % L + L) % L : null;
+var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var STILL = { b: 4, c: 4 };
+function fit(sp) {
+  var r = sp.c.getBoundingClientRect(); sp.dpr = Math.min(window.devicePixelRatio || 1, 2);
+  sp.w = Math.max(1, Math.round(r.width)); sp.h = Math.max(1, Math.round(r.height));
+  sp.c.width = Math.round(sp.w * sp.dpr); sp.c.height = Math.round(sp.h * sp.dpr);
+}
+function paint(sp, t) { var ctx = sp.c.getContext('2d'); ctx.setTransform(sp.dpr, 0, 0, sp.dpr, 0, 0); ctx.clearRect(0, 0, sp.w, sp.h); sp.draw(ctx, sp.w, sp.h, t); }
+function paintAll(t) { specs.forEach(function (sp) { paint(sp, t === null || t === undefined ? (sp.draw === drawB ? STILL.b : STILL.c) : t); }); }
+var raf = 0, t0 = 0;
+function loop(now) {
+  if (!t0) t0 = now;
+  var t = ((now - t0) / 1000) % L;
+  specs.forEach(function (sp) { if (sp.vis) paint(sp, t); });
+  raf = requestAnimationFrame(loop);
+}
+function anyVisible() { return specs.some(function (sp) { return sp.vis; }); }
+function startStop() {
+  if (frozen !== null || reduce) return;
+  if (anyVisible() && !raf) { t0 = 0; raf = requestAnimationFrame(loop); }
+  else if (!anyVisible() && raf) { cancelAnimationFrame(raf); raf = 0; }
+}
+var onResizeCanvas = new ResizeObserver(function () {
+  specs.forEach(fit);
+  if (frozen !== null) paintAll(frozen); else if (reduce) paintAll(null);
+});
+specs.forEach(function (sp) { fit(sp); onResizeCanvas.observe(sp.c); });
+if ('IntersectionObserver' in window) {
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { specs.forEach(function (sp) { if (sp.c === e.target) sp.vis = e.isIntersecting; }); });
+    startStop();
+  }, { threshold: 0 });
+  specs.forEach(function (sp) { io.observe(sp.c); });
+}
+if (frozen !== null) paintAll(frozen); else if (reduce) paintAll(null); else startStop();
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (frozen !== null) paintAll(frozen); else if (reduce) paintAll(null); });
+window.__drawAt = function (t) { paintAll(t); };
+} catch (err) { if (window.console) console.warn('motion graphics unavailable', err); }
+})();
+</script>
+</body>
+</html>
