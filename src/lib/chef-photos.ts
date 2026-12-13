@@ -44,6 +44,8 @@ export const CHEF_PHOTOS: Record<string, ChefPhoto> = {
   "cheese-quesadilla": { by: "Gaby Aziz", user: "gabyaziz", id: "4kN83l4Gc6Q" },
   // 2026-12-12, Chris picked burrito A on Chef picks round 8
   "breakfast-burritos": { by: "Mikey Frost", user: "frostyfilmsandphoto", id: "bmXDqfPf4Vo" },
+  // 2026-12-12, Chris picked mac D on Chef picks round 9
+  "mac-n-cheese": { by: "Md Shohan Ridoy", user: "cherrylake", id: "OYqXprumKqM" },
 }
 
 export const photoSrc = (slug: string) => (CHEF_PHOTOS[slug] ? `/chef/${slug}.webp` : null)
