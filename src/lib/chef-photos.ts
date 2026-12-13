@@ -42,6 +42,8 @@ export const CHEF_PHOTOS: Record<string, ChefPhoto> = {
   "egg-toast-sandwich": { by: "Jonathan Pielmayer", user: "jonathanpielmayer", id: "FQWtCUiE4GM" },
   "pasta-egg-pan": { by: "Gianluca Gerardi", user: "foodography", id: "FCqxyKU-lr4" },
   "cheese-quesadilla": { by: "Gaby Aziz", user: "gabyaziz", id: "4kN83l4Gc6Q" },
+  // 2026-12-12, Chris picked burrito A on Chef picks round 8
+  "breakfast-burritos": { by: "Mikey Frost", user: "frostyfilmsandphoto", id: "bmXDqfPf4Vo" },
 }
 
 export const photoSrc = (slug: string) => (CHEF_PHOTOS[slug] ? `/chef/${slug}.webp` : null)
