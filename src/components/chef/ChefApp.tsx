@@ -4,7 +4,7 @@ import { useActionState, useCallback, useEffect, useMemo, useState } from 'react
 import { useRouter } from 'next/navigation'
 import { saveWeighIn } from '@/app/audit/admin/chef/actions'
 import { fmtQty, relTime, scaleAmount, sectionLabel, type ChefBlob, type ChefMeal, type ChefRecipe, type ChefWeigh } from '@/lib/chef-lib'
-import { photoSrc } from '@/lib/chef-photos' // credit lines removed on Chris's pick (2026-12-11): private page, Unsplash license needs no credit
+import { photoSrc, MEAL_PHOTO } from '@/lib/chef-photos' // credit lines removed on Chris's pick (2026-12-11): private page, Unsplash license needs no credit
 import { Md } from './ChefMd'
 
 // Sketch D (round 2, 2026-12-10): one photo grid for meals + recipes, no store tab. Chris shops from the ALDI app.
@@ -38,9 +38,10 @@ function dishes(blob: ChefBlob): Dish[] {
   for (const m of blob.meals) {
     const r = blob.recipes.find((x) => x.slug === m.recipe) ?? null
     // A snack tile whose recipe has a Snack version AND a main meal: it lives inside that meal now (size switch).
-    if (isSnackMeal(m) && snackVersion(r) && blob.meals.some((o) => o !== m && o.recipe === m.recipe && !isSnackMeal(o))) continue
+    // Only when it IS that Snack version (same carbs); a different snack on the same recipe (BBQ / buffalo tofu bites) keeps its own tile.
+    if (isSnackMeal(m) && snackVersion(r) && m.carbs === snackVersion(r)?.carbs && blob.meals.some((o) => o !== m && o.recipe === m.recipe && !isSnackMeal(o))) continue
     const sv = snackVersion(r)
-    out.push({ id: m.id, name: shortName(m.name), section: sectionLabel(m.section), carbs: carbText(m), meal: m, recipe: r, slug: r?.slug ?? (m.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || null), snackCarbs: sv ? sv.carbs : null, isSnack: isSnackMeal(m) || /snack/i.test(m.section) })
+    out.push({ id: m.id, name: shortName(m.name), section: sectionLabel(m.section), carbs: carbText(m), meal: m, recipe: r, slug: MEAL_PHOTO[m.id] ?? r?.slug ?? (m.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || null), snackCarbs: sv ? sv.carbs : null, isSnack: isSnackMeal(m) || /snack/i.test(m.section) })
   }
   const used = new Set(blob.meals.map((m) => m.recipe))
   for (const r of blob.recipes) {

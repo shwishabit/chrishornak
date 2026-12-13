@@ -48,7 +48,16 @@ export const CHEF_PHOTOS: Record<string, ChefPhoto> = {
   "mac-n-cheese": { by: "Md Shohan Ridoy", user: "cherrylake", id: "OYqXprumKqM" },
   // 2026-12-12, Chris picked salmon C on Chef picks round 10
   "gochujang-salmon-bowl": { by: "Mahbub Majid", user: "mahbubmjd", id: "gM1f9RI-eIo" },
+  // 2026-12-13, Chris picked tofu B, BBQ tofu B, pork B, pizza A, buffalo C on Chef picks round 11
+  "crispy-tofu-bowl": { by: "Farhad Ibrahimzade", user: "ferhadd", id: "ZipYER3NLhY" },
+  "bbq-tofu-bites": { by: "Haberdoedas", user: "haberdoedas", id: "JhvhLg1Y4XU" },
+  "pork-loin-3-ways": { by: "Andrew Relf", user: "andrew_relf", id: "qEzLiabQe8M" },
+  "pizza-night": { by: "David Foodphototasty", user: "phototastyfood", id: "xIqVfW8XUt4" },
+  "buffalo-tofu-bites": { by: "CR", user: "cr029", id: "rusuZLFWaBc" },
 }
+
+/* A meal that shares its recipe with other meals can have its own photo: meal id → photo key above. */
+export const MEAL_PHOTO: Record<string, string> = { m52: "bbq-tofu-bites", m55: "buffalo-tofu-bites" }
 
 export const photoSrc = (slug: string) => (CHEF_PHOTOS[slug] ? `/chef/${slug}.webp` : null)
 export const photoCredit = (slug: string) => {
