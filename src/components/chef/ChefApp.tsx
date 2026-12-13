@@ -19,7 +19,10 @@ interface Props {
 }
 
 /** One tile on the grid: a meal (with its recipe), or a recipe no meal points at (snacks). */
-interface Dish { id: string; name: string; section: string; carbs: string | null; meal: ChefMeal | null; recipe: ChefRecipe | null; slug: string | null }
+interface Dish { id: string; name: string; section: string; carbs: string | null; meal: ChefMeal | null; recipe: ChefRecipe | null; slug: string | null; snackCarbs: number | null; isSnack: boolean }
+type Size = 'meal' | 'snack'
+
+const snackVersion = (r: ChefRecipe | null) => r?.versions?.find((v) => /^snack\b/i.test(v.name)) ?? null
 
 const shortName = (s: string) => s.replace(/\s*\([^)]*\)/g, '').replace(/\s+[—–]\s+.*$/, '').trim()
 const carbText = (m: ChefMeal) => (m.carbs != null ? `~${m.carbs}${m.carbsMax ? '–' + m.carbsMax : ''}` : null)
@@ -30,16 +33,27 @@ function perServing(r: ChefRecipe): string {
 }
 
 function dishes(blob: ChefBlob): Dish[] {
-  const out: Dish[] = blob.meals.map((m) => {
+  const isSnackMeal = (m: ChefMeal) => (m.tags ?? []).includes('snack')
+  const out: Dish[] = []
+  for (const m of blob.meals) {
     const r = blob.recipes.find((x) => x.slug === m.recipe) ?? null
-    return { id: m.id, name: shortName(m.name), section: sectionLabel(m.section), carbs: carbText(m), meal: m, recipe: r, slug: r?.slug ?? (m.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || null) }
-  })
+    // A snack tile whose recipe has a Snack version AND a main meal: it lives inside that meal now (size switch).
+    if (isSnackMeal(m) && snackVersion(r) && blob.meals.some((o) => o !== m && o.recipe === m.recipe && !isSnackMeal(o))) continue
+    const sv = snackVersion(r)
+    out.push({ id: m.id, name: shortName(m.name), section: sectionLabel(m.section), carbs: carbText(m), meal: m, recipe: r, slug: r?.slug ?? (m.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || null), snackCarbs: sv ? sv.carbs : null, isSnack: isSnackMeal(m) || /snack/i.test(m.section) })
+  }
   const used = new Set(blob.meals.map((m) => m.recipe))
   for (const r of blob.recipes) {
     if (used.has(r.slug)) continue
-    out.push({ id: `r:${r.slug}`, name: shortName(r.title), section: 'Snacks', carbs: perServing(r) || null, meal: null, recipe: r, slug: r.slug })
+    out.push({ id: `r:${r.slug}`, name: shortName(r.title), section: 'Snacks', carbs: perServing(r) || null, meal: null, recipe: r, slug: r.slug, snackCarbs: null, isSnack: true })
   }
   return out
+}
+
+/** The grid pill for the chosen size. null = this dish has no snack size. */
+function pillFor(d: Dish, size: Size): string | null {
+  if (size === 'meal' || d.isSnack) return d.carbs
+  return d.snackCarbs != null ? `~${d.snackCarbs}` : null
 }
 
 // ── Icons ─────────────────────────────────────────────────────────────────
@@ -62,7 +76,7 @@ const GROUP_OF: Record<string, string> = Object.fromEntries(
 )
 function matches(d: Dish, on: string[]): boolean {
   if (!on.length) return true
-  const tags = d.meal?.tags ?? []
+  const tags = [...(d.meal?.tags ?? []), ...(d.snackCarbs != null ? ['snack'] : [])] // a meal with a Snack size counts as a snack too
   const groups = new Map<string, string[]>()
   for (const t of on) groups.set(GROUP_OF[t] ?? t, [...(groups.get(GROUP_OF[t] ?? t) ?? []), t])
   for (const want of groups.values()) if (!want.some((t) => tags.includes(t))) return false
@@ -79,6 +93,8 @@ function haystack(d: Dish): string {
     ...(r?.ingredients.map((i) => i.name) ?? []),
     ...(m?.parts.map((p) => p.name) ?? []),
     ...(m?.tags?.map((t) => TAG_LABEL[t] ?? t) ?? []),
+    ...(r?.versions?.map((v) => v.name) ?? []),
+    ...(r?.addons?.flatMap((a) => [a.name, ...a.ingredients.map((i) => i.name)]) ?? []),
   ].filter(Boolean).join(' '))
 }
 function words(q: string): string[] {
@@ -93,6 +109,7 @@ export function ChefApp({ chef, status, pending, initialTab }: Props) {
   const [open, setOpen] = useState<string | null>(null) // never in the URL: the page's analytics tag reads URLs
   const [filters, setFilters] = useState<string[]>([]) // lives here so it survives opening a dish and coming back
   const [query, setQuery] = useState('') // same, and never in the URL (analytics reads URLs)
+  const [size, setSize] = useState<Size>('meal') // grid Snack | Meal switch; also picks the size a dish opens on
   const [now, setNow] = useState<number | null>(null)
   useEffect(() => { setNow(Date.now()); const i = setInterval(() => setNow(Date.now()), 60000); return () => clearInterval(i) }, [])
 
@@ -141,10 +158,10 @@ export function ChefApp({ chef, status, pending, initialTab }: Props) {
             ))}
           </nav>
           {dish ? (
-            <DishView d={dish} back={closeDish} quick={filters.includes('10min') || filters.includes('20min')} />
+            <DishView key={dish.id} d={dish} back={closeDish} quick={filters.includes('10min') || filters.includes('20min')} size={size} />
           ) : (
             <div className="chef-wrap">
-              {tab === 'meals' && <MealsGrid all={all} open={openDish} filters={filters} setFilters={setFilters} query={query} setQuery={setQuery} />}
+              {tab === 'meals' && <MealsGrid all={all} open={openDish} filters={filters} setFilters={setFilters} query={query} setQuery={setQuery} size={size} setSize={setSize} />}
               {tab === 'goals' && <GoalsTab blob={blob} pending={pending} />}
             </div>
           )}
@@ -166,7 +183,7 @@ export function ChefApp({ chef, status, pending, initialTab }: Props) {
 }
 
 // ── Meals: the photo grid ─────────────────────────────────────────────────
-function MealsGrid({ all, open, filters, setFilters, query, setQuery }: { all: Dish[]; open: (id: string) => void; filters: string[]; setFilters: React.Dispatch<React.SetStateAction<string[]>>; query: string; setQuery: (q: string) => void }) {
+function MealsGrid({ all, open, filters, setFilters, query, setQuery, size, setSize }: { all: Dish[]; open: (id: string) => void; filters: string[]; setFilters: React.Dispatch<React.SetStateAction<string[]>>; query: string; setQuery: (q: string) => void; size: Size; setSize: (s: Size) => void }) {
   const hays = useMemo(() => new Map(all.map((d) => [d.id, haystack(d)])), [all])
   const ws = words(query)
   const shown = all.filter((d) => matches(d, filters) && hits(hays.get(d.id) ?? '', ws))
@@ -188,6 +205,14 @@ function MealsGrid({ all, open, filters, setFilters, query, setQuery }: { all: D
           onKeyDown={(e) => { if (e.key === 'Enter') (e.target as HTMLInputElement).blur() }}
         />
         {query && <button type="button" className="chef-sclear" aria-label="Clear search" onClick={() => setQuery('')}>×</button>}
+      </div>
+      <div className="chef-sizepick">
+        <span className="chef-sub" id="chef-size-label">What are you making?</span>
+        <div className="chef-seg" role="radiogroup" aria-labelledby="chef-size-label">
+          {(['snack', 'meal'] as Size[]).map((s) => (
+            <button key={s} type="button" role="radio" aria-checked={size === s} onClick={() => setSize(s)}>{s === 'snack' ? 'Snack' : 'Meal'}</button>
+          ))}
+        </div>
       </div>
       <div className="chef-filters" role="group" aria-label="Filter meals">
         {FILTERS.map((f) => (
@@ -213,17 +238,22 @@ function MealsGrid({ all, open, filters, setFilters, query, setQuery }: { all: D
         <section key={g.section} className="chef-pgroup" aria-label={g.section}>
           {g.section && <h2 className="chef-sec">{g.section}</h2>}
           <div className="chef-pcards">
-            {g.items.map((d) => (
-              <button key={d.id} className="chef-pcard" onClick={() => open(d.id)}>
-                <span className="chef-ph">
-                  {d.slug && photoSrc(d.slug)
-                    ? <img src={photoSrc(d.slug) as string} alt="" loading="lazy" width={360} height={360} />
-                    : <span className="chef-ph-none" aria-hidden="true">{d.name.slice(0, 1)}</span>}
-                  {d.carbs && <span className="chef-pill">{d.carbs} g</span>}
-                </span>
-                <span className="chef-pname">{d.name}</span>
-              </button>
-            ))}
+            {g.items.map((d) => {
+              const pill = pillFor(d, size)
+              const mealOnly = size === 'snack' && pill == null
+              return (
+                <button key={d.id} className={mealOnly ? 'chef-pcard chef-dim' : 'chef-pcard'} onClick={() => open(d.id)}>
+                  <span className="chef-ph">
+                    {d.slug && photoSrc(d.slug)
+                      ? <img src={photoSrc(d.slug) as string} alt="" loading="lazy" width={360} height={360} />
+                      : <span className="chef-ph-none" aria-hidden="true">{d.name.slice(0, 1)}</span>}
+                    {pill && <span className="chef-pill">{pill} g</span>}
+                    {mealOnly && <span className="chef-pill chef-pill-mute">Meal only</span>}
+                  </span>
+                  <span className="chef-pname">{d.name}</span>
+                </button>
+              )
+            })}
           </div>
         </section>
       ))}
@@ -234,27 +264,54 @@ function MealsGrid({ all, open, filters, setFilters, query, setQuery }: { all: D
 // ── One dish: photo, carbs, then ingredients or steps ─────────────────────
 const G_ONLY = /^~?\s*(\d+(?:\.\d+)?)(?:\s*[–-]\s*(\d+(?:\.\d+)?))?\s*g$/
 
-function DishView({ d, back, quick }: { d: Dish; back: () => void; quick: boolean }) {
+function DishView({ d, back, quick, size }: { d: Dish; back: () => void; quick: boolean; size: Size }) {
   const r = d.recipe, m = d.meal
   const [part, setPart] = useState<'ing' | 'steps'>('ing')
   const [mult, setMult] = useState(1)
+  // Size switch (2026-12-12): "## Versions" in the recipe. Opens on Snack when the grid is on Snack, else on "Meal".
+  const versions = r?.versions ?? null
+  const startVer = () => {
+    if (!versions) return 0
+    const want = size === 'snack' && !d.isSnack ? versions.findIndex((v) => /^snack\b/i.test(v.name)) : versions.findIndex((v) => /^meal$/i.test(v.name))
+    return want > -1 ? want : versions.findIndex((v) => !/^snack\b/i.test(v.name)) > -1 ? versions.findIndex((v) => !/^snack\b/i.test(v.name)) : 0
+  }
+  const [verIdx, setVerIdx] = useState(startVer)
+  const [adds, setAdds] = useState<string[]>([])
+  const ver = versions?.[verIdx] ?? null
+  const addOn = (r?.addons ?? []).filter((a) => adds.includes(a.name))
+  const sum = (k: 'carbs' | 'protein' | 'kcal' | 'sodium', base: number | null) => (base == null ? null : Math.round(addOn.reduce((s, a) => s + (a[k] ?? 0), base)))
+  const vCarbs = ver ? sum('carbs', ver.carbs) : null
+  const vProtein = ver ? sum('protein', ver.protein) : null
+  const vKcal = ver ? sum('kcal', ver.kcal) : null
+  const vSodium = ver ? sum('sodium', ver.sodium) : null
+  const snackVer = ver ? /^snack\b/i.test(ver.name) : false
+  const target = vCarbs == null ? null
+    : snackVer ? (vCarbs > 20 ? { ok: false, text: 'Over your ~15 g snack line.' } : { ok: true, text: 'Fits your ~15 g snack line.' })
+    : vCarbs < 45 ? { ok: false, text: `Under your ~45–50 g meal target.${r?.addons?.some((a) => /blueberr|fruit/i.test(a.name)) ? ' Try + Blueberries.' : ''}` }
+    : vCarbs > 55 ? { ok: false, text: 'Over your ~45–50 g meal target.' } : { ok: true, text: 'On your ~45–50 g meal target.' }
   // A 10 or 20 min filter means no time for the rice maker: start on cauli rice (5 min in the microwave).
   const [riceKey, setRiceKey] = useState<'rice' | 'half' | 'cauli'>(quick ? 'cauli' : 'rice')
-  const rv = m?.rice?.versions.find((v) => v.key === riceKey) ?? null
-  const carbsShown = rv ? `~${rv.carbs}` : d.carbs
-  const kcalShown = rv?.kcal != null ? String(rv.kcal) : m?.kcal
+  const rv = ver ? null : m?.rice?.versions.find((v) => v.key === riceKey) ?? null
+  const carbsShown = vCarbs != null ? `~${vCarbs}` : rv ? `~${rv.carbs}` : d.carbs
+  const kcalShown = vKcal != null ? String(vKcal) : rv?.kcal != null ? String(rv.kcal) : m?.kcal
   const mins = (t: string) => `${t.replace('min', '')} min`
   const left = m?.rice?.leftover
-  const timeShown = rv
-    ? rv.time === '30min'
-      ? `30+ min (rice maker)${left ? ` · ${mins(left)} with leftover rice` : ''}`
-      : `About ${mins(rv.time)}`
-    : null
-  const parts = m ? m.parts.map((p, i) => (rv && i === m.rice?.partIndex ? { name: rv.partText, g: rv.partG } : p)) : []
+  const timeShown = ver
+    ? ver.time != null ? `About ${ver.time} min` : null
+    : rv
+      ? rv.time === '30min'
+        ? `30+ min (rice maker)${left ? ` · ${mins(left)} with leftover rice` : ''}`
+        : `About ${mins(rv.time)}`
+      : null
+  // With a size picked, the meal's carb parts line no longer matches: hide it.
+  const parts = ver ? [] : m ? m.parts.map((p, i) => (rv && i === m.rice?.partIndex ? { name: rv.partText, g: rv.partG } : p)) : []
   const serves = (r?.servings ?? 1) * mult
   const src = d.slug ? photoSrc(d.slug) : null
   const tagline = r ? (/\s[—–]\s(.*)$/.exec(r.title)?.[1] ?? '') : ''
-  const chips = [r && r.servings > 1 && `Makes ${r.servings}`, kcalShown && `~${kcalShown} kcal`, m?.protein && `~${m.protein} g protein`, timeShown].filter(Boolean) as string[]
+  const proteinShown = vProtein != null ? String(vProtein) : m?.protein
+  const chips = [!ver && r && r.servings > 1 && `Makes ${r.servings}`, kcalShown && `~${kcalShown} kcal`, proteinShown && `~${proteinShown} g protein`, timeShown].filter(Boolean) as string[]
+  const salty = vSodium != null && vSodium > 900
+  const verIngs = ver?.ingredients.length ? [...ver.ingredients.map((i) => ({ ...i, add: false })), ...addOn.flatMap((a) => a.ingredients.map((i) => ({ ...i, add: true })))] : null
   const check = m ? /check/i.test(m.carbsNote) : false
   return (
     <article className="chef-dish">
@@ -267,7 +324,17 @@ function DishView({ d, back, quick }: { d: Dish; back: () => void; quick: boolea
       <div className="chef-wrap chef-dbody">
         <h1 className="chef-h1">{d.name}</h1>
         {tagline && <p className="chef-sub">{tagline}</p>}
-        {m?.rice && (
+        {versions && (
+          <div className="chef-pick">
+            <span className="chef-sub" id="chef-ver-label">Size</span>
+            <div className="chef-seg chef-segwrap" role="radiogroup" aria-labelledby="chef-ver-label">
+              {versions.map((v, i) => (
+                <button key={v.name} type="button" role="radio" aria-checked={verIdx === i} onClick={() => setVerIdx(i)}>{v.name}</button>
+              ))}
+            </div>
+          </div>
+        )}
+        {!ver && m?.rice && (
           <div className="chef-seg chef-seg3" role="radiogroup" aria-label="Rice">
             {m.rice.versions.map((v) => (
               <button key={v.key} role="radio" aria-checked={riceKey === v.key} onClick={() => setRiceKey(v.key)}>{v.label}</button>
@@ -276,8 +343,27 @@ function DishView({ d, back, quick }: { d: Dish; back: () => void; quick: boolea
         )}
         <div className="chef-carbrow">
           {carbsShown && <p className="chef-big"><b>{carbsShown}</b><span>g carbs a serving</span></p>}
-          {chips.length > 0 && <div className="chef-chips">{chips.map((c) => <span key={c} className="chef-chip">{c}</span>)}</div>}
+          {(chips.length > 0 || vSodium != null) && (
+            <div className="chef-chips">
+              {chips.map((c) => <span key={c} className="chef-chip">{c}</span>)}
+              {vSodium != null && <span className={salty ? 'chef-chip chef-chip-salt' : 'chef-chip'}>~{vSodium} mg sodium</span>}
+            </div>
+          )}
         </div>
+        {target && <p className={target.ok ? 'chef-ok' : 'chef-warn'} role="status">{target.text}</p>}
+        {r?.addons && (
+          <div className="chef-pick">
+            <span className="chef-sub" id="chef-add-label">Add-ons (tap to add)</span>
+            <div className="chef-frow" role="group" aria-labelledby="chef-add-label">
+              {r.addons.map((a) => (
+                <button key={a.name} type="button" className="chef-fchip" aria-pressed={adds.includes(a.name)}
+                  onClick={() => setAdds((x) => (x.includes(a.name) ? x.filter((n) => n !== a.name) : [...x, a.name]))}>
+                  + {a.name} <span className="chef-addg">{a.carbs ? `+${a.carbs} g` : '0 g'}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
         {parts.length > 0 && <p className="chef-partsline">{parts.map((p) => `${p.name} ${p.g != null ? `~${p.g} g` : '?'}`).join(' · ')}</p>}
         {rv && rv.key !== 'rice' && <p className="chef-warn">Fewer carbs than the rice version. Count the number shown here.</p>}
         {!r && m?.summary && <p className="chef-sub">{m.summary}</p>}
@@ -291,6 +377,16 @@ function DishView({ d, back, quick }: { d: Dish; back: () => void; quick: boolea
               <button role="tab" aria-selected={part === 'steps'} onClick={() => setPart('steps')}>Steps</button>
             </div>
             {part === 'ing' ? (
+              verIngs ? (
+                <section aria-label="Ingredients">
+                  <p className="chef-sub">For: {ver?.name}{addOn.length ? ` + ${addOn.map((a) => a.name).join(', ')}` : ''}</p>
+                  <ul className="chef-ing">
+                    {verIngs.map((i, k) => (
+                      <li key={k} className={i.add ? 'chef-ing-add' : undefined}><span>{i.name}</span><span>{i.amount}</span></li>
+                    ))}
+                  </ul>
+                </section>
+              ) : (
               <section aria-label="Ingredients">
                 <div className="chef-scaler" role="group" aria-label="Scale the recipe">
                   {[1, 2, 4].map((n) => <button key={n} className="chef-btn" aria-pressed={mult === n} onClick={() => setMult(n)}>{n === 1 ? '1 batch' : `×${n}`}</button>)}
@@ -308,6 +404,7 @@ function DishView({ d, back, quick }: { d: Dish; back: () => void; quick: boolea
                   })}
                 </ul>
               </section>
+              )
             ) : (
               <ol className="chef-steps" aria-label="Steps">
                 {r.method.map((s, k) => <li key={k}>{s.text}{s.why && <span className="chef-why">Why: {s.why}</span>}</li>)}

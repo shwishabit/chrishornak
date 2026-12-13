@@ -37,6 +37,11 @@ export const CHEF_PHOTOS: Record<string, ChefPhoto> = {
   "avocado-toast": { by: "Chris", user: "", id: "", own: true },
   "avocado-toast-snack": { by: "Chris", user: "", id: "", own: true },
   "peanut-butter-toast-half-a-pb-sandwich": { by: "Chris", user: "", id: "", own: true },
+  // 2026-12-12, Chris picked pesto B, egg toast A, quesadilla C on Chef picks round 6; carbonara A on round 7
+  "pesto-penne": { by: "obaidah mujahed", user: "obaidah97", id: "ECjLpPbTZVU" },
+  "egg-toast-sandwich": { by: "Jonathan Pielmayer", user: "jonathanpielmayer", id: "FQWtCUiE4GM" },
+  "pasta-egg-pan": { by: "Gianluca Gerardi", user: "foodography", id: "FCqxyKU-lr4" },
+  "cheese-quesadilla": { by: "Gaby Aziz", user: "gabyaziz", id: "4kN83l4Gc6Q" },
 }
 
 export const photoSrc = (slug: string) => (CHEF_PHOTOS[slug] ? `/chef/${slug}.webp` : null)

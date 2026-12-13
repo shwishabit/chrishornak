@@ -86,6 +86,18 @@
 .chef-seg3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .chef-seg button[aria-checked="true"] { background: var(--c-teal); color: #0e1211; font-weight: 600; }
 .chef-seg button:focus-visible { outline: 2px solid var(--c-teal); outline-offset: 2px; }
+/* size switch (2026-12-12): grid "What are you making?" + dish Size + add-on chips */
+.chef-sizepick { display: grid; gap: 6px; max-width: 560px; }
+.chef-pick { display: grid; gap: 6px; }
+.chef-pick > .chef-sub { margin: 0; font-size: 13px; }
+.chef-segwrap { display: flex; flex-wrap: wrap; }
+.chef-segwrap button { flex: 1 1 auto; padding: 0 14px; white-space: nowrap; }
+.chef-dim { opacity: .55; }
+.chef-pill-mute { color: var(--c-muted); font-size: 13px; font-family: inherit; font-weight: 500; }
+.chef-chip-salt { border-color: var(--c-caution); color: var(--c-caution); }
+.chef-addg { margin-left: 4px; color: var(--c-teal); font-weight: 600; }
+.chef-fchip[aria-pressed="true"] .chef-addg { color: #0e1211; }
+.chef-ing li.chef-ing-add span:first-child { color: var(--c-teal); }
 .chef-btn { min-height: 44px; border-radius: 10px; border: 1px solid var(--c-btn); background: transparent; color: var(--c-text); font-size: 14px; padding: 0 14px; }
 .chef-btn.on { background: var(--c-teal); border-color: var(--c-teal); color: #0e1211; font-weight: 500; }
 .chef-scaler { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin-bottom: 6px; }

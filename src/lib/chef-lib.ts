@@ -20,7 +20,11 @@ export interface ChefRecipe {
   ingredients: ChefIng[]; method: { text: string; why: string }[]
   nutrition: ChefNutRow[] | null; nutritionTitle?: string; nutritionNote: string
   sections: { title: string; md: string }[]
+  versions?: ChefVersion[] | null // "## Versions" table: the size switch (Snack · Meal · Carbonara …)
+  addons?: ChefAddon[] | null // "## Add-ons" table: tap-to-add buttons
 }
+export interface ChefVersion { name: string; carbs: number; protein: number | null; kcal: number | null; sodium: number | null; time: number | null; ingredients: { name: string; amount: string }[] }
+export interface ChefAddon { name: string; carbs: number; protein: number; kcal: number; sodium: number; ingredients: { name: string; amount: string }[] }
 export interface ChefWeigh { date: string; weight: number; avg: string; note: string }
 export interface ChefBlob {
   generated_at: string
