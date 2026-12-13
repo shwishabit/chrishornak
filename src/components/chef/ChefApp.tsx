@@ -69,11 +69,30 @@ function matches(d: Dish, on: string[]): boolean {
   return true
 }
 
+// ── Search (2026-12-12): name, recipe title, ingredients, meal parts, tags. Every word must hit. ──
+const fold = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+const TAG_LABEL: Record<string, string> = Object.fromEntries(FILTERS.flatMap((f) => f.tags.map((t) => [t.tag, t.label])))
+function haystack(d: Dish): string {
+  const m = d.meal, r = d.recipe
+  return fold([
+    d.name, d.section, m?.name, r?.title,
+    ...(r?.ingredients.map((i) => i.name) ?? []),
+    ...(m?.parts.map((p) => p.name) ?? []),
+    ...(m?.tags?.map((t) => TAG_LABEL[t] ?? t) ?? []),
+  ].filter(Boolean).join(' '))
+}
+function words(q: string): string[] {
+  // "eggs" finds "egg", "potatoes" finds "potato": drop a plural end from longer words.
+  return fold(q).split(/[^a-z0-9]+/).filter(Boolean).map((w) => (w.length > 3 ? w.replace(/(es|s)$/, '') : w))
+}
+const hits = (hay: string, ws: string[]) => ws.every((w) => hay.includes(w))
+
 // ── App ───────────────────────────────────────────────────────────────────
 export function ChefApp({ chef, status, pending, initialTab }: Props) {
   const [tab, setTab] = useState<Tab>(initialTab === 'goals' ? 'goals' : 'meals')
   const [open, setOpen] = useState<string | null>(null) // never in the URL: the page's analytics tag reads URLs
   const [filters, setFilters] = useState<string[]>([]) // lives here so it survives opening a dish and coming back
+  const [query, setQuery] = useState('') // same, and never in the URL (analytics reads URLs)
   const [now, setNow] = useState<number | null>(null)
   useEffect(() => { setNow(Date.now()); const i = setInterval(() => setNow(Date.now()), 60000); return () => clearInterval(i) }, [])
 
@@ -125,7 +144,7 @@ export function ChefApp({ chef, status, pending, initialTab }: Props) {
             <DishView d={dish} back={closeDish} quick={filters.includes('10min') || filters.includes('20min')} />
           ) : (
             <div className="chef-wrap">
-              {tab === 'meals' && <MealsGrid all={all} open={openDish} filters={filters} setFilters={setFilters} />}
+              {tab === 'meals' && <MealsGrid all={all} open={openDish} filters={filters} setFilters={setFilters} query={query} setQuery={setQuery} />}
               {tab === 'goals' && <GoalsTab blob={blob} pending={pending} />}
             </div>
           )}
@@ -147,8 +166,11 @@ export function ChefApp({ chef, status, pending, initialTab }: Props) {
 }
 
 // ── Meals: the photo grid ─────────────────────────────────────────────────
-function MealsGrid({ all, open, filters, setFilters }: { all: Dish[]; open: (id: string) => void; filters: string[]; setFilters: React.Dispatch<React.SetStateAction<string[]>> }) {
-  const shown = all.filter((d) => matches(d, filters))
+function MealsGrid({ all, open, filters, setFilters, query, setQuery }: { all: Dish[]; open: (id: string) => void; filters: string[]; setFilters: React.Dispatch<React.SetStateAction<string[]>>; query: string; setQuery: (q: string) => void }) {
+  const hays = useMemo(() => new Map(all.map((d) => [d.id, haystack(d)])), [all])
+  const ws = words(query)
+  const shown = all.filter((d) => matches(d, filters) && hits(hays.get(d.id) ?? '', ws))
+  const narrowed = filters.length > 0 || ws.length > 0
   const groups: { section: string; items: Dish[] }[] = []
   for (const d of shown) {
     const last = groups[groups.length - 1]
@@ -157,6 +179,16 @@ function MealsGrid({ all, open, filters, setFilters }: { all: Dish[]; open: (id:
   const toggle = (t: string) => setFilters((f) => (f.includes(t) ? f.filter((x) => x !== t) : [...f, t])) // updater form: fast taps never drop one
   return (
     <div className="chef-pgrid">
+      <div className="chef-search" role="search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-4-4" /></svg>
+        <input
+          type="search" value={query} onChange={(e) => setQuery(e.target.value)}
+          placeholder="Search meals or ingredients" aria-label="Search meals or ingredients"
+          autoComplete="off" autoCorrect="off" spellCheck={false} enterKeyHint="search"
+          onKeyDown={(e) => { if (e.key === 'Enter') (e.target as HTMLInputElement).blur() }}
+        />
+        {query && <button type="button" className="chef-sclear" aria-label="Clear search" onClick={() => setQuery('')}>×</button>}
+      </div>
       <div className="chef-filters" role="group" aria-label="Filter meals">
         {FILTERS.map((f) => (
           <div key={f.group} className="chef-frow" role="group" aria-label={f.group}>
@@ -167,14 +199,16 @@ function MealsGrid({ all, open, filters, setFilters }: { all: Dish[]; open: (id:
             ))}
           </div>
         ))}
-        {filters.length > 0 && (
+        {narrowed && (
           <p className="chef-fcount" role="status">
             {shown.length} {shown.length === 1 ? 'meal' : 'meals'}
-            <button type="button" className="chef-fclear" onClick={() => setFilters([])}>Clear</button>
+            <button type="button" className="chef-fclear" onClick={() => { setFilters([]); setQuery('') }}>Clear all</button>
           </p>
         )}
       </div>
-      {filters.length > 0 && shown.length === 0 && <p className="chef-sub">No meal fits all of these. Turn one off.</p>}
+      {narrowed && shown.length === 0 && (
+        <p className="chef-sub">{ws.length > 0 && filters.length === 0 ? `No meal has “${query.trim()}”. Try another word.` : 'No meal fits all of these. Turn one off or change the search.'}</p>
+      )}
       {groups.map((g) => (
         <section key={g.section} className="chef-pgroup" aria-label={g.section}>
           {g.section && <h2 className="chef-sec">{g.section}</h2>}

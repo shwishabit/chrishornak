@@ -36,6 +36,14 @@
 /* meals: photo grid */
 .chef-pgrid { display: grid; gap: 22px; padding: 2px 0 8px; }
 .chef-pgroup { display: grid; gap: 10px; }
+/* search: 16px text so iPhone does not zoom in on focus */
+.chef-search { position: relative; display: flex; align-items: center; max-width: 560px; }
+.chef-search svg { position: absolute; left: 14px; color: var(--c-muted); pointer-events: none; }
+.chef-search input { width: 100%; min-height: 48px; padding: 0 48px 0 42px; background: var(--c-field); border: 1px solid var(--c-edge); border-radius: 999px; color: var(--c-text); font: 16px var(--font-sans), Inter, sans-serif; -webkit-appearance: none; appearance: none; }
+.chef-search input::placeholder { color: var(--c-muted); }
+.chef-search input::-webkit-search-cancel-button { display: none; }
+.chef-search input:focus-visible { outline: 2px solid var(--c-teal); outline-offset: 2px; border-color: var(--c-teal); }
+.chef-sclear { position: absolute; right: 2px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: transparent; color: var(--c-muted); font-size: 22px; line-height: 1; }
 /* filters: two rows of toggle chips; they wrap on a phone so no chip hides off the edge */
 .chef-filters { display: grid; gap: 8px; }
 .chef-frow { display: flex; flex-wrap: wrap; gap: 8px; }
