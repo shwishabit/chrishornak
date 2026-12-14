@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MHI Life WordPress Update: Site Review, New First Screen and Plan | Chris Hornak</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="A review of the current mhilife.org WordPress site, a sample first screen in MHI LIFE branding, and an update plan in your scope order. Prepared by Chris Hornak.">
+<meta property="og:title" content="MHI Life WordPress update: site review, new first screen and plan">
+<meta property="og:description" content="What I found on mhilife.org, a first screen in your MHI LIFE branding, and the plan in your order. One page.">
+<meta property="og:image" content="https://chrishornak.com/docs/mhi-life/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://chrishornak.com/docs/mhi-life">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600&family=Adamina&display=swap">
+<style>
+
+/* One US-letter page. Chris Hornak's brand on the frame. MHI Life's own logo, purple, photos and fonts live inside the mock-ups. */
+:root{
+  color-scheme: light only;
+  --ch-ink:#0a0a0a; --ch-teal:#2dd4a8; --ch-teal-deep:#0f7a5f; --ch-soft:#c9c9c9;
+  --ink:#141716; --ink-2:#555b59; --faint:#8a8f8d; --line:#e4e6e5; --tint:#f5f6f5;
+  --ch-display:"Sora", "Arial Black", Arial, sans-serif;
+  --body:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --m-purple:#8a2be2; --m-mid:#631ca5; --m-deep:#2a0f47; --m-lav:#f4ecfc; --m-line:#e3d3f6;
+  --m-serif:"Adamina", Georgia, serif; --m-sans:"Poppins", system-ui, sans-serif;
+}
+*{box-sizing:border-box}
+body{font-family:var(--body);line-height:1.45;color:var(--ink);margin:0;background:#e6e8e7}
+p,ul,ol,h1,h2,h3,h4,h5,figure,table{margin:0}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+@page{size:letter;margin:0}
+
+.bar{width:calc(8.5in * 1.5);max-width:100%;margin:0 auto;padding:24px 16px}
+.bar > div{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--ch-ink);padding:14px 20px;border-radius:14px}
+.bar .lab{display:flex;align-items:center;gap:12px;font:600 12px var(--body);color:var(--ch-soft);letter-spacing:.06em;text-transform:uppercase}
+.bar .lab img{height:18px;width:auto}
+.bar .btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{font:600 14px var(--body);padding:10px 18px;border-radius:10px;border:1px solid #2c2c2c;background:#141414;color:#f0f0f0;cursor:pointer;text-decoration:none}
+.btn:hover{border-color:#616161}
+.btn.primary{background:var(--ch-teal);border-color:var(--ch-teal);color:var(--ch-ink)}
+.btn:focus-visible{outline:2px solid var(--ch-teal);outline-offset:2px}
+
+.wrap{display:flex;justify-content:center;padding-bottom:50px;overflow-x:auto}
+.page{background:#fff;width:8.5in;height:11in;display:flex;flex-direction:column;overflow:hidden;position:relative}
+
+.band{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px .5in;background:var(--ch-ink);color:#fff;flex-shrink:0}
+.band img{height:13px;width:auto}
+.band .r{text-align:right}
+.band .eye{font:700 6.5px var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--ch-teal)}
+.band .for{font:500 7.5px var(--body);color:var(--ch-soft);margin-top:2px}
+
+.hero{padding:13px .5in 11px;border-bottom:1px solid var(--line);flex-shrink:0}
+.hero h1{font:800 25px/1.08 var(--ch-display);letter-spacing:-.02em;color:var(--ch-ink);text-wrap:balance}
+.hero h1 em{font-style:normal;color:var(--m-purple)}
+.hero p{margin-top:7px;font-size:9.3px;line-height:1.5;color:#3f4543;max-width:6.6in}
+
+.secs{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;padding:2px .5in;min-height:0}
+.sec{display:grid;grid-template-columns:.42in minmax(0,1fr);column-gap:.14in}
+.num{font:800 30px/.9 var(--ch-display);color:var(--ch-ink)}
+.num small{display:block;font:700 6.5px/1.3 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--ch-teal-deep);margin-top:6px}
+.sh{font:700 14px/1.2 var(--ch-display);margin-bottom:7px;color:var(--ch-ink)}
+.s-tag{display:inline-block;font:700 6px var(--body);letter-spacing:.12em;text-transform:uppercase;background:#fff3cf;color:#7a5600;border-radius:3px;padding:2px 5px;margin-left:6px;vertical-align:middle}
+.cap{display:flex;justify-content:space-between;align-items:baseline;gap:6px;margin-bottom:5px}
+.cap b{font:700 8.5px var(--ch-display);color:var(--ch-ink)}
+.cap span{font:600 6.5px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--ch-teal-deep);white-space:nowrap}
+
+
+/* Section 1: before / after */
+.ba{display:grid;grid-template-columns:minmax(0,1fr) 2.45in;gap:.16in;align-items:start}
+.sbrowser{border:1px solid #cfcfcf;border-radius:7px;overflow:hidden;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.06),0 10px 24px rgba(42,15,71,.14)}
+.chrome{display:flex;align-items:center;gap:4px;padding:5px 7px;background:#ececec;border-bottom:1px solid #d6d6d6}
+.chrome i{width:5px;height:5px;border-radius:50%;background:#c9c9c9}
+.chrome b{flex:1;height:9px;margin-left:8px;border-radius:4px;background:#fafafa;font:500 5.4px/9px var(--body);color:#777;padding-left:6px}
+.mnav{display:flex;align-items:center;gap:9px;padding:5px 10px;background:#fff;border-bottom:1px solid var(--m-line)}
+.mnav img{height:25px;width:auto}
+.mnav ul{display:flex;gap:8px;list-style:none;padding:0;margin:0 0 0 auto;font:500 6.4px var(--m-sans);color:#303030}
+.mnav ul li.on{color:var(--m-mid);font-weight:600;border-bottom:1.5px solid var(--m-purple);padding-bottom:1px}
+.mbtn{font:600 6.2px var(--m-sans);background:var(--m-purple);color:#fff;border-radius:99px;padding:4px 8px;white-space:nowrap}
+.mhero{position:relative;height:138px;background:#2a0f47 url(img/hero.jpg) center 62%/cover;color:#fff;display:flex;align-items:center}
+.mhero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(42,15,71,.9) 0%,rgba(42,15,71,.68) 45%,rgba(42,15,71,0) 80%)}
+.mhero div{position:relative;padding:0 16px;max-width:72%}
+.mhero small{display:block;font:600 5.6px var(--m-sans);letter-spacing:.2em;text-transform:uppercase;color:#e6cffa;margin-bottom:5px}
+.mhero h4{font:400 20px/1.08 var(--m-serif);margin:0}
+.mhero p{font:400 8px/1.45 var(--m-sans);margin-top:5px;color:#f1e7fb}
+.mhero .row{display:flex;gap:5px;margin-top:9px}
+.mhero .row span{font:600 6.2px var(--m-sans);border-radius:99px;padding:5px 9px}
+.mhero .row .a{background:var(--m-purple);color:#fff}
+.mhero .row .b{border:1px solid #e6cffa;color:#fff}
+.mtiles{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;padding:7px 8px 8px;background:var(--m-lav)}
+.mt{background:#fff;border-radius:5px;overflow:hidden;border:1px solid var(--m-line)}
+.mt img{width:100%;height:30px;object-fit:cover}
+.mt b{display:block;font:600 6.8px var(--m-sans);color:var(--m-deep);padding:4px 6px 0}
+.mt span{display:block;font:400 5.8px/1.35 var(--m-sans);color:#555;padding:1px 6px 5px}
+.side{display:flex;flex-direction:column;gap:7px}
+.shot{border:1px solid #d5d5d5;border-radius:5px;overflow:hidden;background:#fff}
+.shot img{width:100%;height:auto}
+.phones{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ph{border:3px solid #1b1b1b;border-radius:11px;overflow:hidden;background:#fff;height:1.4in;position:relative}
+.ph img.fill{width:100%;height:100%;object-fit:cover;object-position:top}
+.pmk{display:flex;flex-direction:column;height:100%}
+.pmk .pn{display:flex;align-items:center;justify-content:space-between;padding:4px 5px;border-bottom:1px solid var(--m-line)}
+.pmk .pn img{height:14px;width:auto}
+.pmk .pn i{display:block;width:9px;height:7px;border-top:1.5px solid var(--m-mid);border-bottom:1.5px solid var(--m-mid);position:relative}
+.pmk .pn i::after{content:"";position:absolute;left:0;right:0;top:2px;border-top:1.5px solid var(--m-mid)}
+.pmk .pb{flex:1;background:#2a0f47 url(img/hero.jpg) 60% 70%/cover;position:relative;color:#fff;display:flex;align-items:flex-end}
+.pmk .pb::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(42,15,71,.92) 15%,rgba(42,15,71,.15) 85%)}
+.pmk .pb div{position:relative;padding:6px}
+.pmk .pb h5{font:400 11.5px/1.1 var(--m-serif);margin:0}
+.pmk .pb p{font:400 5.6px/1.4 var(--m-sans);margin-top:3px;color:#f1e7fb}
+.pmk .pb span{display:inline-block;margin-top:5px;font:600 5.4px var(--m-sans);background:var(--m-purple);border-radius:99px;padding:3px 6px}
+.cap{display:flex;justify-content:space-between;align-items:baseline;gap:6px;margin-bottom:4px}
+.cap b{font:700 8.5px var(--ch-display);color:var(--ch-ink)}
+.cap span{font:600 6.5px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--ch-teal-deep);white-space:nowrap}
+.cap .was{color:#9a5a00}
+.mini{font:600 6.4px var(--body);color:var(--ink-2);margin:3px 0 0}
+
+/* Section 2: review table */
+.rev{width:100%;border-collapse:collapse;font-size:7.5px;line-height:1.42}
+.rev th{font:700 6.2px var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--ch-teal-deep);text-align:left;padding:0 6px 3px 0;border-bottom:1.5px solid var(--ch-ink)}
+.rev td{padding:3.3px 8px 3.3px 0;border-bottom:1px solid var(--line);vertical-align:top;color:#2c3230}
+.rev td:first-child{font:700 7.4px var(--ch-display);color:var(--ch-ink);white-space:nowrap;width:.82in}
+.rev td:nth-child(3){color:var(--m-mid);font-weight:600}
+.rev td b{color:var(--ch-ink)}
+.rv-note{font-size:6.8px;color:var(--faint);margin-top:4px}
+
+/* Section 3: plan */
+.plan{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.pl{border:1px solid var(--m-line);background:var(--m-lav);border-radius:6px;padding:6px 7px}
+.pl small{display:block;font:700 5.8px var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--m-mid)}
+.pl b{display:block;font:700 8px/1.2 var(--ch-display);color:var(--m-deep);margin:2px 0 2px}
+.pl span{display:block;font-size:6.9px;line-height:1.4;color:#3b3b3b}
+.wk{display:flex;gap:5px;margin-top:5px;font:600 6.4px var(--body);color:var(--ink-2)}
+.wk span{background:#fff;border:1px solid var(--line);border-radius:99px;padding:2px 7px}
+.terms{margin:0 .5in;display:grid;grid-template-columns:1fr auto;align-items:center;gap:18px;background:var(--ch-ink);color:#fff;padding:11px 16px;flex-shrink:0;border-radius:6px}
+.terms p{font-size:8.6px;line-height:1.5;color:var(--ch-soft)}
+.terms p b{color:#fff}
+.terms p + p{margin-top:4px}
+.terms .proof{color:#9a9a9a;font-size:7.9px}
+.terms .proof b{color:var(--ch-teal)}
+.terms .proof a{color:#fff}
+.rate{font:800 21px/1.05 var(--ch-display);white-space:nowrap;text-align:right;color:#fff}
+.rate small{display:block;font:600 7.2px/1.3 var(--body);color:var(--ch-teal);margin-top:3px}
+.foot{margin-top:7px;padding:6px .5in 8px;display:flex;justify-content:space-between;gap:12px;flex-shrink:0}
+.foot p{font-size:6.8px;color:var(--faint)}
+.foot a{font-weight:700;color:var(--ch-ink);text-decoration:none}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ch-ink);color:#fff;font-size:13px;padding:8px 14px;border-radius:8px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+
+@media screen and (min-width:769px){
+  .page{zoom:1.5;-moz-transform:scale(1.5);-moz-transform-origin:top center;box-shadow:0 1px 3px rgba(0,0,0,.08),0 20px 60px rgba(0,0,0,.08);flex-shrink:0}
+  @supports (-moz-appearance:none){.page{margin-bottom:50% !important}}
+}
+@media print{
+  body{background:#fff !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .no-print{display:none !important}
+  .wrap{display:block;padding:0}
+  .page{zoom:1 !important;box-shadow:none !important;width:8.5in !important;height:11in !important;page-break-inside:avoid}
+}
+@media screen and (max-width:768px){
+  html,body{max-width:100%;overflow-x:hidden;background:#fff}
+  .bar{padding:1rem}
+  .bar > div{flex-direction:column;align-items:stretch}
+  .bar .btn{flex:1 1 45%;text-align:center;font-size:13px}
+  .wrap{padding:0}
+  .page{width:100%;height:auto;overflow:visible}
+  .band{padding:14px 1.25rem;flex-wrap:wrap}
+  .band img{height:18px} .band .eye{font-size:10px} .band .for{font-size:11px}
+  .hero{padding:22px 1.25rem}
+  .hero h1{font-size:clamp(26px,7.6vw,34px)}
+  .hero p{font-size:15px}
+  .secs{padding:8px 1.25rem}
+  .sec{grid-template-columns:1fr;row-gap:8px;padding:18px 0}
+  .num{display:flex;align-items:baseline;gap:10px}
+  .num small{margin-top:0;font-size:10px}
+  .sh{font-size:18px}
+  .cap b{font-size:13px} .cap span{font-size:10px}
+  .cap{flex-direction:column;align-items:flex-start;gap:2px}
+  .chrome b{font-size:8px;height:14px;line-height:14px}
+  .ba{grid-template-columns:1fr;gap:18px}
+  .mnav ul{display:none} .mnav img{height:34px} .mbtn{font-size:9px;margin-left:auto}
+  .mhero{height:240px} .mhero div{max-width:80%} .mhero h4{font-size:30px} .mhero p{font-size:12px} .mhero small{font-size:9px} .mhero .row span{font-size:10px;padding:7px 12px}
+  .mtiles{grid-template-columns:1fr} .mt{display:grid;grid-template-columns:96px 1fr;align-items:center} .mt img{height:100%;min-height:62px;grid-row:1/3;grid-column:1} .mt b,.mt span{grid-column:2} .mt b{font-size:13px;padding:6px 10px 0} .mt span{font-size:11.5px;padding:1px 10px 8px}
+  .phones{gap:14px} .ph{height:auto;aspect-ratio:390/470;border-radius:18px} .pmk .pn img{height:24px} .pmk .pb h5{font-size:19px} .pmk .pb p{font-size:10px} .pmk .pb span{font-size:9px;padding:5px 9px}
+  .mini{font-size:11px}
+  .rev,.rev tbody,.rev tr,.rev td{display:block;width:100%}
+  .rev thead{display:none}
+  .rev tr{padding:10px 0;border-bottom:1px solid var(--line)}
+  .rev td{border:0;padding:1px 0;font-size:13px}
+  .rev td:first-child{font-size:14px;white-space:normal;width:100%}
+  .rev td:nth-child(3){font-size:13px}
+  .rv-note{font-size:11px}
+  .plan{grid-template-columns:1fr 1fr;gap:8px}
+  .pl small{font-size:9px} .pl b{font-size:13px} .pl span{font-size:12px}
+  .wk{font-size:11px;flex-wrap:wrap}
+  .terms{margin:8px 1.25rem 0;grid-template-columns:1fr}
+  .terms p{font-size:14px} .terms .proof{font-size:13px}
+  .rate{text-align:left;font-size:26px} .rate small{font-size:11px}
+  .foot{padding:14px 1.25rem;flex-direction:column;gap:4px}
+  .foot p{font-size:11px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none !important}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Document controls" class="bar no-print">
+  <div>
+    <span class="lab"><img src="/docs/mhi-life/img/ch-wordmark.png" alt="Chris Hornak" width="600" height="124">MHI Life site update</span>
+    <div class="btns">
+      <a class="btn" href="https://chrishornak.com/work" target="_blank" rel="noopener">See my work</a>
+      <button type="button" class="btn" id="shareBtn">Share</button>
+      <button type="button" class="btn primary" onclick="window.print()">Print / Save PDF</button>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+  <article class="page">
+
+    <header class="band">
+      <img src="/docs/mhi-life/img/ch-wordmark.png" alt="Chris Hornak" width="600" height="124">
+      <div class="r"><p class="eye">WordPress update &middot; MHI LIFE branding</p><p class="for">Prepared by Chris Hornak &middot; Dec 14, 2026</p></div>
+    </header>
+
+    <div class="hero">
+      <h1>mhilife.org, brought up to date with <em>your MHI LIFE branding.</em></h1>
+      <p>I looked at your WordPress site as a visitor and as a developer would. Below: your first screen in MHI LIFE colors, what I found, and the update plan in the order of your post. Your logo, photos and words are from newmhilife.org; the new first screen is a sample, not yet built.</p>
+    </div>
+
+    <div class="secs">
+
+      <section class="sec" aria-labelledby="s1">
+        <p class="num">1<small>Branding</small></p>
+        <div>
+          <h2 class="sh" id="s1">The first screen, in your current branding</h2>
+          <div class="ba">
+            <figure>
+              <figcaption class="cap"><b>After: sample homepage</b><span>MHI LIFE logo, purple, Poppins + Adamina</span></figcaption>
+              <div class="sbrowser">
+                <div class="chrome" aria-hidden="true"><i></i><i></i><i></i><b>mhilife.org</b></div>
+                <div class="mnav"><img src="/docs/mhi-life/img/mhi-logo.png" alt="MHI Life logo" width="520" height="405"><ul><li class="on">Home</li><li>About</li><li>Coaching</li><li>Meditation</li><li>Community</li><li>Events</li><li>Contact</li></ul><span class="mbtn">Book a free discovery call</span></div>
+                <div class="mhero"><div>
+                  <small>MHI LIFE &middot; TMM Coaching</small>
+                  <h4>Live Fully &amp; Abundantly</h4>
+                  <p>The life you&rsquo;re meant to live. Self-mastery, emotional intelligence and mindful awareness, from the inside out.</p>
+                  <span class="row"><span class="a">Alignment Discovery Session</span><span class="b">The Mazwi Method&trade; Coaching</span></span>
+                </div></div>
+                <div class="mtiles">
+                  <div class="mt"><img src="/docs/mhi-life/img/lake.jpg" alt="A canoe and two chairs on a quiet lake dock"><b>Life Coaching</b><span>Whole person growth</span></div>
+                  <div class="mt"><img src="/docs/mhi-life/img/medit.jpg" alt="A person meditating on a rock at sunrise"><b>Meditation &amp; Mindfulness</b><span>Breathwork and practice</span></div>
+                  <div class="mt"><img src="/docs/mhi-life/img/hero.jpg" alt="A sunlit mountain trail over green hills"><b>Community Resources</b><span>Support and events</span></div>
+                </div>
+              </div>
+            </figure>
+            <div class="side">
+              <figure>
+                <figcaption class="cap"><b>Now: mhilife.org</b><span class="was">Dec 14</span></figcaption>
+                <div class="shot"><img src="/docs/mhi-life/img/now-desk.jpg" alt="Current mhilife.org homepage: Mazwi Holistic Institute header and meditation photo" width="900" height="563"></div>
+              </figure>
+              <div class="phones">
+                <figure><div class="ph"><img class="fill" src="/docs/mhi-life/img/now-mob.jpg" alt="Current mhilife.org on a phone" width="390" height="470"></div><p class="mini">Now, phone</p></figure>
+                <figure><div class="ph"><div class="pmk"><div class="pn"><img src="/docs/mhi-life/img/mhi-logo.png" alt="MHI Life logo" width="520" height="405"><i></i></div><div class="pb"><div><h5>Live Fully &amp; Abundantly</h5><p>The life you&rsquo;re meant to live.</p><span>Book a free call</span></div></div></div></div><p class="mini">After, phone</p></figure>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec" aria-labelledby="s2">
+        <p class="num">2<small>Review</small></p>
+        <div>
+          <h2 class="sh" id="s2">What I found on mhilife.org</h2>
+          <table class="rev">
+            <thead><tr><th>Area</th><th>What I saw</th><th>What I would do</th></tr></thead>
+            <tbody><tr><td>Logo and brand</td><td>The header still carries the 2024 <b>Mazwi Holistic Institute</b> logo file. At its 119 px slot the small wordmark under the mark cannot be read. Your current MHI LIFE mark lives on newmhilife.org.</td><td>One master logo in the header, footer and favicon, then your purple and fonts across the theme.</td></tr><tr><td>Titles and meta</td><td>Homepage title is just &ldquo;MAZWI HOLISTIC INSTITUTE&rdquo;. No meta description, no share tags, and <b>no H1</b> on the page.</td><td>A title, description and single H1 for every page, written in your words.</td></tr><tr><td>Image alt text</td><td><b>15 of 15</b> images have empty alt text, including the logo and the program photos.</td><td>Describe each image; mark pure decoration as decoration.</td></tr><tr><td>Menu</td><td>14 top-level links wrap onto 3 rows on desktop. Grant Opportunity and the meditation videos sit in the top bar and again under Services.</td><td>One short menu of about 7 links, the rest grouped, one booking button.</td></tr><tr><td>Speed and plugins</td><td>First load makes <b>127 requests</b> (50 stylesheets, 42 scripts, 20 images). Two photos are 300 px wide but shown at 650 to 790 px, so they look soft. Active: Elementor, Elementor Pro (files report 3.30.1 beside Elementor 4.4.3), ElementsKit, WooCommerce, a UPS shipping add-on.</td><td>Update and test on a copy, remove the unused, resize and compress images.</td></tr><tr><td>Forms and contact</td><td>The contact form still has Elementor&rsquo;s default name, &ldquo;New Form&rdquo;. Contact details differ by site: info@mazwiholisticinstitute.org and 410 numbers here, empowered@mhilife.org and 786-744-9894 on newmhilife.org.</td><td>Name and test the forms, check where submissions go, agree one set of details.</td></tr><tr><td>Phones and SSL</td><td>Good: no sideways scrolling at 390 px wide, and HTTPS loads with no warning. Still open: 23 links and buttons are under 32 px tall, hard to tap. Backups and security settings need your GoDaddy login.</td><td>Bigger tap targets; confirm SSL renewal, backups and security in GoDaddy.</td></tr></tbody>
+          </table>
+          <p class="rv-note">Seen on public pages on Dec 14, 2026, with no logins and no paid tools. Plugin versions come from the page source. I have not seen the admin, so some of this needs confirming there.</p>
+        </div>
+      </section>
+
+      <section class="sec" aria-labelledby="s3">
+        <p class="num">3<small>Plan</small></p>
+        <div>
+          <h2 class="sh" id="s3">The update, in the order of your post</h2>
+          <div class="plan"><div class="pl"><small>1 &middot; Week 1</small><b>Logo, right now</b><span>Swap the logo in the header, footer and favicon first.</span></div><div class="pl"><small>2 &middot; Week 1</small><b>Your branding</b><span>Logo, purple and fonts set once in the theme, so every page follows.</span></div><div class="pl"><small>3 &middot; Weeks 1-2</small><b>Content, images, menu</b><span>Tidy the menu, replace soft photos, update page text you send me.</span></div><div class="pl"><small>4 &middot; Week 2</small><b>Phone, tablet, desktop</b><span>Check every page at the three sizes and fix what breaks.</span></div><div class="pl"><small>5 &middot; Week 2</small><b>Speed and basic SEO</b><span>Titles, descriptions, alt text, image sizes, fewer files loading.</span></div><div class="pl"><small>6 &middot; Weeks 2-3</small><b>Theme and plugins</b><span>Backup, update on a copy, test, then update the live site; remove the unused.</span></div><div class="pl"><small>7 &middot; Week 3</small><b>Forms</b><span>Contact and referral forms with spam protection and tested delivery.</span></div><div class="pl"><small>8 &middot; Week 3</small><b>SSL, backups, security</b><span>Confirm each in GoDaddy and hand you a one-page checklist.</span></div></div>
+          
+        </div>
+      </section>
+    </div>
+
+    <div class="terms">
+      <div>
+        <p><b>The logo first, then the rest of the site, secure and easy for you to keep up.</b> Under 30 hours a week, finished inside your month.</p>
+        <p class="proof"><b>WordPress sites in my portfolio:</b> SkillsTX and Rehab Essentials. More of my work: <a href="https://chrishornak.com/work">chrishornak.com/work</a></p>
+      </div>
+      <div class="rate">$40/hr<small>hourly, under 30 hrs a week</small></div>
+    </div>
+
+    <footer class="foot">
+      <p>Prepared by Chris Hornak from the Upwork post &ldquo;WordPress Website Update Specialist&rdquo;. The MHI LIFE logo and photos belong to MHI Life; the new first screen is a sample.</p>
+      <p><a href="https://chrishornak.com/hire">chrishornak.com/hire</a></p>
+    </footer>
+  </article>
+</main>
+
+<div class="toast no-print" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function () {
+  var t = document.getElementById('toast');
+  function show(msg) { t.textContent = msg; t.classList.add('show'); setTimeout(function () { t.classList.remove('show'); }, 2200); }
+  document.getElementById('shareBtn').addEventListener('click', function () {
+    var url = location.href;
+    if (navigator.share) { navigator.share({ title: document.title, url: url }).catch(function () {}); }
+    else if (navigator.clipboard) { navigator.clipboard.writeText(url).then(function () { show('Link copied'); }, function () { show(url); }); }
+    else { show(url); }
+  });
+})();
+</script>
+</body>
+</html>
