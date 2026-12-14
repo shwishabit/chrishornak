@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Lana Email: Current Draft</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,600;1,500&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: a short note on top (what is in it, 2 things to check), then the email as it will look in an inbox. Light only. InLight blue #1198D7 (round 4 pick) as the accent. */
+:root {
+  color-scheme: light only;
+  --paper: #F7F8F6;
+  --sheet: #FFFFFF;
+  --ink: #1F2A3A;
+  --ink-soft: #566173;
+  --line: #E2E5E2;
+  --blue: #1198D7;
+  --blue-ink: #0B6E9E;
+  --blue-wash: #EAF5FB;
+  --font-display: "EB Garamond", Garamond, Georgia, serif;
+  --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.6;
+  padding: 0 max(16px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px));
+}
+.wrap { max-width: 680px; margin: 40px auto 56px; display: grid; gap: 24px; }
+h1, h2 { font-family: var(--font-display); font-weight: 600; margin: 0; line-height: 1.15; text-wrap: balance; }
+h1 { font-size: clamp(28px, 5vw, 36px); }
+h2 { font-size: 21px; }
+p { margin: 0; }
+.eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--blue-ink); }
+.muted { color: var(--ink-soft); }
+
+.intro { display: grid; gap: 10px; }
+.checks { background: var(--blue-wash); border-radius: 6px; padding: 18px 20px; display: grid; gap: 8px; }
+.checks ol { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+.checks .small { font-size: 14px; color: var(--ink-soft); }
+
+/* The email: inbox header, then the body */
+.email { background: var(--sheet); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.head { padding: 18px 22px; border-bottom: 1px solid var(--line); display: grid; gap: 4px; font-size: 14px; }
+.head .row { display: flex; gap: 8px; }
+.head .k { color: var(--ink-soft); min-width: 64px; }
+.head .subject { font-weight: 600; font-size: 16px; }
+.body { padding: 30px clamp(20px, 6vw, 44px) 36px; display: grid; gap: 16px; font-size: 16px; }
+.body ul { margin: 0; padding-left: 20px; display: grid; gap: 8px; }
+.fill { background: #FFF3C9; border-radius: 3px; padding: 0 4px; }
+.lead-in { font-weight: 600; margin-top: 6px; }
+blockquote { margin: 0; padding: 4px 0 4px 16px; border-left: 3px solid var(--blue); display: grid; gap: 6px; }
+blockquote p { font-family: var(--font-display); font-style: italic; font-size: 18px; line-height: 1.45; }
+blockquote cite { font-style: normal; font-size: 14px; color: var(--ink-soft); }
+.btn { justify-self: start; display: inline-block; background: var(--blue); color: #fff; text-decoration: none; font-weight: 600; padding: 12px 24px; border-radius: 6px; }
+.btn:hover { background: var(--blue-ink); }
+.sign { display: grid; gap: 0; }
+
+footer { text-align: center; font-size: 13px; color: var(--ink-soft); }
+footer a { color: inherit; }
+
+@media print {
+  body { background: #fff; }
+  .wrap { margin: 0 auto; }
+  .email { border: none; }
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <header class="intro">
+    <p class="eyebrow">InLight Coaching · Lana email · Draft for Dec 15</p>
+    <h1>The Lana email, as it stands today</h1>
+    <p class="muted">This joins your E1 and E5 picks with your round 3 notes: the car in the Dina story, the "pursue yourself" line, and three Lana testimonials. Below is how it will read in your clients' inboxes.</p>
+  </header>
+
+  <section class="checks" aria-label="Two things to check">
+    <h2>Two things to check</h2>
+    <ol>
+      <li>Marlo's last name: <b>Tapley</b> or <b>Talley</b>? I see both.</li>
+      <li>Ellen's quote says "and focus on challenges." I kept her exact words. Would you like "focuses"?</li>
+    </ol>
+    <p class="small">Marlo's and Chong Kee's quotes stay in only once each of them says OK.</p>
+  </section>
+
+  <article class="email" aria-label="Email draft">
+    <div class="head">
+      <div class="row"><span class="k">From</span><span>Svetlana Whitener, InLight Coaching</span></div>
+      <div class="row"><span class="k">Subject</span><span class="subject">The gold is in what you do after</span></div>
+      <div class="row"><span class="k">Preview</span><span class="muted">I built something for the moments between sessions.</span></div>
+    </div>
+
+    <div class="body">
+      <p>Dear <span class="fill">first name</span>,</p>
+
+      <p>One day I was in the car with my daughter Dina, and she said something that stopped me in my tracks: "Mom, I can't believe how full of energy you still are, after talking to clients all day, no less."</p>
+
+      <p>She's right. This work doesn't drain me. It fuels me, because it is not just a job. It is a calling.</p>
+
+      <p>And in this moment of AI disruption, I keep asking myself: how can I be even more meaningful for the people I serve?</p>
+
+      <p>With my team, from MIT and Harvard, we didn't just ask that question. We built an answer.</p>
+
+      <p>Meet Lana, my AI coaching companion. She supports my clients between sessions with my level of commitment and compassionate accountability.</p>
+
+      <p>In more than 20 years of coaching, I have seen where the gold is: in what you do after the session.</p>
+
+      <p>Insight happens when we talk. Change happens in a demanding meeting, in a difficult conversation, in the moment an old fear says "I should" or "I'm afraid." That is where most of us slip back. We still know what we learned. We just have no one beside us in that moment.</p>
+
+      <p>Lana is built on my unique, innovative coaching algorithm. She is with you on the ordinary days, when the real work happens:</p>
+
+      <ul>
+        <li>Before a hard conversation, her 60-second Space of Choice helps you breathe, see what is happening, and choose how you want to show up.</li>
+        <li>Three short daily check-in questions keep you close to your commitments.</li>
+        <li>She listens for "I should," "I have to" and "I'm afraid," and helps you see the belief underneath.</li>
+        <li>You can see your progress: the beliefs you challenged and the steps you took.</li>
+      </ul>
+
+      <p>Lana is not me, and she will always tell you she is an AI. She is not therapy. Your conversations are encrypted and are never used to train AI models. I see your progress, not your private conversations. If you need a person, Lana stops, points you to help, and lets me know.</p>
+
+      <p class="lead-in">What clients who use Lana say:</p>
+
+      <blockquote>
+        <p>"Because Lana knows the goals I've set and the progress I've made in my sessions with Svetlana, I can check in daily and work through situations as they come up. On my most stressful days, Lana has felt like a safe, supportive space to slow down and sort through intense emotions before deciding how I want to respond."</p>
+        <cite>— Marlo Tapley, VP, Oracle</cite>
+      </blockquote>
+
+      <blockquote>
+        <p>"Lana helps me decode emotions in the moment, respond instead of react, and stay aligned with my values. Daily check-ins keep me building habits toward my own goals, and my coach sees a summary of my progress between sessions and focus on challenges during our human sessions."</p>
+        <cite>— Ellen Vieux, Director, Odyssey Therapeutics, Inc.</cite>
+      </blockquote>
+
+      <blockquote>
+        <p>"Unlike other AI chatbots that flatter and pander to the user, Lana challenged my assumptions and made me re-examine my options. And the best part is she does not pretend to know it all. She will refer me to a human coach when she detects that an issue can benefit more from human interactions. In short, this is one of the few AI tools that I trust."</p>
+        <cite>— Chong Kee Tan, Investor</cite>
+      </blockquote>
+
+      <p>You do not need to start coaching again to use her. Lana is $50 a month, or $100 a month for Premium, which adds role-play, my coaching voice and WhatsApp. You can cancel any time.</p>
+
+      <p>I saw a line recently that stayed with me: "If you don't know what to pursue in life right now, pursue yourself."</p>
+
+      <p>So here is my question for you: what is one choice you keep meaning to make? Lana can help you make it this week.</p>
+
+      <a class="btn" href="https://www.inlightcoaching.com/joincompanion" target="_blank" rel="noopener">Meet Lana</a>
+
+      <p>And if you would rather talk with me first, simply reply to this email. I would love to hear how you are.</p>
+
+      <p class="sign">Warmly,<br>Svetlana Whitener<br>Founder, InLight Coaching<br>www.inlightcoaching.com</p>
+    </div>
+  </article>
+
+  <footer>Draft prepared by <a href="https://chrishornak.com">Chris Hornak</a> · Dec 13, 2026 · Not sent</footer>
+
+</main>
+</body>
+</html>
