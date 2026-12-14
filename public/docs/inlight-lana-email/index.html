@@ -28,7 +28,17 @@ body {
   margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.6;
   padding: 0 max(16px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px));
 }
-.wrap { max-width: 680px; margin: 40px auto 56px; display: grid; gap: 24px; }
+.wrap { max-width: 1240px; margin: 40px auto 56px; display: grid; gap: 24px; }
+.narrow { max-width: 760px; }
+/* Two versions: stacked on a phone (short first), side by side from 1000px */
+.pair { display: grid; gap: 32px; align-items: start; }
+@media (min-width: 1000px) { .pair { grid-template-columns: 1fr 1fr; gap: 28px; } }
+.col { display: grid; gap: 12px; }
+.label { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; }
+.label h2 { font-size: 22px; }
+.tag { font-size: 13px; font-weight: 600; color: var(--blue-ink); background: var(--blue-wash); border-radius: 999px; padding: 2px 10px; }
+.label .muted { font-size: 14px; width: 100%; }
+.body a.inline { color: var(--blue-ink); font-weight: 600; }
 h1, h2 { font-family: var(--font-display); font-weight: 600; margin: 0; line-height: 1.15; text-wrap: balance; }
 h1 { font-size: clamp(28px, 5vw, 36px); }
 h2 { font-size: 21px; }
@@ -71,22 +81,76 @@ footer a { color: inherit; }
 <body>
 <main class="wrap">
 
-  <header class="intro">
+  <header class="intro narrow">
     <p class="eyebrow">InLight Coaching · Lana email · Draft for Dec 15</p>
-    <h1>The Lana email, as it stands today</h1>
-    <p class="muted">This joins your E1 and E5 picks with your round 3 notes: the car in the Dina story, the "pursue yourself" line, and three Lana testimonials. Below is how it will read in your clients' inboxes.</p>
+    <h1>The Lana email: two lengths to choose from</h1>
+    <p class="muted">Both versions hold your E1 and E5 picks and your round 3 notes: your Dina story in your own words, the "pursue yourself" line, and three Lana testimonials. Below is how each will read in your clients' inboxes.</p>
+    <p>Why a shorter one: large email studies show clicks drop steadily once an email passes about 500 words. The short version keeps your story and your clients' voices, and brings readers to the Meet Lana button sooner. I recommend it, but you know your clients best.</p>
   </header>
 
-  <section class="checks" aria-label="Two things to check">
-    <h2>Two things to check</h2>
+  <section class="checks narrow" aria-label="Things to check">
+    <h2>Three things to check</h2>
     <ol>
+      <li>Which version would you like to send: <b>A (short)</b> or <b>B (original)</b>?</li>
       <li>Marlo's last name: <b>Tapley</b> or <b>Talley</b>? I see both.</li>
-      <li>Ellen's quote says "and focus on challenges." I kept her exact words. Would you like "focuses"?</li>
+      <li>In B, Ellen's quote says "and focus on challenges." I kept her exact words. Would you like "focuses"? (A uses only her first sentence.)</li>
     </ol>
-    <p class="small">Marlo's and Chong Kee's quotes stay in only once each of them says OK.</p>
+    <p class="small">Every quote uses each client's exact words. In A, the quotes are shorter, so Marlo, Ellen and Chong Kee would each OK their shorter line.</p>
   </section>
 
-  <article class="email" aria-label="Email draft">
+  <div class="pair">
+
+  <section class="col" aria-label="Version A, short">
+    <div class="label">
+      <h2>A · Short</h2><span class="tag">About 440 words · Recommended</span>
+    </div>
+    <article class="email">
+      <div class="head">
+        <div class="row"><span class="k">From</span><span>Svetlana Whitener, InLight Coaching</span></div>
+        <div class="row"><span class="k">Subject</span><span class="subject">The gold is in what you do after</span></div>
+        <div class="row"><span class="k">Preview</span><span class="muted">I built something for the moments between sessions.</span></div>
+      </div>
+      <div class="body">
+        <p>Dear <span class="fill">first name</span>,</p>
+        <p>One day I was in the car with my daughter Dina, and she said something that stopped me in my tracks: "Mom, I can't believe how full of energy you still are, after talking to clients all day, no less."</p>
+        <p>She's right. This work doesn't drain me. It fuels me, because it is not just a job. It is a calling.</p>
+        <p>And in this moment of AI disruption, I keep asking myself: how can I be even more meaningful for the people I serve?</p>
+        <p>With my team, from MIT and Harvard, we didn't just ask that question. We built an answer.</p>
+        <p><a class="inline" href="https://www.inlightcoaching.com/joincompanion" target="_blank" rel="noopener">Meet Lana</a>, my AI coaching companion. She supports my clients between sessions with my level of commitment and compassionate accountability.</p>
+        <p>In more than 20 years of coaching, I have seen where the gold is: in what you do after the session. In the demanding meeting. In the moment an old fear says "I should" or "I'm afraid." That is where Lana is with you:</p>
+        <ul>
+          <li>A 60-second Space of Choice before a hard conversation.</li>
+          <li>Three short daily check-in questions that keep you close to your commitments.</li>
+          <li>A clear view of your progress: the beliefs you challenged and the steps you took.</li>
+        </ul>
+        <p>Lana is not me, and she is not therapy. She will always tell you she is an AI. Your conversations are encrypted and never used to train AI models. I see your progress, not your private conversations.</p>
+        <p class="lead-in">What clients who use Lana say:</p>
+        <blockquote>
+          <p>"On my most stressful days, Lana has felt like a safe, supportive space to slow down and sort through intense emotions before deciding how I want to respond."</p>
+          <cite>— Marlo Tapley, VP, Oracle</cite>
+        </blockquote>
+        <blockquote>
+          <p>"Lana helps me decode emotions in the moment, respond instead of react, and stay aligned with my values."</p>
+          <cite>— Ellen Vieux, Director, Odyssey Therapeutics, Inc.</cite>
+        </blockquote>
+        <blockquote>
+          <p>"Unlike other AI chatbots that flatter and pander to the user, Lana challenged my assumptions and made me re-examine my options."</p>
+          <cite>— Chong Kee Tan, Investor</cite>
+        </blockquote>
+        <p>I saw a line recently that stayed with me: "If you don't know what to pursue in life right now, pursue yourself." So what is one choice you keep meaning to make? Lana can help you make it this week.</p>
+        <p>You do not need to start coaching again to use her. Lana is $50 a month, or $100 for Premium, which adds role-play, my coaching voice and WhatsApp. You can cancel any time.</p>
+        <a class="btn" href="https://www.inlightcoaching.com/joincompanion" target="_blank" rel="noopener">Meet Lana</a>
+        <p>If you would rather talk with me first, simply reply to this email. I would love to hear how you are.</p>
+        <p class="sign">Warmly,<br>Svetlana Whitener<br>Founder, InLight Coaching<br>www.inlightcoaching.com</p>
+      </div>
+    </article>
+  </section>
+
+  <section class="col" aria-label="Version B, original">
+    <div class="label">
+      <h2>B · Original</h2><span class="tag">About 650 words</span>
+    </div>
+  <article class="email">
     <div class="head">
       <div class="row"><span class="k">From</span><span>Svetlana Whitener, InLight Coaching</span></div>
       <div class="row"><span class="k">Subject</span><span class="subject">The gold is in what you do after</span></div>
@@ -151,6 +215,9 @@ footer a { color: inherit; }
       <p class="sign">Warmly,<br>Svetlana Whitener<br>Founder, InLight Coaching<br>www.inlightcoaching.com</p>
     </div>
   </article>
+  </section>
+
+  </div>
 
   <footer>Draft prepared by <a href="https://chrishornak.com">Chris Hornak</a> · Dec 13, 2026 · Not sent</footer>
 
