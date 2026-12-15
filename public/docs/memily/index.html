@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Memily: One-Day Plan to Track Website Visits to App Store Downloads | Chris Hornak</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="What I found on memily.com, the hour-by-hour plan for the one-day GA4 and Tag Manager setup, the event list, and how each download gets its source. Prepared by Chris Hornak.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@700;800&family=Inter:wght@400;500;600;700&family=Figtree:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap">
+<style>
+/* One US-letter page. Chris Hornak's brand on the frame. Memily's own logo, cream, coral and green live inside the mock-ups. */
+:root{
+  color-scheme:light only;
+  --ch-ink:#0a0a0a;--ch-teal:#2dd4a8;--ch-teal-deep:#0f7a5f;--ch-soft:#c9c9c9;
+  --ink:#141716;--ink-2:#555b59;--line:#e4e6e5;--tint:#f5f6f5;
+  --ch-display:"Sora","Arial Black",Arial,sans-serif;--body:"Inter",system-ui,sans-serif;
+  --m-bg:#f4efe8;--m-white:#faf8f5;--m-green:#2f3801;--m-coral:#ec8a76;--m-navy:#1e2b4a;--m-sage:#dce3d5;--m-text:#323232;
+  --m-serif:"Instrument Serif",Georgia,serif;--m-sans:"Figtree",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{font-family:var(--body);line-height:1.45;color:var(--ink);margin:0;background:#e6e8e7}
+p,ul,ol,h1,h2,h3,h4,figure,table{margin:0}
+img{display:block;max-width:100%;height:auto}
+@page{size:letter;margin:0}
+.bar{width:calc(8.5in * 1.5);max-width:100%;margin:0 auto;padding:24px 16px}
+.bar>div{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--ch-ink);padding:14px 20px;border-radius:14px;flex-wrap:wrap}
+.bar .lab{display:flex;align-items:center;gap:12px;font:600 12px var(--body);color:var(--ch-soft);letter-spacing:.06em;text-transform:uppercase}
+.bar .lab img{height:18px;width:auto}
+.btn{font:600 14px var(--body);padding:10px 18px;border-radius:10px;border:1px solid var(--ch-teal);background:var(--ch-teal);color:var(--ch-ink);cursor:pointer;text-decoration:none}
+.btn:focus-visible{outline:2px solid var(--ch-teal);outline-offset:2px}
+.wrap{display:flex;justify-content:center;padding-bottom:50px;overflow-x:auto}
+.page{background:#fff;width:8.5in;height:11in;display:flex;flex-direction:column;overflow:hidden}
+.band{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px .5in;background:var(--ch-ink);color:#fff;flex-shrink:0}
+.band img{height:13px;width:auto}
+.band .r{text-align:right}
+.band .eye{font:700 6.5px var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--ch-teal)}
+.band .for{font:500 7.5px var(--body);color:var(--ch-soft);margin-top:2px}
+.hero{padding:14px .5in 12px;border-bottom:1px solid var(--line);flex-shrink:0;display:grid;grid-template-columns:minmax(0,1fr) 1.55in;gap:.2in;align-items:center}
+.hero h1{font:800 23px/1.1 var(--ch-display);letter-spacing:-.02em;color:var(--ch-ink);text-wrap:balance}
+.hero p{margin-top:7px;font-size:9.2px;line-height:1.5;color:#3f4543}
+.hero .logo{background:var(--m-bg);border-radius:8px;padding:14px 12px;text-align:center}
+.hero .logo img{width:100%;height:auto}
+.hero .logo span{display:block;margin-top:6px;font:italic 400 11px var(--m-serif);color:var(--m-green)}
+.secs{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;padding:4px .5in;min-height:0;gap:6px}
+.sec{display:grid;grid-template-columns:.42in minmax(0,1fr);column-gap:.14in}
+.num{font:800 28px/.9 var(--ch-display);color:var(--ch-ink)}
+.num small{display:block;font:700 6.3px/1.3 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--ch-teal-deep);margin-top:6px}
+.sh{font:700 13.5px/1.2 var(--ch-display);margin-bottom:6px;color:var(--ch-ink)}
+.found{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.found div{background:var(--tint);border-radius:6px;padding:7px 9px}
+.found b{display:block;font:800 17px/1 var(--ch-display);color:var(--ch-ink)}
+.found span{display:block;font-size:7.8px;line-height:1.4;color:var(--ink-2);margin-top:4px}
+.found .warn b{color:#b04a33}
+.link{margin-top:7px;border:1px solid #e6dccf;border-radius:6px;overflow:hidden;font:500 7.4px/1.5 ui-monospace,Consolas,monospace}
+.link div{display:grid;grid-template-columns:.62in minmax(0,1fr);gap:6px;padding:5px 8px;align-items:baseline}
+.link div+div{border-top:1px solid #efe7dc}
+.link i{font:700 6.3px var(--body);letter-spacing:.12em;text-transform:uppercase;font-style:normal;color:var(--ink-2)}
+.link .now{background:#fff}
+.link .new{background:var(--m-bg)}
+.link .new i{color:var(--m-green)}
+.link mark{background:#fbd9cf;color:var(--m-text);padding:0 2px;border-radius:2px}
+.link code{overflow-wrap:anywhere}
+.day{display:grid;gap:3px}
+.row{display:grid;grid-template-columns:.5in minmax(0,1fr);gap:8px;align-items:center}
+.row b{font:700 7.6px var(--ch-display);color:var(--ch-ink)}
+.row .track{background:var(--tint);border-radius:4px;height:21px;position:relative;overflow:hidden}
+.row .fill{position:absolute;top:0;bottom:0;border-radius:4px;background:var(--m-sage);display:flex;align-items:center;padding:0 7px;font-size:7.5px;color:var(--m-text);white-space:nowrap;overflow:hidden}
+.row .fill strong{font-weight:700;margin-right:5px;color:var(--m-green)}
+.row .fill.c{background:#fbd9cf}
+table{width:100%;border-collapse:collapse;font-size:7.7px}
+th{font:700 6.4px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);text-align:left;padding:3px 6px;border-bottom:1px solid var(--line)}
+td{padding:3.4px 6px;border-bottom:1px solid #f0f1f0;vertical-align:top}
+td code{font:600 7.5px ui-monospace,Consolas,monospace;color:var(--m-green)}
+td .k{display:inline-block;font:700 5.8px var(--body);letter-spacing:.1em;text-transform:uppercase;background:var(--m-coral);color:#fff;border-radius:3px;padding:1px 4px;margin-left:4px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:9px}
+.two div{border:1px solid var(--line);border-radius:6px;padding:7px 9px}
+.two h4{font:700 8.6px var(--ch-display);margin-bottom:3px}
+.two p{font-size:7.8px;line-height:1.45;color:#3f4543}
+.foot{flex-shrink:0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px .5in;background:var(--m-bg);border-top:1px solid #e6dccf}
+.foot p{font-size:8.4px;color:var(--m-text)}
+.foot b{font-family:var(--ch-display)}
+.foot .price{font:800 15px var(--ch-display);color:var(--ch-ink);white-space:nowrap}
+@media print{body{background:#fff}.bar{display:none}.wrap{padding:0}}
+@media (max-width:840px){.wrap{justify-content:flex-start}}
+</style>
+</head>
+<body>
+<div class="bar"><div><span class="lab"><img src="/docs/memily/img/ch-wordmark.png" alt="Chris Hornak">Tracking plan · 1 page</span><a class="btn" href="https://chrishornak.com/hire">See my work</a></div></div>
+<div class="wrap"><article class="page">
+  <div class="band"><img src="/docs/memily/img/ch-wordmark.png" alt="Chris Hornak"><div class="r"><div class="eye">One-day setup plan</div><div class="for">Prepared for the Memily marketing team · December 2026</div></div></div>
+
+  <header class="hero">
+    <div>
+      <h1>Every visit to memily.com, followed to the App Store and credited to the post or ad that sent it</h1>
+      <p>This is the plan for the day: what I found on your site, the hour-by-hour build in Google Tag Manager and GA4, the event list you get at the end, and what Apple will and will not tell you about each download.</p>
+    </div>
+    <div class="logo"><img src="/docs/memily/img/memily-logo.svg" alt="Memily"><span>Personal Media, not social media</span></div>
+  </header>
+
+  <div class="secs">
+    <section class="sec">
+      <div class="num">01<small>Found</small></div>
+      <div>
+        <h2 class="sh">What memily.com has today</h2>
+        <div class="found">
+          <div><b>GTM-NP2QCWTW</b><span>Tag Manager is already on every page, so the work happens there. Nothing on the Webflow pages needs code.</span></div>
+          <div><b>7 store buttons</b><span>5 App Store buttons ("Make your first Memily" and the badges) and 2 Google Play buttons on the home page.</span></div>
+          <div class="warn"><b>0 carry a source</b><span>No button passes a campaign to Apple or Google, so every download from the site looks the same in App Store Connect.</span></div>
+        </div>
+        <div class="link">
+          <div class="now"><i>Today</i><code>apps.apple.com/us/app/memily/id6776839307</code></div>
+          <div class="new"><i>After</i><code>apps.apple.com/us/app/memily/id6776839307?<mark>pt=your provider ID</mark>&amp;<mark>ct=ig-holiday-moms</mark>&amp;mt=8</code></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="num">02<small>The day</small></div>
+      <div>
+        <h2 class="sh">One working day, start to finish</h2>
+        <div class="day">
+          <div class="row"><b>9:00</b><div class="track"><div class="fill" style="left:0;width:100%"><strong>Check</strong>GTM container, GA4 property, Webflow buttons and forms, App Store Connect, the app's Firebase or attribution tool</div></div></div>
+          <div class="row"><b>10:00</b><div class="track"><div class="fill" style="left:0;width:100%"><strong>Journey events</strong>landing views, "Make your first Memily" and other buttons, pricing views, form steps, store clicks</div></div></div>
+          <div class="row"><b>11:30</b><div class="track"><div class="fill c" style="left:0;width:100%"><strong>Store handoff</strong>one GTM tag adds the visitor's source and campaign to every App Store and Google Play link</div></div></div>
+          <div class="row"><b>1:30</b><div class="track"><div class="fill" style="left:0;width:100%"><strong>Key events</strong>App Store click, Google Play click and download marked as key events in GA4; Meta, TikTok, Pinterest if wanted</div></div></div>
+          <div class="row"><b>2:30</b><div class="track"><div class="fill c" style="left:0;width:100%"><strong>Downloads</strong>campaign names matched in App Store Connect and the app's own analytics, so each download has a source</div></div></div>
+          <div class="row"><b>3:30</b><div class="track"><div class="fill" style="left:0;width:100%"><strong>Test</strong>every event in GTM Preview and GA4 DebugView, real taps on a phone, a test campaign link end to end</div></div></div>
+          <div class="row"><b>4:30</b><div class="track"><div class="fill" style="left:0;width:100%"><strong>Handoff</strong>the one-page event list below, filled in, plus a short screen recording for your team</div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="num">03<small>You get</small></div>
+      <div>
+        <h2 class="sh">The event list, started</h2>
+        <table>
+          <thead><tr><th>Event</th><th>Fires when</th><th>Where you see it</th></tr></thead>
+          <tbody>
+            <tr><td><code>page_view</code> + landing</td><td>Any page loads; first page and its source saved</td><td>Reports › Landing page</td></tr>
+            <tr><td><code>cta_click</code></td><td>"Make your first Memily", "See how it works"</td><td>Events › cta_click by button text</td></tr>
+            <tr><td><code>pricing_view</code></td><td>A plan section or pricing page comes into view</td><td>Events › pricing_view</td></tr>
+            <tr><td><code>form_start</code> / <code>form_submit</code></td><td>Get in touch, Partners and fundraiser forms</td><td>Events › by form name</td></tr>
+            <tr><td><code>app_store_click</code><span class="k">key</span></td><td>Any App Store button, with source and campaign</td><td>Key events › by source / campaign</td></tr>
+            <tr><td><code>play_store_click</code><span class="k">key</span></td><td>Any Google Play button, with source and campaign</td><td>Key events › by source / campaign</td></tr>
+            <tr><td><code>app_download</code><span class="k">key</span></td><td>First open in the app, from Firebase or your attribution tool</td><td>Key events; App Store Connect › Sources</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="num">04<small>Limits</small></div>
+      <div>
+        <h2 class="sh">What Apple tells you, and what it keeps private</h2>
+        <div class="two">
+          <div><h4>You will see</h4><p>Downloads by campaign (the <code>ct</code> name) in App Store Connect, next to GA4's store clicks for the same campaign. Each Instagram post, influencer link or ad gets its own name, so you can compare them.</p></div>
+          <div><h4>Apple does not give</h4><p>A download tied to one named visitor. Apple reports campaign downloads in totals, and on iPhones that block tracking, attribution tools see less. I set it up so the totals match and say where the numbers stop.</p></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer class="foot">
+    <p><b>Chris Hornak</b> · GA4, Google Tag Manager, Search Console and Clarity setups for live stores and sites · chrishornak.com/hire</p>
+    <span class="price">$300 · 1 day</span>
+  </footer>
+</article></div>
+</body>
+</html>
