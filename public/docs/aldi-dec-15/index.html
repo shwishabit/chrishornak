@@ -148,6 +148,9 @@ footer{text-align:center;color:var(--ink-2);font-size:13px;margin-top:22px}
     <li><b>Tikka + Mexican filling:</b> eat 2, freeze 2</li>
   </ul>
 
+  <h2 id="cartHead" hidden>In the cart</h2>
+  <ul id="cart" hidden></ul>
+
   <button class="reset" id="reset" type="button">Clear all ticks</button>
   <footer>Chef · chrishornak.com</footer>
 </main>
@@ -158,12 +161,29 @@ footer{text-align:center;color:var(--ink-2);font-size:13px;margin-top:22px}
   var saved = {};
   try { saved = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) {}
   var boxes = Array.prototype.slice.call(document.querySelectorAll("input[type=checkbox]"));
+  var cart = document.getElementById("cart"), cartHead = document.getElementById("cartHead");
+  var lists = Array.prototype.slice.call(document.querySelectorAll("ul:not(.info):not(#cart)"));
+  // Remember each item's home list, in its first order.
+  var homes = lists.map(function(ul){ return { ul: ul, head: ul.previousElementSibling, items: Array.prototype.slice.call(ul.children) }; });
+  function place(){
+    homes.forEach(function(h){
+      h.items.forEach(function(li){
+        var b = li.querySelector("input");
+        (b.checked ? cart : h.ul).appendChild(li);
+      });
+      var empty = !h.ul.children.length;
+      h.ul.hidden = empty; if (h.head) h.head.hidden = empty;
+    });
+    var none = !cart.children.length;
+    cart.hidden = none; cartHead.hidden = none;
+  }
   function update(){
     var n = 0, spent = 0;
     boxes.forEach(function(b){
       b.closest("li").classList.toggle("done", b.checked);
       if (b.checked) { n++; spent += parseFloat(b.dataset.price) || 0; }
     });
+    place();
     document.getElementById("n").textContent = n;
     document.getElementById("t").textContent = boxes.length;
     document.getElementById("spent").textContent = "$" + Math.round(spent);
