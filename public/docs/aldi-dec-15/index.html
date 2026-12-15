@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>ALDI list · Dec 15</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f6f3ec">
+<style>
+:root{
+  color-scheme: light only;
+  --bg:#f6f3ec; --card:#ffffff; --ink:#1d2421; --ink-2:#5d6662; --line:#e3ded3;
+  --accent:#2f6b4f; --accent-soft:#e4efe8; --warn:#9a5b12;
+  --body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.4}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px 48px}
+header.bar{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 2px 10px rgba(29,36,33,.06)}
+header.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;padding-bottom:12px}
+.title{font-weight:700;font-size:18px}
+.sub{color:var(--ink-2);font-size:14px}
+.count{font-weight:700;font-size:15px;color:var(--accent);text-align:right;white-space:nowrap}
+.progress{height:4px;background:var(--line)}
+.progress i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+.intro{margin:18px 0 8px;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.intro b{font-size:22px}
+.intro p{margin:4px 0 0;color:var(--ink-2);font-size:15px}
+h2{font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);margin:26px 4px 8px}
+ul{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+li + li{border-top:1px solid var(--line)}
+label{display:flex;align-items:flex-start;gap:14px;padding:14px 16px;cursor:pointer;min-height:56px}
+input[type=checkbox]{appearance:none;-webkit-appearance:none;flex:0 0 26px;width:26px;height:26px;margin:0;border:2px solid #b9b2a4;border-radius:8px;background:#fff;display:grid;place-content:center}
+input[type=checkbox]:checked{background:var(--accent);border-color:var(--accent)}
+input[type=checkbox]:checked::after{content:"";width:7px;height:13px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.item{flex:1}
+.name{font-weight:600}
+.note{display:block;color:var(--ink-2);font-size:14px;margin-top:2px}
+.price{font-variant-numeric:tabular-nums;color:var(--ink-2);font-size:15px;white-space:nowrap}
+li.done .name,li.done .note,li.done .price{text-decoration:line-through;color:#a29b8e}
+li.done{background:#faf8f3}
+.tag{display:inline-block;font-size:12px;font-weight:700;color:var(--warn);background:#f8ecd9;border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:1px}
+.info li{padding:12px 16px;font-size:15px}
+.info li b{font-weight:600}
+.reset{display:block;margin:28px auto 0;background:none;border:1px solid var(--line);color:var(--ink-2);font:inherit;font-size:14px;padding:10px 18px;border-radius:10px}
+footer{text-align:center;color:var(--ink-2);font-size:13px;margin-top:22px}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="wrap">
+    <div><div class="title">ALDI list</div><div class="sub">Moundsville · 2 weeks · Dec 15</div></div>
+    <div class="count"><span id="n">0</span> of <span id="t">0</span><br><span id="spent">$0</span> in cart</div>
+  </div>
+  <div class="progress"><i id="bar"></i></div>
+</header>
+
+<main class="wrap">
+  <div class="intro">
+    <b>About $180</b>
+    <p>Budget $200. Includes about $10 for the extras I could not price. Prices are estimates; the shelf price wins. Tap an item when it is in the cart. Your ticks stay if you close the page.</p>
+  </div>
+
+  <h2>Your extras</h2>
+  <ul>
+    <li><label><input type="checkbox" data-id="juice" data-price="0"><span class="item"><span class="name">Juice boxes</span><span class="note">for lows · read the carbs on the box · one in the gym bag</span></span><span class="price"><span class="tag">price ?</span></span></label></li>
+    <li><label><input type="checkbox" data-id="soy" data-price="1.65"><span class="item"><span class="name">Burman's Reduced Sodium Soy Sauce</span></span><span class="price">$1.65</span></label></li>
+    <li><label><input type="checkbox" data-id="honeymustard" data-price="0"><span class="item"><span class="name">Honey mustard</span><span class="note">has sugar · read the carbs on the bottle</span></span><span class="price"><span class="tag">price ?</span></span></label></li>
+    <li><label><input type="checkbox" data-id="lemonpepper" data-price="0"><span class="item"><span class="name">Lemon pepper</span><span class="note">many have salt · pick a salt-free one if there is one</span></span><span class="price"><span class="tag">price ?</span></span></label></li>
+    <li><label><input type="checkbox" data-id="scrubber" data-price="0"><span class="item"><span class="name">Dish scrubber</span></span><span class="price"><span class="tag">price ?</span></span></label></li>
+  </ul>
+
+  <h2>Produce</h2>
+  <ul>
+    <li><label><input type="checkbox" data-id="potatoes" data-price="8.37"><span class="item"><span class="name">Little Yellows potatoes ×3</span><span class="note">24 oz bags · turkey bowls + steak</span></span><span class="price">$8.37</span></label></li>
+    <li><label><input type="checkbox" data-id="onions" data-price="2.39"><span class="item"><span class="name">Yellow onions, 3 lb bag</span></span><span class="price">$2.39</span></label></li>
+    <li><label><input type="checkbox" data-id="peppers" data-price="5.38"><span class="item"><span class="name">Multi-colored peppers ×2</span><span class="note">3-count packs</span></span><span class="price">$5.38</span></label></li>
+    <li><label><input type="checkbox" data-id="spinach" data-price="1.89"><span class="item"><span class="name">Spinach ×1</span><span class="note">8 oz · ramen + Mexican night</span></span><span class="price">$1.89</span></label></li>
+    <li><label><input type="checkbox" data-id="romaine" data-price="3.59"><span class="item"><span class="name">Romaine hearts ×1</span></span><span class="price">$3.59</span></label></li>
+    <li><label><input type="checkbox" data-id="tomatoes" data-price="2.99"><span class="item"><span class="name">Tomatoes on the vine ×1</span></span><span class="price">$2.99</span></label></li>
+    <li><label><input type="checkbox" data-id="cukes" data-price="2.25"><span class="item"><span class="name">Cucumbers ×3</span></span><span class="price">$2.25</span></label></li>
+    <li><label><input type="checkbox" data-id="blueberries" data-price="4.39"><span class="item"><span class="name">Blueberries ×1</span><span class="note">week 1</span></span><span class="price">$4.39</span></label></li>
+  </ul>
+
+  <h2>Bread</h2>
+  <ul>
+    <li><label><input type="checkbox" data-id="bread" data-price="5.18"><span class="item"><span class="name">L'oven Fresh 40 Calorie Wheat ×2</span><span class="note">freeze one loaf</span></span><span class="price">$5.18</span></label></li>
+    <li><label><input type="checkbox" data-id="wraps" data-price="6.38"><span class="item"><span class="name">L'oven Fresh Protein Wraps ×2</span><span class="note">Mexican night</span></span><span class="price">$6.38</span></label></li>
+  </ul>
+
+  <h2>Pantry</h2>
+  <ul>
+    <li><label><input type="checkbox" data-id="tuna" data-price="3.80"><span class="item"><span class="name">Northern Catch chunk light tuna ×4</span></span><span class="price">$3.80</span></label></li>
+    <li><label><input type="checkbox" data-id="crushed" data-price="1.55"><span class="item"><span class="name">Happy Harvest crushed tomatoes, 28 oz</span><span class="note">tikka uses half</span></span><span class="price">$1.55</span></label></li>
+    <li><label><input type="checkbox" data-id="rotel" data-price="1.90"><span class="item"><span class="name">Casa Mamita diced tomatoes w/ green chilies ×2</span><span class="note">Mexican night + Mexican bowls</span></span><span class="price">$1.90</span></label></li>
+    <li><label><input type="checkbox" data-id="salsa" data-price="3.00"><span class="item"><span class="name">Casa Mamita Restaurant Style Salsa</span><span class="note">lower-salt jar</span></span><span class="price">~$3<span class="tag">guess</span></span></label></li>
+    <li><label><input type="checkbox" data-id="edamame" data-price="4.29"><span class="item"><span class="name">Southern Grove pink salt edamame</span><span class="note">crunchy snack</span></span><span class="price">$4.29</span></label></li>
+  </ul>
+
+  <h2>Meat</h2>
+  <ul>
+    <li><label><input type="checkbox" data-id="chicken" data-price="19.90"><span class="item"><span class="name">Chicken breast, family pack ×2</span><span class="note">need about 3½ lb · tikka + Mexican night</span></span><span class="price">~$19.90</span></label></li>
+    <li><label><input type="checkbox" data-id="steak" data-price="26.00"><span class="item"><span class="name">Petite sirloin steak ×2 packs</span><span class="note">need about 20 oz · 4 steak plates</span></span><span class="price">~$26</span></label></li>
+    <li><label><input type="checkbox" data-id="deli" data-price="9.57"><span class="item"><span class="name">ALDI deli meat ×3</span><span class="note">turkey breast, roast beef or ham · freeze one</span></span><span class="price">$9.57</span></label></li>
+  </ul>
+
+  <h2>Dairy + deli</h2>
+  <ul>
+    <li><label><input type="checkbox" data-id="yogurt" data-price="11.96"><span class="item"><span class="name">Friendly Farms nonfat plain Greek yogurt ×4</span><span class="note">32 oz tubs</span></span><span class="price">$11.96</span></label></li>
+    <li><label><input type="checkbox" data-id="cottage" data-price="5.90"><span class="item"><span class="name">Friendly Farms cottage cheese ×2</span><span class="note">pick a late date for week 2</span></span><span class="price">$5.90</span></label></li>
+    <li><label><input type="checkbox" data-id="eggs" data-price="7.10"><span class="item"><span class="name">Goldhen eggs ×2 dozen</span></span><span class="price">$7.10</span></label></li>
+    <li><label><input type="checkbox" data-id="hummus" data-price="6.90"><span class="item"><span class="name">Park Street Deli hummus mini cups ×2</span></span><span class="price">$6.90</span></label></li>
+    <li><label><input type="checkbox" data-id="guac" data-price="3.99"><span class="item"><span class="name">Guacamole mini cups ×1</span><span class="note">tacos</span></span><span class="price">$3.99</span></label></li>
+    <li><label><input type="checkbox" data-id="singles" data-price="1.85"><span class="item"><span class="name">American cheese singles ×1</span><span class="note">quesadillas</span></span><span class="price">$1.85</span></label></li>
+  </ul>
+
+  <h2>Frozen</h2>
+  <ul>
+    <li><label><input type="checkbox" data-id="broccoli" data-price="6.90"><span class="item"><span class="name">Season's Choice broccoli florets ×6</span></span><span class="price">$6.90</span></label></li>
+    <li><label><input type="checkbox" data-id="asparagus" data-price="7.50"><span class="item"><span class="name">Season's Choice asparagus spears ×3</span></span><span class="price">~$7.50<span class="tag">guess</span></span></label></li>
+    <li><label><input type="checkbox" data-id="cauli" data-price="3.58"><span class="item"><span class="name">Season's Choice riced cauliflower ×2</span></span><span class="price">$3.58</span></label></li>
+    <li><label><input type="checkbox" data-id="frozenberries" data-price="0"><span class="item"><span class="name">Frozen blueberries ×1</span><span class="note">optional · week 2 snacks</span></span><span class="price"><span class="tag">optional</span></span></label></li>
+  </ul>
+
+  <h2>Only if you are out (about +$22)</h2>
+  <ul>
+    <li><label><input type="checkbox" data-id="ginger" data-price="1.99"><span class="item"><span class="name">Ginger stir-in paste</span><span class="note">tikka</span></span><span class="price">$1.99</span></label></li>
+    <li><label><input type="checkbox" data-id="turmeric" data-price="1.99"><span class="item"><span class="name">Ground turmeric</span><span class="note">tikka</span></span><span class="price">$1.99</span></label></li>
+    <li><label><input type="checkbox" data-id="cumin" data-price="0.99"><span class="item"><span class="name">Stonemill ground cumin</span></span><span class="price">$0.99</span></label></li>
+    <li><label><input type="checkbox" data-id="oil" data-price="5.95"><span class="item"><span class="name">Priano olive oil</span></span><span class="price">$5.95</span></label></li>
+    <li><label><input type="checkbox" data-id="rice" data-price="6.65"><span class="item"><span class="name">Jasmine rice, 80 oz</span></span><span class="price">$6.65</span></label></li>
+    <li><label><input type="checkbox" data-id="garlic" data-price="2.55"><span class="item"><span class="name">Minced garlic jar</span></span><span class="price">$2.55</span></label></li>
+    <li><label><input type="checkbox" data-id="lime" data-price="2.29"><span class="item"><span class="name">Lime juice</span></span><span class="price">$2.29</span></label></li>
+  </ul>
+
+  <h2>Already at home</h2>
+  <ul class="info">
+    <li><b>2 frozen ground turkey</b> · all 4 turkey bowls</li>
+    <li><b>Meatballs</b> · snacks: 8 + a sauce = 1 snack, 2–3 times a week</li>
+    <li><b>Tuna, canned chicken, sardines</b> · sandwich lunches</li>
+    <li><b>Ramen, ~6 eggs, coffee, spices</b></li>
+  </ul>
+
+  <h2>When you get home</h2>
+  <ul class="info">
+    <li><b>Freeze:</b> half the steak · 1 deli meat pack · 1 loaf of bread</li>
+    <li><b>Tikka + Mexican filling:</b> eat 2, freeze 2</li>
+  </ul>
+
+  <button class="reset" id="reset" type="button">Clear all ticks</button>
+  <footer>Chef · chrishornak.com</footer>
+</main>
+
+<script>
+(function(){
+  var KEY = "aldi-dec-15";
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) {}
+  var boxes = Array.prototype.slice.call(document.querySelectorAll("input[type=checkbox]"));
+  function update(){
+    var n = 0, spent = 0;
+    boxes.forEach(function(b){
+      b.closest("li").classList.toggle("done", b.checked);
+      if (b.checked) { n++; spent += parseFloat(b.dataset.price) || 0; }
+    });
+    document.getElementById("n").textContent = n;
+    document.getElementById("t").textContent = boxes.length;
+    document.getElementById("spent").textContent = "$" + Math.round(spent);
+    document.getElementById("bar").style.width = (boxes.length ? n / boxes.length * 100 : 0) + "%";
+  }
+  boxes.forEach(function(b){
+    b.checked = !!saved[b.dataset.id];
+    b.addEventListener("change", function(){
+      saved[b.dataset.id] = b.checked;
+      try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
+      update();
+    });
+  });
+  document.getElementById("reset").addEventListener("click", function(){
+    saved = {};
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    boxes.forEach(function(b){ b.checked = false; });
+    update();
+  });
+  update();
+})();
+</script>
+</body>
+</html>
