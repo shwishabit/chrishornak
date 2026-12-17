@@ -82,7 +82,7 @@ export function Services() {
                     </motion.span>
                     <div>
                       <p className="font-heading text-sm md:text-base font-bold leading-snug">{item.lead}</p>
-                      <p className="mt-2 text-xs md:text-sm leading-relaxed text-muted-foreground">{item.body}</p>
+                      <p className="mt-2 max-w-[65ch] text-xs md:text-sm leading-relaxed text-muted-foreground">{item.body}</p>
                     </div>
                   </div>
                 </motion.div>
