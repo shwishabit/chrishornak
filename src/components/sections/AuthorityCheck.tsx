@@ -1373,7 +1373,7 @@ function updatedWords(u: SiteResult['updated'], checkedAt: string, you = true): 
 
 /**
  * Link strength in Authority's own points (out of 20), so it reads against the score above:
- * "DR 36 gives 9 of the 20 Authority points. At DR 50 it gives 11, the most links can give.
+ * "DR 36 gives 7 of the 20 Authority points. At DR 70 it gives 11, the most links can give.
  * The other 9 come from review sites (5) and where you're featured (4)." Same bands as the score.
  */
 function LinkWords({ a, you, src }: { a: number; you: boolean; src: 'DR' | 'OPR' }) {

@@ -27,12 +27,14 @@ export const OVERALL_TIE = 5
 
 /**
  * Link strength in bands, not a curve: a local site's DR moves a point or two a month, and
- * bands keep that from moving the score (SEO panel, 6 of 6). Full points at DR 50, which few
+ * bands keep that from moving the score (SEO panel, 6 of 6). Full points at DR 70, which few
  * local businesses pass; the old curve needed about 67.
+ * Raised 2026-12-17 (Chris): DR 30-49 read as "High" for a small site (bloghands.com), so
+ * 9 points now starts at DR 50 and full points at DR 70.
  */
 export const LINK_BANDS: readonly { from: number; points: number }[] = [
-  { from: 50, points: 11 },
-  { from: 30, points: 9 },
+  { from: 70, points: 11 },
+  { from: 50, points: 9 },
   { from: 15, points: 7 },
   { from: 5, points: 4 },
   { from: 0, points: 0 },
