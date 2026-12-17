@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sample Wireframe: A TikTok Ads Agency Sales Page, First Pass | Chris Hornak</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="A first-pass annotated wireframe for an ecommerce TikTok ads agency's sales page: the lead argument, the buyer evidence from public sources, and each section's job.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@700;800&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Two US-letter pages. Chris Hornak's brand on the frame. The wireframe is low-fi grey on purpose: no client styling. */
+:root{
+  color-scheme:light only;
+  --ch-ink:#0a0a0a;--ch-teal:#2dd4a8;--ch-teal-deep:#0f7a5f;--ch-soft:#c9c9c9;
+  --ink:#141716;--ink-2:#555b59;--line:#e4e6e5;--tint:#f5f6f5;--mint:#e8f7f2;
+  --wf:#eef0ef;--wf-2:#d5d9d7;--wf-3:#b7bdba;
+  --md:#8a5a00;--md-bg:#fff1d6;
+  --ch-display:"Sora","Arial Black",Arial,sans-serif;--body:"Inter",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{font-family:var(--body);line-height:1.45;color:var(--ink);margin:0;background:#e6e8e7}
+p,ul,ol,h1,h2,h3,h4{margin:0}
+img{display:block;max-width:100%;height:auto}
+a{color:var(--ch-teal-deep)}
+@page{size:letter;margin:0}
+.bar{width:calc(8.5in * 1.5);max-width:100%;margin:0 auto;padding:24px 16px}
+.bar>div{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--ch-ink);padding:14px 20px;border-radius:14px;flex-wrap:wrap}
+.bar .lab{display:flex;align-items:center;gap:12px;font:600 12px var(--body);color:var(--ch-soft);letter-spacing:.06em;text-transform:uppercase}
+.bar .lab img{height:18px;width:auto}
+.btn{font:600 14px var(--body);padding:10px 18px;border-radius:10px;border:1px solid var(--ch-teal);background:var(--ch-teal);color:var(--ch-ink);text-decoration:none}
+.btn:focus-visible{outline:2px solid var(--ch-teal);outline-offset:2px}
+.wrap{display:flex;flex-direction:column;align-items:center;gap:28px;padding-bottom:50px;overflow-x:auto}
+.page{background:#fff;width:8.5in;height:11in;display:flex;flex-direction:column;overflow:hidden;flex-shrink:0;break-after:page}
+.band{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px .5in;background:var(--ch-ink);color:#fff;flex-shrink:0}
+.band img{height:13px;width:auto}
+.band .r{text-align:right}
+.band .eye{font:700 6.5px var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--ch-teal)}
+.band .for{font:500 7.5px var(--body);color:var(--ch-soft);margin-top:2px}
+.hero{padding:14px .5in 12px;border-bottom:1px solid var(--line);flex-shrink:0;display:grid;grid-template-columns:minmax(0,1fr) 1.9in;gap:.22in;align-items:center}
+.hero h1{font:800 21px/1.12 var(--ch-display);letter-spacing:-.02em;color:var(--ch-ink);text-wrap:balance}
+.hero p{margin-top:7px;font-size:9px;line-height:1.5;color:#3f4543}
+.card{border:1px dashed #b9c2bf;border-radius:8px;padding:10px 12px;background:var(--tint)}
+.card b{display:block;font:800 13px/1.1 var(--ch-display);color:var(--ch-ink)}
+.card span{display:block;margin-top:5px;font-size:7.8px;line-height:1.45;color:var(--ink-2)}
+.body{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;gap:8px;padding:6px calc(.5in / var(--z,1));min-height:0;zoom:var(--z,1)}
+.note{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:14px;background:var(--mint);border-radius:8px;padding:12px 14px}
+.kick{font:700 6.3px/1.3 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--ch-teal-deep);margin-bottom:4px}
+.note h2{font:800 14px/1.2 var(--ch-display);color:var(--ch-ink);margin-bottom:5px}
+.note p{font-size:8.3px;line-height:1.5;color:#26302d}
+.note ul{list-style:none;padding:0;display:grid;gap:5px}
+.note li{font-size:7.9px;line-height:1.45;color:#26302d;padding-left:9px;position:relative}
+.note li::before{content:"";position:absolute;left:0;top:5px;width:4px;height:4px;border-radius:50%;background:var(--ch-teal-deep)}
+.note .conf{margin-top:7px;font-size:7.4px;color:var(--ink-2)}
+sup{font:700 6px var(--body);color:var(--ch-teal-deep);vertical-align:3px;margin-left:1px}
+.sh{font:700 11.5px/1.2 var(--ch-display);color:var(--ch-ink);display:flex;align-items:baseline;gap:8px}
+.sh small{font:500 7.6px var(--body);color:var(--ink-2)}
+.row{display:grid;grid-template-columns:2.55in minmax(0,1fr);gap:14px;padding:9px 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}
+/* low-fi block */
+.wf{background:var(--wf);border:1px dashed var(--wf-3);border-radius:6px;padding:8px 9px;display:flex;flex-direction:column;gap:5px;position:relative}
+.wf .tag{font:700 5.8px var(--body);letter-spacing:.14em;text-transform:uppercase;color:#6b7370}
+.wf .hl{font:800 10px/1.18 var(--ch-display);color:#2b302e}
+.wf .sub{font-size:7.2px;color:#4b5351;line-height:1.4}
+.wf .ln{height:4px;border-radius:2px;background:var(--wf-2)}
+.wf .ln.s{width:62%}.wf .ln.m{width:80%}
+.wf .flex{display:flex;gap:6px;align-items:stretch}
+.wf .box{flex:1;border:1px solid var(--wf-3);border-radius:4px;background:#fff;font-size:6.6px;color:#5b6360;padding:5px;display:flex;align-items:center;justify-content:center;text-align:center;min-height:30px;line-height:1.3}
+.wf .vid{flex:0 0 .62in;min-height:.95in;background:repeating-linear-gradient(135deg,#fff 0 6px,#f1f3f2 6px 12px)}
+.wf .cta{align-self:flex-start;font:700 6.8px var(--body);border:1.5px solid #2b302e;border-radius:4px;padding:3px 8px;color:#2b302e;background:#fff}
+.ann{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 12px;align-content:start}
+.ann div{font-size:7.7px;line-height:1.45;color:#333a38}
+.ann b{display:block;font:700 6px/1.3 var(--body);letter-spacing:.13em;text-transform:uppercase;color:var(--ink-2);margin-bottom:1px}
+.ann .flag{grid-column:1/-1;background:var(--md-bg);border-radius:4px;padding:5px 7px;color:#4a3200}
+.ann .flag b{color:var(--md)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.two>div{border:1px solid var(--line);border-radius:6px;padding:9px 11px}
+.two h3{font:700 9.5px var(--ch-display);margin-bottom:5px}
+.two ul{padding-left:12px;display:grid;gap:4px}
+.two li{font-size:7.8px;line-height:1.45;color:#3f4543}
+.src{border-top:1px solid var(--line);padding-top:8px}
+.src ol{padding-left:14px;display:grid;gap:2px;margin-top:3px}
+.src li{font-size:7.1px;line-height:1.4;color:#3f4543}
+.src li a{word-break:break-all}
+.foot{flex-shrink:0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px .5in;background:var(--mint);border-top:1px solid #cdebe1}
+.foot p{font-size:8.2px;color:#233}
+.foot b{font-family:var(--ch-display)}
+.foot .price{font:800 14px var(--ch-display);color:var(--ch-ink);white-space:nowrap}
+.pg{font:600 7px var(--body);color:var(--ink-2)}
+@media print{body{background:#fff}.bar{display:none}.wrap{padding:0;gap:0}}
+@media (max-width:840px){.wrap{align-items:flex-start}}
+</style>
+</head>
+<body>
+<div class="bar"><div><span class="lab"><img src="/docs/nirvana/img/ch-wordmark.png" alt="Chris Hornak">Sample wireframe · 2 pages</span><a class="btn" href="https://chrishornak.com/hire">See my work</a></div></div>
+<div class="wrap">
+
+<article class="page">
+  <div class="band"><img src="/docs/nirvana/img/ch-wordmark.png" alt="Chris Hornak"><div class="r"><div class="eye">Sample wireframe · first pass from public sources</div><div class="for">Prepared for Nirvana Marketing · December 2026</div></div></div>
+
+  <header class="hero">
+    <div>
+      <h1>Your sales page, first pass: lead with profit per order, not reach</h1>
+      <p>This is a first pass from public sources, made before I've seen your draft and research report. It shows how I'd hand off: the lead argument, the buyer evidence behind it, and a low-fi wireframe your copywriter and developer can build from. Every claim about Nirvana is marked for your proof.</p>
+    </div>
+    <div class="card"><b>The reader</b><span>A founder of a product brand doing $1M to $9M a year. They clicked through from your first outreach and will give the page a few seconds.</span></div>
+  </header>
+
+  <div class="body" style="--z:1.4">
+    <section class="note">
+      <div>
+        <div class="kick">Lead argument</div>
+        <h2>Answer the money doubt first. Reach can wait.</h2>
+        <p>The public evidence I found is less about whether TikTok can sell and more about two other doubts: TikTok revenue that costs money on every order<sup>1</sup>, and platform numbers that don't match the store<sup>2,3</sup>. A page that names those doubts early, then answers them with your own proof, gives a founder a reason to book the call. Ownership of the account and the creative come next.</p>
+        <p class="conf">Confidence: medium. Of the 6 sources, 2 are merchant posts. The rest come from a consultant, an agency, a tool maker and TikTok itself. Your report and 3 founder interviews would confirm or replace section 2.</p>
+      </div>
+      <div>
+        <div class="kick">Buyer evidence</div>
+        <ul>
+          <li>A consultant's case study: a brand near $4M a year grew TikTok revenue while every extra TikTok order lost money, then cut TikTok spend and raised order value.<sup>1</sup></li>
+          <li>A Shopify merchant: about $40 of TikTok spend, TikTok reported about 150 visits, Shopify showed about 70 sessions.<sup>2</sup></li>
+          <li>Another merchant: the TikTok app's spend chart stopped updating and a promised ad credit was refused.<sup>3</sup></li>
+          <li>Advice to brands: keep the ad account, pixels and customer data in-house, and pay through your own account.<sup>4,5</sup></li>
+        </ul>
+      </div>
+    </section>
+
+    <div>
+      <h2 class="sh">The wireframe <small>Top of the page, in order. Working headlines go to your copywriter as direction, not final copy.</small></h2>
+
+      <div class="row">
+        <div class="wf">
+          <span class="tag">01 · Hero</span>
+          <div class="flex">
+            <div style="flex:1;display:flex;flex-direction:column;gap:5px">
+              <div class="hl">TikTok sales you can find in Shopify, at a margin you keep.</div>
+              <div class="sub">For product brands doing $1M to $9M a year.</div>
+              <div class="box" style="min-height:22px">Result strip: revenue, orders, margin</div>
+              <span class="cta">One ask, set with sales</span>
+            </div>
+            <div class="box vid">Ad 1 of your 4, muted, captions on</div>
+          </div>
+        </div>
+        <div class="ann">
+          <div><b>Buyer question</b>Is this for a brand my size, and is it worth a few more seconds?</div>
+          <div><b>Main point</b>You judge TikTok by profit per order in the founder's store, not by views.</div>
+          <div><b>Proof</b>One client result in Shopify terms under the headline. The ad that shows the product in use first.<sup>6</sup></div>
+          <div><b>CTA</b>The same step the outreach asked for. One button, no menu of options.</div>
+          <div class="flag"><b>Needs stronger evidence</b>A real client result. I'd leave the slot empty before I'd fill it with a view count.</div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="wf">
+          <span class="tag">02 · The doubt, named</span>
+          <div class="hl">More TikTok revenue can still mean less cash.</div>
+          <div class="ln m"></div><div class="ln s"></div>
+          <div class="flex"><div class="box">Step 1</div><div class="box">Step 2</div><div class="box">Step 3</div></div>
+          <div class="box" style="min-height:34px">One client: before and after, per-order margin</div>
+        </div>
+        <div class="ann">
+          <div><b>Buyer question</b>Will this add revenue that costs me money on every order?</div>
+          <div><b>Main point</b>Say the fear before they do, then show how you check the margin on TikTok orders.</div>
+          <div><b>Proof</b>Your method in 3 steps, plus one client before and after. The public case<sup>1</sup> shows the doubt is real.</div>
+          <div><b>Why here</b>It's the doubt that decides the call, so it sits right under the hero.</div>
+          <div class="flag"><b>Needs stronger evidence</b>Your own method and one client example. Without them, cut this section rather than talk in general terms.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="foot">
+    <p><b>Chris Hornak</b> · Messaging, page structure and wireframes · chrishornak.com/hire</p>
+    <span class="pg">Page 1 of 2</span>
+  </footer>
+</article>
+
+<article class="page">
+  <div class="band"><img src="/docs/nirvana/img/ch-wordmark.png" alt="Chris Hornak"><div class="r"><div class="eye">Sample wireframe · first pass from public sources</div><div class="for">Prepared for Nirvana Marketing · December 2026</div></div></div>
+
+  <div class="body" style="--z:1.32">
+    <div>
+      <h2 class="sh">The wireframe, continued</h2>
+
+      <div class="row">
+        <div class="wf">
+          <span class="tag">03 · Numbers you can check</span>
+          <div class="hl">Our report starts from your Shopify orders.</div>
+          <div class="ln m"></div>
+          <div class="box" style="min-height:40px">Redacted report screen: TikTok count beside the store count</div>
+        </div>
+        <div class="ann">
+          <div><b>Buyer question</b>Can I trust the numbers you show me?</div>
+          <div><b>Main point</b>TikTok's counts and the store's counts can differ. Show how you line them up.</div>
+          <div><b>Proof</b>A real report screen, names removed. Merchants see the gap themselves.<sup>2,3</sup></div>
+          <div><b>Why here</b>Once margin is the promise, the founder needs to know how it's measured.</div>
+          <div class="flag"><b>Needs stronger evidence</b>Only true if you report from Shopify or GA4. If you don't, this section changes.</div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="wf">
+          <span class="tag">04 · Your account, your data</span>
+          <div class="hl">Your ad account. Your pixel. Your billing.</div>
+          <div class="flex"><div class="box">Account</div><div class="box">Pixel + data</div><div class="box">Billing</div></div>
+          <div class="ln m"></div><div class="ln s"></div>
+          <div class="box" style="min-height:26px">One line per term, from your contract</div>
+        </div>
+        <div class="ann">
+          <div><b>Buyer question</b>What do I keep if we stop working together?</div>
+          <div><b>Main point</b>Everything. Saying so removes a reason to say no.</div>
+          <div><b>Proof</b>Your terms, in one line each. Brands are told to keep these in-house.<sup>4,5</sup></div>
+          <div><b>Why here</b>A short section. It closes a risk before the creative pitch.</div>
+          <div class="flag"><b>Needs stronger evidence</b>Confirm your contract says this. If not, cut it.</div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="wf">
+          <span class="tag">05 · The ads</span>
+          <div class="hl">Ads built for the first three seconds.</div>
+          <div class="flex"><div class="box vid">Ad 2</div><div class="box vid">Ad 3</div><div style="flex:1;display:flex;flex-direction:column;gap:5px;justify-content:center"><div class="ln m"></div><div class="ln s"></div><span class="cta">Same one ask</span></div></div>
+        </div>
+        <div class="ann">
+          <div><b>Buyer question</b>Can you make ads that sell on TikTok?</div>
+          <div><b>Main point</b>Show 2 of your 4 ads and point at the opening seconds of each.</div>
+          <div><b>Proof</b>TikTok's own guide: hook viewers in the first three seconds, and show the product in use within two for sales ads.<sup>6</sup></div>
+          <div><b>What to notice</b>A caption under each ad: the hook, the product moment, the result.</div>
+          <div class="flag"><b>Needs stronger evidence</b>Pair each ad with its result, or label it a creative sample.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="two">
+      <div><h3>What I'd cut</h3><ul>
+        <li>A section on how big TikTok is. Someone who clicked from your outreach already knows. Their doubt is money.</li>
+        <li>A long service list above the proof. It becomes one short line under section 5.</li>
+        <li>More than one call to action. One ask, repeated after the ads.</li>
+      </ul></div>
+      <div><h3>What I'd ask your sales team first</h3><ul>
+        <li>What does the first outreach message promise? The headline keeps that promise.</li>
+        <li>What do founders ask on the first call? Those questions become sections 2 to 4.</li>
+        <li>Which objection ends the most calls? That one goes in section 2.</li>
+      </ul></div>
+    </div>
+
+    <div class="src">
+      <div class="kick">Sources, opened December 17, 2026</div>
+      <ol>
+        <li>ShopExperts, "Sales Channel Analysis showed TikTok was burning cash" (consultant case study): <a href="https://shopexperts.com/stories/sales-channel-analysis-showed-tiktok-was-burning-cash">shopexperts.com/stories/…burning-cash</a></li>
+        <li>Shopify Community, "Shopify sessions" (merchant post): <a href="https://community.shopify.com/t/shopify-sessions/378454">community.shopify.com/t/shopify-sessions/378454</a></li>
+        <li>Shopify Community, TikTok app ad spend tracking (merchant post): <a href="https://community.shopify.com/t/has-anyone-faced-issues-with-tiktok-apps-ad-spend-tracking-on-their-ecommerce-account/242959">community.shopify.com/t/…/242959</a></li>
+        <li>Directive, "TikTok Ads: In-House vs Outsourcing Agency" (agency article): <a href="https://directiveconsulting.com/blog/outsource-tiktok-ads-in-house-vs-agency/">directiveconsulting.com/blog/outsource-tiktok-ads-in-house-vs-agency</a></li>
+        <li>TikAdTools, "TikTok Ads: Self-Serve or Agency?" (tool maker's guide): <a href="https://tikadtools.com/blog/tiktok-ads-self-serve-vs-agency/">tikadtools.com/blog/tiktok-ads-self-serve-vs-agency</a></li>
+        <li>TikTok for Business, video advertising guide: <a href="https://ads.tiktok.com/business/en-SG/guides/video-advertising-guide">ads.tiktok.com/business/en-SG/guides/video-advertising-guide</a></li>
+      </ol>
+    </div>
+  </div>
+
+  <footer class="foot">
+    <p><b>Chris Hornak</b> · Research, lead argument and annotated wireframe in one week · chrishornak.com/hire</p>
+    <span class="price">$800 · 1 week</span>
+  </footer>
+</article>
+
+</div>
+</body>
+</html>

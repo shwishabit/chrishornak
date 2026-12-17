@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sample Work: Shopify SEO for a Heritage Handbag Brand | Chris Hornak</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Sample ecommerce SEO work by Chris Hornak: a collection page round in workbook format, a blog brief with an AI search section, and one idea for a premium handbag brand.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@700;800&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* One US-letter page. Chris Hornak's brand on the frame. The sample brand is unnamed, so no brand look inside. */
+:root{
+  color-scheme:light only;
+  --ch-ink:#0a0a0a;--ch-teal:#2dd4a8;--ch-teal-deep:#0f7a5f;--ch-soft:#c9c9c9;
+  --ink:#141716;--ink-2:#555b59;--line:#e4e6e5;--tint:#f5f6f5;--mint:#e8f7f2;
+  --ch-display:"Sora","Arial Black",Arial,sans-serif;--body:"Inter",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{font-family:var(--body);line-height:1.45;color:var(--ink);margin:0;background:#e6e8e7}
+p,ul,ol,h1,h2,h3,h4,figure,table{margin:0}
+img{display:block;max-width:100%;height:auto}
+@page{size:letter;margin:0}
+.bar{width:calc(8.5in * 1.5);max-width:100%;margin:0 auto;padding:24px 16px}
+.bar>div{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--ch-ink);padding:14px 20px;border-radius:14px;flex-wrap:wrap}
+.bar .lab{display:flex;align-items:center;gap:12px;font:600 12px var(--body);color:var(--ch-soft);letter-spacing:.06em;text-transform:uppercase}
+.bar .lab img{height:18px;width:auto}
+.btn{font:600 14px var(--body);padding:10px 18px;border-radius:10px;border:1px solid var(--ch-teal);background:var(--ch-teal);color:var(--ch-ink);cursor:pointer;text-decoration:none}
+.btn:focus-visible{outline:2px solid var(--ch-teal);outline-offset:2px}
+.wrap{display:flex;justify-content:center;padding-bottom:50px;overflow-x:auto}
+.page{background:#fff;width:8.5in;height:11in;display:flex;flex-direction:column;overflow:hidden}
+.band{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px .5in;background:var(--ch-ink);color:#fff;flex-shrink:0}
+.band img{height:13px;width:auto}
+.band .r{text-align:right}
+.band .eye{font:700 6.5px var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--ch-teal)}
+.band .for{font:500 7.5px var(--body);color:var(--ch-soft);margin-top:2px}
+.hero{padding:13px .5in 11px;border-bottom:1px solid var(--line);flex-shrink:0;display:grid;grid-template-columns:minmax(0,1fr) 1.85in;gap:.22in;align-items:center}
+.hero h1{font:800 21px/1.12 var(--ch-display);letter-spacing:-.02em;color:var(--ch-ink);text-wrap:balance}
+.hero p{margin-top:7px;font-size:9px;line-height:1.5;color:#3f4543}
+.card{border:1px dashed #b9c2bf;border-radius:8px;padding:9px 11px;background:var(--tint)}
+.card b{display:block;font:800 13px/1.1 var(--ch-display);color:var(--ch-ink)}
+.card span{display:block;margin-top:5px;font-size:7.6px;line-height:1.45;color:var(--ink-2)}
+.card i{display:inline-block;margin-top:6px;font:700 6px var(--body);letter-spacing:.14em;text-transform:uppercase;font-style:normal;color:var(--ch-teal-deep);background:var(--mint);border-radius:3px;padding:2px 5px}
+.secs{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;padding:4px calc(.5in / 1.17);min-height:0;gap:6px;zoom:1.17}
+.sec{display:grid;grid-template-columns:.42in minmax(0,1fr);column-gap:.14in}
+.num{font:800 28px/.9 var(--ch-display);color:var(--ch-ink)}
+.num small{display:block;font:700 6.3px/1.3 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--ch-teal-deep);margin-top:6px}
+.sh{font:700 13px/1.2 var(--ch-display);margin-bottom:3px;color:var(--ch-ink)}
+.sub{font-size:7.6px;color:var(--ink-2);margin-bottom:5px}
+table{width:100%;border-collapse:collapse;font-size:7px;line-height:1.36}
+th{font:700 5.9px var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);text-align:left;padding:3px 4px;border-bottom:1px solid var(--line)}
+td{padding:4px 4px;border-bottom:1px solid #eef0ef;vertical-align:top}
+td.col{font-weight:700;white-space:nowrap}
+td b{font-weight:600}
+td .k2{display:block;color:var(--ink-2);margin-top:2px}
+td.vol{color:var(--ch-teal-deep);font-weight:600;font-size:6.4px;white-space:nowrap}
+td .m{display:block;color:var(--ink-2);margin-top:2px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:9px}
+.two>div{border:1px solid var(--line);border-radius:6px;padding:8px 10px}
+.two h3{font:700 8.6px var(--ch-display);margin-bottom:5px}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 8px;font-size:7.4px;line-height:1.42;margin:0}
+dt{font-weight:700;color:var(--ink)}
+dd{margin:0;color:#3f4543}
+ol.out{padding-left:13px;font-size:7.4px;line-height:1.42;color:#3f4543;display:grid;gap:2px}
+.faq{margin-top:6px;background:var(--mint);border-radius:5px;padding:6px 8px;font-size:7.2px;line-height:1.42;color:#233}
+.faq b{display:block;font:700 6px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--ch-teal-deep);margin-bottom:3px}
+.idea p{font-size:7.7px;line-height:1.5;color:#3f4543}
+.idea p+p{margin-top:5px}
+.idea strong{color:var(--ink)}
+.ba{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:4px 0 6px}
+.ba div{background:var(--tint);border-radius:5px;padding:6px 7px}
+.ba b{display:block;font:800 12px/1 var(--ch-display);color:var(--ch-ink)}
+.ba b s{color:#9aa19f;text-decoration-thickness:1.5px;margin-right:2px}
+.ba b em{font-style:normal;color:var(--ch-teal-deep)}
+.ba span{display:block;font-size:6.6px;line-height:1.35;color:var(--ink-2);margin-top:3px}
+.proof p{font-size:7.4px;line-height:1.45;color:#3f4543}
+.foot{flex-shrink:0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px .5in;background:var(--mint);border-top:1px solid #cdebe1}
+.foot p{font-size:8.2px;color:#233}
+.foot b{font-family:var(--ch-display)}
+.foot .price{font:800 14px var(--ch-display);color:var(--ch-ink);white-space:nowrap}
+@media print{body{background:#fff}.bar{display:none}.wrap{padding:0}}
+@media (max-width:840px){.wrap{justify-content:flex-start}}
+</style>
+</head>
+<body>
+<div class="bar"><div><span class="lab"><img src="/docs/handbag-seo/img/ch-wordmark.png" alt="Chris Hornak">Sample work · 1 page</span><a class="btn" href="https://chrishornak.com/hire">See my work</a></div></div>
+<div class="wrap"><article class="page">
+  <div class="band"><img src="/docs/handbag-seo/img/ch-wordmark.png" alt="Chris Hornak"><div class="r"><div class="eye">Sample work · ecommerce SEO on Shopify</div><div class="for">Prepared for the Trionia SEO team · December 2026</div></div></div>
+
+  <header class="hero">
+    <div>
+      <h1>A heritage handbag brand's month of SEO: a collection round, a blog brief, and one idea</h1>
+      <p>This is the work in the form your listing asks for. Collection recommendations in workbook columns, a review brief the in-house writer can follow, and a plan to get the brand cited in AI shopping answers. Section 03 shows results from a real client store.</p>
+    </div>
+    <div class="card"><b>Sample brand</b><span>A heritage leather handbag brand on Shopify. Not a real client, so no names and no made-up numbers. Search volumes come from SEMrush at kickoff.</span><i>Format sample</i></div>
+  </header>
+
+  <div class="secs">
+    <section class="sec">
+      <div class="num">01<small>Collections</small></div>
+      <div>
+        <h2 class="sh">Collection page round, in the shared workbook's columns</h2>
+        <p class="sub">4 of a 10-page round. The header line sits above the grid. The footer copy sits below it, in the brand's voice.</p>
+        <table>
+          <thead><tr><th>Collection</th><th>Primary / secondary keywords</th><th>Volume</th><th>Title tag / meta description</th><th>H1</th><th>Header + footer copy</th><th>Internal links</th></tr></thead>
+          <tbody>
+            <tr><td class="col">Totes</td><td><b>leather tote bag</b><span class="k2">leather tote bags for women, leather tote with zipper</span></td><td class="vol">SEMrush,<br>at kickoff</td><td><b>Leather Tote Bags for Women | Brand</b><span class="m">Full-grain leather totes made to carry a full workday and age with you. Zip-top and open styles.*</span></td><td>Leather Tote Bags</td><td>Header: one line on the leather and what fits inside. Footer: 120-180 words on hide, size, laptop fit and care.</td><td>Work bags, care guide, tote vs. shoulder bag post</td></tr>
+            <tr><td class="col">Crossbody</td><td><b>leather crossbody bag</b><span class="k2">small leather crossbody bag, crossbody purse leather</span></td><td class="vol">SEMrush,<br>at kickoff</td><td><b>Leather Crossbody Bags | Brand</b><span class="m">Small leather crossbody bags with adjustable straps, cut from full-grain hides. Hands-free for travel and every day.*</span></td><td>Leather Crossbody Bags</td><td>Header: strap length and what it holds. Footer: how to choose a size, strap care, travel use.</td><td>Small leather goods, travel post, care guide</td></tr>
+            <tr><td class="col">Work bags</td><td><b>leather work bag for women</b><span class="k2">leather laptop bag women, leather briefcase for women</span></td><td class="vol">SEMrush,<br>at kickoff</td><td><b>Leather Work Bags and Laptop Bags for Women | Brand</b><span class="m">Leather work bags that fit a 13 to 15 inch laptop. Padded sleeves and structured shapes that stay sharp.*</span></td><td>Leather Work Bags</td><td>Header: laptop sizes it fits. Footer: what makes a work bag last, sizing by laptop, care.</td><td>Totes, backpacks, laptop sizing FAQ</td></tr>
+            <tr><td class="col">Shoulder</td><td><b>leather shoulder bag</b><span class="k2">leather hobo bag, leather shoulder bag women</span></td><td class="vol">SEMrush,<br>at kickoff</td><td><b>Leather Shoulder Bags and Hobo Bags | Brand</b><span class="m">Soft leather shoulder and hobo bags that slouch the right way and get better with wear.*</span></td><td>Leather Shoulder Bags</td><td>Header: the leather and how it softens. Footer: hobo vs. structured, sizing, conditioning.</td><td>Totes, crossbody, how leather ages post</td></tr>
+          </tbody>
+        </table>
+        <p class="sub" style="margin:4px 0 0">* Every claim (full-grain, zip-top, laptop sizes) is checked against the brand book and product data before it goes in the workbook.</p>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="num">02<small>Blog brief</small></div>
+      <div>
+        <h2 class="sh">One post brief: SEO notes the in-house writer drafts from</h2>
+        <div class="two">
+          <div>
+            <h3>The brief</h3>
+            <dl>
+              <dt>Target</dt><dd>how to care for a leather handbag</dd>
+              <dt>Secondary</dt><dd>how to clean a leather purse, leather conditioner for bags, how to store a leather bag</dd>
+              <dt>Title tag</dt><dd>How to Care for a Leather Handbag So It Lasts | Brand</dd>
+              <dt>Meta</dt><dd>Clean, condition and store a leather handbag the right way, from the people who make them. A simple routine for every season.</dd>
+              <dt>Links out</dt><dd>Each collection named in the post, the care kit product, the repair page</dd>
+              <dt>Voice</dt><dd>The brand's heritage voice from the brand book. Your writer writes it. I return keywords, structure and fixes, not AI copy.</dd>
+            </dl>
+          </div>
+          <div>
+            <h3>Headings, then the answer-ready block</h3>
+            <ol class="out">
+              <li>H2: How often to clean and condition leather</li>
+              <li>H2: Cleaning a leather bag, step by step</li>
+              <li>H2: Water, ink and oil stains: what to do first</li>
+              <li>H2: How to store a leather bag between seasons</li>
+              <li>H2: When to send it in for repair</li>
+            </ol>
+            <div class="faq"><b>FAQ, marked up as FAQPage</b>Can you use baby wipes on a leather bag? · How often should you condition leather? · Does leather darken with age? Each answer is 40-60 words, the first sentence answers the question, so AI answers can quote it.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="num">03<small>Idea + proof</small></div>
+      <div>
+        <h2 class="sh">One idea for organic and AI search, and a real store I fixed</h2>
+        <div class="two">
+          <div class="idea">
+            <h3>Publish the leather facts machines can read</h3>
+            <p>People ask AI tools things like "best full-grain leather tote that lasts". The answer gets built from facts: hide type, tannage, where it's made, how it ages, the repair policy. Heritage brands have these facts. Most keep them in the brand book.</p>
+            <p><strong>The move:</strong> put them on every product and collection page in plain text, add them to Product schema (material, country of origin), and back them with a short FAQ. Then check 10-20 buying prompts in ChatGPT, Perplexity, Gemini and AI Overviews each month to see who gets cited.</p>
+          </div>
+          <div class="proof">
+            <h3>Client A: a DTC Shopify brand (names removed)</h3>
+            <div class="ba">
+              <div><b><s>3.4</s> <em>2.3 MB</em></b><span>Theme photo weight after WebP copies</span></div>
+              <div><b><s>0</s> <em>8</em></b><span>In-text links between posts and the product</span></div>
+              <div><b><s>2</s> <em>1 URL</em></b><span>Duplicate post hidden and 301'd</span></div>
+            </div>
+            <p>Also shipped: a 328-character home description cut to one plain line, an 80-character title led by the main search term, FAQ schema, fixed heading order, and GA4, Tag Manager, Search Console, Bing and Clarity set up and checked.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer class="foot">
+    <p><b>Chris Hornak</b> · Shopify SEO: collection pages, content briefs, schema and AI search · chrishornak.com/hire</p>
+    <span class="price">Fixed monthly</span>
+  </footer>
+</article></div>
+</body>
+</html>
